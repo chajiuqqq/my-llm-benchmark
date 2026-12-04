@@ -78,7 +78,7 @@ python3 benchmark/run.py benchmark/results/<new-run> --kv-budget <KV> \
 | 项目 | 输入目标 | 并发 |
 |---|---|---|
 | 短提示 decode 基线 | 0 额外填充（实际约 91 tokens） | 1,2,4,8,16,32 |
-| 长上下文 decode | 4K、32K、128K | 1,2,4,8,16,32 |
+| 长上下文 decode | 4K、32K、128K、**256K（模型支持时必测）** | 1,2,4,8,16,32 |
 | 冷 prefill | 8K、32K（ISL/TTFT） | 1 |
 
 固定口径：temperature=1、respect EOS、`max_tokens=8192`、exact `/tokenize`
@@ -87,14 +87,72 @@ python3 benchmark/run.py benchmark/results/<new-run> --kv-budget <KV> \
 套件：`full`（默认，全部上下文 + prefill）、`legacy`（context=0 梯度 + prefill）、
 `tuned`（额外保留 C1/C4/C8 与 C2/C16/C32 复测）。
 
-### 5. 128K 上限
+### 5. 上下文上限与 256K 要求
 
 服务总上下文为 131072 时，原工具会跳过 `context + max_tokens > max_model_len`
 的格子。流程默认用 `min(131072, limit - max_tokens - margin)`，128K 场景实际输入
 **121856 tokens（119K）**。要严格 131072 输入需 `--strict-contexts` 并配合
 `--model-context-limit`（如 262144），且必须与实际部署一致。
 
-### 6. 产物与判定
+**基础测试的最高上下文要拉到 256K（模型支持时）。** 判定与执行规则：
+
+- 先从 `/v1/models` 读 `max_model_len`。`max_model_len >= 262144` 视为支持 256K，
+  基础测试必须包含 `256k` 场景；不足 262144 时不测 256K，并在记录中写明
+  「服务上下文上限为 N，未测 256K」。
+- `256k` 需要显式传 `--contexts`，默认套件不会自动加：
+
+  ```bash
+  python3 benchmark/run.py benchmark/results/<new-run> \
+    --kv-budget <KV> --model-context-limit 262144 \
+    --contexts 0,4k,32k,128k,256k --prefill-contexts 8k,32k
+  ```
+
+- `--model-context-limit` 必须与实际部署一致，它只描述服务、不修改服务。传错会让
+  工具生成超限请求或静默降档。
+- **未加 `--strict-contexts` 时超限会被静默压低**：`256k` 在 131072 服务上会被压成
+  121856，与 `128k` 场景完全相同，等于白测一轮。核对 `manifest.json` 的 `contexts`
+  确认实际输入目标，支持 256K 时应为 **252928 tokens**（262144 − 8192 输出 − 1024
+  校准余量）。
+- 256K 场景受 KV 预算约束，`--kv-budget` 不足的格子会出现在 manifest 的
+  `kv_budget_exceeded` 中并被跳过；不要为了跑通而降低并发或缩短输出。
+
+### 6. 峰值吞吐与承载并发测试
+
+除基础矩阵外，单独测一组**当前配置下的峰值吞吐量与可承载并发数**：找出吞吐不再
+增长的拐点，以及单用户体验仍可接受的并发上限。
+
+**做法**：固定上下文（默认 `0` 短提示；长上下文场景另测 32K），并发阶梯向上递增，
+直到触发下列任一终止条件：
+
+```bash
+# 递增并发，定位拐点
+python3 benchmark/run.py benchmark/results/<peak-run> \
+  --kv-budget <KV> --model-context-limit <LIMIT> \
+  --contexts 0 --concurrency 1,2,4,8,16,32,48,64,96,128 \
+  --rounds 3 --prefill-contexts 8k
+```
+
+**峰值判定**（满足任一条即认为已达到系统峰值）：
+
+- **吞吐不再增加**：合计 TPS（`aggregate_tps`）相对上一个并发档位的增幅低于
+  **5%**，即 `TPS(C_n) / TPS(C_{n-1}) - 1 < 5%`。
+- **单用户 TPS 不达标**：单请求 TPS（`output_tps_per_user_avg`）**< 20 tok/s**。
+
+**承载并发数**取峰值判定触发**之前**的最后一个有效档位，即同时满足
+`TPS 增幅 >= 5%` 且 `单用户 TPS >= 20 tok/s` 的最高并发。
+
+记录要求：
+
+- 峰值档位与承载并发要写进记录 README，并说明触发的具体条件（吞吐停滞 / 单用户
+  TPS 低于 20 / 两者同时）。
+- 单用户 TPS 用 `output_tps_per_user_avg`，**不能**用 `aggregate_tps / C` 代替。
+- 阶梯要覆盖到拐点之后至少一档，用于确认吞吐确实不再增长，而不是恰好停在平台期
+  前沿。
+- 触发 KV 预算上限、预热超时或并发不足的格子按 INVALID 处理，不能算作峰值档位；
+  若因容量受限无法继续加并发，如实记录「受 KV 预算限制，最高实测并发为 N」。
+- 建议 `--rounds 3` 取中位数，避免单轮抖动把平台期误判为拐点。
+
+### 7. 产物与判定
 
 每项保留原始 JSON + 完整日志；`manifest.json` 记录计划、命令、退出状态与客户端
 SHA-256；`samples.csv` 存每轮指标；`summary.md` 按输入目标与并发汇总中位数。
@@ -105,7 +163,7 @@ SHA-256；`samples.csv` 存每轮指标；`summary.md` 按输入目标与并发�
   （不等于合计 TPS / C）；TPOT 排除 TTFT。
 - 单独汇总已有目录：`python3 benchmark/summarize.py <记录目录>`。
 
-### 7. 收尾
+### 8. 收尾
 
 把结果目录归入 `logging/<模型-引擎-TP-PP>/`，清理 `__pycache__`，必要时在
 `reports/` 写跨记录对比。
