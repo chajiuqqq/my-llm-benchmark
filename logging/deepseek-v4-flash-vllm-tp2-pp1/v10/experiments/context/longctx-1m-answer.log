@@ -1,0 +1,5 @@
+prompt chars=4,896,931 tokens=999,899
+served 6.6s prompt_tokens=999,982 completion=18 finish=stop
+content= 'Paris'
+reasoning= ''
+RESULT: PASS

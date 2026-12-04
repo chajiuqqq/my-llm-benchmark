@@ -1,0 +1,41 @@
+name: ds41-uncensored-pro5000-tp8
+services:
+  model:
+    image: ghcr.io/local-inference-lab/vllm@sha256:bf2c8f5da6f1de82b345367102b528692231a23eadc1b49c180c82c397c77522
+    container_name: ds41-uncensored-tp8
+    init: true
+    restart: unless-stopped
+    network_mode: host
+    ipc: host
+    shm_size: 32g
+    ulimits:
+      memlock: {soft: -1, hard: -1}
+      stack: {soft: 67108864, hard: 67108864}
+    security_opt: [seccomp=unconfined]
+    volumes:
+      - /data/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8:/models/DeepSeek-V4.1-Flash:ro
+      - /data/ds41-uncensored-tp8/cache:/cache
+    environment:
+      PROFILE: ds41-flash
+      HARDWARE_PROFILE: rtx-pro-6000-pcie
+      MODEL: /models/DeepSeek-V4.1-Flash
+      SERVED_MODEL_NAME: DeepSeek-V4.1-Flash-UNCENSORED
+      TP: "8"
+      PORT: "8000"
+      MAX_MODEL_LEN: "1048576"
+      MAX_NUM_SEQS: "8"
+      MAX_NUM_BATCHED_TOKENS: "4096"
+      GPU_MEMORY_UTILIZATION: "0.95"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      B12X_AUTOTUNE: "1"
+      VLLM_PCIE_ONESHOT_ALLREDUCE_MAX_SIZE: "0"
+      VLLM_PCIE_ONESHOT_FUSED_ADD_RMS_NORM_MAX_SIZE: "0"
+    command: ["--engram-table-memory", "ram", "--mode", "dspark", "--draft-tokens", "7", "--adaptive-verification=true", "--adaptive-verification-cost-scale", "0.5"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0", "1", "2", "3", "4", "5", "6", "7"]
+              capabilities: [gpu]

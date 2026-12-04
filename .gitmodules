@@ -1,0 +1,3 @@
+[submodule "site"]
+	path = site
+	url = git@gitlab.pintechs.com:cgllm/ai-inference-performance-site.git

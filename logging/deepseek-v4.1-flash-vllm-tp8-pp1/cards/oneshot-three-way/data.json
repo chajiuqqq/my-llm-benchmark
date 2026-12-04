@@ -1,0 +1,61 @@
+{
+  "title": "DeepSeek V4.1 Flash",
+  "hardware": "8 × NVIDIA RTX PRO 5000 72GB Blackwell",
+  "unit": "tok/s",
+  "concurrency": [1, 2, 4, 8, 16, 32],
+  "axis_max": 1300,
+  "axis_step": 325,
+  "change_label": "优化后÷前",
+  "prefill_lengths": ["8K", "32K"],
+  "chart_note": "优化后小并发大幅抬升；C4–C32 三配置互相接近，NVFP4 略高。",
+  "dates": "优化前 = 2026-10-10 cost-scale 0.5 单次启动（每并发 2 窗口）；优化后满血版 / NVFP4 = 2026-10-14 UTC 各五轮中位数。历史对照，非同时 A/B。",
+  "note_nv": "NVFP4 使用原生 MoE 分派兼容补丁，DSpark 层保留 MXFP4；仅做功能与吞吐验证，未做精度评测。冷预填充不经过 oneshot 路径，其小幅变化视为轮次波动。共享 runner 把 NVFP4 的 3 个单元格标为 capacity_limited（某轮瞬时排队），其 TPS 与其余轮一致，此处按五轮中位数采纳。",
+  "verdict": {
+    "strong": "满血版优化后：小并发解码 ×3.9–5.4，高并发持平",
+    "span": "NVFP4 吞吐同档或略高，KV 容量 +42%"
+  },
+  "configurations": [
+    {
+      "label": "满血·优化前",
+      "color": "#ff9d68",
+      "devices": 8,
+      "date": "2026-10-10",
+      "throughput": [47.90, 61.30, 311.20, 414.15, 765.60, 1253.35],
+      "capacity_tokens": 5263024,
+      "loading_gib": 50.14,
+      "kv_gib": 12.81,
+      "prefill": [
+        {"prompt_tokens": 8194, "tok_per_sec": 9719},
+        {"prompt_tokens": 32770, "tok_per_sec": 9992}
+      ]
+    },
+    {
+      "label": "满血·优化后",
+      "color": "#5aa9f0",
+      "devices": 8,
+      "date": "2026-10-14",
+      "throughput": [185.36, 330.68, 464.36, 631.67, 784.49, 1252.36],
+      "capacity_tokens": 5244362,
+      "loading_gib": 50.14,
+      "kv_gib": 12.81,
+      "prefill": [
+        {"prompt_tokens": 8194, "tok_per_sec": 10292},
+        {"prompt_tokens": 32770, "tok_per_sec": 10574}
+      ]
+    },
+    {
+      "label": "NVFP4·优化后",
+      "color": "#79e2cb",
+      "devices": 8,
+      "date": "2026-10-14",
+      "throughput": [203.04, 343.04, 471.90, 644.93, 799.09, 1260.11],
+      "capacity_tokens": 7450435,
+      "loading_gib": 46.93,
+      "kv_gib": 18.13,
+      "prefill": [
+        {"prompt_tokens": 8194, "tok_per_sec": 10447},
+        {"prompt_tokens": 32770, "tok_per_sec": 10884}
+      ]
+    }
+  ]
+}

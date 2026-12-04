@@ -1,0 +1,2622 @@
+{
+  "started_utc": "2026-10-13T09:25:14.566001+00:00",
+  "status": "failed",
+  "rounds": 5,
+  "concurrency": [
+    1,
+    2,
+    8
+  ],
+  "commands": [
+    {
+      "utc": "2026-10-13T09:25:14.566148+00:00",
+      "argv": [
+        "nvidia-smi",
+        "topo",
+        "-m"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:25:14.804473+00:00",
+      "argv": [
+        "lscpu"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:25:14.826777+00:00",
+      "argv": [
+        "docker",
+        "logs",
+        "ds41-flash-nvfp4-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:25:14.904374+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "/home/devv/ds41-flash-nvfp4-tp8/compose.yaml",
+        "stop",
+        "-t",
+        "60",
+        "model"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:25:47.915100+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "/home/devv/ds41-flash-tp8/compose.yaml",
+        "-f",
+        "/home/devv/ds41-flash-tp8/bench-oneshot-ab-20261013T0925Z/on/override.yaml",
+        "config"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:25:48.052639+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "/home/devv/ds41-flash-tp8/compose.yaml",
+        "-f",
+        "/home/devv/ds41-flash-tp8/bench-oneshot-ab-20261013T0925Z/on/override.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "model"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:25:48.985116+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:25:54.042969+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:25:59.084942+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:26:04.129836+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:26:09.178753+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:26:14.220465+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:26:19.272402+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:26:24.313227+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:26:29.357433+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:26:34.400502+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:26:39.447480+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:26:44.479951+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:26:49.525536+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:26:54.568012+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:26:59.605606+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:27:04.653211+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:27:09.698913+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:27:14.743499+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:27:19.787894+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:27:24.831172+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:27:29.879982+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:27:34.923775+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:27:39.973279+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:27:45.023123+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:27:50.065032+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:27:55.116295+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:28:00.167740+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:28:05.215295+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:28:10.261498+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:28:15.305433+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:28:20.349583+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:28:25.386099+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:28:30.421202+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:28:35.468705+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:28:40.503120+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:28:45.540657+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:28:50.583974+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:28:55.628752+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:29:00.674292+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:29:05.716523+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:29:10.757970+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:29:15.800840+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:29:20.845646+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:29:25.891675+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:29:30.937683+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:29:35.983861+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:29:41.024531+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:29:46.071121+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:29:51.113488+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:29:56.162878+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:30:01.213052+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:30:06.261773+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:30:11.309685+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:30:16.350953+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:30:21.396498+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:30:26.443162+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:30:31.487723+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:30:36.532054+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:30:41.576422+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:30:46.622886+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:30:51.670920+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:30:56.719851+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:31:01.762846+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:31:06.805159+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:31:11.847041+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:31:16.895392+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:31:21.942318+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:31:26.993266+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:31:32.043222+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:31:37.092232+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:31:42.142321+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:31:47.188889+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:31:52.236477+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:31:57.282865+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:32:02.333987+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:32:07.378621+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:32:12.427276+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:32:17.465681+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:32:22.506866+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:32:27.559203+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:32:32.609825+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:32:37.658096+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:32:42.695883+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:32:47.731526+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:32:52.774594+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:32:57.813579+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:33:02.855817+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:33:07.896669+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:33:12.941438+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:33:17.988864+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:33:23.034447+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:33:23.089230+00:00",
+      "argv": [
+        "docker",
+        "logs",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:33:23.133421+00:00",
+      "argv": [
+        "nvidia-smi",
+        "--query-gpu=index,name,power.limit,clocks.current.graphics,clocks.current.memory,temperature.gpu,memory.used,pcie.link.gen.current,pcie.link.width.current",
+        "--format=csv"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:33:23.752342+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:33:23.793276+00:00",
+      "argv": [
+        "python3",
+        "/home/devv/ds41-flash-tp8/smoke.py"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:33:27.670996+00:00",
+      "argv": [
+        "docker",
+        "exec",
+        "ds41-flash-tp8",
+        "mkdir",
+        "-p",
+        "/cache/bench-oneshot-ab-20261013T0925Z/on"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:33:27.745771+00:00",
+      "argv": [
+        "docker",
+        "exec",
+        "ds41-flash-tp8",
+        "/opt/venv/bin/python",
+        "/opt/lil/bench/llm_decode_bench.py",
+        "--host",
+        "http://127.0.0.1:8000",
+        "--model",
+        "DeepSeek-V4.1-Flash",
+        "--display-mode",
+        "plain",
+        "--no-hw-monitor",
+        "--no-resume",
+        "--respect-eos",
+        "--temperature",
+        "1",
+        "--token-targeting",
+        "exact",
+        "--max-tokens",
+        "8192",
+        "--decode-warmup-seconds",
+        "15",
+        "--kv-budget",
+        "5255001",
+        "--skip-prefill",
+        "--concurrency",
+        "1,2,8",
+        "--contexts",
+        "0",
+        "--duration",
+        "30",
+        "--output",
+        "/cache/bench-oneshot-ab-20261013T0925Z/on/decode-1.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:35:49.853220+00:00",
+      "argv": [
+        "docker",
+        "cp",
+        "ds41-flash-tp8:/cache/bench-oneshot-ab-20261013T0925Z/on/decode-1.json",
+        "/home/devv/ds41-flash-tp8/bench-oneshot-ab-20261013T0925Z/on/decode-1.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:35:49.912089+00:00",
+      "argv": [
+        "docker",
+        "exec",
+        "ds41-flash-tp8",
+        "/opt/venv/bin/python",
+        "/opt/lil/bench/llm_decode_bench.py",
+        "--host",
+        "http://127.0.0.1:8000",
+        "--model",
+        "DeepSeek-V4.1-Flash",
+        "--display-mode",
+        "plain",
+        "--no-hw-monitor",
+        "--no-resume",
+        "--respect-eos",
+        "--temperature",
+        "1",
+        "--token-targeting",
+        "exact",
+        "--max-tokens",
+        "8192",
+        "--decode-warmup-seconds",
+        "15",
+        "--kv-budget",
+        "5255001",
+        "--skip-prefill",
+        "--concurrency",
+        "1,2,8",
+        "--contexts",
+        "0",
+        "--duration",
+        "30",
+        "--output",
+        "/cache/bench-oneshot-ab-20261013T0925Z/on/decode-2.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:38:16.703270+00:00",
+      "argv": [
+        "docker",
+        "cp",
+        "ds41-flash-tp8:/cache/bench-oneshot-ab-20261013T0925Z/on/decode-2.json",
+        "/home/devv/ds41-flash-tp8/bench-oneshot-ab-20261013T0925Z/on/decode-2.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:38:16.767660+00:00",
+      "argv": [
+        "docker",
+        "exec",
+        "ds41-flash-tp8",
+        "/opt/venv/bin/python",
+        "/opt/lil/bench/llm_decode_bench.py",
+        "--host",
+        "http://127.0.0.1:8000",
+        "--model",
+        "DeepSeek-V4.1-Flash",
+        "--display-mode",
+        "plain",
+        "--no-hw-monitor",
+        "--no-resume",
+        "--respect-eos",
+        "--temperature",
+        "1",
+        "--token-targeting",
+        "exact",
+        "--max-tokens",
+        "8192",
+        "--decode-warmup-seconds",
+        "15",
+        "--kv-budget",
+        "5255001",
+        "--skip-prefill",
+        "--concurrency",
+        "1,2,8",
+        "--contexts",
+        "0",
+        "--duration",
+        "30",
+        "--output",
+        "/cache/bench-oneshot-ab-20261013T0925Z/on/decode-3.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:40:43.744890+00:00",
+      "argv": [
+        "docker",
+        "cp",
+        "ds41-flash-tp8:/cache/bench-oneshot-ab-20261013T0925Z/on/decode-3.json",
+        "/home/devv/ds41-flash-tp8/bench-oneshot-ab-20261013T0925Z/on/decode-3.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:40:43.812865+00:00",
+      "argv": [
+        "docker",
+        "exec",
+        "ds41-flash-tp8",
+        "/opt/venv/bin/python",
+        "/opt/lil/bench/llm_decode_bench.py",
+        "--host",
+        "http://127.0.0.1:8000",
+        "--model",
+        "DeepSeek-V4.1-Flash",
+        "--display-mode",
+        "plain",
+        "--no-hw-monitor",
+        "--no-resume",
+        "--respect-eos",
+        "--temperature",
+        "1",
+        "--token-targeting",
+        "exact",
+        "--max-tokens",
+        "8192",
+        "--decode-warmup-seconds",
+        "15",
+        "--kv-budget",
+        "5255001",
+        "--skip-prefill",
+        "--concurrency",
+        "1,2,8",
+        "--contexts",
+        "0",
+        "--duration",
+        "30",
+        "--output",
+        "/cache/bench-oneshot-ab-20261013T0925Z/on/decode-4.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:43:10.617776+00:00",
+      "argv": [
+        "docker",
+        "cp",
+        "ds41-flash-tp8:/cache/bench-oneshot-ab-20261013T0925Z/on/decode-4.json",
+        "/home/devv/ds41-flash-tp8/bench-oneshot-ab-20261013T0925Z/on/decode-4.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:43:10.681092+00:00",
+      "argv": [
+        "docker",
+        "exec",
+        "ds41-flash-tp8",
+        "/opt/venv/bin/python",
+        "/opt/lil/bench/llm_decode_bench.py",
+        "--host",
+        "http://127.0.0.1:8000",
+        "--model",
+        "DeepSeek-V4.1-Flash",
+        "--display-mode",
+        "plain",
+        "--no-hw-monitor",
+        "--no-resume",
+        "--respect-eos",
+        "--temperature",
+        "1",
+        "--token-targeting",
+        "exact",
+        "--max-tokens",
+        "8192",
+        "--decode-warmup-seconds",
+        "15",
+        "--kv-budget",
+        "5255001",
+        "--skip-prefill",
+        "--concurrency",
+        "1,2,8",
+        "--contexts",
+        "0",
+        "--duration",
+        "30",
+        "--output",
+        "/cache/bench-oneshot-ab-20261013T0925Z/on/decode-5.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:45:32.926812+00:00",
+      "argv": [
+        "docker",
+        "cp",
+        "ds41-flash-tp8:/cache/bench-oneshot-ab-20261013T0925Z/on/decode-5.json",
+        "/home/devv/ds41-flash-tp8/bench-oneshot-ab-20261013T0925Z/on/decode-5.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:45:32.984417+00:00",
+      "argv": [
+        "docker",
+        "logs",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:45:33.037007+00:00",
+      "argv": [
+        "nvidia-smi",
+        "--query-gpu=index,name,power.limit,clocks.current.graphics,clocks.current.memory,temperature.gpu,memory.used,pcie.link.gen.current,pcie.link.width.current",
+        "--format=csv"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:45:33.352387+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:45:33.403186+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "/home/devv/ds41-flash-tp8/compose.yaml",
+        "-f",
+        "/home/devv/ds41-flash-tp8/bench-oneshot-ab-20261013T0925Z/off/override.yaml",
+        "config"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:45:33.538923+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "/home/devv/ds41-flash-tp8/compose.yaml",
+        "-f",
+        "/home/devv/ds41-flash-tp8/bench-oneshot-ab-20261013T0925Z/off/override.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "model"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:45:56.734678+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:46:01.774052+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:46:06.817786+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:46:11.867547+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:46:16.915081+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:46:21.963841+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:46:27.012914+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:46:32.062584+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:46:37.110023+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:46:42.162256+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:46:47.216731+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:46:52.261827+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:46:57.311660+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:47:02.365598+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:47:07.408973+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:47:12.456075+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:47:17.506682+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:47:22.554451+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:47:27.607044+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:47:32.658945+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:47:37.709496+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:47:42.751555+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:47:47.801210+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:47:52.852521+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:47:57.906603+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:48:02.961482+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:48:08.015563+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:48:13.064590+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:48:18.122927+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:48:23.177220+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:48:28.231312+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:48:33.285162+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:48:38.335034+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:48:43.379315+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:48:48.427666+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:48:53.479847+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:48:58.533270+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:49:03.583835+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:49:08.636310+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:49:13.686538+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:49:18.728772+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:49:23.765963+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:49:28.799492+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:49:33.832645+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:49:38.877712+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:49:43.927285+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:49:48.974097+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:49:54.029600+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:49:59.075173+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:50:04.125867+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:50:09.169896+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:50:14.215395+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:50:19.263154+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:50:24.312499+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:50:29.365348+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:50:34.408053+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:50:39.458341+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:50:44.504772+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:50:49.554750+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:50:54.601939+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:50:59.653081+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:51:04.700543+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:51:09.748399+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:51:14.795397+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:51:19.832709+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:51:24.881491+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:51:29.926177+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:51:34.976397+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:51:40.030832+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:51:45.078255+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:51:50.123320+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:51:55.167763+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:52:00.207919+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:52:05.250591+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:52:10.298446+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:52:15.347280+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:52:20.395738+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:52:25.448685+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:52:30.497170+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:52:35.545239+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:52:40.589737+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:52:45.638455+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:52:50.685020+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:52:55.732799+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:00.765238+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:05.809249+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:10.852452+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:15.900187+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:20.942451+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:25.987856+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:31.029159+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:36.068197+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:41.109249+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:46.151882+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:51.200048+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:51.260827+00:00",
+      "argv": [
+        "docker",
+        "logs",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:51.312861+00:00",
+      "argv": [
+        "nvidia-smi",
+        "--query-gpu=index,name,power.limit,clocks.current.graphics,clocks.current.memory,temperature.gpu,memory.used,pcie.link.gen.current,pcie.link.width.current",
+        "--format=csv"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:51.672144+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:51.716287+00:00",
+      "argv": [
+        "python3",
+        "/home/devv/ds41-flash-tp8/smoke.py"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:53.420575+00:00",
+      "argv": [
+        "docker",
+        "exec",
+        "ds41-flash-tp8",
+        "mkdir",
+        "-p",
+        "/cache/bench-oneshot-ab-20261013T0925Z/off"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:53:53.507637+00:00",
+      "argv": [
+        "docker",
+        "exec",
+        "ds41-flash-tp8",
+        "/opt/venv/bin/python",
+        "/opt/lil/bench/llm_decode_bench.py",
+        "--host",
+        "http://127.0.0.1:8000",
+        "--model",
+        "DeepSeek-V4.1-Flash",
+        "--display-mode",
+        "plain",
+        "--no-hw-monitor",
+        "--no-resume",
+        "--respect-eos",
+        "--temperature",
+        "1",
+        "--token-targeting",
+        "exact",
+        "--max-tokens",
+        "8192",
+        "--decode-warmup-seconds",
+        "15",
+        "--kv-budget",
+        "5236339",
+        "--skip-prefill",
+        "--concurrency",
+        "1,2,8",
+        "--contexts",
+        "0",
+        "--duration",
+        "30",
+        "--output",
+        "/cache/bench-oneshot-ab-20261013T0925Z/off/decode-1.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:56:13.950247+00:00",
+      "argv": [
+        "docker",
+        "cp",
+        "ds41-flash-tp8:/cache/bench-oneshot-ab-20261013T0925Z/off/decode-1.json",
+        "/home/devv/ds41-flash-tp8/bench-oneshot-ab-20261013T0925Z/off/decode-1.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:56:14.030901+00:00",
+      "argv": [
+        "docker",
+        "exec",
+        "ds41-flash-tp8",
+        "/opt/venv/bin/python",
+        "/opt/lil/bench/llm_decode_bench.py",
+        "--host",
+        "http://127.0.0.1:8000",
+        "--model",
+        "DeepSeek-V4.1-Flash",
+        "--display-mode",
+        "plain",
+        "--no-hw-monitor",
+        "--no-resume",
+        "--respect-eos",
+        "--temperature",
+        "1",
+        "--token-targeting",
+        "exact",
+        "--max-tokens",
+        "8192",
+        "--decode-warmup-seconds",
+        "15",
+        "--kv-budget",
+        "5236339",
+        "--skip-prefill",
+        "--concurrency",
+        "1,2,8",
+        "--contexts",
+        "0",
+        "--duration",
+        "30",
+        "--output",
+        "/cache/bench-oneshot-ab-20261013T0925Z/off/decode-2.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:58:39.195125+00:00",
+      "argv": [
+        "docker",
+        "cp",
+        "ds41-flash-tp8:/cache/bench-oneshot-ab-20261013T0925Z/off/decode-2.json",
+        "/home/devv/ds41-flash-tp8/bench-oneshot-ab-20261013T0925Z/off/decode-2.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T09:58:39.267452+00:00",
+      "argv": [
+        "docker",
+        "exec",
+        "ds41-flash-tp8",
+        "/opt/venv/bin/python",
+        "/opt/lil/bench/llm_decode_bench.py",
+        "--host",
+        "http://127.0.0.1:8000",
+        "--model",
+        "DeepSeek-V4.1-Flash",
+        "--display-mode",
+        "plain",
+        "--no-hw-monitor",
+        "--no-resume",
+        "--respect-eos",
+        "--temperature",
+        "1",
+        "--token-targeting",
+        "exact",
+        "--max-tokens",
+        "8192",
+        "--decode-warmup-seconds",
+        "15",
+        "--kv-budget",
+        "5236339",
+        "--skip-prefill",
+        "--concurrency",
+        "1,2,8",
+        "--contexts",
+        "0",
+        "--duration",
+        "30",
+        "--output",
+        "/cache/bench-oneshot-ab-20261013T0925Z/off/decode-3.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T10:01:09.483525+00:00",
+      "argv": [
+        "docker",
+        "cp",
+        "ds41-flash-tp8:/cache/bench-oneshot-ab-20261013T0925Z/off/decode-3.json",
+        "/home/devv/ds41-flash-tp8/bench-oneshot-ab-20261013T0925Z/off/decode-3.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T10:01:09.562710+00:00",
+      "argv": [
+        "docker",
+        "exec",
+        "ds41-flash-tp8",
+        "/opt/venv/bin/python",
+        "/opt/lil/bench/llm_decode_bench.py",
+        "--host",
+        "http://127.0.0.1:8000",
+        "--model",
+        "DeepSeek-V4.1-Flash",
+        "--display-mode",
+        "plain",
+        "--no-hw-monitor",
+        "--no-resume",
+        "--respect-eos",
+        "--temperature",
+        "1",
+        "--token-targeting",
+        "exact",
+        "--max-tokens",
+        "8192",
+        "--decode-warmup-seconds",
+        "15",
+        "--kv-budget",
+        "5236339",
+        "--skip-prefill",
+        "--concurrency",
+        "1,2,8",
+        "--contexts",
+        "0",
+        "--duration",
+        "30",
+        "--output",
+        "/cache/bench-oneshot-ab-20261013T0925Z/off/decode-4.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T10:03:30.116094+00:00",
+      "argv": [
+        "docker",
+        "cp",
+        "ds41-flash-tp8:/cache/bench-oneshot-ab-20261013T0925Z/off/decode-4.json",
+        "/home/devv/ds41-flash-tp8/bench-oneshot-ab-20261013T0925Z/off/decode-4.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T10:03:30.183564+00:00",
+      "argv": [
+        "docker",
+        "exec",
+        "ds41-flash-tp8",
+        "/opt/venv/bin/python",
+        "/opt/lil/bench/llm_decode_bench.py",
+        "--host",
+        "http://127.0.0.1:8000",
+        "--model",
+        "DeepSeek-V4.1-Flash",
+        "--display-mode",
+        "plain",
+        "--no-hw-monitor",
+        "--no-resume",
+        "--respect-eos",
+        "--temperature",
+        "1",
+        "--token-targeting",
+        "exact",
+        "--max-tokens",
+        "8192",
+        "--decode-warmup-seconds",
+        "15",
+        "--kv-budget",
+        "5236339",
+        "--skip-prefill",
+        "--concurrency",
+        "1,2,8",
+        "--contexts",
+        "0",
+        "--duration",
+        "30",
+        "--output",
+        "/cache/bench-oneshot-ab-20261013T0925Z/off/decode-5.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T10:05:51.525931+00:00",
+      "argv": [
+        "docker",
+        "cp",
+        "ds41-flash-tp8:/cache/bench-oneshot-ab-20261013T0925Z/off/decode-5.json",
+        "/home/devv/ds41-flash-tp8/bench-oneshot-ab-20261013T0925Z/off/decode-5.json"
+      ]
+    },
+    {
+      "utc": "2026-10-13T10:05:51.604087+00:00",
+      "argv": [
+        "docker",
+        "logs",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T10:05:51.662625+00:00",
+      "argv": [
+        "nvidia-smi",
+        "--query-gpu=index,name,power.limit,clocks.current.graphics,clocks.current.memory,temperature.gpu,memory.used,pcie.link.gen.current,pcie.link.width.current",
+        "--format=csv"
+      ]
+    },
+    {
+      "utc": "2026-10-13T10:05:52.070569+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    },
+    {
+      "utc": "2026-10-13T10:05:52.123076+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "/home/devv/ds41-flash-tp8/compose.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "model"
+      ]
+    },
+    {
+      "utc": "2026-10-13T10:06:16.577174+00:00",
+      "argv": [
+        "docker",
+        "compose",
+        "-f",
+        "/home/devv/ds41-flash-tp8/compose.yaml",
+        "up",
+        "-d",
+        "--no-deps",
+        "model"
+      ]
+    },
+    {
+      "utc": "2026-10-13T10:06:19.270061+00:00",
+      "argv": [
+        "docker",
+        "inspect",
+        "ds41-flash-tp8"
+      ]
+    }
+  ],
+  "arms": {
+    "on": {
+      "startup_seconds": 454.1050466252491,
+      "kv_budget": 5255001,
+      "limit_bytes": 98304,
+      "samples": [
+        {
+          "round": 1,
+          "concurrency": 1,
+          "tps": 47.431092362861556,
+          "steps_per_s": 29.18579874648654,
+          "effective_accept_length": 1.6251428571428572,
+          "draft_depth": 1.0,
+          "ttft_s": 0.2861821250990033,
+          "effective_concurrency": 1,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 1,
+          "concurrency": 2,
+          "tps": 69.13089616923192,
+          "steps_per_s": 62.961472246748606,
+          "effective_accept_length": 1.0979872881355932,
+          "draft_depth": 1.5138121546961325,
+          "ttft_s": 0.46055247192271054,
+          "effective_concurrency": 2,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 1,
+          "concurrency": 8,
+          "tps": 421.5180854274169,
+          "steps_per_s": 175.4880735281495,
+          "effective_accept_length": 2.4019756838905777,
+          "draft_depth": 7.0,
+          "ttft_s": 0.6285913861356676,
+          "effective_concurrency": 8,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 2,
+          "concurrency": 1,
+          "tps": 49.41952677676369,
+          "steps_per_s": 28.99190040174269,
+          "effective_accept_length": 1.7045977011494253,
+          "draft_depth": 1.0,
+          "ttft_s": 0.3123923479579389,
+          "effective_concurrency": 1,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 2,
+          "concurrency": 2,
+          "tps": 78.58787114782078,
+          "steps_per_s": 67.13201062776021,
+          "effective_accept_length": 1.1706467661691542,
+          "draft_depth": 3.128712871287129,
+          "ttft_s": 0.4779076201375574,
+          "effective_concurrency": 2,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 2,
+          "concurrency": 8,
+          "tps": 414.78124219326594,
+          "steps_per_s": 178.9827739624961,
+          "effective_accept_length": 2.317436661698957,
+          "draft_depth": 7.0,
+          "ttft_s": 0.7656999486498535,
+          "effective_concurrency": 8,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 3,
+          "concurrency": 1,
+          "tps": 47.10935357286497,
+          "steps_per_s": 28.9724191470769,
+          "effective_accept_length": 1.626006904487917,
+          "draft_depth": 1.0,
+          "ttft_s": 0.3059033900499344,
+          "effective_concurrency": 1,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 3,
+          "concurrency": 2,
+          "tps": 70.7818515412138,
+          "steps_per_s": 64.34713776473981,
+          "effective_accept_length": 1.1,
+          "draft_depth": 1.7555555555555555,
+          "ttft_s": 0.470852765487507,
+          "effective_concurrency": 2,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 3,
+          "concurrency": 8,
+          "tps": 422.7782113061549,
+          "steps_per_s": 177.39412289208488,
+          "effective_accept_length": 2.3832706766917293,
+          "draft_depth": 7.0,
+          "ttft_s": 0.6739990711212158,
+          "effective_concurrency": 8,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 4,
+          "concurrency": 1,
+          "tps": 47.69927496846131,
+          "steps_per_s": 29.099557685161933,
+          "effective_accept_length": 1.6391752577319587,
+          "draft_depth": 1.0,
+          "ttft_s": 0.29872068483382463,
+          "effective_concurrency": 1,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 4,
+          "concurrency": 2,
+          "tps": 72.37449253042344,
+          "steps_per_s": 65.60709410404114,
+          "effective_accept_length": 1.1031504065040652,
+          "draft_depth": 2.246913580246914,
+          "ttft_s": 0.4500297305639833,
+          "effective_concurrency": 2,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 4,
+          "concurrency": 8,
+          "tps": 423.74590168886226,
+          "steps_per_s": 177.1415935918184,
+          "effective_accept_length": 2.3921310240963853,
+          "draft_depth": 7.0,
+          "ttft_s": 0.6153133700136095,
+          "effective_concurrency": 8,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 5,
+          "concurrency": 1,
+          "tps": 48.18300598234416,
+          "steps_per_s": 28.94314823022473,
+          "effective_accept_length": 1.6647465437788018,
+          "draft_depth": 1.0,
+          "ttft_s": 0.3141766916960478,
+          "effective_concurrency": 1,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 5,
+          "concurrency": 2,
+          "tps": 72.35840883807353,
+          "steps_per_s": 64.22974780838203,
+          "effective_accept_length": 1.1265560165975104,
+          "draft_depth": 2.290155440414508,
+          "ttft_s": 0.4602213785983622,
+          "effective_concurrency": 2,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 5,
+          "concurrency": 8,
+          "tps": 431.18184057000826,
+          "steps_per_s": 176.16962920449149,
+          "effective_accept_length": 2.447537878787879,
+          "draft_depth": 7.0,
+          "ttft_s": 0.5940418867394328,
+          "effective_concurrency": 8,
+          "avg_queue_reqs": 0
+        }
+      ],
+      "medians": {
+        "1": {
+          "tps": 47.69927496846131,
+          "steps_per_s": 28.99190040174269,
+          "effective_accept_length": 1.6391752577319587,
+          "draft_depth": 1.0,
+          "ttft_s": 0.3059033900499344
+        },
+        "2": {
+          "tps": 72.35840883807353,
+          "steps_per_s": 64.34713776473981,
+          "effective_accept_length": 1.1031504065040652,
+          "draft_depth": 2.246913580246914,
+          "ttft_s": 0.46055247192271054
+        },
+        "8": {
+          "tps": 422.7782113061549,
+          "steps_per_s": 177.1415935918184,
+          "effective_accept_length": 2.3921310240963853,
+          "draft_depth": 7.0,
+          "ttft_s": 0.6285913861356676
+        }
+      }
+    },
+    "off": {
+      "startup_seconds": 474.5280848010443,
+      "kv_budget": 5236339,
+      "limit_bytes": 0,
+      "samples": [
+        {
+          "round": 1,
+          "concurrency": 1,
+          "tps": 191.1443263492857,
+          "steps_per_s": 72.11672386071952,
+          "effective_accept_length": 2.650485436893204,
+          "draft_depth": 6.472954230235784,
+          "ttft_s": 0.310362761374563,
+          "effective_concurrency": 1.0,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 1,
+          "concurrency": 2,
+          "tps": 348.96803784389255,
+          "steps_per_s": 133.20052337608124,
+          "effective_accept_length": 2.61986986986987,
+          "draft_depth": 3.4880683245415725,
+          "ttft_s": 0.5510121574625373,
+          "effective_concurrency": 2,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 1,
+          "concurrency": 8,
+          "tps": 639.6583310149055,
+          "steps_per_s": 293.7339335581715,
+          "effective_accept_length": 2.177679382379655,
+          "draft_depth": 2.1554845580404685,
+          "ttft_s": 0.6202147302683443,
+          "effective_concurrency": 8,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 2,
+          "concurrency": 1,
+          "tps": 186.0827916262129,
+          "steps_per_s": 72.45436301235465,
+          "effective_accept_length": 2.5682758620689654,
+          "draft_depth": 6.455841766329347,
+          "ttft_s": 0.28466612752527,
+          "effective_concurrency": 1,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 2,
+          "concurrency": 2,
+          "tps": 334.47073196372213,
+          "steps_per_s": 135.0285550690864,
+          "effective_accept_length": 2.477037037037037,
+          "draft_depth": 3.327726935443977,
+          "ttft_s": 0.4343486449215561,
+          "effective_concurrency": 2,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 2,
+          "concurrency": 8,
+          "tps": 625.7522010947581,
+          "steps_per_s": 292.19765133934277,
+          "effective_accept_length": 2.141537408759124,
+          "draft_depth": 2.1521635758440323,
+          "ttft_s": 0.5688704000785947,
+          "effective_concurrency": 8,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 3,
+          "concurrency": 1,
+          "tps": 182.4396287759125,
+          "steps_per_s": 73.92869544443934,
+          "effective_accept_length": 2.4677782785038307,
+          "draft_depth": 6.135256988277727,
+          "ttft_s": 0.300273431930691,
+          "effective_concurrency": 1,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 3,
+          "concurrency": 2,
+          "tps": 331.7452287547765,
+          "steps_per_s": 133.80479785185622,
+          "effective_accept_length": 2.479322371699053,
+          "draft_depth": 3.3826173826173824,
+          "ttft_s": 0.4795223174151033,
+          "effective_concurrency": 2,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 3,
+          "concurrency": 8,
+          "tps": 634.6337880222179,
+          "steps_per_s": 290.3849559479812,
+          "effective_accept_length": 2.1854912764003673,
+          "draft_depth": 2.1812080536912752,
+          "ttft_s": 0.586242482997477,
+          "effective_concurrency": 8,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 4,
+          "concurrency": 1,
+          "tps": 187.4004864129409,
+          "steps_per_s": 72.0463353741977,
+          "effective_accept_length": 2.6011105969458583,
+          "draft_depth": 6.469689958352615,
+          "ttft_s": 0.28948182612657547,
+          "effective_concurrency": 1,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 4,
+          "concurrency": 2,
+          "tps": 330.2806428140097,
+          "steps_per_s": 130.54663027615774,
+          "effective_accept_length": 2.529982138300587,
+          "draft_depth": 3.4223189147683644,
+          "ttft_s": 0.30573086673393846,
+          "effective_concurrency": 2,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 4,
+          "concurrency": 8,
+          "tps": 640.0587437347587,
+          "steps_per_s": 287.0447290401545,
+          "effective_accept_length": 2.2298223202880036,
+          "draft_depth": 2.2138601823708206,
+          "ttft_s": 0.5844724797643721,
+          "effective_concurrency": 8,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 5,
+          "concurrency": 1,
+          "tps": 180.96145768823092,
+          "steps_per_s": 73.17803972469913,
+          "effective_accept_length": 2.472892938496583,
+          "draft_depth": 6.335307517084282,
+          "ttft_s": 0.2924225148744881,
+          "effective_concurrency": 1,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 5,
+          "concurrency": 2,
+          "tps": 330.6405002104973,
+          "steps_per_s": 131.31608492933543,
+          "effective_accept_length": 2.5178979436405178,
+          "draft_depth": 3.448469387755102,
+          "ttft_s": 0.34244717890396714,
+          "effective_concurrency": 2,
+          "avg_queue_reqs": 0
+        },
+        {
+          "round": 5,
+          "concurrency": 8,
+          "tps": 627.5284804313363,
+          "steps_per_s": 286.97684532502484,
+          "effective_accept_length": 2.186686802973978,
+          "draft_depth": 2.1686222329744766,
+          "ttft_s": 0.5792183727025986,
+          "effective_concurrency": 8,
+          "avg_queue_reqs": 0
+        }
+      ],
+      "medians": {
+        "1": {
+          "tps": 186.0827916262129,
+          "steps_per_s": 72.45436301235465,
+          "effective_accept_length": 2.5682758620689654,
+          "draft_depth": 6.455841766329347,
+          "ttft_s": 0.2924225148744881
+        },
+        "2": {
+          "tps": 331.7452287547765,
+          "steps_per_s": 133.20052337608124,
+          "effective_accept_length": 2.5178979436405178,
+          "draft_depth": 3.4223189147683644,
+          "ttft_s": 0.4343486449215561
+        },
+        "8": {
+          "tps": 634.6337880222179,
+          "steps_per_s": 290.3849559479812,
+          "effective_accept_length": 2.1854912764003673,
+          "draft_depth": 2.1686222329744766,
+          "ttft_s": 0.5844724797643721
+        }
+      }
+    }
+  },
+  "phase": "recovered: waiting for readiness",
+  "updated_utc": "2026-10-13T10:06:19.264937+00:00",
+  "compose_sha256": "22fcd04e8ec93e1d4c2e86b675374900401a19b79a91d0e72b5574d347c3ed8a",
+  "error": "['docker', 'compose', '-f', '/home/devv/ds41-flash-tp8/compose.yaml', 'up', '-d', '--no-deps', 'model']: 1\n Container ds41-flash-tp8 Recreate \n Container ds41-flash-tp8 Error response from daemon: cannot stop container: 2fbab6fde07e32524705e5e01975bc6184cc59bdee12ec86ca86f24d43f6e8da: tried to kill container, but did not receive an exit event \nError response from daemon: cannot stop container: 2fbab6fde07e32524705e5e01975bc6184cc59bdee12ec86ca86f24d43f6e8da: tried to kill container, but did not receive an exit event\n",
+  "recovery": "['docker', 'inspect', 'ds41-flash-tp8']: 1\n[]\nerror: no such object: ds41-flash-tp8\n"
+}

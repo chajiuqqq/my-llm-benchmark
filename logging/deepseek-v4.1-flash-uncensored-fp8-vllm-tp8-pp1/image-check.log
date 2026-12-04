@@ -1,0 +1,21 @@
+W1111 02:07:06.410000 1 usr/local/lib/python3.12/dist-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:07:06.411000 1 usr/local/lib/python3.12/dist-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:07:06.411000 1 usr/local/lib/python3.12/dist-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+vllm 0.1.dev21691+g622912b9b.cu134
+torch 2.14.0a0+4fdf77b940.nv26.8.63802676
+transformers 5.15.0
+b12x 1.3.0
+cuda 13.4 gpu NVIDIA RTX PRO 5000 72GB Blackwell capability (12, 0)
+cuda smoke sum 16.0
+model_executor/models/registry.py
+383     "DeepseekV41ForCausalLM": (
+384         "vllm.models.deepseek_v41",
+385         "DeepseekV41ForCausalLM",
+656         "vllm.models.deepseek_v41",
+engine/arg_utils.py
+46     EngramConfig,
+777     engram_config: EngramConfig | None = get_field(VllmConfig, "engram_config")
+881         if isinstance(self.engram_config, dict):
+882             self.engram_config = EngramConfig(**self.engram_config)
+1850         vllm_group.add_argument("--engram-config", **vllm_kwargs["engram_config"])
+2802             engram_config=copy.deepcopy(self.engram_config),

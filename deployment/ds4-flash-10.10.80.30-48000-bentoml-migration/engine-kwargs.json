@@ -1,0 +1,44 @@
+{
+  "pipeline_parallel_size": 1,
+  "decode_context_parallel_size": 1,
+  "dtype": "bfloat16",
+  "kv_cache_dtype": "fp8",
+  "load_format": "instanttensor",
+  "enable_prefix_caching": true,
+  "enable_chunked_prefill": true,
+  "served_model_name": "DeepSeek-V4-Flash-0731",
+  "tensor_parallel_size": 4,
+  "max_model_len": 1048576,
+  "max_num_seqs": 8,
+  "max_num_batched_tokens": 4096,
+  "gpu_memory_utilization": 0.975,
+  "block_size": 256,
+  "max_cudagraph_capture_size": 48,
+  "compilation_config": {
+    "cudagraph_mode": "FULL_AND_PIECEWISE",
+    "custom_ops": [
+      "all"
+    ]
+  },
+  "attention_backend": "B12X",
+  "moe_backend": "b12x",
+  "trust_remote_code": true,
+  "prefix_cache_retention_interval": 4096,
+  "async_scheduling": true,
+  "scheduler_reserve_full_isl": false,
+  "enable_flashinfer_autotune": true,
+  "tokenizer_mode": "deepseek_v4",
+  "reasoning_parser": "deepseek_v4",
+  "override_generation_config": {
+    "temperature": 1.0,
+    "top_p": 1.0
+  },
+  "speculative_config": {
+    "method": "dspark",
+    "draft_sample_method": "probabilistic",
+    "rejection_sample_method": "standard",
+    "num_speculative_tokens": 5,
+    "model": "/model"
+  },
+  "model": "/model"
+}

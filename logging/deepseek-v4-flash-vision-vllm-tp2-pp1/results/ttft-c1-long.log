@@ -1,0 +1,16 @@
+target=8192 built~8179 tokens (42864 chars)
+  run1: prompt=8288 ttft=1.259s client_tok/s=6583
+  run2: prompt=8285 ttft=2.419s client_tok/s=3425
+target=200000 built~200014 tokens (1048344 chars)
+  run1: prompt=200121 ttft=23.598s client_tok/s=8480
+  run2: prompt=200119 ttft=23.308s client_tok/s=8586
+target=500000 built~499990 tokens (2620632 chars)
+  run1: prompt=500096 ttft=75.519s client_tok/s=6622
+  run2: prompt=500097 ttft=75.361s client_tok/s=6636
+
+ctx        prompt_tokens   TTFT(s)   client tok/s
+     8192            8285     1.839           4505
+   200000          200119    23.453           8533
+   500000          500097     75.44           6629
+
+saved -> /cache/ttft-c1-long.json

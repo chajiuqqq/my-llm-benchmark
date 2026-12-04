@@ -1,0 +1,35 @@
+Use case: infographic-diagram
+Asset type: one polished Chinese performance card image, portrait 3:4, approximately 1536 x 2048 pixels.
+Primary request: Create a shareable benchmark card for the actual DeepSeek-V4-Flash-0731 deployment, with exact measured data below. Hardware supplied by user: 3 × RTX PRO 6000, tensor parallel TP=3. This is DeepSeek V4 Flash 0731, NOT V4.1. Editorial technology aesthetic, beautiful precise typography, generous spacing, exceptionally readable Simplified Chinese, tabular figures. A flat final graphic, no device mockup. Dark midnight navy outer background and header, ivory or pale blue central data surface, restrained electric-blue/cyan accents, subtly rounded rectangular sections. Make the data the visual focus; no decorative GPU photographs. No invented slogans, performance claims or extra metrics.
+Composition: Header at top, then three big metrics across one row, then an impeccably aligned concurrency table, then a compact cold-prefill panel, then a clearly readable amber capacity note and small test-method footer. Everything fits inside generous safe margins. No bar chart needed.
+Exact text to render:
+Header:
+"DeepSeek V4 Flash"
+"0731 · 部署性能实测"
+Hardware pill:
+"3 × RTX PRO 6000  |  TP=3"
+Three big metrics, each label/value/unit:
+"单请求输出" / "172.1" / "tok/s"
+"16 并发合计" / "890.9" / "tok/s"
+"单请求首 token" / "0.568" / "秒"
+Table heading: "并发吞吐与首 token 延迟"
+Table columns: "并发" | "合计 TPS" | "每请求 TPS" | "TTFT 中位数"
+Table rows exactly:
+"1" | "172.1" | "172.1" | "0.568 s"
+"2" | "228.0" | "114.0" | "0.808 s"
+"4" | "429.1" | "107.3" | "1.141 s"
+"8" | "619.4" | "77.4" | "1.667 s"
+"16" | "890.9" | "55.7" | "2.046 s"
+A tiny table unit note: "TPS 单位：tok/s；每请求 TPS = 合计 / 并发"
+Cold prefill heading: "无缓存预填充 · 单并发"
+Two equal mini cards:
+"8K 输入" / "TTFT 1.104 s" / "7,424 tok/s"
+"32K 输入" / "TTFT 3.207 s" / "10,218 tok/s"
+Amber capacity note:
+"32 请求：16 运行 + 16 排队"
+"约 940.3 tok/s 为容量受限结果，不代表满 32 并发"
+Footer exact text, two or three short lines:
+"预热后每项 30 秒 · 单轮快测 · temperature=1"
+"TTFT 含客户端网络延迟；低并发延迟样本较少"
+"2026-10-10"
+Constraints: Preserve all decimal values verbatim; no data from the other V4.1 deployment; do not put 940.3 into the main valid-concurrency table; don't claim 32 simultaneous active requests. Make footnotes legible at normal image viewing size. Crisp typography, consistent grid and whitespace, confident visual hierarchy. No watermark or extra unrelated text.

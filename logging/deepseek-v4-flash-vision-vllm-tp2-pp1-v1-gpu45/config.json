@@ -1,0 +1,55 @@
+{
+  "version": "v1",
+  "title": "DeepSeek-V4-Flash-Vision-Exp TP2 GPU4/5 DSpark K3 util 0.95",
+  "status": "measured",
+  "comparison_base": "models/deepseek-v4-flash-vision.md (ds4-vision profile)",
+  "record_date": "2026-11-03",
+  "settings": {
+    "model_path": "/data2/DeepSeek-V4-Flash-Vision-Exp",
+    "model_revision": "6821d6ad3681a4b137b066b76094fa82ebd0a380",
+    "served_model_name": "DeepSeek-V4-Flash-Vision-Exp",
+    "image_digest": "ghcr.io/local-inference-lab/vllm@sha256:bf2c8f5da6f1de82b345367102b528692231a23eadc1b49c180c82c397c77522",
+    "image_tag": "ghcr.io/local-inference-lab/vllm:karmic-kraken-beta-20260922-3221ccacf71002ea",
+    "profile": "ds4-vision",
+    "hardware_profile": "rtx-pro-6000-pcie",
+    "tp": 2,
+    "dcp": 1,
+    "gpus": [4, 5],
+    "port": 48010,
+    "mode": "dspark",
+    "draft_tokens": 3,
+    "max_num_seqs": 4,
+    "max_num_batched_tokens": 4096,
+    "gpu_memory_utilization": 0.95,
+    "kernel": "B12X",
+    "nvhost_note": "GPU4 co-locates bge-m3 topic service (~2.5G used); util lowered 0.975->0.95 to leave headroom",
+    "restart_policy": "no",
+    "container_name": "ds4-vision-tp2-45-20261103",
+    "runtime_volume": "ds4-vision-tp2-45-runtime"
+  },
+  "reported_kv_cache_tokens": 814460,
+  "reported_max_model_len": 814336,
+  "startup_log": "evidence/startup.log",
+  "startup_note": "max_model_len auto-fit from 1048576 to 814336 (KV budget 6.1 GiB); init engine took 864.7s; FULL_AND_PIECEWISE overridden to FULL_DECODE_ONLY",
+  "benchmark": {
+    "results_dir": "results/quick-20261103",
+    "flow": "deployments/benchmark/run.py",
+    "rounds": 1,
+    "concurrency": [1, 2, 4],
+    "max_tokens": 8192,
+    "date": "2026-11-03",
+    "summary": "ctx=0 C1/C2/C4 aggregate 175.2/266.1/323.3 tok/s; all 12 decode cells valid; prefill 8K/32K 6959/8787 tok/s"
+  },
+  "smoke_test": {
+    "result": "PASS 4/4 (capital/arithmetic/instruction/vision)",
+    "tool": "smoke.py",
+    "date": "2026-11-03"
+  },
+  "vision_input_test": {
+    "result": "PASS 4/4 (naming + detail/count on model example images)",
+    "tool": "vision_input_test.py",
+    "artifact": "results/vision-input-20261103.json",
+    "note": "image tokenized to 108-312 multimodal tokens; detail queries need max_tokens>=1024 due to reasoning_effort=high",
+    "date": "2026-11-03"
+  }
+}

@@ -1,0 +1,9 @@
+index, name, power.limit [W], clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, memory.used [MiB], pcie.link.gen.current, pcie.link.width.current
+0, NVIDIA RTX PRO 5000 72GB Blackwell, 300.00 W, 2490 MHz, 13365 MHz, 48, 70197 MiB, 5, 16
+1, NVIDIA RTX PRO 5000 72GB Blackwell, 300.00 W, 2580 MHz, 13365 MHz, 46, 70199 MiB, 5, 16
+2, NVIDIA RTX PRO 5000 72GB Blackwell, 300.00 W, 2430 MHz, 13365 MHz, 48, 70221 MiB, 5, 16
+3, NVIDIA RTX PRO 5000 72GB Blackwell, 300.00 W, 2370 MHz, 13365 MHz, 46, 70221 MiB, 5, 16
+4, NVIDIA RTX PRO 5000 72GB Blackwell, 300.00 W, 2430 MHz, 13365 MHz, 47, 70161 MiB, 5, 16
+5, NVIDIA RTX PRO 5000 72GB Blackwell, 300.00 W, 2370 MHz, 13365 MHz, 47, 70201 MiB, 5, 16
+6, NVIDIA RTX PRO 5000 72GB Blackwell, 300.00 W, 2370 MHz, 13365 MHz, 47, 70201 MiB, 5, 16
+7, NVIDIA RTX PRO 5000 72GB Blackwell, 300.00 W, 2512 MHz, 13365 MHz, 47, 70219 MiB, 5, 16

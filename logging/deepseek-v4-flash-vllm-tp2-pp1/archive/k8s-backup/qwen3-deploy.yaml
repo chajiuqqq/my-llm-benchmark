@@ -1,0 +1,256 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    banzaicloud.com/last-applied: UEsDBBQACAAIAAAAAAAAAAAAAAAAAAAAAAAIAAAAb3JpZ2luYWzsV2Fv4jgT/itopPdbAglQ2uZbt/DuIkFBQPu+q9UKGWcgVh07tR120x7//eQkQKCU9m51uvtwX9rgPDOeGT/PjPMCMRoSEkMgeAEihDTEMCm0/ZkRQ1idsMYChZGuwkRqZqTKIICnHyha4Bxj1qg0kwICeKRPFy2dLtadZ5maZwobBzhZID/lOsSEyyxGYd52vce4VMaJFPbJZAlCACRhrka1RnXWzhC1wp1RomSYUpvta6NfzLWCpQqJkQqCYqma6sYBQWKs7GB/6oRQ3MLBAflDoJrgEhUKihqCby8234fd7jZxJlb13ZbrJuFJRHxwYMElfRxZD13kmOcaGJWiA1QKoyTnqLYrj0yEEMAnm1x3H+WrIFNmYVd+2/NDbLmtC4+47atr3yUtr+NeNX3vCjsLigsfNt83DugEqT1zjRxpXooXiImh0eA1HfaYcruNdWAUMbjKLNKGzMTqPgmJwcLTz2mqVjbA5sV/wLEL94KsCeNkwbfLGwfKU58cOLDrGCd86+xfMfxdYnDeI0HJIstbwgSqUglqZR+g3kCxboSSPqJqoDAqSyQTpq6jWh5gzGt5TWr1mutWkv1ulRDHxFL/G+gIHHCpXUWxzjcoyX/30O/2b+YP/Wn/06A37/Ye+re9KTiwJjzNq845bJwd/va+ew7drmLHo8ms8q7leV719deb2U1/Ppt3e+PB6Ouwdzeb3/e7FYOPSfHY4afe3WxUdXp3M+xVvJal/5DZdHxzW7UteteJHB56k2l/dFeBenWv3nQ7y3boXzbdkCmTnTIcTT4fZd0hXifs4MVlu7P0Qm/peYurS3J93Txlfju4n856kzdcdAhdXKJ10SSXSK7asPnuAItJ3lYUrpg2KqsnTBikka5TGTfoivO4UdA4Z5gOCgLndaufUAFnaxSo9VjJRd5tloTxVOEsUqgjyUMImp4DkTHJZzQWkBATQQANa/kMDiRS2Z5gEeCAphHmSX6Zzca2ozDBDCO8i5xkU6RShBoC33MgQcVkeLCkU0pR68revgOGxShTswc2vf2MigkTZQyF9HZKHOdhWdruwGWIiZJGUskhgNntOK+qQhKyd8rgN0+WwZpmf7YOF79aBoVapiqfwC/AWcxM/kST1ErQDh6MixbZan625AeFTynqKqxdhfkdC8vnW8h2c9mYbPu4ljyNcShTUVY8to/jshohrhs6ivfzWUdEYeiW/q0IDvCxDO282R/R0i2X7JR+OW54uc6Hg/m0N3noTeZfRtNqj+KSEh5JbapiOzJ5p629fn3QbUaD7nzYm036t9P5eNL7b///FfB2p1xr86rZXe9/75sdyPspJVmdyUY5JqqSdmM0ilHtGkWEXkoVowpsw2p/TM7+aTlHSLiJKkQutznH3WNOXlSE+TrId3TaOrb9Ban+tSmeFZ3vefGBoDxv+Ibw/GOkBW4sbyrTH8VaZvYC4FIplmzl5tk40EBDG/nL4m89IzGHMxQq/9t7xs8sJ4x/ijD4c3uleXUBcYCmitdcXdspLbi+9vxGcbGbM7GUtd9qK4VJTRticPvDfaoN+g89sBfv06f1R8pfsiTP4x1OtQ96v7sz+Qit/vmFOMvD1mseniHiIbZZQDfvdfsdBfcNPP9ZUtX28C0hxynnU6QKSz8lvOhrCldUYVgcRCpsrrecaH1XgMSahYzYoWo/KineUGqjKN+GuCQpt3f1ItjCP8aJybqs+K7DkKUxBDAsEnRAs2cc2ILtJt6ZgWWPt8h430ry77HNqbGVq9dmPySJtah+p7qH1XmzaMX8JSa1Z7TZ/B4AAP//UEsHCC32qMZKBQAAEBEAAFBLAQIUABQACAAIAAAAAAAt9qjGSgUAABARAAAIAAAAAAAAAAAAAAAAAAAAAABvcmlnaW5hbFBLBQYAAAAAAQABADYAAACABQAAAAA=
+    deployment.kubernetes.io/revision: "12"
+    yatai.ai/bento-repository: qwen3
+    yatai.ai/bento-version: kcq53subv6zoutzc
+  creationTimestamp: "2026-07-17T07:34:20Z"
+  generation: 13
+  labels:
+    yatai.ai/bento-deployment: qwen3
+    yatai.ai/bento-deployment-component-type: api-server
+    yatai.ai/bento-deployment-target-type: production
+    yatai.ai/bento-repository: qwen3
+    yatai.ai/bento-version: kcq53subv6zoutzc
+    yatai.ai/creator: yatai-deployment
+  name: qwen3
+  namespace: yatai
+  ownerReferences:
+  - apiVersion: serving.yatai.ai/v2alpha1
+    blockOwnerDeletion: true
+    controller: true
+    kind: BentoDeployment
+    name: qwen3
+    uid: 81401de3-350a-4891-a306-82108e6bceb1
+  resourceVersion: "58734171"
+  uid: b410ed9e-d170-4e46-a284-bab8d4cb5225
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      yatai.ai/selector: qwen3
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        yatai.ai/bento-repository: qwen3
+        yatai.ai/bento-version: kcq53subv6zoutzc
+      labels:
+        yatai.ai/bento-deployment: qwen3
+        yatai.ai/bento-deployment-component-type: api-server
+        yatai.ai/bento-deployment-target-type: production
+        yatai.ai/bento-repository: qwen3
+        yatai.ai/bento-version: kcq53subv6zoutzc
+        yatai.ai/creator: yatai-deployment
+        yatai.ai/selector: qwen3
+    spec:
+      containers:
+      - args:
+        - ./env/docker/entrypoint.sh bentoml serve . --production
+        command:
+        - sh
+        - -c
+        env:
+        - name: NVIDIA_VISIBLE_DEVICES
+          value: all
+        - name: CUDA_VISIBLE_DEVICES
+          value: "4"
+        - name: PORT
+          value: "3000"
+        - name: YATAI_T_DEPLOYMENT_UID
+          value: 81401de3-350a-4891-a306-82108e6bceb1
+        - name: YATAI_BENTO_DEPLOYMENT_NAME
+          value: qwen3
+        - name: YATAI_BENTO_DEPLOYMENT_NAMESPACE
+          value: yatai
+        - name: YATAI_T_VERSION
+          value: 0.0.2-6f4d172-dirty
+        - name: YATAI_T_ORG_UID
+          value: 6a06d6e5746f0d0f00b87a992
+        - name: YATAI_T_CLUSTER_UID
+          value: 6a06d6e56acb7e0f002a7ea84
+        image: registry.pintechs.com/cgllm/yatai-bentos:yatai.qwen3.kcq53subv6zoutzc
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 20
+          httpGet:
+            path: /livez
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 120
+        name: main
+        ports:
+        - containerPort: 3000
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 12
+          httpGet:
+            path: /readyz
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 120
+        resources:
+          limits:
+            cpu: "8"
+            memory: 32Gi
+          requests:
+            cpu: "4"
+            memory: 16Gi
+        stdin: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        tty: true
+        volumeMounts:
+        - mountPath: /dev/shm
+          name: shared-memory
+        - mountPath: /models
+          name: hf-models
+      - env:
+        - name: BENTOML_SERVER_HOST
+          value: localhost
+        - name: BENTOML_SERVER_PORT
+          value: "3000"
+        - name: PORT
+          value: "3003"
+        - name: OLD_METRICS_PREFIX
+          value: BENTOML_qwen3_
+        - name: NEW_METRICS_PREFIX
+          value: BENTOML_
+        image: quay.io/bentoml/yatai-bento-metrics-transformer:0.0.4
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 10
+          httpGet:
+            path: /healthz
+            port: metrics
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: metrics-transformer
+        ports:
+        - containerPort: 3003
+          name: metrics
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 10
+          httpGet:
+            path: /healthz
+            port: metrics
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 100m
+            memory: 100Mi
+          requests:
+            cpu: 10m
+            memory: 10Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      - command:
+        - envoy
+        - --config-path
+        - /etc/envoy/envoy.yaml
+        image: quay.io/bentoml/bentoml-proxy:0.0.1
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - curl -s localhost:9901/server_info | grep state | grep -q LIVE
+          failureThreshold: 10
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: proxy
+        ports:
+        - containerPort: 3004
+          name: http-proxy
+          protocol: TCP
+        readinessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - curl -s localhost:9901/server_info | grep state | grep -q LIVE
+          failureThreshold: 10
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 300m
+            memory: 1000Mi
+          requests:
+            cpu: 100m
+            memory: 200Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /etc/envoy
+          name: envoy-config
+      dnsPolicy: ClusterFirst
+      imagePullSecrets:
+      - name: yatai-regcred
+      restartPolicy: Always
+      runtimeClassName: nvidia
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 16Gi
+        name: shared-memory
+      - hostPath:
+          path: /data
+          type: ""
+        name: hf-models
+      - configMap:
+          defaultMode: 420
+          name: qwen3-envoy-config
+        name: envoy-config
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2026-10-10T09:03:36Z"
+    lastUpdateTime: "2026-10-10T09:03:36Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-10-10T09:03:36Z"
+    lastUpdateTime: "2026-10-10T09:03:36Z"
+    message: ReplicaSet "qwen3-79765887d6" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  observedGeneration: 13
+  readyReplicas: 1
+  replicas: 1
+  updatedReplicas: 1

@@ -1,0 +1,1147 @@
+W1111 02:07:17.229000 62 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:07:17.230000 62 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:07:17.231000 62 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:07:22.046000 62 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:07:22.070000 62 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+ERROR 11-11 02:07:29 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+INFO 11-11 02:07:29 [__init__.py:112] Registered model loader `<class 'b12x.integration.vllm.loader.B12xModelLoader'>` with load format `b12x`
+(APIServer pid=62) INFO 11-11 02:07:29 [api_utils.py:347] 
+(APIServer pid=62) INFO 11-11 02:07:29 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=62) INFO 11-11 02:07:29 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.1.dev21691+g622912b9b
+(APIServer pid=62) INFO 11-11 02:07:29 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /models/DeepSeek-V4.1-Flash
+(APIServer pid=62) INFO 11-11 02:07:29 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=62) INFO 11-11 02:07:29 [api_utils.py:347] 
+(APIServer pid=62) INFO 11-11 02:07:29 [api_utils.py:286] non-default args: {'model_tag': '/models/DeepSeek-V4.1-Flash', 'default_chat_template_kwargs': {'thinking': True, 'reasoning_effort': 'high'}, 'enable_auto_tool_choice': True, 'tool_call_parser': 'deepseek_v41', 'enable_prompt_tokens_details': True, 'enable_force_include_usage': True, 'host': '0.0.0.0', 'enable_request_id_headers': True, 'model': '/models/DeepSeek-V4.1-Flash', 'tokenizer_mode': 'deepseek_v41', 'dtype': 'bfloat16', 'max_model_len': 131072, 'served_model_name': ['DeepSeek-V4.1-Flash-UNCENSORED'], 'generation_config': 'vllm', 'override_generation_config': {'temperature': 1.0, 'top_p': 0.95}, 'load_format': 'instanttensor', 'safetensors_load_strategy': 'lazy', 'attention_backend': 'B12X', 'reasoning_parser': 'deepseek_v41', 'tensor_parallel_size': 8, 'block_size': 256, 'swa_block_size': 128, 'gpu_memory_utilization': 0.95, 'kv_cache_dtype': 'fp8', 'enable_prefix_caching': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 32, 'enable_chunked_prefill': True, 'scheduler_reserve_full_isl': False, 'prefill_compute_share': 0.4, 'async_scheduling': True, 'max_cudagraph_capture_size': 128, 'moe_backend': 'b12x', 'linear_backend': 'b12x', 'speculative_config': {'method': 'dspark', 'attention_backend': 'B12X', 'draft_sample_method': 'greedy', 'rejection_sample_method': 'standard', 'num_speculative_tokens': 7, 'draft_tensor_parallel_size': 8, 'enable_adaptive_verification': True, 'adaptive_verification_cost_scale': 0.5}, 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'engram_config': EngramConfig(cpu_offload=False, embedding_across_dp=False, dp_shared_memory=False, table_memory='ram', disk_resident_scales=False, projection_tp=False)}
+(APIServer pid=62) WARNING 11-11 02:07:29 [envs.py:2393] Unknown vLLM environment variable detected: VLLM_CACHE_DIR
+(APIServer pid=62) INFO 11-11 02:07:29 [config.py:852] Detected quantization_config.scale_fmt=ue8m0; enabling UE8M0 for DeepGEMM.
+(APIServer pid=62) INFO 11-11 02:07:40 [model.py:693] Resolved architecture: DeepseekV41ForCausalLM
+(APIServer pid=62) INFO 11-11 02:07:40 [model.py:2054] Using max model len 131072
+(APIServer pid=62) ERROR 11-11 02:07:40 [mxfp4.py:61] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+(APIServer pid=62) WARNING 11-11 02:07:40 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+(APIServer pid=62) INFO 11-11 02:07:41 [cache.py:369] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(APIServer pid=62) INFO 11-11 02:07:41 [model.py:693] Resolved architecture: DeepseekV41ForCausalLM
+(APIServer pid=62) INFO 11-11 02:07:41 [model.py:2054] Using max model len 1048576
+(APIServer pid=62) INFO 11-11 02:07:52 [speculative.py:1807] Overriding draft model max model len from 1048576 to 131072
+(APIServer pid=62) INFO 11-11 02:07:52 [scheduler.py:385] Chunked prefill is enabled with max_num_batched_tokens=4096.
+(APIServer pid=62) INFO 11-11 02:07:52 [engram.py:146] Engram mapped-host RAM: 188.83 GiB packed tables across TP8, 986.24 GiB available, 4 GiB reserve
+(APIServer pid=62) INFO 11-11 02:07:52 [vllm.py:1426] Resolved Engram configuration: EngramConfig(cpu_offload=False, embedding_across_dp=False, dp_shared_memory=False, table_memory='ram', disk_resident_scales=False, projection_tp=False)
+(APIServer pid=62) INFO 11-11 02:07:52 [kernel.py:430] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=62) WARNING 11-11 02:07:53 [vllm.py:2318] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(APIServer pid=62) INFO 11-11 02:07:54 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant, allreduce_rms
+(APIServer pid=62) INFO 11-11 02:07:54 [base.py:261] Multi-modal warmup completed in 0.072s
+(APIServer pid=62) INFO 11-11 02:07:54 [base.py:261] Readonly multi-modal warmup completed in 0.039s
+W1111 02:07:56.560000 810 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:07:56.560000 810 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:07:56.561000 810 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:07:59.861000 810 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:07:59.885000 810 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+ERROR 11-11 02:08:02 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 11-11 02:08:03 [mxfp4.py:61] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+(EngineCore pid=810) INFO 11-11 02:08:03 [__init__.py:112] Registered model loader `<class 'b12x.integration.vllm.loader.B12xModelLoader'>` with load format `b12x`
+(EngineCore pid=810) INFO 11-11 02:08:03 [core.py:123] Initializing a V1 LLM engine (v0.1.dev21691+g622912b9b) with config: model='/models/DeepSeek-V4.1-Flash', speculative_config=SpeculativeConfig(method='dspark', model='/models/DeepSeek-V4.1-Flash', num_spec_tokens=7), tokenizer='/models/DeepSeek-V4.1-Flash', skip_tokenizer_init=False, tokenizer_mode=deepseek_v41, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=instanttensor, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=deepseek_v41_fp8, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=fp8, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='deepseek_v41', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=DeepSeek-V4.1-Flash-UNCENSORED, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['+quant_fp8', 'none', '+quant_fp8'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': True, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 128, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_b12x_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='b12x', sparse_indexer_topk_backend='auto', linear_backend='b12x', linear_backend_per_quant=None)
+(EngineCore pid=810) INFO 11-11 02:08:03 [multiproc_executor.py:153] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.10.43.130 (local), world_size=8, local_world_size=8
+W1111 02:08:09.160000 846 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:08:09.163000 846 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:08:09.165000 846 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:08:09.169000 849 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:08:09.172000 849 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:08:09.174000 849 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:08:09.329000 848 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:08:09.332000 848 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:08:09.334000 848 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:08:09.357000 845 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:08:09.360000 845 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:08:09.362000 845 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:08:09.479000 851 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:08:09.482000 851 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:08:09.484000 851 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:08:09.613000 850 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:08:09.616000 850 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:08:09.618000 850 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:08:09.633000 847 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:08:09.635000 847 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:08:09.637000 847 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:08:09.684000 852 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:08:09.686000 852 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:08:09.687000 852 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:08:14.832000 849 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:14.863000 849 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:15.575000 851 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:15.584000 845 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:15.606000 851 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:15.609000 850 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:15.614000 845 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:15.638000 850 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:15.673000 847 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:15.701000 847 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:16.811000 846 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:16.843000 846 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:17.072000 852 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:17.076000 848 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:17.101000 852 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1111 02:08:17.104000 848 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+ERROR 11-11 02:08:17 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 11-11 02:08:18 [mxfp4.py:61] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+INFO 11-11 02:08:18 [__init__.py:112] Registered model loader `<class 'b12x.integration.vllm.loader.B12xModelLoader'>` with load format `b12x`
+WARNING 11-11 02:08:19 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+(Worker pid=849) INFO 11-11 02:08:20 [parallel_state.py:1859] world_size=8 rank=4 local_rank=4 distributed_init_method=file:///tmp/vllm_dist_07748878696a44c781228e4ea0d14723 backend=nccl
+ERROR 11-11 02:08:21 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 11-11 02:08:22 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 11-11 02:08:22 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 11-11 02:08:22 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 11-11 02:08:22 [mxfp4.py:61] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+INFO 11-11 02:08:22 [__init__.py:112] Registered model loader `<class 'b12x.integration.vllm.loader.B12xModelLoader'>` with load format `b12x`
+WARNING 11-11 02:08:23 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+ERROR 11-11 02:08:23 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 11-11 02:08:23 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 11-11 02:08:23 [mxfp4.py:61] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 11-11 02:08:23 [config.py:29] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+INFO 11-11 02:08:23 [__init__.py:112] Registered model loader `<class 'b12x.integration.vllm.loader.B12xModelLoader'>` with load format `b12x`
+WARNING 11-11 02:08:23 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+ERROR 11-11 02:08:23 [mxfp4.py:61] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+INFO 11-11 02:08:23 [__init__.py:112] Registered model loader `<class 'b12x.integration.vllm.loader.B12xModelLoader'>` with load format `b12x`
+WARNING 11-11 02:08:24 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+ERROR 11-11 02:08:24 [mxfp4.py:61] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+INFO 11-11 02:08:24 [__init__.py:112] Registered model loader `<class 'b12x.integration.vllm.loader.B12xModelLoader'>` with load format `b12x`
+ERROR 11-11 02:08:24 [mxfp4.py:61] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+ERROR 11-11 02:08:24 [mxfp4.py:61] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+WARNING 11-11 02:08:24 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+INFO 11-11 02:08:24 [__init__.py:112] Registered model loader `<class 'b12x.integration.vllm.loader.B12xModelLoader'>` with load format `b12x`
+INFO 11-11 02:08:24 [__init__.py:112] Registered model loader `<class 'b12x.integration.vllm.loader.B12xModelLoader'>` with load format `b12x`
+WARNING 11-11 02:08:24 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+(Worker pid=851) INFO 11-11 02:08:24 [parallel_state.py:1859] world_size=8 rank=6 local_rank=6 distributed_init_method=file:///tmp/vllm_dist_07748878696a44c781228e4ea0d14723 backend=nccl
+WARNING 11-11 02:08:24 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+ERROR 11-11 02:08:25 [mxfp4.py:61] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.matmul_ogs'
+INFO 11-11 02:08:25 [__init__.py:112] Registered model loader `<class 'b12x.integration.vllm.loader.B12xModelLoader'>` with load format `b12x`
+WARNING 11-11 02:08:25 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+(Worker pid=845) INFO 11-11 02:08:25 [parallel_state.py:1859] world_size=8 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_07748878696a44c781228e4ea0d14723 backend=nccl
+(Worker pid=846) INFO 11-11 02:08:26 [parallel_state.py:1859] world_size=8 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_07748878696a44c781228e4ea0d14723 backend=nccl
+(Worker pid=847) INFO 11-11 02:08:27 [parallel_state.py:1859] world_size=8 rank=2 local_rank=2 distributed_init_method=file:///tmp/vllm_dist_07748878696a44c781228e4ea0d14723 backend=nccl
+(Worker pid=850) INFO 11-11 02:08:27 [parallel_state.py:1859] world_size=8 rank=5 local_rank=5 distributed_init_method=file:///tmp/vllm_dist_07748878696a44c781228e4ea0d14723 backend=nccl
+(Worker pid=848) INFO 11-11 02:08:27 [parallel_state.py:1859] world_size=8 rank=3 local_rank=3 distributed_init_method=file:///tmp/vllm_dist_07748878696a44c781228e4ea0d14723 backend=nccl
+(Worker pid=852) INFO 11-11 02:08:27 [parallel_state.py:1859] world_size=8 rank=7 local_rank=7 distributed_init_method=file:///tmp/vllm_dist_07748878696a44c781228e4ea0d14723 backend=nccl
+(Worker pid=845) INFO 11-11 02:08:33 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=845) INFO 11-11 02:08:33 [pynccl.py:148] vLLM is using nccl==2.31.2
+(Worker pid=852) INFO 11-11 02:08:33 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=846) INFO 11-11 02:08:33 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=850) INFO 11-11 02:08:33 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=849) INFO 11-11 02:08:33 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=848) INFO 11-11 02:08:33 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=851) INFO 11-11 02:08:33 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=847) INFO 11-11 02:08:33 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=845) INFO 11-11 02:08:37 [b12x_pcie_all_reduce.py:319] Using B12X PCIe all-reduce (algorithm=oneshot, one-shot max=0, fused max=0, two-shot bf16 max=off, DMA min=6291456).
+(Worker pid=845) WARNING 11-11 02:08:37 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+(Worker pid=851) WARNING 11-11 02:08:37 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+(Worker pid=845) INFO 11-11 02:08:37 [cuda_communicator.py:365] Using ['B12X_PCIE', 'PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'B12X_PCIE', 'B12X_ROCENANTE', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=852) WARNING 11-11 02:08:37 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+(Worker pid=850) WARNING 11-11 02:08:37 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+(Worker pid=849) WARNING 11-11 02:08:37 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+(Worker pid=846) WARNING 11-11 02:08:37 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+(Worker pid=848) WARNING 11-11 02:08:37 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+(Worker pid=847) WARNING 11-11 02:08:37 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+(Worker pid=846) INFO 11-11 02:08:37 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=848) INFO 11-11 02:08:37 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=851) INFO 11-11 02:08:37 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=852) INFO 11-11 02:08:37 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=845) INFO 11-11 02:08:37 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=849) INFO 11-11 02:08:37 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=847) INFO 11-11 02:08:37 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=850) INFO 11-11 02:08:37 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=845) INFO 11-11 02:08:38 [cuda_communicator.py:365] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'ep:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'B12X_PCIE', 'B12X_ROCENANTE', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=845) INFO 11-11 02:08:38 [parallel_state.py:2299] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(Worker pid=845) INFO 11-11 02:08:38 [gpu_worker.py:472] Using V2 Model Runner
+(Worker_TP0 pid=845) INFO 11-11 02:08:39 [model_runner.py:412] Loading model from scratch...
+(Worker_TP0 pid=845) INFO 11-11 02:08:41 [mxfp4.py:453] Using 'B12X_MXFP4_MXFP8' Mxfp4 MoE backend.
+(Worker_TP4 pid=849) INFO 11-11 02:08:41 [engram.py:442] Engram layer 1 TP rank 4: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP3 pid=848) INFO 11-11 02:08:46 [engram.py:442] Engram layer 1 TP rank 3: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP6 pid=851) INFO 11-11 02:08:46 [engram.py:442] Engram layer 1 TP rank 6: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP5 pid=850) INFO 11-11 02:08:46 [engram.py:442] Engram layer 1 TP rank 5: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP0 pid=845) INFO 11-11 02:08:46 [engram.py:442] Engram layer 1 TP rank 0: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP7 pid=852) INFO 11-11 02:09:08 [engram.py:442] Engram layer 1 TP rank 7: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP2 pid=847) INFO 11-11 02:09:14 [engram.py:442] Engram layer 1 TP rank 2: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP1 pid=846) INFO 11-11 02:09:20 [engram.py:442] Engram layer 1 TP rank 1: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP4 pid=849) INFO 11-11 02:09:32 [engram.py:442] Engram layer 14 TP rank 4: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP5 pid=850) INFO 11-11 02:09:37 [engram.py:442] Engram layer 14 TP rank 5: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP3 pid=848) INFO 11-11 02:09:43 [engram.py:442] Engram layer 14 TP rank 3: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP0 pid=845) INFO 11-11 02:09:43 [engram.py:442] Engram layer 14 TP rank 0: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP1 pid=846) INFO 11-11 02:09:54 [engram.py:442] Engram layer 14 TP rank 1: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP6 pid=851) INFO 11-11 02:10:05 [engram.py:442] Engram layer 14 TP rank 6: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP7 pid=852) INFO 11-11 02:10:11 [engram.py:442] Engram layer 14 TP rank 7: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP2 pid=847) INFO 11-11 02:10:19 [engram.py:442] Engram layer 14 TP rank 2: allocating 11.80 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP5 pid=850) WARNING 11-11 02:10:27 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP0 pid=845) WARNING 11-11 02:10:27 [compilation.py:1361] Op 'quant_fp8' not present in model, enabling with '+quant_fp8' has no effect
+(Worker_TP0 pid=845) WARNING 11-11 02:10:27 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP4 pid=849) WARNING 11-11 02:10:27 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP7 pid=852) WARNING 11-11 02:10:28 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP3 pid=848) WARNING 11-11 02:10:28 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP6 pid=851) WARNING 11-11 02:10:28 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP1 pid=846) WARNING 11-11 02:10:28 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP2 pid=847) WARNING 11-11 02:10:28 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:   0% Completed | 0.00/286G [00:00<?, ?B/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:   1% Completed | 3.10G/286G [00:01<01:31, 3.33GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:   6% Completed | 15.7G/286G [00:02<00:31, 9.35GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:   9% Completed | 25.9G/286G [00:03<00:27, 10.1GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  13% Completed | 36.6G/286G [00:04<00:25, 10.6GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  17% Completed | 48.2G/286G [00:05<00:22, 11.3GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  21% Completed | 58.7G/286G [00:06<00:22, 11.0GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  25% Completed | 71.4G/286G [00:07<00:19, 11.8GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  29% Completed | 83.7G/286G [00:08<00:17, 12.2GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  33% Completed | 95.1G/286G [00:09<00:16, 12.2GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  37% Completed | 107G/286G [00:10<00:15, 12.5GB/s]
+(Worker_TP0 pid=845)  Loading safetensors using InstantTensor loader:  42% Completed | 119G/286G [00:11<00:14, 12.7GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  46% Completed | 131G/286G [00:12<00:13, 12.7GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  50% Completed | 143G/286G [00:13<00:12, 12.7GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  55% Completed | 156G/286G [00:14<00:10, 13.1GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  59% Completed | 169G/286G [00:15<00:09, 12.9GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  63% Completed | 181G/286G [00:16<00:09, 12.6GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  67% Completed | 192G/286G [00:17<00:08, 12.5GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  71% Completed | 204G/286G [00:18<00:07, 12.3GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  75% Completed | 216G/286G [00:19<00:06, 12.5GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  80% Completed | 227G/286G [00:20<00:05, 12.4GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  84% Completed | 239G/286G [00:21<00:04, 12.1GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  87% Completed | 250G/286G [00:22<00:03, 12.1GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  92% Completed | 263G/286G [00:23<00:01, 12.7GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:  96% Completed | 275G/286G [00:24<00:00, 12.1GB/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader: 100% Completed | 286G/286G [00:25<00:00, 12.0GB/s]
+(Worker_TP0 pid=845) 
+[rank4]:[W1111 02:11:14.501992113 CUDACachingAllocator.cpp:511] expandable_segments: memory mapping failed with OOM on device 4 while trying to map 20971520 bytes (free: 3997696, total: 76368052224).
+[rank5]:[W1111 02:11:14.512920351 CUDACachingAllocator.cpp:511] expandable_segments: memory mapping failed with OOM on device 5 while trying to map 20971520 bytes (free: 3997696, total: 76368052224).
+[rank1]:[W1111 02:11:14.588805652 CUDACachingAllocator.cpp:511] expandable_segments: memory mapping failed with OOM on device 1 while trying to map 20971520 bytes (free: 3997696, total: 76368052224).
+[rank7]:[W1111 02:11:14.734075298 CUDACachingAllocator.cpp:511] expandable_segments: memory mapping failed with OOM on device 7 while trying to map 20971520 bytes (free: 3997696, total: 76368052224).
+(Worker_TP4 pid=849) INFO 11-11 02:11:16 [eagle3_utils.py:27] Using Eagle3 auxiliary layers from config: (37, 38, 39)
+(Worker_TP5 pid=850) INFO 11-11 02:11:16 [eagle3_utils.py:27] Using Eagle3 auxiliary layers from config: (37, 38, 39)
+(Worker_TP1 pid=846) INFO 11-11 02:11:16 [eagle3_utils.py:27] Using Eagle3 auxiliary layers from config: (37, 38, 39)
+(Worker_TP5 pid=850) INFO 11-11 02:11:16 [kernel.py:430] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP4 pid=849) INFO 11-11 02:11:16 [kernel.py:430] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP1 pid=846) INFO 11-11 02:11:16 [kernel.py:430] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP7 pid=852) INFO 11-11 02:11:16 [eagle3_utils.py:27] Using Eagle3 auxiliary layers from config: (37, 38, 39)
+(Worker_TP7 pid=852) INFO 11-11 02:11:16 [kernel.py:430] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP5 pid=850) WARNING 11-11 02:11:16 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP4 pid=849) WARNING 11-11 02:11:16 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP1 pid=846) WARNING 11-11 02:11:16 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP7 pid=852) WARNING 11-11 02:11:16 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+[rank2]:[W1111 02:11:26.366388796 CUDACachingAllocator.cpp:511] expandable_segments: memory mapping failed with OOM on device 2 while trying to map 20971520 bytes (free: 3997696, total: 76368052224).
+(Worker_TP2 pid=847) INFO 11-11 02:11:27 [eagle3_utils.py:27] Using Eagle3 auxiliary layers from config: (37, 38, 39)
+(Worker_TP2 pid=847) INFO 11-11 02:11:27 [kernel.py:430] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP2 pid=847) WARNING 11-11 02:11:27 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP0 pid=845) INFO 11-11 02:11:36 [default_loader.py:510] Loading weights took 68.19 seconds
+(Worker_TP0 pid=845) INFO 11-11 02:11:36 [mxfp4.py:1997] Using MoEPrepareAndFinalizeNoDPEPModular
+(Worker_TP0 pid=845) INFO 11-11 02:11:36 [mxfp4.py:1998] Using B12xExperts
+[rank6]:[W1111 02:11:38.302017675 CUDACachingAllocator.cpp:511] expandable_segments: memory mapping failed with OOM on device 6 while trying to map 20971520 bytes (free: 3997696, total: 76368052224).
+(Worker_TP6 pid=851) INFO 11-11 02:11:38 [eagle3_utils.py:27] Using Eagle3 auxiliary layers from config: (37, 38, 39)
+(Worker_TP6 pid=851) INFO 11-11 02:11:38 [kernel.py:430] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP6 pid=851) WARNING 11-11 02:11:39 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+[rank0]:[W1111 02:11:39.158460291 CUDACachingAllocator.cpp:511] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 76368052224).
+[rank3]:[W1111 02:11:39.581730642 CUDACachingAllocator.cpp:511] expandable_segments: memory mapping failed with OOM on device 3 while trying to map 20971520 bytes (free: 3997696, total: 76368052224).
+(Worker_TP0 pid=845) INFO 11-11 02:11:40 [eagle3_utils.py:27] Using Eagle3 auxiliary layers from config: (37, 38, 39)
+(Worker_TP0 pid=845) INFO 11-11 02:11:40 [vllm.py:1426] Resolved Engram configuration: EngramConfig(cpu_offload=False, embedding_across_dp=False, dp_shared_memory=False, table_memory='ram', disk_resident_scales=False, projection_tp=False)
+(Worker_TP0 pid=845) INFO 11-11 02:11:40 [kernel.py:430] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP0 pid=845) WARNING 11-11 02:11:40 [vllm.py:2318] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(Worker_TP0 pid=845) INFO 11-11 02:11:40 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant, allreduce_rms
+(Worker_TP0 pid=845) WARNING 11-11 02:11:40 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP0 pid=845) INFO 11-11 02:11:40 [weight_utils.py:704] Safetensors index filter selected 3/48 checkpoint shards.
+(Worker_TP3 pid=848) INFO 11-11 02:11:40 [eagle3_utils.py:27] Using Eagle3 auxiliary layers from config: (37, 38, 39)
+(Worker_TP3 pid=848) INFO 11-11 02:11:40 [kernel.py:430] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP3 pid=848) WARNING 11-11 02:11:40 [vllm.py:3584] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader:   0% Completed | 0.00/7.39G [00:00<?, ?B/s]
+(Worker_TP0 pid=845) Loading safetensors using InstantTensor loader: 100% Completed | 7.39G/7.39G [00:00<00:00, 11.1GB/s]
+(Worker_TP0 pid=845) 
+(Worker_TP0 pid=845) INFO 11-11 02:11:42 [dspark.py:709] DSpark draft model loaded: 97 params
+(Worker_TP0 pid=845) INFO 11-11 02:11:42 [default_loader.py:510] Loading weights took 1.67 seconds
+(Worker_TP0 pid=845) WARNING 11-11 02:11:42 [speculator.py:240] Draft model DSparkDeepseekV4ForCausalLM does not support external multimodal embeddings. Embeddings from the target model will not be passed to the drafter; using text-only draft inputs instead.
+(Worker_TP4 pid=849) INFO 11-11 02:11:43 [model_runner.py:444] Model loading took 50.14 GiB memory and 184.920641 seconds
+(Worker_TP7 pid=852) INFO 11-11 02:11:43 [model_runner.py:444] Model loading took 50.14 GiB memory and 184.868113 seconds
+(Worker_TP2 pid=847) INFO 11-11 02:11:43 [model_runner.py:444] Model loading took 50.14 GiB memory and 184.569469 seconds
+(Worker_TP5 pid=850) INFO 11-11 02:11:43 [model_runner.py:444] Model loading took 50.14 GiB memory and 184.903220 seconds
+(Worker_TP1 pid=846) INFO 11-11 02:11:43 [model_runner.py:444] Model loading took 50.14 GiB memory and 184.199098 seconds
+(Worker_TP6 pid=851) INFO 11-11 02:11:45 [model_runner.py:444] Model loading took 50.14 GiB memory and 186.127355 seconds
+(Worker_TP0 pid=845) INFO 11-11 02:11:45 [model_runner.py:444] Model loading took 50.14 GiB memory and 186.177995 seconds
+(Worker_TP3 pid=848) INFO 11-11 02:11:45 [model_runner.py:444] Model loading took 50.14 GiB memory and 186.204125 seconds
+(Worker_TP0 pid=845) INFO 11-11 02:11:45 [topk_topp_sampler.py:80] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=810) WARNING 11-11 02:11:45 [torch_utils.py:275] OMP_NUM_THREADS=8 is set; leaving Torch threads at 8 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=810) INFO 11-11 02:11:45 [utils.py:405] Using BLHNC KV cache layout.
+(Worker_TP6 pid=851) INFO 11-11 02:11:49 [b12x_prepare.py:570] b12x weights preparation uses 8 compiler workers
+(Worker_TP1 pid=846) INFO 11-11 02:11:49 [b12x_prepare.py:570] b12x weights preparation uses 8 compiler workers
+(Worker_TP2 pid=847) INFO 11-11 02:11:49 [b12x_prepare.py:570] b12x weights preparation uses 8 compiler workers
+(Worker_TP4 pid=849) INFO 11-11 02:11:49 [b12x_prepare.py:570] b12x weights preparation uses 8 compiler workers
+(Worker_TP5 pid=850) INFO 11-11 02:11:49 [b12x_prepare.py:570] b12x weights preparation uses 8 compiler workers
+(Worker_TP7 pid=852) INFO 11-11 02:11:51 [b12x_prepare.py:570] b12x weights preparation uses 8 compiler workers
+(Worker_TP0 pid=845) INFO 11-11 02:11:52 [b12x_prepare.py:570] b12x weights preparation uses 8 compiler workers
+(Worker_TP3 pid=848) INFO 11-11 02:11:52 [b12x_prepare.py:570] b12x weights preparation uses 8 compiler workers
+b12x waiting for ranks: 0/66762 ready, 0 measured, 0 cached, 0 compilations, 0:00
+b12x planning norm.vision: 0/3574 ready, candidates 0/1 prepared, 0 measured, 0 cached, 0 compilations, 0:01
+b12x planning norm.mhc: 0/3574 ready, candidates 0/564 prepared, 0 measured, 0 cached, 0 compilations, 0:02
+b12x planning norm.mhc: 0/3574 ready, candidates 0/4148 prepared, 0 measured, 0 cached, 0 compilations, 0:12
+b12x planning gemm.block_fp8_linear: 0/3574 ready, candidates 0/28 prepared, 0 measured, 0 cached, 0 compilations, 0:15
+b12x planning gemm.bf16_gemv: 0/3574 ready, candidates 0/4 prepared, 0 measured, 0 cached, 0 compilations, 0:16
+b12x planning moe.decode: 0/3574 ready, candidates 0/4 prepared, 0 measured, 0 cached, 0 compilations, 0:18
+b12x planning norm.mhc: 0/3574 ready, candidates 0/2815 prepared, 0 measured, 0 cached, 0 compilations, 0:28
+b12x planning comm.pcie: 0/3574 ready, candidates 0/1 prepared, 0 measured, 0 cached, 0 compilations, 0:37
+b12x compiling norm.vision: 0/3574 ready, candidates 0/1 prepared, 0 measured, 0 cached, 0 compilations, 0:38
+W1111 02:12:31.181000 2847 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:31.185000 2847 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:31.185000 2847 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:31.687000 2846 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:31.688000 2846 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:31.689000 2846 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:31.982000 2850 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:31.983000 2850 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:31.984000 2850 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:32.395000 2849 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:32.397000 2849 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:32.398000 2849 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:33.941000 2853 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:33.942000 2853 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:33.943000 2853 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:34.605000 2851 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:34.607000 2848 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:34.608000 2851 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:34.610000 2851 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:34.610000 2848 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:34.612000 2848 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:34.722000 2862 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:34.725000 2862 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:34.727000 2862 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:35.609000 2863 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:35.611000 2863 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:35.611000 2863 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:35.903000 2858 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:35.906000 2858 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:35.908000 2858 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:35.967000 2852 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:35.970000 2852 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:35.972000 2852 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:35.995000 2864 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:35.999000 2864 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:36.001000 2864 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:37.231000 2860 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:37.235000 2860 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:37.237000 2860 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:37.268000 2857 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:37.271000 2857 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:37.273000 2857 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:37.328000 2870 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:37.331000 2870 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:37.333000 2870 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:37.367000 2861 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:37.370000 2861 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:37.372000 2861 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:37.473000 2872 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:37.476000 2872 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:37.478000 2872 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:37.714000 2859 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:37.717000 2859 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:37.719000 2859 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:37.765000 2871 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:37.769000 2871 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:37.771000 2871 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:37.822000 2869 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:37.825000 2869 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:37.828000 2869 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:37.861000 2875 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:37.864000 2875 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:37.866000 2875 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:37.908000 2873 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:37.911000 2873 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:37.913000 2873 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:38.090000 2868 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:38.093000 2868 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:38.095000 2868 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:38.125000 2874 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:38.127000 2874 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:38.128000 2874 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:39.882000 3113 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:39.883000 3113 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:39.884000 3113 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:39.953000 3117 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:39.956000 3117 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:39.958000 3117 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:40.116000 3118 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:40.116000 3110 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:40.119000 3118 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:40.121000 3118 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:40.119000 3110 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:40.121000 3110 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:40.303000 3114 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:40.306000 3114 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:40.308000 3114 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:40.378000 3112 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:40.382000 3112 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:40.384000 3112 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:40.511000 3116 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:40.514000 3116 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:40.517000 3116 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:40.659000 3111 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:40.663000 3111 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:40.665000 3111 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:40.744000 3151 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:40.746000 3151 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:40.747000 3151 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+b12x compiling norm.vision: 0/3574 ready, candidates 0/1 prepared, 0 measured, 0 cached, 4 compilations, 0:48
+W1111 02:12:40.957000 3150 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:40.960000 3150 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:40.962000 3150 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:40.965000 3148 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:40.968000 3148 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:40.970000 3148 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.035000 3152 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.036000 3152 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.037000 3152 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.101000 3154 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.102000 3154 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.102000 3154 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.211000 3147 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.215000 3147 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.217000 3147 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.222000 3153 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.226000 3153 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.229000 3153 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.268000 3208 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.269000 3208 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.269000 3208 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.298000 3149 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.300000 3149 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.301000 3149 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.311000 3204 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.312000 3204 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.313000 3204 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.317000 3207 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.319000 3207 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.320000 3207 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.331000 3202 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.332000 3203 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.334000 3202 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.337000 3202 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.335000 3203 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.337000 3203 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.343000 3205 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.345000 3201 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.347000 3205 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.350000 3205 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.350000 3201 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.353000 3201 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.361000 3206 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.363000 3206 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.364000 3206 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.572000 3403 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.574000 3403 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.575000 3403 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.590000 3402 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.593000 3402 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.595000 3402 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.635000 3404 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.638000 3404 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.640000 3404 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.664000 3401 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.666000 3401 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.667000 3401 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.680000 3400 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.681000 3405 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.682000 3400 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.683000 3400 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.682000 3405 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.683000 3405 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.684000 3406 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.687000 3406 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.690000 3406 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.713000 3407 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.716000 3407 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.718000 3407 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.781000 3415 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.785000 3415 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.788000 3415 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.795000 3420 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.797000 3420 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.798000 3420 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.804000 3418 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.805000 3418 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.806000 3418 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.813000 3419 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.812000 3417 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.814000 3419 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.814000 3419 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.814000 3417 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.816000 3417 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.817000 3416 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.818000 3414 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.821000 3416 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.823000 3416 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.820000 3413 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:12:41.823000 3414 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.826000 3414 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:12:41.825000 3413 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:12:41.828000 3413 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+b12x priming norm.vision: 0/3574 ready, candidates 0/1 prepared, 5 measured, 0 cached, 25 compilations, 0:52
+b12x compiling attention.varlen: 1/3574 ready, candidates 0/6 prepared, rank 0 batch 1, 10 measured, 0 cached, 28 compilations, 0:52
+(EngineCore pid=810) INFO 11-11 02:12:53 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x selecting norm.hyperconnection: 1/3574 ready, candidates 0/1 prepared, 1394 measured, 0 cached, 160 compilations, 1:02
+b12x compiling norm.hyperconnection: 1/3574 ready, candidates 0/1 prepared, 1452 measured, 0 cached, 161 compilations, 1:02
+b12x compiling gemm.bf16_gemv: 4/3574 ready, candidates 0/1 prepared, rank 0 batch 1, 1620 measured, 0 cached, 172 compilations, 1:03
+b12x autotuning gemm.bf16_gemv: 4/3574 ready, candidates 1/1 prepared, rank 0 batch 1, round 1/3, 1777 measured, 0 cached, 182 compilations, 1:03
+b12x preparing candidates gemm.bf16_gemv: 4/3574 ready, candidates 0/1 prepared, 2090 measured, 0 cached, 185 compilations, 1:04
+b12x calibrating gemm.bf16_gemv: 6/3574 ready, candidates 1/1 prepared, rank 0 batch 1, 5003 measured, 0 cached, 443 compilations, 1:13
+b12x compiling sequence.embedding: 6/3574 ready, candidates 0/1 prepared, 5242 measured, 0 cached, 490 compilations, 1:14
+b12x compiling norm.mhc: 8/3574 ready, candidates 0/1 prepared, rank 0 batch 1, 5377 measured, 0 cached, 501 compilations, 1:15
+b12x preparing candidates norm.mhc: 8/3574 ready, candidates 0/71 prepared, 5492 measured, 0 cached, 517 compilations, 1:16
+b12x compiling norm.mhc: 8/3574 ready, candidates 17/71 prepared, rank 0 batch 1, 8511 measured, 0 cached, 845 compilations, 1:26
+b12x autotuning norm.mhc: 8/3574 ready, candidates 64/71 prepared, rank 0 batch 2, round 0/3, 9766 measured, 0 cached, 941 compilations, 1:29
+b12x calibrating norm.mhc: 9/3574 ready, candidates 64/71 prepared, rank 0 batch 2, 10639 measured, 0 cached, 1065 compilations, 1:31
+b12x compiling norm.mhc: 24/3574 ready, candidates 25/164 prepared, rank 0 batch 1, 15338 measured, 0 cached, 1551 compilations, 1:41
+b12x preparing candidates norm.mhc: 25/3574 ready, candidates 0/164 prepared, 20128 measured, 0 cached, 1994 compilations, 1:51
+(EngineCore pid=810) INFO 11-11 02:13:53 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x autotuning norm.mhc: 31/3574 ready, candidates 96/164 prepared, rank 0 batch 3, round 0/3, 27512 measured, 0 cached, 2139 compilations, 2:01
+b12x priming norm.mhc: 34/3574 ready, candidates 0/1 prepared, 31388 measured, 0 cached, 2239 compilations, 2:07
+b12x selecting norm.mhc: 35/3574 ready, candidates 0/1 prepared, 32378 measured, 0 cached, 2309 compilations, 2:09
+b12x compiling norm.mhc: 40/3574 ready, candidates 29/261 prepared, rank 0 batch 1, 36046 measured, 0 cached, 3007 compilations, 2:19
+b12x compiling norm.mhc: 40/3574 ready, candidates 129/261 prepared, rank 0 batch 5, 36952 measured, 0 cached, 3731 compilations, 2:29
+b12x preparing candidates norm.mhc: 41/3574 ready, candidates 0/261 prepared, 39868 measured, 0 cached, 4226 compilations, 2:39
+b12x preparing candidates norm.mhc: 44/3574 ready, candidates 0/266 prepared, 44379 measured, 0 cached, 4818 compilations, 2:49
+b12x compiling norm.mhc: 44/3574 ready, candidates 122/266 prepared, rank 0 batch 4, 46072 measured, 0 cached, 5541 compilations, 2:59
+(EngineCore pid=810) INFO 11-11 02:14:53 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x compiling norm.mhc: 44/3574 ready, candidates 260/266 prepared, rank 0 batch 9, 49428 measured, 0 cached, 6152 compilations, 3:09
+b12x preparing candidates norm.mhc: 48/3574 ready, candidates 0/356 prepared, 53714 measured, 0 cached, 6825 compilations, 3:19
+b12x autotuning norm.mhc: 48/3574 ready, candidates 160/356 prepared, rank 0 batch 5, round 0/3, 54614 measured, 0 cached, 7540 compilations, 3:29
+b12x compiling norm.mhc: 48/3574 ready, candidates 336/356 prepared, rank 0 batch 11, 57936 measured, 0 cached, 8099 compilations, 3:39
+b12x autotuning norm.mhc: 51/3574 ready, candidates 96/356 prepared, rank 0 batch 3, round 0/3, 63688 measured, 0 cached, 8639 compilations, 3:49
+b12x preparing candidates norm.mhc: 52/3574 ready, candidates 185/352 prepared, rank 0 batch 6, 65882 measured, 0 cached, 9343 compilations, 3:59
+(EngineCore pid=810) INFO 11-11 02:15:53 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x compiling norm.mhc: 52/3574 ready, candidates 332/352 prepared, rank 0 batch 11, 69371 measured, 0 cached, 9913 compilations, 4:09
+b12x autotuning norm.mhc: 54/3574 ready, candidates 256/352 prepared, rank 0 batch 8, round 0/3, 74757 measured, 0 cached, 10507 compilations, 4:19
+b12x autotuning norm.mhc: 55/3574 ready, candidates 320/352 prepared, rank 0 batch 10, round 0/3, 77807 measured, 0 cached, 11190 compilations, 4:29
+b12x compiling norm.mhc: 56/3574 ready, candidates 284/452 prepared, rank 0 batch 9, 81610 measured, 0 cached, 11816 compilations, 4:39
+b12x autotuning norm.mhc: 56/3574 ready, candidates 448/452 prepared, rank 0 batch 14, round 0/3, 86094 measured, 0 cached, 12378 compilations, 4:50
+b12x autotuning norm.mhc: 59/3574 ready, candidates 352/452 prepared, rank 0 batch 11, round 0/3, 94805 measured, 0 cached, 12590 compilations, 5:00
+(EngineCore pid=810) INFO 11-11 02:16:53 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x preparing candidates norm.mhc: 62/3574 ready, candidates 0/450 prepared, 101697 measured, 0 cached, 13221 compilations, 5:10
+b12x preparing candidates norm.mhc: 64/3574 ready, candidates 0/424 prepared, 105169 measured, 0 cached, 13889 compilations, 5:20
+b12x compiling norm.mhc: 64/3574 ready, candidates 298/424 prepared, rank 0 batch 10, 108391 measured, 0 cached, 14560 compilations, 5:30
+b12x compiling norm.mhc: 64/3574 ready, candidates 414/424 prepared, rank 0 batch 13, 110302 measured, 0 cached, 15385 compilations, 5:40
+b12x compiling norm.mhc: 66/3574 ready, candidates 61/519 prepared, rank 0 batch 2, 112265 measured, 0 cached, 16065 compilations, 5:50
+b12x compiling norm.mhc: 66/3574 ready, candidates 333/519 prepared, rank 0 batch 11, 115223 measured, 0 cached, 16768 compilations, 6:00
+(EngineCore pid=810) INFO 11-11 02:17:53 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x compiling norm.mhc: 66/3574 ready, candidates 491/519 prepared, rank 0 batch 16, 118580 measured, 0 cached, 17515 compilations, 6:10
+b12x preparing candidates norm.mhc: 68/3574 ready, candidates 0/515 prepared, 121035 measured, 0 cached, 18228 compilations, 6:20
+b12x autotuning norm.mhc: 68/3574 ready, candidates 352/515 prepared, rank 0 batch 11, round 0/3, 123511 measured, 0 cached, 18804 compilations, 6:30
+b12x compiling norm.mhc: 68/3574 ready, candidates 505/515 prepared, rank 0 batch 16, 128559 measured, 0 cached, 19448 compilations, 6:40
+b12x autotuning norm.mhc: 70/3574 ready, candidates 128/515 prepared, rank 0 batch 4, round 0/3, 132142 measured, 0 cached, 20005 compilations, 6:50
+b12x compiling norm.mhc: 71/3574 ready, candidates 359/504 prepared, rank 0 batch 12, 137514 measured, 0 cached, 20668 compilations, 7:00
+(EngineCore pid=810) INFO 11-11 02:18:53 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x autotuning norm.mhc: 72/3574 ready, candidates 448/504 prepared, rank 0 batch 14, round 0/3, 140959 measured, 0 cached, 21365 compilations, 7:10
+b12x autotuning norm.mhc: 73/3574 ready, candidates 384/578 prepared, rank 0 batch 12, round 1/3, 145256 measured, 0 cached, 21933 compilations, 7:20
+b12x autotuning norm.mhc: 74/3574 ready, candidates 160/578 prepared, rank 0 batch 5, round 0/3, 149008 measured, 0 cached, 22673 compilations, 7:30
+b12x preparing candidates norm.mhc: 75/3574 ready, candidates 483/575 prepared, rank 0 batch 16, 153332 measured, 0 cached, 23188 compilations, 7:40
+b12x autotuning norm.mhc: 77/3574 ready, candidates 224/575 prepared, rank 0 batch 7, round 0/3, 159445 measured, 0 cached, 23585 compilations, 7:50
+b12x compiling gemm.block_fp8_linear: 81/3574 ready, candidates 0/8 prepared, rank 0 batch 1, 161104 measured, 0 cached, 23753 compilations, 7:55
+b12x autotuning gemm.block_fp8_linear: 81/3574 ready, candidates 8/8 prepared, rank 0 batch 1, round 1/3, 162164 measured, 0 cached, 23829 compilations, 7:57
+b12x preparing candidates gemm.block_fp8_linear: 81/3574 ready, candidates 0/4 prepared, 163310 measured, 0 cached, 23898 compilations, 8:00
+(EngineCore pid=810) INFO 11-11 02:19:53 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x compiling gemm.block_fp8_linear: 83/3574 ready, candidates 0/8 prepared, rank 0 batch 1, 168330 measured, 0 cached, 24145 compilations, 8:10
+b12x compiling moe.decode: 83/3574 ready, candidates 0/1 prepared, rank 0 batch 1, 172065 measured, 0 cached, 24285 compilations, 8:20
+b12x compiling moe.decode: 83/3574 ready, candidates 0/1 prepared, rank 0 batch 1, 175933 measured, 0 cached, 24361 compilations, 8:30
+b12x preparing candidates moe.decode: 83/3574 ready, candidates 1/1 prepared, rank 0 batch 1, 179907 measured, 0 cached, 24384 compilations, 8:39
+b12x autotuning moe.decode: 83/3574 ready, candidates 1/1 prepared, rank 0 batch 1, round 0/3, 180254 measured, 0 cached, 24384 compilations, 8:40
+b12x autotuning norm.mhc: 84/3574 ready, candidates 96/164 prepared, rank 0 batch 3, round 2/3, 186888 measured, 0 cached, 24395 compilations, 8:50
+b12x autotuning norm.mhc: 84/3574 ready, candidates 32/164 prepared, rank 0 batch 1, round 0/3, 194833 measured, 0 cached, 24400 compilations, 9:00
+(EngineCore pid=810) INFO 11-11 02:20:53 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x preparing candidates norm.mhc: 84/3574 ready, candidates 0/261 prepared, 203237 measured, 0 cached, 24400 compilations, 9:10
+b12x preparing candidates norm.mhc: 84/3574 ready, candidates 0/266 prepared, 212508 measured, 0 cached, 24400 compilations, 9:20
+b12x autotuning norm.mhc: 84/3574 ready, candidates 64/356 prepared, rank 0 batch 2, round 0/3, 221511 measured, 0 cached, 24400 compilations, 9:30
+b12x preparing candidates norm.mhc: 84/3574 ready, candidates 0/356 prepared, 231041 measured, 0 cached, 24400 compilations, 9:40
+b12x autotuning norm.mhc: 84/3574 ready, candidates 352/352 prepared, rank 0 batch 11, round 0/3, 239613 measured, 0 cached, 24400 compilations, 9:50
+b12x preparing candidates norm.mhc: 84/3574 ready, candidates 90/452 prepared, rank 0 batch 3, 249419 measured, 0 cached, 24400 compilations, 10:00
+(EngineCore pid=810) INFO 11-11 02:21:53 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x preparing candidates norm.mhc: 84/3574 ready, candidates 0/452 prepared, 260243 measured, 0 cached, 24400 compilations, 10:10
+b12x preparing candidates norm.mhc: 84/3574 ready, candidates 449/450 prepared, rank 0 batch 15, 271117 measured, 0 cached, 24400 compilations, 10:20
+b12x preparing candidates norm.mhc: 84/3574 ready, candidates 321/424 prepared, rank 0 batch 11, 281797 measured, 0 cached, 24400 compilations, 10:30
+b12x autotuning norm.mhc: 84/3574 ready, candidates 96/519 prepared, rank 0 batch 3, round 0/3, 292090 measured, 0 cached, 24421 compilations, 10:40
+b12x autotuning norm.mhc: 84/3574 ready, candidates 480/515 prepared, rank 0 batch 15, round 0/3, 301980 measured, 0 cached, 24453 compilations, 10:50
+b12x autotuning norm.mhc: 84/3574 ready, candidates 288/504 prepared, rank 0 batch 9, round 0/3, 311115 measured, 0 cached, 24508 compilations, 11:00
+(EngineCore pid=810) INFO 11-11 02:22:53 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x autotuning norm.mhc: 84/3574 ready, candidates 512/578 prepared, rank 0 batch 16, round 0/3, 318395 measured, 0 cached, 24600 compilations, 11:10
+b12x autotuning norm.mhc: 84/3574 ready, candidates 192/575 prepared, rank 0 batch 6, round 0/3, 325877 measured, 0 cached, 24642 compilations, 11:20
+b12x selecting sequence.engram: 84/3574 ready, candidates 0/1 prepared, 327023 measured, 0 cached, 24686 compilations, 11:22
+b12x compiling sequence.engram: 84/3574 ready, candidates 0/1 prepared, 327091 measured, 0 cached, 24690 compilations, 11:23
+b12x calibrating gemm.block_fp8_linear: 87/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 329140 measured, 0 cached, 24781 compilations, 11:29
+b12x preparing candidates gemm.bf16_gemv: 88/3574 ready, candidates 0/1 prepared, 331835 measured, 0 cached, 24861 compilations, 11:39
+b12x preparing candidates gemm.bf16_vocab_projection: 92/3574 ready, candidates 1/3 prepared, rank 0 batch 1, 333058 measured, 0 cached, 24914 compilations, 11:44
+b12x compiling gemm.bf16_vocab_projection: 92/3574 ready, candidates 2/3 prepared, rank 0 batch 1, 333102 measured, 0 cached, 24914 compilations, 11:44
+b12x priming gemm.bf16_vocab_projection: 120/3574 ready, candidates 0/1 prepared, 333145 measured, 0 cached, 24917 compilations, 11:45
+b12x compiling moe.decode: 193/3574 ready, candidates 0/1 prepared, rank 0 batch 1, 334819 measured, 0 cached, 25066 compilations, 11:55
+(EngineCore pid=810) INFO 11-11 02:23:53 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x compiling moe.decode: 193/3574 ready, candidates 0/1 prepared, rank 0 batch 1, 335229 measured, 0 cached, 25122 compilations, 12:05
+b12x calibrating moe.decode: 193/3574 ready, candidates 1/1 prepared, rank 0 batch 1, 335272 measured, 0 cached, 25135 compilations, 12:08
+b12x compiling attention.compressed_sparse_mla.rotate: 294/3574 ready, candidates 0/1 prepared, 335290 measured, 0 cached, 25143 compilations, 12:09
+b12x compiling attention.compressed_sparse_mla.cache_writer: 296/3574 ready, candidates 0/1 prepared, 335290 measured, 0 cached, 25145 compilations, 12:09
+b12x compiling gemm.wo_projection: 297/3574 ready, candidates 0/1 prepared, 335290 measured, 0 cached, 25146 compilations, 12:10
+b12x selecting gemm.wo_projection: 319/3574 ready, candidates 0/1 prepared, 335417 measured, 0 cached, 25172 compilations, 12:13
+b12x priming gemm.wo_projection: 384/3574 ready, candidates 0/1 prepared, 335422 measured, 0 cached, 25179 compilations, 12:13
+b12x selecting attention.compressed_sparse_mla.rotate: 783/3574 ready, candidates 0/1 prepared, 335454 measured, 0 cached, 25235 compilations, 12:18
+b12x compiling attention.compressed_sparse_mla.index_weights: 787/3574 ready, candidates 0/1 prepared, 335478 measured, 0 cached, 25239 compilations, 12:18
+b12x autotuning gemm.block_fp8_linear: 819/3574 ready, candidates 4/4 prepared, rank 0 batch 1, round 0/3, 336098 measured, 0 cached, 25340 compilations, 12:28
+b12x waiting for ranks gemm.block_fp8_linear: 819/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336447 measured, 0 cached, 25341 compilations, 12:29
+b12x priming gemm.bf16_gemv: 821/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25353 compilations, 12:37
+b12x priming gemm.bf16_gemv: 977/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25385 compilations, 12:47
+b12x priming gemm.bf16_gemv: 1103/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25406 compilations, 12:57
+(EngineCore pid=810) INFO 11-11 02:24:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming gemm.bf16_gemv: 1198/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25421 compilations, 13:08
+b12x priming gemm.bf16_gemv: 1240/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25425 compilations, 13:18
+b12x priming gemm.bf16_gemv: 1296/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25430 compilations, 13:28
+b12x priming gemm.bf16_gemv: 1350/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25445 compilations, 13:38
+b12x priming gemm.bf16_gemv: 1389/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25449 compilations, 13:48
+b12x priming gemm.bf16_gemv: 1427/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25449 compilations, 13:58
+(EngineCore pid=810) INFO 11-11 02:25:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming gemm.bf16_gemv: 1460/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25477 compilations, 14:08
+b12x priming gemm.bf16_gemv: 1498/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25482 compilations, 14:19
+b12x priming gemm.bf16_gemv: 1525/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25485 compilations, 14:29
+b12x priming norm.mhc: 1569/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25514 compilations, 14:39
+b12x priming norm.mhc: 1615/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25533 compilations, 14:49
+b12x priming norm.mhc: 1665/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25579 compilations, 14:59
+(EngineCore pid=810) INFO 11-11 02:26:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming gemm.block_fp8_linear: 1680/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25598 compilations, 15:02
+b12x priming gemm.block_fp8_linear: 1710/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25679 compilations, 15:12
+b12x priming gemm.block_fp8_linear: 1746/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25746 compilations, 15:22
+b12x priming gemm.bf16_gemv: 1794/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25790 compilations, 15:32
+b12x priming gemm.bf16_gemv: 1845/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25808 compilations, 15:42
+b12x priming gemm.bf16_gemv: 1893/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25823 compilations, 15:52
+(EngineCore pid=810) INFO 11-11 02:27:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming gemm.bf16_gemv: 1942/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25832 compilations, 16:02
+b12x compiling gemm.block_fp8_linear: 1989/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25858 compilations, 16:12
+b12x priming gemm.block_fp8_linear: 2020/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25915 compilations, 16:22
+b12x priming gemm.block_fp8_linear: 2052/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 25983 compilations, 16:33
+b12x priming moe.decode: 2083/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26010 compilations, 16:39
+b12x priming moe.decode: 2102/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26069 compilations, 16:49
+b12x priming moe.decode: 2134/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26091 compilations, 16:59
+(EngineCore pid=810) INFO 11-11 02:28:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming norm.mhc: 2176/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26093 compilations, 17:09
+b12x priming norm.mhc: 2214/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26108 compilations, 17:19
+b12x priming gemm.block_fp8_linear: 2236/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26137 compilations, 17:29
+b12x priming gemm.block_fp8_linear: 2258/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26168 compilations, 17:39
+b12x priming gemm.bf16_gemv: 2282/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26191 compilations, 17:49
+b12x priming gemm.bf16_gemv: 2304/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26204 compilations, 17:59
+(EngineCore pid=810) INFO 11-11 02:29:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming gemm.bf16_gemv: 2325/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26217 compilations, 18:09
+b12x priming gemm.bf16_gemv: 2346/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26221 compilations, 18:20
+b12x priming gemm.bf16_gemv: 2368/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26225 compilations, 18:30
+b12x priming gemm.bf16_gemv: 2388/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26232 compilations, 18:40
+b12x priming gemm.bf16_gemv: 2408/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26237 compilations, 18:50
+b12x priming gemm.bf16_gemv: 2429/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26253 compilations, 19:00
+(EngineCore pid=810) INFO 11-11 02:30:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming gemm.bf16_gemv: 2449/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26265 compilations, 19:10
+b12x priming gemm.bf16_gemv: 2469/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26268 compilations, 19:20
+b12x priming gemm.bf16_gemv: 2490/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26269 compilations, 19:30
+b12x priming gemm.bf16_gemv: 2510/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26270 compilations, 19:40
+b12x priming gemm.bf16_gemv: 2531/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26270 compilations, 19:50
+b12x priming gemm.bf16_gemv: 2553/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26270 compilations, 20:01
+(EngineCore pid=810) INFO 11-11 02:31:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming gemm.bf16_gemv: 2573/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26272 compilations, 20:11
+b12x priming gemm.bf16_gemv: 2594/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26276 compilations, 20:21
+b12x priming gemm.bf16_gemv: 2614/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26279 compilations, 20:31
+b12x priming gemm.bf16_gemv: 2635/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26288 compilations, 20:41
+b12x priming gemm.bf16_gemv: 2655/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26291 compilations, 20:51
+b12x priming gemm.bf16_gemv: 2676/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26291 compilations, 21:01
+(EngineCore pid=810) INFO 11-11 02:32:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming gemm.bf16_gemv: 2696/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26293 compilations, 21:11
+b12x priming gemm.bf16_gemv: 2716/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26296 compilations, 21:21
+b12x priming gemm.bf16_gemv: 2736/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26299 compilations, 21:31
+b12x priming gemm.bf16_gemv: 2756/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26300 compilations, 21:41
+b12x priming gemm.bf16_gemv: 2773/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26301 compilations, 21:52
+(EngineCore pid=810) INFO 11-11 02:33:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming gemm.bf16_gemv: 2792/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26309 compilations, 22:02
+b12x priming gemm.bf16_gemv: 2813/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26320 compilations, 22:12
+b12x priming gemm.bf16_gemv: 2828/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26334 compilations, 22:22
+b12x priming gemm.bf16_gemv: 2847/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26340 compilations, 22:32
+b12x priming gemm.bf16_gemv: 2866/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26347 compilations, 22:42
+b12x priming gemm.bf16_gemv: 2882/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26349 compilations, 22:52
+(EngineCore pid=810) INFO 11-11 02:34:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming gemm.bf16_gemv: 2896/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26350 compilations, 23:02
+b12x priming gemm.bf16_gemv: 2915/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26350 compilations, 23:12
+b12x priming gemm.bf16_gemv: 2926/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26350 compilations, 23:22
+b12x priming gemm.bf16_gemv: 2945/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26351 compilations, 23:32
+b12x priming gemm.bf16_gemv: 2961/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26351 compilations, 23:42
+b12x priming gemm.bf16_gemv: 2975/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26351 compilations, 23:52
+(EngineCore pid=810) INFO 11-11 02:35:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming gemm.bf16_gemv: 2993/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26355 compilations, 24:03
+b12x priming gemm.bf16_gemv: 3012/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26358 compilations, 24:13
+b12x priming gemm.bf16_gemv: 3031/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26364 compilations, 24:23
+b12x priming gemm.bf16_gemv: 3050/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26368 compilations, 24:33
+b12x priming gemm.bf16_gemv: 3070/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26379 compilations, 24:43
+b12x priming gemm.bf16_gemv: 3089/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26380 compilations, 24:53
+(EngineCore pid=810) INFO 11-11 02:36:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming gemm.bf16_gemv: 3107/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26381 compilations, 25:04
+b12x priming gemm.bf16_gemv: 3125/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26386 compilations, 25:14
+b12x priming gemm.bf16_gemv: 3144/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26395 compilations, 25:24
+b12x priming gemm.bf16_gemv: 3162/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26407 compilations, 25:34
+b12x priming gemm.bf16_gemv: 3180/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26414 compilations, 25:44
+b12x compiling gemm.block_fp8_linear: 3198/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26424 compilations, 25:54
+(EngineCore pid=810) INFO 11-11 02:37:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x compiling gemm.block_fp8_linear: 3212/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26437 compilations, 26:04
+b12x priming gemm.block_fp8_linear: 3232/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26458 compilations, 26:14
+b12x priming gemm.bf16_gemv: 3255/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26481 compilations, 26:24
+b12x priming gemm.bf16_gemv: 3277/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26492 compilations, 26:34
+b12x priming gemm.bf16_gemv: 3298/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26505 compilations, 26:44
+b12x priming gemm.bf16_gemv: 3318/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26512 compilations, 26:54
+(EngineCore pid=810) INFO 11-11 02:38:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming gemm.bf16_gemv: 3340/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26517 compilations, 27:05
+b12x priming gemm.bf16_gemv: 3362/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26520 compilations, 27:15
+b12x priming gemm.bf16_gemv: 3383/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26521 compilations, 27:25
+b12x priming gemm.bf16_gemv: 3404/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26522 compilations, 27:35
+b12x priming gemm.bf16_gemv: 3425/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26522 compilations, 27:45
+b12x priming moe.decode: 3448/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26532 compilations, 27:55
+(EngineCore pid=810) INFO 11-11 02:39:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x compiling moe.decode: 3469/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26542 compilations, 28:05
+b12x priming moe.decode: 3495/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26576 compilations, 28:15
+b12x priming moe.decode: 3515/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26591 compilations, 28:25
+b12x compiling gemm.block_fp8_linear: 3541/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26622 compilations, 28:36
+b12x priming gemm.block_fp8_linear: 3556/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26639 compilations, 28:46
+b12x priming gemm.block_fp8_linear: 3566/3574 ready, candidates 4/4 prepared, rank 0 batch 1, 336463 measured, 0 cached, 26644 compilations, 28:56
+b12x compiling comm.pcie: 3570/3574 ready, candidates 0/1 prepared, 336463 measured, 0 cached, 26644 compilations, 28:57
+(EngineCore pid=810) INFO 11-11 02:40:54 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x compiling comm.pcie: 3570/3574 ready, candidates 0/1 prepared, 336463 measured, 0 cached, 26671 compilations, 29:07
+b12x compiling comm.pcie: 3570/3574 ready, candidates 0/1 prepared, 336463 measured, 0 cached, 26693 compilations, 29:17
+b12x waiting for ranks comm.pcie: 3570/3574 ready, candidates 0/1 prepared, 336463 measured, 0 cached, 26730 compilations, 29:22
+b12x priming comm.pcie: 3574/3574 ready, candidates 0/1 prepared, 336463 measured, 0 cached, 26735 compilations, 29:22
+b12x priming comm.pcie: 3574/3574 ready, candidates 0/1 prepared, 336463 measured, 0 cached, 26735 compilations, 29:32
+b12x priming comm.pcie: 3574/3574 ready, candidates 0/1 prepared, 336463 measured, 0 cached, 26735 compilations, 29:42
+b12x ready comm.pcie: 3574/3574 ready, candidates 0/1 prepared, 336463 measured, 0 cached, 26735 compilations, 29:43
+(Worker_TP0 pid=845) INFO 11-11 02:41:37 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 4096 tokens, and profiled with 4 image items of the maximum feature size.
+(EngineCore pid=810) INFO 11-11 02:42:36 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(Worker_TP2 pid=847) INFO 11-11 02:42:53 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP7 pid=852) INFO 11-11 02:42:53 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP4 pid=849) INFO 11-11 02:42:53 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP5 pid=850) INFO 11-11 02:42:53 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP3 pid=848) INFO 11-11 02:42:53 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP0 pid=845) Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  50%|█████     | 1/2 [00:01<00:01,  1.50s/it]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:02<00:00,  1.00s/it]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:02<00:00,  1.08s/it]
+(Worker_TP0 pid=845) INFO 11-11 02:42:53 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP1 pid=846) INFO 11-11 02:42:53 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP6 pid=851) INFO 11-11 02:42:53 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP0 pid=845) Capturing dspark CUDA graphs (FULL):   0%|          | 0/16 [00:00<?, ?it/s]Capturing dspark CUDA graphs (FULL):   6%|▋         | 1/16 [00:00<00:02,  6.40it/s]Capturing dspark CUDA graphs (FULL):  19%|█▉        | 3/16 [00:00<00:01, 12.02it/s]Capturing dspark CUDA graphs (FULL):  31%|███▏      | 5/16 [00:00<00:00, 14.30it/s]Capturing dspark CUDA graphs (FULL):  44%|████▍     | 7/16 [00:00<00:00, 15.08it/s]Capturing dspark CUDA graphs (FULL):  56%|█████▋    | 9/16 [00:00<00:00, 15.79it/s]Capturing dspark CUDA graphs (FULL):  69%|██████▉   | 11/16 [00:00<00:00, 16.83it/s]Capturing dspark CUDA graphs (FULL):  81%|████████▏ | 13/16 [00:00<00:00, 17.28it/s]Capturing dspark CUDA graphs (FULL):  94%|█████████▍| 15/16 [00:00<00:00, 17.41it/s]Capturing dspark CUDA graphs (FULL): 100%|██████████| 16/16 [00:01<00:00, 15.88it/s]
+(Worker_TP0 pid=845) Capturing DSpark context CUDA graphs (FULL):   0%|          | 0/8 [00:00<?, ?it/s]Capturing DSpark context CUDA graphs (FULL): 100%|██████████| 8/8 [00:00<00:00, 125.39it/s]
+(Worker_TP2 pid=847) INFO 11-11 02:43:07 [model_runner.py:1248] Graph capturing finished in 20 secs, took 1.60 GiB
+(Worker_TP7 pid=852) INFO 11-11 02:43:07 [model_runner.py:1248] Graph capturing finished in 20 secs, took 1.60 GiB
+(Worker_TP4 pid=849) INFO 11-11 02:43:08 [model_runner.py:1248] Graph capturing finished in 20 secs, took 1.60 GiB
+(Worker_TP5 pid=850) INFO 11-11 02:43:08 [model_runner.py:1248] Graph capturing finished in 20 secs, took 1.60 GiB
+(Worker_TP3 pid=848) INFO 11-11 02:43:08 [model_runner.py:1248] Graph capturing finished in 20 secs, took 1.62 GiB
+(Worker_TP0 pid=845) INFO 11-11 02:43:10 [model_runner.py:1248] Graph capturing finished in 23 secs, took 1.62 GiB
+(Worker_TP6 pid=851) INFO 11-11 02:43:10 [model_runner.py:1248] Graph capturing finished in 23 secs, took 1.58 GiB
+(Worker_TP1 pid=846) INFO 11-11 02:43:10 [model_runner.py:1248] Graph capturing finished in 23 secs, took 1.60 GiB
+(Worker_TP7 pid=852) INFO 11-11 02:43:13 [gpu_worker.py:783] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9500 is equivalent to --gpu-memory-utilization=0.9269 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9731. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(Worker_TP2 pid=847) INFO 11-11 02:43:13 [gpu_worker.py:783] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9500 is equivalent to --gpu-memory-utilization=0.9269 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9731. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(Worker_TP4 pid=849) INFO 11-11 02:43:13 [gpu_worker.py:783] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9500 is equivalent to --gpu-memory-utilization=0.9269 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9731. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(Worker_TP5 pid=850) INFO 11-11 02:43:13 [gpu_worker.py:783] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9500 is equivalent to --gpu-memory-utilization=0.9269 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9731. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(Worker_TP3 pid=848) INFO 11-11 02:43:13 [gpu_worker.py:783] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9500 is equivalent to --gpu-memory-utilization=0.9269 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9731. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(Worker_TP1 pid=846) INFO 11-11 02:43:19 [gpu_worker.py:783] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9500 is equivalent to --gpu-memory-utilization=0.9269 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9731. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(Worker_TP6 pid=851) INFO 11-11 02:43:20 [gpu_worker.py:783] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9500 is equivalent to --gpu-memory-utilization=0.9272 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9728. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(Worker_TP0 pid=845) INFO 11-11 02:43:22 [gpu_worker.py:768] Available KV cache memory: 12.71 GiB
+(Worker_TP0 pid=845) INFO 11-11 02:43:22 [gpu_worker.py:783] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9500 is equivalent to --gpu-memory-utilization=0.9269 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9731. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=810) INFO 11-11 02:43:22 [kv_cache_utils.py:2798] GPU KV cache size: 5,218,026 tokens, Maximum concurrency for 131,072 tokens per request: 39.81x
+(Worker_TP2 pid=847) INFO 11-11 02:43:22 [b12x_prepare.py:631] b12x autotuning uses 130 temporary KV blocks before allocating 59835 serving blocks
+(Worker_TP4 pid=849) INFO 11-11 02:43:22 [b12x_prepare.py:631] b12x autotuning uses 130 temporary KV blocks before allocating 59835 serving blocks
+(Worker_TP1 pid=846) INFO 11-11 02:43:22 [b12x_prepare.py:631] b12x autotuning uses 130 temporary KV blocks before allocating 59835 serving blocks
+(Worker_TP6 pid=851) INFO 11-11 02:43:22 [b12x_prepare.py:631] b12x autotuning uses 130 temporary KV blocks before allocating 59835 serving blocks
+(Worker_TP3 pid=848) INFO 11-11 02:43:22 [b12x_prepare.py:631] b12x autotuning uses 130 temporary KV blocks before allocating 59835 serving blocks
+(Worker_TP5 pid=850) INFO 11-11 02:43:22 [b12x_prepare.py:631] b12x autotuning uses 130 temporary KV blocks before allocating 59835 serving blocks
+(Worker_TP7 pid=852) INFO 11-11 02:43:22 [b12x_prepare.py:631] b12x autotuning uses 130 temporary KV blocks before allocating 59835 serving blocks
+(Worker_TP0 pid=845) INFO 11-11 02:43:22 [b12x_prepare.py:631] b12x autotuning uses 130 temporary KV blocks before allocating 59835 serving blocks
+(Worker_TP2 pid=847) INFO 11-11 02:43:22 [b12x_prepare.py:570] b12x state preparation uses 8 compiler workers
+(Worker_TP4 pid=849) INFO 11-11 02:43:22 [b12x_prepare.py:570] b12x state preparation uses 8 compiler workers
+(Worker_TP6 pid=851) INFO 11-11 02:43:22 [b12x_prepare.py:570] b12x state preparation uses 8 compiler workers
+(Worker_TP1 pid=846) INFO 11-11 02:43:22 [b12x_prepare.py:570] b12x state preparation uses 8 compiler workers
+(Worker_TP3 pid=848) INFO 11-11 02:43:22 [b12x_prepare.py:570] b12x state preparation uses 8 compiler workers
+(Worker_TP7 pid=852) INFO 11-11 02:43:22 [b12x_prepare.py:570] b12x state preparation uses 8 compiler workers
+(Worker_TP5 pid=850) INFO 11-11 02:43:22 [b12x_prepare.py:570] b12x state preparation uses 8 compiler workers
+(Worker_TP0 pid=845) INFO 11-11 02:43:22 [b12x_prepare.py:570] b12x state preparation uses 8 compiler workers
+b12x planning attention.compressed_sparse_mla: 0/1845 ready, candidates 0/2 prepared, 0 measured, 0 cached, 0 compilations, 0:00
+b12x planning sequence.engram: 0/1845 ready, 0 measured, 0 cached, 0 compilations, 0:01
+b12x preparing candidates attention.dsa_indexer: 0/1845 ready, candidates 0/1 prepared, 2 measured, 0 cached, 0 compilations, 0:01
+b12x compiling attention.dsa_indexer: 0/1845 ready, candidates 0/1 prepared, rank 0 batch 1, 2 measured, 0 cached, 0 compilations, 0:01
+W1111 02:43:26.108000 183566 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:26.109000 183566 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:26.110000 183566 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:26.197000 183568 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:26.199000 183568 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:26.201000 183568 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:26.246000 183563 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:26.248000 183563 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:26.250000 183563 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:26.409000 183565 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:26.410000 183565 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:26.410000 183565 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:26.427000 183567 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:26.430000 183567 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:26.432000 183567 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:26.947000 183570 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:26.950000 183570 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:26.952000 183570 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:27.050000 183569 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:27.053000 183569 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:27.055000 183569 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:27.068000 183564 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:27.071000 183564 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:27.073000 183564 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:27.224000 183580 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:27.228000 183580 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:27.230000 183580 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:27.300000 183579 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:27.303000 183579 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:27.305000 183579 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:27.341000 183581 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:27.343000 183581 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:27.344000 183581 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:27.347000 183574 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:27.348000 183574 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:27.349000 183574 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:27.367000 183575 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:27.369000 183575 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:27.370000 183575 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:27.373000 183577 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:27.375000 183577 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:27.377000 183577 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:27.407000 183578 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:27.409000 183578 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:27.411000 183578 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:27.410000 183576 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:27.413000 183576 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:27.414000 183576 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+b12x autotuning attention.dsa_indexer: 0/1845 ready, candidates 1/1 prepared, rank 0 batch 1, round 1/3, 27 measured, 0 cached, 2 compilations, 0:08
+b12x selecting attention.dsa_indexer: 1/1845 ready, candidates 0/1 prepared, 102 measured, 0 cached, 2 compilations, 0:09
+b12x priming attention.dsa_indexer: 29/1845 ready, candidates 0/1 prepared, 119 measured, 0 cached, 3 compilations, 0:09
+b12x calibrating attention.dsa_indexer: 111/1845 ready, candidates 1/1 prepared, rank 0 batch 1, 378 measured, 0 cached, 4 compilations, 0:13
+b12x preparing candidates attention.compressed_sparse_mla: 163/1845 ready, candidates 1/1 prepared, rank 0 batch 1, 387 measured, 0 cached, 4 compilations, 0:14
+b12x priming attention.compressed_sparse_mla.cache_writer: 925/1845 ready, candidates 0/1 prepared, 555 measured, 0 cached, 7 compilations, 0:17
+b12x priming attention.compressed_sparse_mla.cache_writer: 925/1845 ready, candidates 0/1 prepared, 693 measured, 0 cached, 10 compilations, 0:27
+b12x waiting for ranks gemm.block_fp8_linear: 1498/1845 ready, 694 measured, 0 cached, 11 compilations, 0:27
+b12x compiling attention.compressed_sparse_mla: 1498/1845 ready, 694 measured, 0 cached, 11 compilations, 0:27
+W1111 02:43:56.889000 183861 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:56.892000 183861 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:56.894000 183861 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:58.257000 183890 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:58.259000 183890 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:58.262000 183890 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:59.001000 183897 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:59.004000 183897 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:59.006000 183897 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:59.438000 183866 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:59.441000 183866 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:59.442000 183866 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:43:59.907000 183863 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:43:59.910000 183863 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:43:59.912000 183863 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:00.338000 183859 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:00.342000 183859 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:00.344000 183859 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+b12x priming attention.dsa_indexer: 1552/1845 ready, 694 measured, 0 cached, 12 compilations, 0:38
+W1111 02:44:01.003000 183870 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:01.004000 183870 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:01.005000 183870 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:01.285000 183867 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:01.288000 183867 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:01.290000 183867 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:01.784000 183877 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:01.788000 183877 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:01.790000 183877 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:01.807000 183858 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:01.810000 183858 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:01.812000 183858 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.041000 183881 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.044000 183881 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.046000 183881 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.168000 183876 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.171000 183876 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.173000 183876 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.188000 183898 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.191000 183898 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.193000 183898 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.314000 183887 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.317000 183887 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.319000 183887 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.395000 183873 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.398000 183873 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.400000 183873 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.480000 183872 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.483000 183872 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.485000 183872 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.493000 183849 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.496000 183849 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.498000 183849 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.496000 183852 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.499000 183852 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.501000 183852 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.499000 183891 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.502000 183891 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.504000 183891 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.505000 183845 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.506000 183845 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.507000 183845 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.542000 183874 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.545000 183874 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.547000 183874 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.643000 183860 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.646000 183860 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.648000 183860 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.680000 183889 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.681000 183889 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.682000 183889 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.697000 183899 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.700000 183899 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.702000 183899 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.746000 183879 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.750000 183879 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.752000 183879 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.760000 183893 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.761000 183893 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.762000 183893 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.791000 183857 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.792000 183857 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.793000 183857 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.818000 183871 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.820000 183871 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.822000 183871 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.854000 183884 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.858000 183884 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.860000 183884 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.866000 183883 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.867000 183883 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.868000 183883 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.902000 183846 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.903000 183846 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.904000 183846 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.920000 183848 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.922000 183848 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.922000 183848 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.924000 183878 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.927000 183878 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.929000 183878 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.933000 183850 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.934000 183850 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.935000 183850 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.933000 183888 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.935000 183888 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.937000 183888 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.964000 183880 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.966000 183880 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.966000 183880 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.964000 183865 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.967000 183847 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.968000 183847 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.968000 183847 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.968000 183865 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.970000 183865 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.972000 183869 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.973000 183869 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.974000 183869 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.977000 183851 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.978000 183851 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.979000 183851 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.972000 183875 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.981000 183856 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.980000 183875 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.983000 183875 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.982000 183856 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.983000 183856 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.985000 183862 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.989000 183862 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.993000 183862 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:02.993000 183885 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:02.994000 183885 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:02.995000 183885 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:03.003000 183868 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:03.005000 183868 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:03.006000 183868 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:03.009000 183864 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:03.010000 183864 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:03.011000 183864 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:03.017000 183882 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:03.021000 183882 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:03.023000 183882 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1111 02:44:03.025000 183886 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1111 02:44:03.026000 183886 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1111 02:44:03.026000 183886 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+b12x priming attention.dsa_indexer: 1587/1845 ready, 694 measured, 0 cached, 18 compilations, 0:48
+b12x priming attention.dsa_indexer: 1607/1845 ready, 694 measured, 0 cached, 18 compilations, 0:58
+(EngineCore pid=810) INFO 11-11 02:44:23 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming attention.dsa_indexer: 1625/1845 ready, 694 measured, 0 cached, 18 compilations, 1:08
+b12x priming attention.dsa_indexer: 1637/1845 ready, 694 measured, 0 cached, 18 compilations, 1:18
+b12x priming attention.compressed_sparse_mla: 1641/1845 ready, 694 measured, 0 cached, 19 compilations, 1:21
+b12x priming attention.dsa_indexer: 1661/1845 ready, 694 measured, 0 cached, 19 compilations, 1:31
+b12x priming attention.dsa_indexer: 1683/1845 ready, 694 measured, 0 cached, 19 compilations, 1:41
+b12x priming attention.dsa_indexer: 1706/1845 ready, 694 measured, 0 cached, 21 compilations, 1:52
+(EngineCore pid=810) INFO 11-11 02:45:23 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming attention.dsa_indexer: 1730/1845 ready, 694 measured, 0 cached, 25 compilations, 2:02
+b12x priming attention.compressed_sparse_mla: 1742/1845 ready, 694 measured, 0 cached, 26 compilations, 2:12
+b12x priming attention.dsa_indexer: 1761/1845 ready, 694 measured, 0 cached, 26 compilations, 2:22
+b12x priming attention.dsa_indexer: 1778/1845 ready, 694 measured, 0 cached, 26 compilations, 2:32
+b12x priming attention.dsa_indexer: 1797/1845 ready, 694 measured, 0 cached, 26 compilations, 2:42
+b12x priming attention.dsa_indexer: 1820/1845 ready, 694 measured, 0 cached, 28 compilations, 2:52
+(EngineCore pid=810) INFO 11-11 02:46:24 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+b12x priming attention.dsa_indexer: 1835/1845 ready, 694 measured, 0 cached, 32 compilations, 3:02
+b12x priming attention.compressed_sparse_mla: 1844/1845 ready, 694 measured, 0 cached, 33 compilations, 3:12
+b12x priming attention.compressed_sparse_mla: 1844/1845 ready, 694 measured, 0 cached, 33 compilations, 3:22
+b12x priming attention.compressed_sparse_mla: 1844/1845 ready, 694 measured, 0 cached, 34 compilations, 3:32
+b12x priming attention.compressed_sparse_mla: 1844/1845 ready, 694 measured, 0 cached, 39 compilations, 3:43
+b12x ready attention.compressed_sparse_mla: 1845/1845 ready, 694 measured, 0 cached, 39 compilations, 3:43
+(Worker_TP1 pid=846) INFO 11-11 02:47:15 [b12x_prepare.py:570] b12x bind preparation uses 8 compiler workers
+(Worker_TP2 pid=847) INFO 11-11 02:47:15 [b12x_prepare.py:570] b12x bind preparation uses 8 compiler workers
+(Worker_TP6 pid=851) INFO 11-11 02:47:15 [b12x_prepare.py:570] b12x bind preparation uses 8 compiler workers
+(Worker_TP7 pid=852) INFO 11-11 02:47:15 [b12x_prepare.py:570] b12x bind preparation uses 8 compiler workers
+(Worker_TP4 pid=849) INFO 11-11 02:47:15 [b12x_prepare.py:570] b12x bind preparation uses 8 compiler workers
+(Worker_TP3 pid=848) INFO 11-11 02:47:15 [b12x_prepare.py:570] b12x bind preparation uses 8 compiler workers
+(Worker_TP5 pid=850) INFO 11-11 02:47:15 [b12x_prepare.py:570] b12x bind preparation uses 8 compiler workers
+(Worker_TP0 pid=845) INFO 11-11 02:47:15 [b12x_prepare.py:570] b12x bind preparation uses 8 compiler workers
+b12x planning attention.compressed_sparse_mla: 0/1845 ready, candidates 0/2 prepared, 0 measured, 0 cached, 0 compilations, 0:00
+b12x planning gemm.wo_projection: 0/1845 ready, 0 measured, 339 cached, 0 compilations, 0:01
+b12x planning gemm.bf16_gemv: 0/1845 ready, 2 measured, 339 cached, 0 compilations, 0:01
+b12x priming attention.dsa_indexer: 0/1845 ready, 4 measured, 339 cached, 0 compilations, 0:01
+b12x selecting attention.dsa_indexer: 27/1845 ready, 4 measured, 339 cached, 0 compilations, 0:02
+b12x preparing candidates attention.compressed_sparse_mla: 251/1845 ready, candidates 1/1 prepared, rank 0 batch 1, 6 measured, 339 cached, 0 compilations, 0:05
+b12x selecting attention.compressed_sparse_mla.rotate: 1262/1845 ready, candidates 0/1 prepared, 16 measured, 339 cached, 0 compilations, 0:10
+b12x priming attention.compressed_sparse_mla: 1837/1845 ready, 16 measured, 339 cached, 0 compilations, 0:10
+b12x ready attention.compressed_sparse_mla: 1845/1845 ready, 16 measured, 339 cached, 0 compilations, 0:20
+(Worker_TP1 pid=846) INFO 11-11 02:47:36 [kernel_warmup.py:171] JIT kernel warmup starting.
+(Worker_TP0 pid=845) INFO 11-11 02:47:36 [kernel_warmup.py:171] JIT kernel warmup starting.
+(Worker_TP7 pid=852) INFO 11-11 02:47:36 [kernel_warmup.py:171] JIT kernel warmup starting.
+(Worker_TP2 pid=847) INFO 11-11 02:47:36 [kernel_warmup.py:171] JIT kernel warmup starting.
+(Worker_TP5 pid=850) INFO 11-11 02:47:36 [kernel_warmup.py:171] JIT kernel warmup starting.
+(Worker_TP6 pid=851) INFO 11-11 02:47:36 [kernel_warmup.py:171] JIT kernel warmup starting.
+(Worker_TP4 pid=849) INFO 11-11 02:47:36 [kernel_warmup.py:171] JIT kernel warmup starting.
+(Worker_TP3 pid=848) INFO 11-11 02:47:36 [kernel_warmup.py:171] JIT kernel warmup starting.
+(EngineCore pid=810) INFO 11-11 02:48:36 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(Worker_TP2 pid=847) INFO 11-11 02:49:23 [kernel_warmup.py:184] JIT kernel warmup finished in 107.56s.
+(Worker_TP5 pid=850) INFO 11-11 02:49:23 [kernel_warmup.py:184] JIT kernel warmup finished in 107.57s.
+(Worker_TP0 pid=845) JIT kernel warmup (140 compile keys):   0%|          | 0/4 [00:00<?, ?kernel/s]JIT kernel warmup (140 compile keys):  25%|██▌       | 1/4 [00:49<02:29, 49.71s/kernel, _DecoratedTritonJitKernel (20 keys)]JIT kernel warmup (140 compile keys):  50%|█████     | 2/4 [00:54<00:46, 23.12s/kernel, _DecoratedTritonJitKernel (24 keys)]JIT kernel warmup (140 compile keys):  75%|███████▌  | 3/4 [01:31<00:29, 29.72s/kernel, _DecoratedTritonJitKernel (72 keys)]JIT kernel warmup (140 compile keys): 100%|██████████| 4/4 [01:47<00:00, 24.22s/kernel, _DecoratedTritonJitKernel (24 keys)]JIT kernel warmup (140 compile keys): 100%|██████████| 4/4 [01:47<00:00, 26.89s/kernel, _DecoratedTritonJitKernel (24 keys)]
+(Worker_TP0 pid=845) INFO 11-11 02:49:23 [kernel_warmup.py:184] JIT kernel warmup finished in 107.64s.
+(Worker_TP6 pid=851) INFO 11-11 02:49:23 [kernel_warmup.py:184] JIT kernel warmup finished in 107.71s.
+(Worker_TP7 pid=852) INFO 11-11 02:49:23 [kernel_warmup.py:184] JIT kernel warmup finished in 107.73s.
+(Worker_TP3 pid=848) INFO 11-11 02:49:23 [kernel_warmup.py:184] JIT kernel warmup finished in 107.95s.
+(Worker_TP0 pid=845) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP0 pid=845) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP0 pid=845) INFO 11-11 02:49:24 [kernel_warmup.py:399] Using FlashInfer autotune cache file: /cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds41-flash-a1764596b72ae526/vllm/flashinfer_autotune_cache/0.6.18+lil.cu134.sm120.g2206a14e4638/120f/8228325ef46aa27e71e21750f1d5904b4ead081cc41a10d5f4ed12e5ebca6a38/autotune_configs.json
+(Worker_TP4 pid=849) INFO 11-11 02:49:24 [kernel_warmup.py:184] JIT kernel warmup finished in 108.16s.
+(Worker_TP1 pid=846) INFO 11-11 02:49:24 [kernel_warmup.py:184] JIT kernel warmup finished in 108.17s.
+(Worker_TP0 pid=845) 2026-11-11 02:49:24,421 - INFO - autotuner.py:999 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP1 pid=846) 2026-11-11 02:49:24,421 - INFO - autotuner.py:999 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP2 pid=847) 2026-11-11 02:49:24,421 - INFO - autotuner.py:999 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP3 pid=848) 2026-11-11 02:49:24,422 - INFO - autotuner.py:999 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP7 pid=852) 2026-11-11 02:49:24,422 - INFO - autotuner.py:999 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP5 pid=850) 2026-11-11 02:49:24,422 - INFO - autotuner.py:999 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP6 pid=851) 2026-11-11 02:49:24,422 - INFO - autotuner.py:999 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP4 pid=849) 2026-11-11 02:49:24,422 - INFO - autotuner.py:999 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP1 pid=846) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP1 pid=846) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP1 pid=846) INFO 11-11 02:49:24 [kernel_warmup.py:350] Running FlashInfer autotune with 4096 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096).
+(Worker_TP4 pid=849) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP4 pid=849) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP4 pid=849) INFO 11-11 02:49:24 [kernel_warmup.py:350] Running FlashInfer autotune with 4096 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096).
+(Worker_TP2 pid=847) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP2 pid=847) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP2 pid=847) INFO 11-11 02:49:24 [kernel_warmup.py:350] Running FlashInfer autotune with 4096 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096).
+(Worker_TP0 pid=845) INFO 11-11 02:49:24 [kernel_warmup.py:350] Running FlashInfer autotune with 4096 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096).
+(Worker_TP3 pid=848) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP3 pid=848) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP3 pid=848) INFO 11-11 02:49:24 [kernel_warmup.py:350] Running FlashInfer autotune with 4096 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096).
+(Worker_TP6 pid=851) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP6 pid=851) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP6 pid=851) INFO 11-11 02:49:24 [kernel_warmup.py:350] Running FlashInfer autotune with 4096 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096).
+(Worker_TP7 pid=852) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP7 pid=852) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP7 pid=852) INFO 11-11 02:49:24 [kernel_warmup.py:350] Running FlashInfer autotune with 4096 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096).
+(Worker_TP5 pid=850) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP5 pid=850) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /opt/venv/lib/python3.12/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_TP5 pid=850) INFO 11-11 02:49:24 [kernel_warmup.py:350] Running FlashInfer autotune with 4096 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096).
+(Worker_TP1 pid=846) 2026-11-11 02:49:25,042 - INFO - autotuner.py:1022 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_TP6 pid=851) 2026-11-11 02:49:25,046 - INFO - autotuner.py:1022 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_TP3 pid=848) 2026-11-11 02:49:25,047 - INFO - autotuner.py:1022 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_TP0 pid=845) 2026-11-11 02:49:25,058 - INFO - autotuner.py:1022 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_TP4 pid=849) 2026-11-11 02:49:25,068 - INFO - autotuner.py:1022 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_TP5 pid=850) 2026-11-11 02:49:25,074 - INFO - autotuner.py:1022 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_TP7 pid=852) 2026-11-11 02:49:25,097 - INFO - autotuner.py:1022 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_TP2 pid=847) 2026-11-11 02:49:25,106 - INFO - autotuner.py:1022 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(Worker_TP0 pid=845) 2026-11-11 02:49:25,214 - INFO - autotuner.py:3338 - flashinfer.jit: [Autotuner]: Saved 0 configs to /cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds41-flash-a1764596b72ae526/vllm/flashinfer_autotune_cache/0.6.18+lil.cu134.sm120.g2206a14e4638/120f/8228325ef46aa27e71e21750f1d5904b4ead081cc41a10d5f4ed12e5ebca6a38/autotune_configs.json (0 new, 0 from previous config)
+(EngineCore pid=810) INFO 11-11 02:49:36 [shm_broadcast.py:813] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(Worker_TP1 pid=846) INFO 11-11 02:50:00 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP3 pid=848) INFO 11-11 02:50:00 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP0 pid=845) Capturing CUDA graphs (FULL):   0%|          | 0/33 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   3%|▎         | 1/33 [00:04<02:08,  4.02s/it]Capturing CUDA graphs (FULL):   6%|▌         | 2/33 [00:04<01:05,  2.10s/it]Capturing CUDA graphs (FULL):   9%|▉         | 3/33 [00:05<00:43,  1.44s/it]Capturing CUDA graphs (FULL):  12%|█▏        | 4/33 [00:06<00:32,  1.13s/it]Capturing CUDA graphs (FULL):  15%|█▌        | 5/33 [00:06<00:28,  1.02s/it]Capturing CUDA graphs (FULL):  18%|█▊        | 6/33 [00:07<00:24,  1.12it/s]Capturing CUDA graphs (FULL):  21%|██        | 7/33 [00:08<00:21,  1.22it/s]Capturing CUDA graphs (FULL):  24%|██▍       | 8/33 [00:08<00:19,  1.30it/s]Capturing CUDA graphs (FULL):  27%|██▋       | 9/33 [00:09<00:17,  1.36it/s]Capturing CUDA graphs (FULL):  30%|███       | 10/33 [00:10<00:16,  1.41it/s]Capturing CUDA graphs (FULL):  33%|███▎      | 11/33 [00:10<00:15,  1.45it/s]Capturing CUDA graphs (FULL):  36%|███▋      | 12/33 [00:11<00:14,  1.45it/s]Capturing CUDA graphs (FULL):  39%|███▉      | 13/33 [00:12<00:13,  1.47it/s]Capturing CUDA graphs (FULL):  42%|████▏     | 14/33 [00:12<00:13,  1.44it/s]Capturing CUDA graphs (FULL):  45%|████▌     | 15/33 [00:13<00:12,  1.42it/s]Capturing CUDA graphs (FULL):  48%|████▊     | 16/33 [00:14<00:12,  1.40it/s]Capturing CUDA graphs (FULL):  52%|█████▏    | 17/33 [00:15<00:11,  1.39it/s]Capturing CUDA graphs (FULL):  55%|█████▍    | 18/33 [00:15<00:10,  1.39it/s]Capturing CUDA graphs (FULL):  58%|█████▊    | 19/33 [00:16<00:10,  1.39it/s]Capturing CUDA graphs (FULL):  61%|██████    | 20/33 [00:17<00:09,  1.39it/s]Capturing CUDA graphs (FULL):  64%|██████▎   | 21/33 [00:17<00:08,  1.39it/s]Capturing CUDA graphs (FULL):  67%|██████▋   | 22/33 [00:18<00:07,  1.38it/s]Capturing CUDA graphs (FULL):  70%|██████▉   | 23/33 [00:19<00:07,  1.38it/s]Capturing CUDA graphs (FULL):  73%|███████▎  | 24/33 [00:20<00:06,  1.38it/s]Capturing CUDA graphs (FULL):  76%|███████▌  | 25/33 [00:20<00:05,  1.38it/s]Capturing CUDA graphs (FULL):  79%|███████▉  | 26/33 [00:21<00:05,  1.37it/s]Capturing CUDA graphs (FULL):  82%|████████▏ | 27/33 [00:22<00:04,  1.40it/s]Capturing CUDA graphs (FULL):  85%|████████▍ | 28/33 [00:22<00:03,  1.43it/s]Capturing CUDA graphs (FULL):  88%|████████▊ | 29/33 [00:23<00:02,  1.46it/s]Capturing CUDA graphs (FULL):  91%|█████████ | 30/33 [00:24<00:02,  1.48it/s]Capturing CUDA graphs (FULL):  94%|█████████▍| 31/33 [00:24<00:01,  1.49it/s]Capturing CUDA graphs (FULL):  97%|█████████▋| 32/33 [00:25<00:00,  1.49it/s]Capturing CUDA graphs (FULL): 100%|██████████| 33/33 [00:26<00:00,  1.50it/s]Capturing CUDA graphs (FULL): 100%|██████████| 33/33 [00:26<00:00,  1.26it/s]
+(Worker_TP5 pid=850) INFO 11-11 02:50:00 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP0 pid=845) INFO 11-11 02:50:00 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP6 pid=851) INFO 11-11 02:50:00 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP2 pid=847) INFO 11-11 02:50:00 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP4 pid=849) INFO 11-11 02:50:00 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP7 pid=852) INFO 11-11 02:50:00 [speculator.py:152] Capturing model for DSpark speculator...
+(Worker_TP0 pid=845) Capturing dspark CUDA graphs (FULL):   0%|          | 0/16 [00:00<?, ?it/s]Capturing dspark CUDA graphs (FULL):   6%|▋         | 1/16 [00:00<00:02,  6.04it/s]Capturing dspark CUDA graphs (FULL):  19%|█▉        | 3/16 [00:00<00:01, 10.48it/s]Capturing dspark CUDA graphs (FULL):  31%|███▏      | 5/16 [00:00<00:00, 13.05it/s]Capturing dspark CUDA graphs (FULL):  44%|████▍     | 7/16 [00:00<00:00, 14.24it/s]Capturing dspark CUDA graphs (FULL):  56%|█████▋    | 9/16 [00:00<00:00, 15.37it/s]Capturing dspark CUDA graphs (FULL):  75%|███████▌  | 12/16 [00:00<00:00, 17.08it/s]Capturing dspark CUDA graphs (FULL):  88%|████████▊ | 14/16 [00:00<00:00, 17.19it/s]Capturing dspark CUDA graphs (FULL): 100%|██████████| 16/16 [00:01<00:00, 17.18it/s]Capturing dspark CUDA graphs (FULL): 100%|██████████| 16/16 [00:01<00:00, 15.33it/s]
+(Worker_TP0 pid=845) Capturing DSpark context CUDA graphs (FULL):   0%|          | 0/8 [00:00<?, ?it/s]Capturing DSpark context CUDA graphs (FULL): 100%|██████████| 8/8 [00:00<00:00, 122.42it/s]
+(Worker_TP6 pid=851) INFO 11-11 02:50:19 [model_runner.py:1248] Graph capturing finished in 46 secs, took 1.77 GiB
+(Worker_TP6 pid=851) INFO 11-11 02:50:19 [gpu_worker.py:986] CUDA graph pool memory: 1.77 GiB (actual), 1.62 GiB (estimated), difference: 0.14 GiB (8.1%).
+(Worker_TP6 pid=851) INFO 11-11 02:50:19 [gpu_worker.py:1049] Free memory on device (69.53/71.12 GiB) on startup. Desired GPU memory utilization is (0.95, 67.57 GiB). Actual usage is 52.39 GiB for consumed memory (weights + non-torch), 0.83 GiB for peak activation, and 1.77 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=13351984333` (12.44 GiB) to fit into requested memory, or `--kv-cache-memory=15458652160` (14.4 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.72 GiB.
+(Worker_TP1 pid=846) INFO 11-11 02:50:19 [model_runner.py:1248] Graph capturing finished in 46 secs, took 1.77 GiB
+(Worker_TP1 pid=846) INFO 11-11 02:50:19 [gpu_worker.py:986] CUDA graph pool memory: 1.77 GiB (actual), 1.64 GiB (estimated), difference: 0.12 GiB (7.0%).
+(Worker_TP1 pid=846) INFO 11-11 02:50:19 [gpu_worker.py:1049] Free memory on device (69.53/71.12 GiB) on startup. Desired GPU memory utilization is (0.95, 67.57 GiB). Actual usage is 52.38 GiB for consumed memory (weights + non-torch), 0.83 GiB for peak activation, and 1.77 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=13366664397` (12.45 GiB) to fit into requested memory, or `--kv-cache-memory=15473332224` (14.41 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.72 GiB.
+(Worker_TP0 pid=845) INFO 11-11 02:50:19 [model_runner.py:1248] Graph capturing finished in 46 secs, took 1.75 GiB
+(Worker_TP0 pid=845) INFO 11-11 02:50:19 [gpu_worker.py:986] CUDA graph pool memory: 1.75 GiB (actual), 1.64 GiB (estimated), difference: 0.1 GiB (5.9%).
+(Worker_TP0 pid=845) INFO 11-11 02:50:19 [gpu_worker.py:1049] Free memory on device (69.53/71.12 GiB) on startup. Desired GPU memory utilization is (0.95, 67.57 GiB). Actual usage is 52.38 GiB for consumed memory (weights + non-torch), 0.83 GiB for peak activation, and 1.75 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=13379247309` (12.46 GiB) to fit into requested memory, or `--kv-cache-memory=15485915136` (14.42 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.71 GiB.
+(Worker_TP3 pid=848) INFO 11-11 02:50:19 [model_runner.py:1248] Graph capturing finished in 46 secs, took 1.75 GiB
+(Worker_TP3 pid=848) INFO 11-11 02:50:19 [gpu_worker.py:986] CUDA graph pool memory: 1.75 GiB (actual), 1.64 GiB (estimated), difference: 0.1 GiB (5.9%).
+(Worker_TP3 pid=848) INFO 11-11 02:50:19 [gpu_worker.py:1049] Free memory on device (69.53/71.12 GiB) on startup. Desired GPU memory utilization is (0.95, 67.57 GiB). Actual usage is 52.4 GiB for consumed memory (weights + non-torch), 0.83 GiB for peak activation, and 1.75 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=13364567245` (12.45 GiB) to fit into requested memory, or `--kv-cache-memory=15471235072` (14.41 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.7 GiB.
+(Worker_TP5 pid=850) INFO 11-11 02:50:19 [model_runner.py:1248] Graph capturing finished in 46 secs, took 1.77 GiB
+(Worker_TP5 pid=850) INFO 11-11 02:50:19 [gpu_worker.py:986] CUDA graph pool memory: 1.77 GiB (actual), 1.64 GiB (estimated), difference: 0.12 GiB (7.0%).
+(Worker_TP5 pid=850) INFO 11-11 02:50:19 [gpu_worker.py:1049] Free memory on device (69.53/71.12 GiB) on startup. Desired GPU memory utilization is (0.95, 67.57 GiB). Actual usage is 52.39 GiB for consumed memory (weights + non-torch), 0.83 GiB for peak activation, and 1.77 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=13347790029` (12.43 GiB) to fit into requested memory, or `--kv-cache-memory=15454457856` (14.39 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.7 GiB.
+(Worker_TP2 pid=847) INFO 11-11 02:50:21 [model_runner.py:1248] Graph capturing finished in 49 secs, took 1.75 GiB
+(Worker_TP2 pid=847) INFO 11-11 02:50:21 [gpu_worker.py:986] CUDA graph pool memory: 1.75 GiB (actual), 1.64 GiB (estimated), difference: 0.1 GiB (5.9%).
+(Worker_TP2 pid=847) INFO 11-11 02:50:21 [gpu_worker.py:1049] Free memory on device (69.53/71.12 GiB) on startup. Desired GPU memory utilization is (0.95, 67.57 GiB). Actual usage is 52.39 GiB for consumed memory (weights + non-torch), 0.83 GiB for peak activation, and 1.75 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=13375053005` (12.46 GiB) to fit into requested memory, or `--kv-cache-memory=15481720832` (14.42 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.71 GiB.
+(Worker_TP4 pid=849) INFO 11-11 02:50:21 [model_runner.py:1248] Graph capturing finished in 49 secs, took 1.75 GiB
+(Worker_TP4 pid=849) INFO 11-11 02:50:21 [gpu_worker.py:986] CUDA graph pool memory: 1.75 GiB (actual), 1.64 GiB (estimated), difference: 0.11 GiB (6.0%).
+(Worker_TP4 pid=849) INFO 11-11 02:50:21 [gpu_worker.py:1049] Free memory on device (69.53/71.12 GiB) on startup. Desired GPU memory utilization is (0.95, 67.57 GiB). Actual usage is 52.39 GiB for consumed memory (weights + non-torch), 0.83 GiB for peak activation, and 1.75 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=13364567245` (12.45 GiB) to fit into requested memory, or `--kv-cache-memory=15471235072` (14.41 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.7 GiB.
+(Worker_TP7 pid=852) INFO 11-11 02:50:22 [model_runner.py:1248] Graph capturing finished in 49 secs, took 1.73 GiB
+(Worker_TP7 pid=852) INFO 11-11 02:50:22 [gpu_worker.py:986] CUDA graph pool memory: 1.73 GiB (actual), 1.64 GiB (estimated), difference: 0.09 GiB (5.0%).
+(Worker_TP7 pid=852) INFO 11-11 02:50:22 [gpu_worker.py:1049] Free memory on device (69.53/71.12 GiB) on startup. Desired GPU memory utilization is (0.95, 67.57 GiB). Actual usage is 52.4 GiB for consumed memory (weights + non-torch), 0.83 GiB for peak activation, and 1.73 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=13383441613` (12.46 GiB) to fit into requested memory, or `--kv-cache-memory=15490109440` (14.43 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.7 GiB.
+(Worker_TP3 pid=848) INFO 11-11 02:50:23 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP0 pid=845) INFO 11-11 02:50:23 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP5 pid=850) INFO 11-11 02:50:23 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP1 pid=846) INFO 11-11 02:50:23 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP6 pid=851) INFO 11-11 02:50:23 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP4 pid=849) INFO 11-11 02:50:23 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP7 pid=852) INFO 11-11 02:50:23 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP2 pid=847) INFO 11-11 02:50:23 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(Worker_TP0 pid=845) WARNING 11-11 02:50:24 [torch_utils.py:275] OMP_NUM_THREADS=8 is set; leaving Torch threads at 8 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=810) INFO 11-11 02:50:27 [core.py:389] init engine (profile, create kv cache, warmup model) took 2321.71 s
+(EngineCore pid=810) INFO 11-11 02:50:27 [kv_cache_utils.py:752] kv cache group sizes [128, 128, 128, 128, 128, 128, 128, 256, 16, 128, 128, 128, 128, 128, 128, 128, 128]
+(EngineCore pid=810) INFO 11-11 02:50:27 [kv_cache_utils.py:753] kv lcm block sizes 256
+(EngineCore pid=810) WARNING 11-11 02:50:27 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+(EngineCore pid=810) WARNING 11-11 02:50:28 [scheduler.py:335] EAGLE trailing prefix-cache block dropping is disabled. This is experimental and may affect speculative-token acceptance rates.
+(EngineCore pid=810) INFO 11-11 02:50:28 [vllm.py:1426] Resolved Engram configuration: EngramConfig(cpu_offload=False, embedding_across_dp=False, dp_shared_memory=False, table_memory='ram', disk_resident_scales=False, projection_tp=False)
+(EngineCore pid=810) INFO 11-11 02:50:28 [kernel.py:430] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=810) WARNING 11-11 02:50:28 [vllm.py:2318] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(EngineCore pid=810) INFO 11-11 02:50:29 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant, allreduce_rms
+(APIServer pid=62) INFO 11-11 02:50:29 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=62) INFO 11-11 02:50:29 [factories.py:76] Scale-out endpoints are disabled. Set --enable-scale-out to enable them.
+(APIServer pid=62) INFO 11-11 02:50:29 [parser_manager.py:36] "auto" tool choice has been enabled.
+(APIServer pid=62) INFO 11-11 02:50:29 [entry.py:139] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:61] Available routes are:
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /docs, Methods: GET, HEAD
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /load, Methods: GET
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /version, Methods: GET
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /health, Methods: GET
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /metrics, Methods: GET
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /tokenize, Methods: POST
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /detokenize, Methods: POST
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /v1/models, Methods: GET
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /ping, Methods: GET
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /ping, Methods: POST
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /invocations, Methods: POST
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /v1/responses, Methods: POST
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /v1/completions, Methods: POST
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /v1/messages, Methods: POST
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /generative_scoring, Methods: POST
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=62) INFO 11-11 02:50:29 [launcher.py:70] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=62) INFO:     Started server process [62]
+(APIServer pid=62) INFO:     Waiting for application startup.
+(APIServer pid=62) INFO:     Application startup complete.
+(APIServer pid=62) INFO:     127.0.0.1:39216 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=62) INFO:     127.0.0.1:47004 - "GET /health HTTP/1.1" 200 OK

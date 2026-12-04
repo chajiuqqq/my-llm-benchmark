@@ -1,0 +1,48 @@
+name: nim-qwen38
+services:
+  nim:
+    image: tgcr-gz.turing-agi.com/public/nim-base-container/vllm-model-free-nim-spark:3.0.4
+    container_name: nim-qwen38
+    init: true
+    restart: unless-stopped
+    network_mode: host
+    ipc: host
+    shm_size: 16g
+    ulimits:
+      memlock: {soft: -1, hard: -1}
+      stack: {soft: 67108864, hard: 67108864}
+    security_opt:
+      - seccomp=unconfined
+    volumes:
+      - ./inject.sh:/opt/nim-fix/inject.sh:ro
+      - nim-cache:/opt/nim/.cache
+    environment:
+      NGC_API_KEY: "${NGC_API_KEY:-}"
+      NIM_MODEL_PATH: "${NIM_MODEL_PATH:-}"
+      NIM_SERVED_MODEL_NAME: "${NIM_SERVED_MODEL_NAME:-}"
+      NIM_MAX_MODEL_LEN: "${NIM_MAX_MODEL_LEN:-}"
+      # NIM 2.1.0 has no NIM_PROXY_CLIENT_MAX_BODY_SIZE, so inject.sh writes these
+      # two directives into the generated nginx.conf and reloads nginx.
+      NIM_INJECT_MAX_BODY_SIZE: "512M"
+      NIM_INJECT_BODY_BUFFER_SIZE: "50M"
+    # inject.sh starts a background watcher that waits for nginx.conf, patches it and
+    # reloads nginx, then execs the image's real entrypoint. Verified from the image
+    # config blob: Entrypoint=["/opt/nim/start_server.sh"], Cmd=null, WorkDir=/opt/nim.
+    entrypoint: ["/bin/sh", "/opt/nim-fix/inject.sh"]
+    command: ["/opt/nim/start_server.sh"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/v1/health/live || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 20
+      start_period: 10m
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu]
+volumes:
+  nim-cache:
+    name: nim-qwen38-cache

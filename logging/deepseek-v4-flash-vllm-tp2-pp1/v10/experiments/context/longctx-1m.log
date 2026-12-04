@@ -1,0 +1,5 @@
+[longctx] probe: 38200 chars -> 7801 tokens (4.90 chars/token)
+[longctx] prompt: 4,896,901 chars -> 999,892 tokens (target 1,000,000)
+[longctx] served in 187.4s  prompt_tokens=999975 completion_tokens=31 finish=stop
+[longctx] answer='OK'
+[longctx] RESULT: PASS (999,975 token prompt answered)

@@ -1,0 +1,218 @@
+{
+  "hardware": "8 × NVIDIA RTX PRO 5000 72GB Blackwell",
+  "concurrency": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "prefill_lengths": [
+    "8K",
+    "32K"
+  ],
+  "configurations": [
+    {
+      "label": "原版",
+      "color": "#ffb574",
+      "date": "2026-10-10",
+      "devices": 8,
+      "throughput": [
+        47.92384055539063,
+        61.25984486837212,
+        311.17657564462786,
+        414.1448708158756,
+        765.5964606533629,
+        1253.3398811225998
+      ],
+      "throughput_samples": [
+        [
+          48.328880796164825,
+          47.51880031461644
+        ],
+        [
+          60.76753132377168,
+          61.75215841297256
+        ],
+        [
+          287.7582164086603,
+          334.59493488059536
+        ],
+        [
+          409.6365908162841,
+          418.6531508154671
+        ],
+        [
+          759.2532083010392,
+          771.9397130056866
+        ],
+        [
+          1262.8255491200796,
+          1243.8542131251197
+        ]
+      ],
+      "capacity_tokens": 5263024,
+      "loading_gib": 50.14,
+      "kv_gib": 12.81,
+      "prefill": [
+        {
+          "ttft_seconds": 0.843,
+          "prefill_seconds": 0.843,
+          "tok_per_sec": 9719.0,
+          "client_ttft_seconds": 0.843,
+          "client_tok_per_sec": 9719.0,
+          "prompt_tokens": 8194,
+          "samples": 29,
+          "method": "client",
+          "server_validation": {
+            "method": "",
+            "tok_per_sec": 0.0,
+            "prefill_seconds": 0.0,
+            "prompt_tokens": 0,
+            "request_prompt_tokens": 0,
+            "cached_tokens": 0,
+            "token_source": "",
+            "samples": 0,
+            "invalid_reason": ""
+          },
+          "hardware_summary": {}
+        },
+        {
+          "ttft_seconds": 3.279,
+          "prefill_seconds": 3.279,
+          "tok_per_sec": 9992.0,
+          "client_ttft_seconds": 3.279,
+          "client_tok_per_sec": 9992.0,
+          "prompt_tokens": 32770,
+          "samples": 9,
+          "method": "client",
+          "server_validation": {
+            "method": "",
+            "tok_per_sec": 0.0,
+            "prefill_seconds": 0.0,
+            "prompt_tokens": 0,
+            "request_prompt_tokens": 0,
+            "cached_tokens": 0,
+            "token_source": "",
+            "samples": 0,
+            "invalid_reason": ""
+          },
+          "hardware_summary": {}
+        }
+      ]
+    },
+    {
+      "label": "NVFP4",
+      "color": "#79e2cb",
+      "date": "2026-10-13",
+      "devices": 8,
+      "throughput": [
+        45.482013378172496,
+        56.6762604959263,
+        325.7213317166951,
+        422.8810537805848,
+        773.6452148544836,
+        1250.1469260554968
+      ],
+      "throughput_samples": [
+        [
+          45.59609288006879,
+          45.3679338762762
+        ],
+        [
+          55.89246326513822,
+          57.46005772671439
+        ],
+        [
+          323.68265051742685,
+          327.7600129159633
+        ],
+        [
+          424.74701850932945,
+          421.01508905184016
+        ],
+        [
+          762.37920055387,
+          784.9112291550971
+        ],
+        [
+          1244.1263022519795,
+          1256.1675498590141
+        ]
+      ],
+      "capacity_tokens": 7442674,
+      "loading_gib": 44.87,
+      "kv_gib": 18.12,
+      "prefill": [
+        {
+          "ttft_seconds": 0.853,
+          "prefill_seconds": 0.853,
+          "tok_per_sec": 9611.0,
+          "client_ttft_seconds": 0.853,
+          "client_tok_per_sec": 9611.0,
+          "prompt_tokens": 8194,
+          "samples": 29,
+          "method": "client",
+          "server_validation": {
+            "method": "",
+            "tok_per_sec": 0.0,
+            "prefill_seconds": 0.0,
+            "prompt_tokens": 0,
+            "request_prompt_tokens": 0,
+            "cached_tokens": 0,
+            "token_source": "",
+            "samples": 0,
+            "invalid_reason": ""
+          },
+          "hardware_summary": {}
+        },
+        {
+          "ttft_seconds": 3.339,
+          "prefill_seconds": 3.339,
+          "tok_per_sec": 9813.0,
+          "client_ttft_seconds": 3.339,
+          "client_tok_per_sec": 9813.0,
+          "prompt_tokens": 32770,
+          "samples": 9,
+          "method": "client",
+          "server_validation": {
+            "method": "",
+            "tok_per_sec": 0.0,
+            "prefill_seconds": 0.0,
+            "prompt_tokens": 0,
+            "request_prompt_tokens": 0,
+            "cached_tokens": 0,
+            "token_source": "",
+            "samples": 0,
+            "invalid_reason": ""
+          },
+          "hardware_summary": {}
+        }
+      ]
+    }
+  ],
+  "methodology": {
+    "decode_statistic": "median",
+    "decode_windows_per_concurrency": 2,
+    "window_seconds": 30,
+    "warmup_seconds": 15,
+    "actual_decode_input_tokens": 91,
+    "prefill_windows_per_length": 1,
+    "timezone": "America/New_York",
+    "historical_comparison": true,
+    "nvfp4_overlay": "../../overlays/quant_config.py"
+  },
+  "sources": [
+    "deployments/ds41-flash-pro5000-tp8/bench-adaptive-cs05-20261011/decode-repeat-high.json",
+    "deployments/ds41-flash-pro5000-tp8/bench-adaptive-cs05-20261011/decode-repeat.json",
+    "deployments/ds41-flash-pro5000-tp8/bench-adaptive-cs05-20261011/decode.json",
+    "deployments/ds41-flash-pro5000-tp8/bench-adaptive-cs05-20261011/prefill.json",
+    "deployments/ds41-flash-nvfp4-pro5000-tp8/benchmarks/bench-tuned-20261013T065442Z/decode-repeat-high.json",
+    "deployments/ds41-flash-nvfp4-pro5000-tp8/benchmarks/bench-tuned-20261013T065442Z/decode-repeat.json",
+    "deployments/ds41-flash-nvfp4-pro5000-tp8/benchmarks/bench-tuned-20261013T065442Z/decode.json",
+    "deployments/ds41-flash-nvfp4-pro5000-tp8/benchmarks/bench-tuned-20261013T065442Z/prefill.json",
+    "deployments/ds41-flash-nvfp4-pro5000-tp8/reports/performance-20261013.md",
+    "deployments/ds41-flash-pro5000-tp8/performance-adaptive-cost-scale-20261010.md"
+  ]
+}

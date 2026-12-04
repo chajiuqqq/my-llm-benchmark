@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Run inside the pinned image; no original LIL entrypoint/launcher required.
+# Uses deployment script defaults: TP=4, port=48001, util=0.975.
+export B12X_COMPILE_CACHE_DIR=/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/b12x/compile
+export B12X_CUTE_COMPILE_CACHE_DIR=/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/b12x/cute
+export CUDA_CACHE_PATH=/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/cuda
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+export CUTE_DSL_ARCH=sm_120a
+export CUTE_DSL_CACHE_DIR=/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/cute-dsl
+export HF_HOME=/root/.cache/huggingface
+export INSTANTTENSOR_BACKEND=URING,AIO
+export NCCL_BUFFSIZE=2097152
+export NCCL_IB_DISABLE=1
+export NCCL_MAX_NCHANNELS=16
+export NCCL_MIN_NCHANNELS=16
+export NCCL_NET_PLUGIN=spcx
+export NCCL_P2P_LEVEL=SYS
+export NCCL_PROTO=LL,LL128,Simple
+export OMP_NUM_THREADS=2
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export SAFETENSORS_FAST_GPU=1
+export SPARKINFER_COMPILE_CACHE_DIR=/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/b12x/compile
+export TORCHINDUCTOR_CACHE_DIR=/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/torchinductor
+export TRITON_CACHE_DIR=/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/triton
+export VLLM_B12X_MOE_FP4_FORCE_A16=0
+export VLLM_CACHE_DIR=/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/vllm
+export VLLM_CACHE_ROOT=/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/vllm
+export VLLM_ENABLE_PCIE_ALLREDUCE=1
+export VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=1
+export VLLM_MULTI_STREAM_GEMM_TOKEN_THRESHOLD=1024
+export VLLM_PCIE_ALLREDUCE_BACKEND=b12x
+export VLLM_PCIE_ONESHOT_ALLREDUCE_MAX_SIZE=64KB
+export VLLM_USE_AOT_COMPILE=1
+export VLLM_USE_BREAKABLE_CUDAGRAPH=0
+export VLLM_USE_FLASHINFER_SAMPLER=1
+export VLLM_USE_MEGA_AOT_ARTIFACT=1
+export VLLM_USE_V2_MODEL_RUNNER=1
+export VLLM_WORKER_MULTIPROC_METHOD=spawn
+export XDG_CACHE_HOME=/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f
+if [[ ${NCCL_GRAPH_FILE+x} && -z ${NCCL_GRAPH_FILE} ]]; then unset NCCL_GRAPH_FILE; fi
+exec /opt/venv/bin/lil-runtime-bootstrap \
+  /opt/venv/bin/python \
+  -m \
+  vllm.entrypoints.cli.main \
+  serve \
+  /model \
+  --async-scheduling \
+  --attention-backend \
+  B12X \
+  --block-size \
+  256 \
+  --compilation-config \
+  '{"cudagraph_mode":"FULL_AND_PIECEWISE","custom_ops":["all"]}' \
+  --decode-context-parallel-size \
+  1 \
+  --default-chat-template-kwargs \
+  '{"thinking":true,"reasoning_effort":"high"}' \
+  --dtype \
+  bfloat16 \
+  --enable-auto-tool-choice \
+  --enable-chunked-prefill \
+  --enable-flashinfer-autotune \
+  --enable-force-include-usage \
+  --enable-prefix-caching \
+  --enable-prompt-tokens-details \
+  --enable-request-id-headers \
+  --gpu-memory-utilization \
+  0.975 \
+  --host \
+  0.0.0.0 \
+  --kv-cache-dtype \
+  fp8 \
+  --load-format \
+  instanttensor \
+  --max-cudagraph-capture-size \
+  48 \
+  --max-model-len \
+  1048576 \
+  --max-num-batched-tokens \
+  4096 \
+  --max-num-seqs \
+  8 \
+  --moe-backend \
+  b12x \
+  --override-generation-config \
+  '{"temperature":1.0,"top_p":1.0}' \
+  --pipeline-parallel-size \
+  1 \
+  --port \
+  48001 \
+  --prefix-cache-retention-interval \
+  4096 \
+  --reasoning-parser \
+  deepseek_v4 \
+  --no-scheduler-reserve-full-isl \
+  --served-model-name \
+  DeepSeek-V4-Flash-0731 \
+  --speculative-config \
+  '{"method":"dspark","draft_sample_method":"probabilistic","rejection_sample_method":"standard","num_speculative_tokens":5,"model":"/model"}' \
+  --tensor-parallel-size \
+  4 \
+  --tokenizer-mode \
+  deepseek_v4 \
+  --tool-call-parser \
+  deepseek_v4 \
+  --trust-remote-code

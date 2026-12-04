@@ -1,0 +1,5 @@
+services:
+  model:
+    environment:
+      VLLM_PCIE_ONESHOT_ALLREDUCE_MAX_SIZE: "0"
+      VLLM_PCIE_ONESHOT_FUSED_ADD_RMS_NORM_MAX_SIZE: "0"

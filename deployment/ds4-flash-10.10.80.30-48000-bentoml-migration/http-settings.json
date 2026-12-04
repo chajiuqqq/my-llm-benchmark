@@ -1,0 +1,13 @@
+{
+  "default-chat-template-kwargs": {
+    "thinking": true,
+    "reasoning_effort": "high"
+  },
+  "enable-auto-tool-choice": true,
+  "enable-force-include-usage": true,
+  "enable-prompt-tokens-details": true,
+  "enable-request-id-headers": true,
+  "host": "0.0.0.0",
+  "port": 48001,
+  "tool-call-parser": "deepseek_v4"
+}

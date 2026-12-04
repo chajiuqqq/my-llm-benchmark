@@ -1,0 +1,102 @@
+[
+  {
+    "case": "assets/carrots.jpeg",
+    "prompt": "这张图片里主要是什么？请用中文简要回答。",
+    "answer": "这张图片里主要是**胡萝卜**。",
+    "usage": {
+      "prompt_tokens": 408,
+      "total_tokens": 526,
+      "completion_tokens": 118,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 256,
+        "multimodal_tokens": {
+          "image": 312
+        }
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 108
+      }
+    },
+    "multimodal_tokens": {
+      "image": 312
+    },
+    "hit": "胡萝卜",
+    "problems": []
+  },
+  {
+    "case": "assets/corn.jpeg",
+    "prompt": "这张图片里主要是什么？请用中文简要回答。",
+    "answer": "这张图片里主要是**玉米**。其中一根玉米被剥开了绿色的外皮，露出了金黄色的玉米粒，旁边还有两根带皮的玉米。",
+    "usage": {
+      "prompt_tokens": 204,
+      "total_tokens": 534,
+      "completion_tokens": 330,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0,
+        "multimodal_tokens": {
+          "image": 108
+        }
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 297
+      }
+    },
+    "multimodal_tokens": {
+      "image": 108
+    },
+    "hit": "玉米",
+    "problems": []
+  },
+  {
+    "case": "assets/carrots.jpeg",
+    "prompt": "请描述这张图片：有哪些物品、大致颜色和数量。",
+    "answer": "这张图片中包含以下内容：\n\n*   **物品**：胡萝卜。\n*   **大致颜色**：主体为**橙色**，顶部带有**绿色**的叶梗，背景为**白色**。\n*   **数量**：一共 **4根**（其中1根长胡萝卜斜搭在另外3根堆叠的胡萝卜上）。",
+    "usage": {
+      "prompt_tokens": 409,
+      "total_tokens": 1554,
+      "completion_tokens": 1145,
+      "prompt_tokens_details": {
+        "cached_tokens": 256,
+        "created_cache_tokens": 0,
+        "multimodal_tokens": {
+          "image": 312
+        }
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1072
+      }
+    },
+    "multimodal_tokens": {
+      "image": 312
+    },
+    "hit": "胡",
+    "problems": []
+  },
+  {
+    "case": "assets/corn.jpeg",
+    "prompt": "图片中有几根玉米？它们的颜色是什么？",
+    "answer": "图片中有3根玉米。\n\n它们的玉米粒是黄色的，外皮（苞叶）是绿色的。",
+    "usage": {
+      "prompt_tokens": 202,
+      "total_tokens": 401,
+      "completion_tokens": 199,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0,
+        "multimodal_tokens": {
+          "image": 108
+        }
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 176
+      }
+    },
+    "multimodal_tokens": {
+      "image": 108
+    },
+    "hit": "玉米",
+    "problems": []
+  }
+]

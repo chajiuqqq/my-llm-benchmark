@@ -1,0 +1,30 @@
+{
+  "models": "ds4-flash-0731",
+  "headers": {
+    "x-request-id": "925f8dedec804b21a56b690f225ca38a",
+    "x-cgllm-pod": "cg-deploy01"
+  },
+  "answer": "2",
+  "seconds": 2.091,
+  "usage": {
+    "prompt_tokens": 12,
+    "total_tokens": 14,
+    "completion_tokens": 2,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0,
+      "multimodal_tokens": null
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "dspark_metrics": [
+    "# HELP vllm:spec_decode_num_accepted_tokens_total Number of accepted tokens.",
+    "# TYPE vllm:spec_decode_num_accepted_tokens_total counter",
+    "vllm:spec_decode_num_accepted_tokens_total{engine=\"0\",model_name=\"ds4-flash-0731\"} 1.0",
+    "# HELP vllm:spec_decode_num_accepted_tokens_total Number of accepted tokens.",
+    "# TYPE vllm:spec_decode_num_accepted_tokens_total counter",
+    "vllm:spec_decode_num_accepted_tokens_total{engine=\"0\",model_name=\"ds4-flash-0731\"} 1.0"
+  ]
+}

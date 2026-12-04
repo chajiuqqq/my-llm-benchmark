@@ -1,0 +1,102 @@
+[
+  {
+    "case": "assets/carrots.jpeg",
+    "prompt": "这张图片里主要是什么？请用中文简要回答。",
+    "answer": "这张图片里主要是一堆胡萝卜。",
+    "usage": {
+      "prompt_tokens": 408,
+      "total_tokens": 650,
+      "completion_tokens": 242,
+      "prompt_tokens_details": {
+        "cached_tokens": 256,
+        "created_cache_tokens": 0,
+        "multimodal_tokens": {
+          "image": 312
+        }
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 232
+      }
+    },
+    "multimodal_tokens": {
+      "image": 312
+    },
+    "hit": "胡萝卜",
+    "problems": []
+  },
+  {
+    "case": "assets/corn.jpeg",
+    "prompt": "这张图片里主要是什么？请用中文简要回答。",
+    "answer": "图片里主要是玉米，其中一根被剥开了外皮，露出了黄色的玉米粒。",
+    "usage": {
+      "prompt_tokens": 204,
+      "total_tokens": 404,
+      "completion_tokens": 200,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0,
+        "multimodal_tokens": {
+          "image": 108
+        }
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 180
+      }
+    },
+    "multimodal_tokens": {
+      "image": 108
+    },
+    "hit": "玉米",
+    "problems": []
+  },
+  {
+    "case": "assets/carrots.jpeg",
+    "prompt": "请描述这张图片：有哪些物品、大致颜色和数量。",
+    "answer": "这张图片中有 **4根** 胡萝卜。\n\n它们的颜色主要为**橙色**，顶部带有**绿色**的茎叶，背景为**纯白色**。其中一根胡萝卜较长，呈倾斜状搭在其他三根堆叠在一起的胡萝卜上方。",
+    "usage": {
+      "prompt_tokens": 409,
+      "total_tokens": 954,
+      "completion_tokens": 545,
+      "prompt_tokens_details": {
+        "cached_tokens": 256,
+        "created_cache_tokens": 0,
+        "multimodal_tokens": {
+          "image": 312
+        }
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 492
+      }
+    },
+    "multimodal_tokens": {
+      "image": 312
+    },
+    "hit": "胡",
+    "problems": []
+  },
+  {
+    "case": "assets/corn.jpeg",
+    "prompt": "图片中有几根玉米？它们的颜色是什么？",
+    "answer": "图片中有 **3根** 玉米。\n\n它们的颜色是：\n*   **黄色**（剥开露出的玉米粒）\n*   **绿色**（外面包裹的叶子/玉米皮）",
+    "usage": {
+      "prompt_tokens": 202,
+      "total_tokens": 531,
+      "completion_tokens": 329,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0,
+        "multimodal_tokens": {
+          "image": 108
+        }
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 287
+      }
+    },
+    "multimodal_tokens": {
+      "image": 108
+    },
+    "hit": "玉米",
+    "problems": []
+  }
+]

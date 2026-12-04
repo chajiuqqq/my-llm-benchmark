@@ -1,0 +1,7 @@
+# Temporary override: restore the pre-optimization B12X PCIe oneshot thresholds
+# (96 KiB) for the "before" baseline measurement. Applied on top of compose.yaml.
+services:
+  model:
+    environment:
+      VLLM_PCIE_ONESHOT_ALLREDUCE_MAX_SIZE: "98304"
+      VLLM_PCIE_ONESHOT_FUSED_ADD_RMS_NORM_MAX_SIZE: "98304"

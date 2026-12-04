@@ -1,0 +1,41 @@
+{
+  "checked_utc": "2026-10-13T06:56:02.644671+00:00",
+  "base": "http://100.91.163.25:8000",
+  "/health": {
+    "status": 200,
+    "body": null
+  },
+  "/v1/models": {
+    "status": 200,
+    "body": {
+      "object": "list",
+      "data": [
+        {
+          "id": "DeepSeek-V4.1-Flash-NVFP4",
+          "object": "model",
+          "created": 1791874562,
+          "owned_by": "vllm",
+          "root": "/models/DeepSeek-V4.1-Flash-NVFP4",
+          "parent": null,
+          "max_model_len": 131072,
+          "permission": [
+            {
+              "id": "modelperm-88cf64d150c08671",
+              "object": "model_permission",
+              "created": 1791874562,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

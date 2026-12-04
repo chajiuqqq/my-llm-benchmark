@@ -1,0 +1,40 @@
+{
+  "bootstrap": [
+    "/opt/venv/bin/lil-runtime-bootstrap"
+  ],
+  "environment_contract": "model-neutral",
+  "files": {
+    "__init__.py": "133df69ebfb3382112c015ddcefdec1bf890890607a3b0017edd5cb7fe45884b",
+    "cache.py": "241327f38066447676bb5242d3d2344f8fbcaa0416da8e6afb64907b7da45ecf",
+    "checkpoint_identity.py": "724eb4cfbcfaa30967d83af5a40af515252c59c2e10606007227b38421bfd8bb",
+    "entrypoint.py": "9a72dc1272d2534e1fac6f1d4953d955f0f2e878c15c04fffba73bd2560c81c2",
+    "explicit.py": "398ea55395baf4edc1861c64f47b4b91d5e998a2eb58b046de7d06d75988a6d8",
+    "generate.py": "83ae999d214e2c01ab4e96e1fcc120dabb2ee82250feb5ab1d0d84fde563a71d",
+    "hardware/native.yaml": "53b32d99329dfaa67830833f499e2123aa59dc14ee0760154e1fff53766b098c",
+    "hardware/rtx-pro-6000-pcie.yaml": "46ffcbe07b4adc70fd975fdb8876d7825869bb416128ebe508e97672316a3045",
+    "image_install.py": "1051ee625512dbadc9bd1c11147a980d4b6c2aa9da573ff38ba9c8ca6c3bbb31",
+    "install.sh": "5a6d9f80991d8cf844620db5695960ff1a4ad5f4e0c37cab9a50f49a2f008c86",
+    "launcher.py": "3693292a0aafebe1f5a98a979c476ba1245dd7a5f813361867d007f12ab79aa9",
+    "lil-entrypoint": "9962e707374a68532c041ae97e90f2a735756c5f1dd874aa755987306ae3aa84",
+    "lil-serve": "1b4c2821c4fe05262d4f03145d2dff1a9e41aedf5b72a00d7400bd8930faaddf",
+    "native_cli_contract.py": "477846900793bd0c3a1e9c03ea090fbf4737164527ea37e2aba87b5551e3551a",
+    "options.yaml": "4a8adb48347742250437890b43f41ef57bfc792f51d906b599a186bbcac9db74",
+    "packaging.py": "148eced756b7a351d95199164f18765dcf28c44203b08e75fa8f3d7e40af3491",
+    "platform-environment.json": "14befb774e5cb50785e501665a4e791c31f2c9019b3de302a1abfa3385f5833a",
+    "presets.yaml": "5c3bb6fce531ae347c6353aaafcf9c55eb047fe91061ce2235b76e0602b9b77c",
+    "profiles/common.yaml": "04d25ad123d7fc6a8bda3c871d56f18fc9d4d6fea2b1c4426a705cfa327965c2",
+    "profiles/ds4-flash.yaml": "3b3b30a05380f7380a08222ac04d65b55b4db01bb9634b6d8fbe02e1a100c0e4",
+    "profiles/ds4-vision.yaml": "dbff04dcf054d09e9c76383c96c04628b8622b05d0294b0a2ceb43575de08829",
+    "profiles/ds41-flash.yaml": "7ca559840ba5d8eebc4d676db9e5ba41c22aff4ba17861d35a121da70646c822",
+    "profiles/glm53-flash.yaml": "73e393d91f1b94df4e39ce157f4d59fdce46fac91e3e6048b05b6340913247c6",
+    "profiles/qwen38-flash-next.yaml": "d355265197386df75d7b4bc1cee7145175fee2b3dd1b7b9e6d3c9d45f10b82ac",
+    "requirements.txt": "161995974eda0fee3d9d6ad71605e6404135c9f3b24d85cb3b74b7958e591a32",
+    "schema.json": "0c328f1ad80a4d7817cb57e6c40514fc08d079c4a07e6ec3b02ed2130b5b3e88",
+    "supervisor.py": "488a352ddfe24535153e87a913f838fd5a1c173e0ff55bda5c35a723212599f2"
+  },
+  "foundation_image_id": "sha256:d8a355e5c2aceee3ce425e04168291fc12df28eb0af2261a800b9b1a53884bae",
+  "qualified_serving_receipts": [],
+  "runtime_lock_sha256": "0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4",
+  "schema_version": 1,
+  "status": "implemented"
+}

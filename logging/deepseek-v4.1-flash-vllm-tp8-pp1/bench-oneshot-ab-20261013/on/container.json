@@ -1,0 +1,45 @@
+{
+  "image": "sha256:cf8e87217901a88a258beeb545a52e893323671735b926cd25bd3879e48e965e",
+  "state": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 2368410,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-13T09:25:48.661886198Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "restart_count": 0,
+  "command": [
+    "--checkpoint",
+    "original",
+    "--engram-table-memory",
+    "ram",
+    "--mode",
+    "dspark",
+    "--draft-tokens",
+    "7",
+    "--adaptive-verification=true",
+    "--adaptive-verification-cost-scale",
+    "0.5"
+  ],
+  "environment": [
+    "PROFILE=ds41-flash",
+    "VLLM_PCIE_ONESHOT_ALLREDUCE_MAX_SIZE=98304",
+    "MAX_NUM_SEQS=32",
+    "MODEL=/models/DeepSeek-V4.1-Flash",
+    "GPU_MEMORY_UTILIZATION=0.95",
+    "VLLM_PCIE_ONESHOT_FUSED_ADD_RMS_NORM_MAX_SIZE=98304",
+    "B12X_AUTOTUNE=1",
+    "SERVED_MODEL_NAME=DeepSeek-V4.1-Flash",
+    "HARDWARE_PROFILE=rtx-pro-6000-pcie",
+    "TP=8",
+    "MAX_MODEL_LEN=131072",
+    "MAX_NUM_BATCHED_TOKENS=4096",
+    "NCCL_VERSION=2.30.7+cuda13.3"
+  ]
+}

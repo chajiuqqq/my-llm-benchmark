@@ -1,0 +1,3 @@
+# The bench client is an external tool copied from the ds41 host, not authored here.
+bench-client/llm_decode_bench.py
+__pycache__/

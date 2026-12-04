@@ -1,0 +1,7 @@
+{
+  "versions": {
+    "vllm": "0.1.dev21691+g622912b9b.cu134",
+    "torch": "2.14.0a0+4fdf77b940.nv26.8.63802676"
+  },
+  "nccl_path": "/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2"
+}

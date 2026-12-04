@@ -1,0 +1,87 @@
+{
+  "version": "v2",
+  "title": "DeepSeek-V4-Flash-Vision-Exp TP2 GPU0/1 DSpark K3 util 0.965 8 slots",
+  "status": "measured",
+  "previous": "../ds4-vision-tp2-45-48010 (v1: GPU4/5, port 48010, 4 slots)",
+  "record_date": "2026-11-03",
+  "settings": {
+    "model_path": "/data2/DeepSeek-V4-Flash-Vision-Exp",
+    "model_revision": "6821d6ad3681a4b137b066b76094fa82ebd0a380",
+    "served_model_name": "DeepSeek-V4-Flash-Vision-Exp",
+    "image_digest": "ghcr.io/local-inference-lab/vllm@sha256:bf2c8f5da6f1de82b345367102b528692231a23eadc1b49c180c82c397c77522",
+    "profile": "ds4-vision",
+    "hardware_profile": "rtx-pro-6000-pcie",
+    "tp": 2,
+    "dcp": 1,
+    "gpus": [0, 1],
+    "port": 48000,
+    "mode": "dspark",
+    "draft_tokens": 3,
+    "max_num_seqs": 8,
+    "max_num_batched_tokens": 4096,
+    "max_cudagraph_capture_size": 32,
+    "cudagraph_capture_sizes_resolved": [1, 2, 4, 8, 16, 24, 32],
+    "gpu_memory_utilization": 0.965,
+    "prefill_policy": "decode-aware",
+    "prefill_compute_share": "auto",
+    "max_parallel_prefills": "auto",
+    "override_generation_config": {"temperature": 1.0, "top_p": 0.95, "max_new_tokens": 16384},
+    "max_output_tokens": 16384,
+    "kernel": "B12X",
+    "restart_policy": "unless-stopped",
+    "container_name": "ds4-vision-tp2-01-20261103",
+    "runtime_volume": "ds4-vision-tp2-45-runtime"
+  },
+  "reported_kv_cache_tokens": 1104453,
+  "reported_max_model_len": 1048576,
+  "available_kv_cache_gib": 7.32,
+  "init_engine_seconds": 483.74,
+  "evidence": ["evidence/startup.log"],
+  "notes": [
+    "Takes over the ds4-0731 endpoint (port 48000). That container was already stopped and is preserved, not removed.",
+    "MAX_CUDAGRAPH_CAPTURE_SIZE counts tokens per forward, not sequences: with DSpark K3 decode_query_len = 1+3 = 4, so 8 slots need 8x4 = 32.",
+    "A first start with capture size 8 left C1/C2 on graphs but forced C4/C8 to eager (C4 26.9 tok/s vs 369.0 after the fix).",
+    "The JIT volume from v1 was reused; the cgbs=32 restart took 483.7 s instead of ~997 s."
+  ],
+  "benchmark": {
+    "results_dir": "results/quick-20261103",
+    "flow": "deployments/benchmark/run.py",
+    "rounds": 1,
+    "concurrency": [1, 2, 4, 8],
+    "max_tokens": 8192,
+    "kv_budget": 1104453,
+    "model_context_limit": 1048576,
+    "date": "2026-11-03",
+    "valid_cells": "15/16 decode + 2 prefill",
+    "invalid_cells": "128k/C8 skipped: 8 x (131072+8192) = 1,114,112 > KV 1,104,453",
+    "summary": "ctx=0 aggregate 164.7/269.2/369.0/549.5 tok/s at C1/2/4/8; prefill 8K/32K 7043/8830 tok/s"
+  },
+  "smoke_test": {
+    "result": "PASS 4/4 (capital/arithmetic/instruction/vision)",
+    "tool": "smoke.py",
+    "date": "2026-11-03"
+  },
+  "c1_ttft": {
+    "tool": "ttft_probe.py (8k/200k/500k) + benchmark prefill (8K/32K)",
+    "metric": "client TTFT to first streamed delta, unique random prefix per request",
+    "results": [
+      {"target": 8192, "prompt_tokens": 8288, "ttft_s": 1.19, "client_tok_per_s": 6930, "samples": 6, "note": "first two requests after idle were 2.38/2.37 s"},
+      {"target": 200000, "prompt_tokens": 200119, "ttft_s": 23.45, "client_tok_per_s": 8533, "runs_s": [23.598, 23.308]},
+      {"target": 500000, "prompt_tokens": 500097, "ttft_s": 75.44, "client_tok_per_s": 6629, "runs_s": [75.519, 75.361]}
+    ],
+    "marginal_prefill_tok_per_s": {"8k_to_200k": 8618, "200k_to_500k": 5770},
+    "artifacts": ["results/ttft-c1-long.json", "results/ttft-c1-8k.json", "results/ttft-c1-long.log"]
+  },
+  "vision_input_test": {
+    "result": "PASS 4/4",
+    "tool": "vision_input_test.py",
+    "artifact": "results/vision-input-20261103.json",
+    "date": "2026-11-03"
+  },
+  "output_cap_check": {
+    "requested_max_tokens": 20000,
+    "completion_tokens": 16384,
+    "finish_reason": "length",
+    "result": "server-wide 16k output cap confirmed"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "concurrency": 1,
+  "metric": "client_ttft_stream",
+  "results": [
+    {
+      "target_tokens": 8192,
+      "prompt_tokens": 8288,
+      "ttft_median_s": 1.196,
+      "ttft_runs_s": [
+        2.381,
+        2.371,
+        1.182,
+        1.178,
+        1.196,
+        1.197
+      ],
+      "client_tok_per_s": 6927,
+      "runs": [
+        {
+          "ttft_s": 2.381,
+          "first_token_field": "content",
+          "total_s": 2.413,
+          "prompt_tokens": 8287,
+          "completion_tokens": 8
+        },
+        {
+          "ttft_s": 2.371,
+          "first_token_field": "content",
+          "total_s": 2.401,
+          "prompt_tokens": 8286,
+          "completion_tokens": 8
+        },
+        {
+          "ttft_s": 1.182,
+          "first_token_field": "content",
+          "total_s": 1.22,
+          "prompt_tokens": 8286,
+          "completion_tokens": 8
+        },
+        {
+          "ttft_s": 1.178,
+          "first_token_field": "content",
+          "total_s": 1.213,
+          "prompt_tokens": 8287,
+          "completion_tokens": 8
+        },
+        {
+          "ttft_s": 1.196,
+          "first_token_field": "content",
+          "total_s": 1.214,
+          "prompt_tokens": 8288,
+          "completion_tokens": 8
+        },
+        {
+          "ttft_s": 1.197,
+          "first_token_field": "content",
+          "total_s": 1.218,
+          "prompt_tokens": 8288,
+          "completion_tokens": 8
+        }
+      ]
+    }
+  ]
+}

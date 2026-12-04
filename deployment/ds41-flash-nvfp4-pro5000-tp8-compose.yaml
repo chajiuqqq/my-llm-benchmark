@@ -1,0 +1,61 @@
+name: ds41-flash-nvfp4-pro5000-tp8
+services:
+  model:
+    image: sha256:cf8e87217901a88a258beeb545a52e893323671735b926cd25bd3879e48e965e
+    pull_policy: never
+    container_name: ds41-flash-nvfp4-tp8
+    init: true
+    restart: unless-stopped
+    network_mode: host
+    ipc: host
+    shm_size: 32g
+    ulimits:
+      memlock: {soft: -1, hard: -1}
+      stack: {soft: 67108864, hard: 67108864}
+    security_opt:
+      - seccomp=unconfined
+    volumes:
+      - /data/DeepSeek-V4.1-Flash-NVFP4:/models/DeepSeek-V4.1-Flash-NVFP4:ro
+      - runtime-cache:/cache
+      - ./overlays/quant_config.py:/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/quant_config.py:ro
+    environment:
+      PROFILE: ds41-flash
+      HARDWARE_PROFILE: rtx-pro-6000-pcie
+      MODEL: /models/DeepSeek-V4.1-Flash-NVFP4
+      SERVED_MODEL_NAME: DeepSeek-V4.1-Flash-NVFP4
+      TP: "8"
+      PORT: "8000"
+      MAX_MODEL_LEN: "131072"
+      MAX_NUM_SEQS: "32"
+      MAX_NUM_BATCHED_TOKENS: "4096"
+      GPU_MEMORY_UTILIZATION: "0.95"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      B12X_AUTOTUNE: "1"
+      # Disable the B12X PCIe oneshot all-reduce path (adopted for the original
+      # deployment): on this dual-socket TP8 host it adds ~20 ms/step and makes
+      # adaptive verification trim the draft depth to K1.
+      VLLM_PCIE_ONESHOT_ALLREDUCE_MAX_SIZE: "0"
+      VLLM_PCIE_ONESHOT_FUSED_ADD_RMS_NORM_MAX_SIZE: "0"
+    command:
+      - --checkpoint
+      - original
+      - --engram-table-memory
+      - ram
+      - --mode
+      - dspark
+      - --draft-tokens
+      - "7"
+      - --adaptive-verification=true
+      - --adaptive-verification-cost-scale
+      - "0.5"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0", "1", "2", "3", "4", "5", "6", "7"]
+              capabilities: [gpu]
+volumes:
+  runtime-cache:
+    name: ds41-flash-nvfp4-tp8-runtime
