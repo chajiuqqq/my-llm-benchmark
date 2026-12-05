@@ -15,7 +15,7 @@ from catalog import IMAGES, REPORTS
 from import_archive import ROOT, TOOLS, import_archive
 from publish import publish_html
 from hardware import COUNTS, FAMILIES as HARDWARE_FAMILIES, PERFORMANCE, best_decode, hardware_reports
-from model_matrix import GPUS as MATRIX_GPUS, KNOWLEDGE_GROUP, TEST_ARCHIVE_GROUP, matrix_rows
+from model_matrix import GPUS as MATRIX_GPUS, KNOWLEDGE_MODELS, TEST_ARCHIVE_MODELS, matrix_rows
 
 PUBLIC: Path
 EVIDENCE: Path
@@ -86,6 +86,14 @@ def fallback_tile(report, prefix=''):
 
 
 def home_card(report):
+    if 'source' in report:
+        model = e(report['model'])
+        tp = report.get('tp', '')
+        badge = f'<span class="badge">TP{tp}</span>' if tp else ''
+        return f'''<article class="report-card" data-family="" data-tp="{tp}" data-model="{model}">
+<div class="card-meta">{badge}</div><h3>{model}</h3><p class="variant">{e(report["precision"])}</p>
+<p>{e(report["note"])}</p><a class="card-link" href="{archive_doc(report["source"])}"
+aria-label="查看 {model} {e(report["precision"])} 实测报告">查看实测报告 →</a></article>'''
     metrics = ''.join(f'<div><dt>C{c} 合计输出</dt><dd>{number(report["values"].get(c))}</dd></div>' for c in (1, 8))
     report_id = report['id']
     return f'''<article class="report-card" data-family="{report['family']}" data-tp="{report['tp']}" data-model="{e(report['model'])}">
@@ -202,7 +210,7 @@ aria-label="{e(label)}，阅读测试报告" title="{e(title)}"><strong>{result[
 <table class="model-performance"><caption class="visually-hidden">模型量化精度，以及 GB10、Pro5000、Pro6000 的 C1 和 C8 实测 TPS</caption>
 <thead><tr><th scope="col">模型</th><th scope="col">量化格式</th>{gpu_headings}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <p class="matrix-note">- 表示对应 GPU 档位缺数据或权重精度未注明。卡型缺失、其他并发档位与能力测试可点模型名查看。
-<a href="archive.html#{KNOWLEDGE_GROUP}">知识库补充测试</a> · <a href="{archive_doc(f'{TEST_ARCHIVE_GROUP}/README.md')}">归档日志性能总览</a></p>
+<a href="index.html#reports">全部实测报告</a></p>
 <div class="performance-method"><h3>数据口径与选取规则</h3>
 <p>单用户 TPS 固定为 C1 的合计输出速度；8 并发总 TPS 固定为 C8 的合计输出速度，不以 C8 的单用户速度代替。TP 表示张量并行度。</p>
 <p>同批多轮先取中位数，再在相同模型、精度及 GPU 的实测配置与独立批次之间择高；C1 和 C8 独立选择，可能来自不同部署配置。仅比较有效档位，容量受限、启动失败及未测档位不参与。</p>
@@ -212,20 +220,20 @@ aria-label="{e(label)}，阅读测试报告" title="{e(title)}"><strong>{result[
 
 
 def render_home():
+    reports = (*REPORTS, *KNOWLEDGE_MODELS, *TEST_ARCHIVE_MODELS)
     gpu_options = ''.join(f'<option value="{key}">{e(label)}</option>' for key, label in FAMILIES.items())
-    tp_options = ''.join(f'<option value="{tp}">TP{tp}</option>' for tp in sorted({r['tp'] for r in REPORTS}))
-    models = sorted({r['model'] for r in REPORTS})
+    tp_options = ''.join(f'<option value="{tp}">TP{tp}</option>' for tp in sorted({r['tp'] for r in reports if 'tp' in r}))
+    models = sorted({r['model'] for r in reports})
     model_options = ''.join(f'<option value="{e(model)}">{e(model)}</option>' for model in models)
     featured = original_tiles(('gb10', 'tp234-html', 'three-way'))
-    cards = ''.join(map(home_card, REPORTS))
+    cards = ''.join(map(home_card, reports))
     content = f'''
 <section class="hero"><div class="hero-body"><h1>AI 推理性能实测</h1>
 <p>不同硬件和部署拓扑下的模型实测。按硬件、TP 或模型筛选，查看并发吞吐、上下文表现及部署配置。</p>
 <div class="hero-links"><a class="button" href="#hardware-matrix">查看硬件矩阵</a><a class="button secondary" href="#reports">浏览实测报告</a></div></div>
-<dl class="hero-summary"><div><dt>硬件平台</dt><dd>{len(FAMILIES)}</dd></div><div><dt>实测条目</dt><dd>{len(REPORTS):02}</dd></div><div><dt>归档范围</dt><dd>2026.10–11</dd></div></dl></section>
+<dl class="hero-summary"><div><dt>硬件平台</dt><dd>{len(FAMILIES)}</dd></div><div><dt>实测条目</dt><dd>{len(reports)}</dd></div><div><dt>实测模型</dt><dd>{len(models)}</dd></div></dl></section>
 {render_hardware_matrix()}
-<section id="reports"><div class="section-heading"><div><h2>实测报告</h2><p>首页展示短提示 Decode。各报告的模型、输入长度和测试口径见详情。</p></div>
-<a class="subtle-link" href="{archive_doc(f'{TEST_ARCHIVE_GROUP}/README.md')}">归档日志性能总览</a></div>
+<section id="reports"><div class="section-heading"><div><h2>实测报告</h2><p>输入长度、并发设置与测量口径见各份报告。</p></div></div>
 <div class="filters" hidden><label>硬件 <select id="hardware"><option value="">全部硬件</option>{gpu_options}</select></label>
 <label>并行 <select id="topology"><option value="">全部 TP</option>{tp_options}</select></label>
 <label>模型 <select id="model"><option value="">全部模型</option>{model_options}</select></label><span aria-live="polite" id="result-count"></span></div>
@@ -270,14 +278,13 @@ def render_report(report):
     config_display = f'<ul class="doc-list">{configs}</ul>' if configs else '<p>服务参数、镜像、量化和调度设置见下方报告中的配置章节。</p>'
     figures = original_tiles(report['images'], '../') if report['images'] else fallback_tile(report, '../')
     primary = file_link(report['docs'][0], '../')
-    dir_link = f'../archive.html#{report["docs"][0].split("/")[0]}'
     content = f'''
 <p class="breadcrumbs"><a href="../index.html#reports">← 实测报告</a></p>
 <section class="detail-hero"><div class="card-meta"><span class="badge">TP{report['tp']}</span><time datetime="{report['date']}">{report['date']}</time></div>
 <h1>{e(report['model'])}</h1><p class="detail-hardware">{e(report['hardware'])} · {e(report['topology'])}</p><p>{e(report['variant'])}</p>
 <a class="button" href="{primary}">阅读完整实测报告 →</a></section>
 <section class="panel"><div class="section-heading"><div><h2>实测数据</h2><p>{e(report['note'])}</p></div></div><div class="snapshot">{chart}{table}</div></section>
-<section class="panel"><div class="section-heading"><h2>部署配置与测试记录</h2><a class="subtle-link" href="{dir_link}">浏览归档 →</a></div>
+<section class="panel"><div class="section-heading"><h2>部署配置与测试记录</h2></div>
 <div class="snapshot"><div><h3>报告和测试口径</h3><ul class="doc-list">{links}</ul></div><div><h3>配置快照</h3>{config_display}</div></div></section>
 <section><div class="section-heading"><h2>性能图</h2></div><div class="gallery">{figures}</div></section>'''
     save(f'reports/{report["id"]}.html', page(report['model'] + ' · ' + report['variant'], content, '../'))
@@ -347,30 +354,9 @@ def render_source(path):
         toc = ''.join(f'<li><a href="#{quote(token["id"])}">{e(token["name"])}</a></li>' for token in toc_tokens[0]['children'] if token['level'] == 2)
     toc_html = f'<details class="doc-toc"><summary>报告目录</summary><ul>{toc}</ul></details>' if toc else ''
     title = markdown_title(path)
-    archive_key = rel.parts[1] if len(rel.parts) > 2 else 'reference'
-    content = f'''<p class="breadcrumbs"><a href="{prefix}archive.html#{e(archive_key)}">← 测试归档</a></p>
+    content = f'''<p class="breadcrumbs"><a href="{prefix}index.html#reports">← 实测报告</a></p>
 <article class="document"><h1>{e(title)}</h1>{toc_html}{soup}</article>'''
     save(rel.with_suffix('.html'), page(title, content, prefix))
-
-
-def render_archive(sources):
-    groups = {}
-    names = {r['docs'][0].split('/')[0]: r['model'] + ' · ' + r['hardware'] for r in REPORTS}
-    names.update(benchmark='通用测试方法', reference='参考资料')
-    names[KNOWLEDGE_GROUP] = '知识库补充测试'
-    names[TEST_ARCHIVE_GROUP] = '归档日志性能报告'
-    for path in sources:
-        rel = path.relative_to(EVIDENCE)
-        group = rel.parts[0] if len(rel.parts) > 1 else 'reference'
-        groups.setdefault(group, []).append(f'<li><a href="{file_link(rel.as_posix())}">{e(markdown_title(path))}</a></li>')
-    for path in sorted(EVIDENCE.rglob('*')):
-        if path.suffix not in {'.json', '.yaml', '.csv', '.txt'}:
-            continue
-        rel = path.relative_to(EVIDENCE)
-        groups.setdefault(rel.parts[0], []).append(f'<li><a href="{file_link(rel.as_posix())}">{e("/".join(rel.parts[1:]))}</a></li>')
-    sections = ''.join(f'<details class="panel archive-group" id="{e(key)}"><summary><strong>{e(names.get(key, key))}</strong> <span>{len(links)} 项</span></summary><ul class="doc-list">{"".join(links)}</ul></details>' for key, links in groups.items())
-    save('archive.html', page('测试归档', '<h1>测试归档</h1><p class="muted">浏览报告、配置和测量数据。本机地址与账户已脱敏。</p>' + sections,
-                              script='<script defer src="assets/archive.js"></script>'))
 
 
 def render():
@@ -390,11 +376,10 @@ def render():
     sources = sorted(EVIDENCE.rglob('*.md'))
     for path in sources:
         render_source(path)
-    render_archive(sources)
     render_home()
     render_model_matrix()
     gallery = original_tiles(IMAGES) + ''.join(fallback_tile(report) for report in REPORTS if not report['images'])
-    save('gallery.html', page('性能图集', f'<div class="section-heading gallery-heading"><div><h1>性能图集</h1><p>原始性能 PNG 与按实测数据生成的 HTML 图。图中配置和测试条件以各自标注为准。</p></div><a class="subtle-link" href="archive.html">测试归档 →</a></div><div class="gallery">{gallery}</div>'))
+    save('gallery.html', page('性能图集', f'<div class="section-heading gallery-heading"><div><h1>性能图集</h1><p>原始性能 PNG 与按实测数据生成的 HTML 图。图中配置和测试条件以各自标注为准。</p></div><a class="subtle-link" href="index.html#reports">实测报告 →</a></div><div class="gallery">{gallery}</div>'))
     print(f'Built {len(REPORTS)} reports and {len(sources)} source documents')
 
 

@@ -10,7 +10,7 @@ TEST_ARCHIVE_GROUP = 'test-archive'
 SCREENING = f'{KNOWLEDGE_GROUP}/model-screening.md'
 KNOWLEDGE_MODELS = (
     {
-        'model': 'DeepSeek-R1-0528', 'precision': 'NVFP4', 'source': SCREENING,
+        'model': 'DeepSeek-R1-0528', 'precision': 'NVFP4', 'tp': 8, 'source': SCREENING,
         'note': 'GPU 型号未注明 · 实际平均输出约 1.70K',
     },
     {
@@ -19,11 +19,11 @@ KNOWLEDGE_MODELS = (
         'note': '仅收录 C64 · v4 B12X，MTP 开启',
     },
     {
-        'model': 'GLM-5', 'precision': 'NVFP4', 'source': SCREENING,
+        'model': 'GLM-5', 'precision': 'NVFP4', 'tp': 8, 'source': SCREENING,
         'note': 'C8 88.32 tok/s · GPU 型号未注明',
     },
     {
-        'model': 'Kimi-K2.5', 'precision': 'NVFP4', 'source': f'{KNOWLEDGE_GROUP}/kimi-k2.5.md',
+        'model': 'Kimi-K2.5', 'precision': 'NVFP4', 'tp': 8, 'source': f'{KNOWLEDGE_GROUP}/kimi-k2.5.md',
         'note': 'C8 195.30 tok/s · GPU 型号未注明',
     },
     {
@@ -32,7 +32,7 @@ KNOWLEDGE_MODELS = (
         'note': '32K 输出重复 · 缺 C1 / C8 吞吐',
     },
     {
-        'model': 'MiniMax-M2.5', 'precision': 'NVFP4', 'source': SCREENING,
+        'model': 'MiniMax-M2.5', 'precision': 'NVFP4', 'tp': 2, 'source': SCREENING,
         'note': 'C8 230.80 tok/s · GPU 型号未注明',
     },
     {
@@ -46,7 +46,7 @@ KNOWLEDGE_MODELS = (
         'note': '已收录 C32 · GPU 型号未注明',
     },
     {
-        'model': 'Qwen3.5-397B-A17B', 'precision': 'NVFP4', 'source': SCREENING,
+        'model': 'Qwen3.5-397B-A17B', 'precision': 'NVFP4', 'tp': 4, 'source': SCREENING,
         'note': 'C8 300.50 tok/s · GPU 型号未注明',
     },
 )
