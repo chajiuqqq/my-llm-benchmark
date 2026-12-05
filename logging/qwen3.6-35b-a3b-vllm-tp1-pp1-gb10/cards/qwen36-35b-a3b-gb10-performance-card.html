@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen3.6-35B-A3B · NVIDIA GB10 性能实测卡</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #06111d;
+  --panel: #0a1928;
+  --panel-alt: #0d2134;
+  --ink: #f4f8fd;
+  --muted: #9eb5ca;
+  --dim: #6f8aa3;
+  --line: #213a4f;
+  --line-soft: #1a3043;
+  --c-0: #ff943c;
+  --c-4k: #38bdf8;
+  --c-32k: #53dda4;
+  --c-128k: #a78bfa;
+  --c-256k: #fb7185;
+  --accent-amber: #fbbf24;
+  --body-font: "Noto Sans CJK SC", "Noto Sans", sans-serif;
+  --num-font: "Noto Sans", "Noto Sans CJK SC", sans-serif;
+  --mono-font: "Noto Sans Mono", "Noto Sans Mono CJK SC", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #030a11;
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-variant-numeric: tabular-nums;
+}
+.stage { position: relative; margin: 0 auto; overflow: hidden; }
+#poster {
+  position: relative;
+  width: 1280px;
+  min-height: 2240px;
+  padding: 44px 48px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transform-origin: top left;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 6% 0%, #14395299, transparent 36%),
+    radial-gradient(ellipse at 96% 32%, #0b304a80, transparent 42%),
+    radial-gradient(ellipse at 50% 104%, #0b3a54aa, transparent 32%),
+    var(--bg);
+}
+#poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    linear-gradient(#77b8e90d 1px, transparent 1px),
+    linear-gradient(90deg, #77b8e90d 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+#poster > * { position: relative; z-index: 1; }
+
+/* Header */
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 600 16px/1.4 var(--mono-font);
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.eyebrow { display: flex; align-items: center; gap: 10px; color: #c7ddf0; }
+.eyebrow::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--c-32k); }
+h1 {
+  margin: 14px 0 0;
+  font: 800 54px/1.12 var(--num-font);
+  letter-spacing: -1.6px;
+  text-align: center;
+  color: #ffffff;
+}
+.subtitle {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 23px;
+  font-weight: 600;
+  color: #b7d9f7;
+}
+.hw-strip {
+  margin-top: 16px;
+  padding: 12px 18px;
+  border: 1px solid #26455e;
+  border-radius: 12px;
+  background: #091a29cc;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  font-size: 16px;
+  color: #d6e6f5;
+}
+.hw-pill { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.hw-pill b { color: #7dd3fc; font-weight: 700; }
+.hw-sep { color: #3d5d77; }
+
+/* Top 4 KPI Cards */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.kpi {
+  --accent: var(--c-0);
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 10%, #0b1b2a), #07131f);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.kpi::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 18px; right: 18px; height: 3px;
+  background: var(--accent);
+}
+.kpi-tag {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: .3px;
+}
+.kpi-main {
+  margin-top: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+.kpi-val {
+  font: 800 42px/1 var(--num-font);
+  letter-spacing: -1.4px;
+  color: #ffffff;
+}
+.kpi-unit {
+  font: 600 17px/1 var(--num-font);
+  color: var(--muted);
+}
+.kpi-sub {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #2b475e80;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #bfd3e6;
+}
+.kpi-sub strong { color: #ffffff; font-weight: 700; }
+
+/* Panels */
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 24px 20px;
+  background: linear-gradient(180deg, #0b1c2dEE, #081523EE);
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.panel-head h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; height: 28px;
+  border-radius: 7px;
+  background: #133149;
+  border: 1px solid #2a577a;
+  color: #7dd3fc;
+  font: 800 16px/1 var(--mono-font);
+}
+.panel-badge {
+  font-size: 15px;
+  font-weight: 700;
+  color: #8ce9c0;
+  background: #0d2e27;
+  border: 1px solid #1e6250;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.panel-sub {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #cfe1f1;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 7px; }
+.swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+
+/* Charts */
+svg.chart { width: 100%; display: block; overflow: visible; }
+
+/* Compact Matrix Table */
+.matrix-wrap {
+  margin-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 12px;
+}
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+table.data-table th {
+  text-align: right;
+  padding: 7px 10px;
+  color: var(--muted);
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+table.data-table th:first-child,
+table.data-table td:first-child { text-align: left; }
+table.data-table td {
+  text-align: right;
+  padding: 7px 10px;
+  border-bottom: 1px solid #15293a;
+  color: #e4effa;
+  white-space: nowrap;
+}
+table.data-table tr:last-child td { border-bottom: none; }
+.ctx-dot {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+.dim-val { color: var(--muted); font-size: 13px; }
+.delta-neg { color: #fca5a5; font-weight: 600; }
+.delta-base { color: var(--dim); }
+
+/* Dual Grid for Section 02 */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+.sub-card {
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 16px 18px;
+  background: #071421b0;
+}
+.sub-card h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #cfe3f6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sub-card h3 small { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+
+/* Section 03 Memory */
+.mem-bar-track {
+  width: 100%;
+  height: 36px;
+  border-radius: 8px;
+  background: #172b3c;
+  border: 1px solid #2b4961;
+  overflow: hidden;
+  display: flex;
+}
+.mem-seg {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 13.5px/1 var(--num-font);
+  color: #04101a;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mem-seg.light-txt { color: #e2effa; }
+.mem-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.mem-box {
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #081523;
+}
+.mem-box-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.mem-box-val {
+  margin-top: 5px;
+  font: 800 22px/1.1 var(--num-font);
+  color: #ffffff;
+}
+.mem-box-note {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+
+/* Section 04 Telemetry */
+.tel-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.tel-mini {
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #081523;
+}
+.tel-mini-label { font-size: 13.5px; color: var(--muted); }
+.tel-mini-val { margin-top: 6px; font: 800 28px/1 var(--num-font); color: #ffffff; }
+.tel-mini-val small { font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.tel-mini-sub { margin-top: 5px; font-size: 13px; color: #9eb9d0; }
+
+/* Footer */
+footer {
+  border-top: 1px solid #2b506c;
+  padding-top: 16px;
+}
+.footer-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #c5dcef;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+.footer-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 26px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.footer-notes p { margin: 0; }
+.footer-bottom {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #183044;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font: 500 12.5px/1.4 var(--mono-font);
+  color: var(--dim);
+  white-space: nowrap;
+}
+@media print {
+  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #poster { transform: none !important; }
+  .stage { width: 1280px !important; }
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <main id="poster" aria-label="NVIDIA GB10 Qwen3.6-35B-A3B 性能实测卡">
+    <header>
+      <div class="topline">
+        <span class="eyebrow">LOCAL INFERENCE · GB10 BENCHMARK REPORT</span>
+        <span id="meta-right"></span>
+      </div>
+      <h1 id="title"></h1>
+      <p class="subtitle" id="subtitle"></p>
+      <div class="hw-strip" id="hw-strip"></div>
+    </header>
+
+    <section class="kpis" id="kpis" aria-label="核心性能指标"></section>
+
+    <section class="panel" id="sec-decode">
+      <div class="panel-head">
+        <h2><span class="sec-num">01</span>并发 × 上下文稳态输出吞吐 <span class="panel-sub">(Aggregate Output tok/s)</span></h2>
+        <span class="panel-badge" id="decode-badge"></span>
+      </div>
+      <div class="legend" id="decode-legend"></div>
+      <svg class="chart" id="decode-chart" height="310" role="img" aria-label="并发与上下文吞吐柱状图"></svg>
+      <div class="matrix-wrap">
+        <table class="data-table" id="decode-table"></table>
+      </div>
+    </section>
+
+    <section class="panel" id="sec-prefill">
+      <div class="panel-head">
+        <h2><span class="sec-num">02</span>0–256K 冷 Prefill 首字延迟 (TTFT) 与输入吞吐</h2>
+        <span class="panel-badge" id="prefill-badge"></span>
+      </div>
+      <div class="two-col">
+        <div class="sub-card">
+          <h3>冷 Prefill TTFT <small>单并发 C1 · 独立前缀无缓存命中 (秒)</small></h3>
+          <svg class="chart" id="ttft-chart" height="236" role="img" aria-label="冷 Prefill TTFT 柱状图"></svg>
+        </div>
+        <div class="sub-card">
+          <h3>冷 Prefill 输入吞吐 <small>client ISL / TTFT (tok/s)</small></h3>
+          <svg class="chart" id="prefill-tps-chart" height="236" role="img" aria-label="冷 Prefill 输入吞吐条形图"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="sec-memory">
+      <div class="panel-head">
+        <h2><span class="sec-num">03</span>GB10 统一内存 / 显存占用与 KV 缓存预算</h2>
+        <span class="panel-badge" id="memory-badge"></span>
+      </div>
+      <div class="mem-bar-track" id="mem-bar"></div>
+      <div class="mem-grid" id="mem-grid"></div>
+    </section>
+
+    <section class="panel" id="sec-telemetry">
+      <div class="panel-head">
+        <h2><span class="sec-num">04</span>温度、功耗与频率实测遥测 <span class="panel-sub">(1 Hz 全程采样)</span></h2>
+        <span class="panel-badge" id="tel-badge"></span>
+      </div>
+      <div class="tel-cards" id="tel-cards"></div>
+      <table class="data-table" id="tel-table"></table>
+    </section>
+
+    <footer>
+      <div class="footer-title">测试口径与统计说明</div>
+      <div class="footer-notes" id="footer-notes"></div>
+      <div class="footer-bottom">
+        <span id="footer-left"></span>
+        <span id="footer-right"></span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script id="card-data" type="application/json">{"title": "Qwen3.6-35B-A3B · NVIDIA GB10 基础性能实测", "subtitle": "NVFP4-Fast + MTP2 · 0–256K 上下文 × 1–8 并发 · 吞吐 / TTFT / 显存 / 温控功耗", "endpoint": "192.168.39.82:8000", "date": "2026-11-18", "hardware_pills": [{"k": "整机", "v": "GIGABYTE AI TOP ATOM"}, {"k": "GPU", "v": "NVIDIA GB10 (Blackwell · TP1)"}, {"k": "CPU", "v": "20C ARM Grace (10×X925 + 10×A725)"}, {"k": "统一内存", "v": "128 GB LPDDR5X (OS 121.6 GiB)"}, {"k": "软件栈", "v": "NIM 1.7.0 / vLLM 0.24.0 / Driver 580.178.04 / CUDA 13.0"}], "kpis": [{"tag": "C1 短提示稳态输出", "color": "#ff943c", "value": "72.4", "unit": "tok/s", "lines": [{"prefix": "单路 ", "bold": "73.0 tok/s", "suffix": " · TPOT 13.70 ms"}, {"prefix": "MTP-2 接受 ", "bold": "2.27 tok/step", "suffix": " (0K C1)"}]}, {"tag": "C8 短提示合计峰值", "color": "#38bdf8", "value": "302.4", "unit": "tok/s", "lines": [{"prefix": "单路 ", "bold": "38.4 tok/s", "suffix": " · 较 C1 4.17×"}, {"prefix": "能效比 ", "bold": "10.66 tok/J", "suffix": " (28.4W)"}]}, {"tag": "256K上限* · C8 并发", "color": "#fb7185", "value": "161.8", "unit": "tok/s", "lines": [{"prefix": "单路 ", "bold": "20.3 tok/s", "suffix": " · TPOT 49.6 ms"}, {"prefix": "较 0K 保持 ", "bold": "53.5%", "suffix": " (248,180 tok)"}]}, {"tag": "显存 / 温度 / 功耗峰值", "color": "#53dda4", "value": "78°C", "unit": "/ 96.8 W", "lines": [{"prefix": "vLLM 显存 ", "bold": "71.32 GiB", "suffix": " (KV 45.5 GiB)"}, {"prefix": "空载基线 ", "bold": "35°C / 10.1W"}]}], "decode_badge": "C8 峰值 302.4 tok/s · 0 报错 / 100% 有效并发", "decode": {"concurrency": [1, 2, 4, 8], "contexts": [{"id": "0", "legend": "0K (实测 77 tok)", "table_label": "0K (77)", "color": "#ff943c", "input_tokens": 77, "aggregate_tps": [72.42711348093981, 116.0169157933516, 181.79478844212161, 302.3633931192838], "per_user_tps": [73.00294925224026, 58.27793399048463, 45.70656642939787, 38.414078194200755], "tpot_ms": [13.698076724883999, 17.159237950929622, 21.890088616002735, 26.040796561322786], "accept_len_avg": 2.2490543057922565}, {"id": "4k", "legend": "4K (4,096)", "table_label": "4K (4,096)", "color": "#38bdf8", "input_tokens": 4096, "aggregate_tps": [69.14417874186482, 114.1229003538733, 175.71700479688332, 292.2826292052082], "per_user_tps": [69.69082189488324, 57.786701435162485, 44.59389162625184, 36.43070757773835], "tpot_ms": [14.349091785835585, 17.30621388682576, 22.43468392037585, 27.484887399020483], "accept_len_avg": 2.220102055485317}, {"id": "32k", "legend": "32K (32,768)", "table_label": "32K (32,768)", "color": "#53dda4", "input_tokens": 32768, "aggregate_tps": [66.53412828753396, 113.01427895172336, 167.42876312506016, 264.3233234471066], "per_user_tps": [66.9756634222609, 57.156195586900665, 42.47393532994081, 33.34546422046987], "tpot_ms": [14.93079648491585, 17.495949917929224, 23.55019225451277, 30.0305154823905], "accept_len_avg": 2.2362505906428147}, {"id": "128k", "legend": "128K (131,072)", "table_label": "128K (131,072)", "color": "#a78bfa", "input_tokens": 131072, "aggregate_tps": [56.320603040230665, 92.54966909983659, 140.81396198841176, 200.47686976486386], "per_user_tps": [56.99675138055332, 47.20823704989931, 35.62348273284135, 25.576336901730652], "tpot_ms": [17.544859588983332, 21.182984739838428, 28.08779345862097, 39.20636437862469], "accept_len_avg": 2.238239835876021}, {"id": "256k", "legend": "256K上限* (~242K · 248,180 tok)", "table_label": "256K上限* (248,180)", "color": "#fb7185", "input_tokens": 248180, "aggregate_tps": [49.39290468473446, 82.44991535345504, 110.68422869342814, 161.83667959557997], "per_user_tps": [50.06070902424166, 41.89976220239388, 28.19035799869049, 20.345673387926233], "tpot_ms": [19.975745839232015, 23.873905420517914, 35.5630103255212, 49.5635141680725], "accept_len_avg": 2.2482461923355164}]}, "prefill_badge": "峰值 Prefill 6,136 tok/s · 4K 0.68s → ~242K 146.7s", "prefill": [{"label": "0K (77)", "prompt_tokens": 77, "ttft_s": 0.11852592200011713, "tok_per_sec": null, "color": "#ff943c"}, {"label": "4K", "prompt_tokens": 4170, "ttft_s": 0.68, "tok_per_sec": 6136.0, "samples": 30, "color": "#38bdf8"}, {"label": "8K", "prompt_tokens": 8192, "ttft_s": 1.397, "tok_per_sec": 5863.0, "samples": 20, "color": "#22d3ee"}, {"label": "32K", "prompt_tokens": 32300, "ttft_s": 6.619, "tok_per_sec": 4880.0, "samples": 5, "color": "#53dda4"}, {"label": "128K", "prompt_tokens": 128717, "ttft_s": 47.955, "tok_per_sec": 2684.0, "samples": 1, "color": "#a78bfa"}, {"label": "~242K*", "prompt_tokens": 248225, "ttft_s": 146.654, "tok_per_sec": 1693.0, "samples": 1, "color": "#fb7185"}], "memory": {"total_gib": 121.62294921875, "badge": "KV 预算 3,932,160 tokens (15.00× @ 256K) · gpu_mem_util=0.60", "segments": [{"name": "模型权重 (NVFP4-Fast+MTP)", "short": "权重", "gib": 22.15, "color": "#38bdf8", "note": "5 分片加载 22.15 GiB"}, {"name": "KV Cache 池 (auto)", "short": "KV 池", "gib": 45.54, "color": "#53dda4", "note": "3.93M tok · 实测峰值 10.0%"}, {"name": "vLLM 运行时/激活/Graph", "short": "运行时", "gib": 3.6303125000000023, "color": "#a78bfa", "light_text": false, "note": "EngineCore 峰值 71.32 GiB"}, {"name": "桌面与系统内存占用", "short": "系统", "gib": 12.172265624999994, "color": "#fbbf24", "note": "含桌面 GPU ~0.58 GiB + OS"}, {"name": "统一内存可用余量", "short": "可用", "gib": 38.13037109375, "color": "#264259", "light_text": true, "note": "压测最低余量 38.1 GiB · 0 抢占"}]}, "telemetry": {"badge": "全程 1745s (29.1m) 1Hz 采样 · 累计耗电 26.33 Wh", "highlights": [{"label": "GPU 温度 (空载 → 负载均/峰)", "value": "60.5 / 78", "unit": "°C", "color": "#fb923c", "sub": "压测前空载 35.0°C · SoC 峰值 89.9°C"}, {"label": "GPU 功耗 (空载 → 负载均/峰)", "value": "58.4 / 96.8", "unit": "W", "color": "#38bdf8", "sub": "空载 10.1 W · 0K C8 仅 28.4 W"}, {"label": "GPU 核心频率 (负载均/峰)", "value": "2348 / 2463", "unit": "MHz", "color": "#53dda4", "sub": "标称最高 3,003 MHz · P0 态稳定"}, {"label": "GPU 算力利用率 (负载均/峰)", "value": "94 / 96", "unit": "%", "color": "#c084fc", "sub": "256K 并发 KV 占用峰值 10.0%"}], "phases": [{"name": "压测前空载基线 (11s)", "gpu_temp": "35.0 / 35 °C", "soc_temp": "36.8 °C", "power": "10.1 / 10.2 W", "clock": "2411 MHz", "util": "0% / 0%", "mem_kv": "70.27 GiB · KV 0.0%"}, {"name": "0K × C8 稳态解码 (活动采样)", "gpu_temp": "46.4 / 47 °C", "soc_temp": "50.8 °C", "power": "28.4 / 29.1 W", "clock": "2398 MHz", "util": "94% / 95%", "mem_kv": "70.28 GiB · KV 3.9%"}, {"name": "短/中上下文解码 0/4K/32K (Util>10%)", "gpu_temp": "47.0 / 64 °C", "soc_temp": "67.0 °C", "power": "29.1 / 74.6 W", "clock": "2401 MHz", "util": "93% / 96%", "mem_kv": "71.32 GiB · KV 5.0%"}, {"name": "超长上下文解码 128K/~242K* (Util>10%)", "gpu_temp": "66.7 / 78 °C", "soc_temp": "89.9 °C", "power": "71.4 / 96.8 W", "clock": "2323 MHz", "util": "94% / 96%", "mem_kv": "71.32 GiB · KV 10.0%"}, {"name": "冷 Prefill 4K–242K* (Util>10%)", "gpu_temp": "67.6 / 78 °C", "soc_temp": "89.1 °C", "power": "75.4 / 96.5 W", "clock": "2321 MHz", "util": "94% / 95%", "mem_kv": "71.32 GiB · KV 6.3%"}]}, "notes": ["1. 测试工具：deployments/benchmark/run.py + llm_decode_bench v0.7.9（容器内 loopback 访问，仅适配 NIM /v1/metrics 与 /v1/messages/count_tokens 并放开 256K prefill 上限）。", "2. 并发配置调整：原 NIM 配方默认 max_num_seqs=1；经确认后仅将其调整为 16 以测真实 1–8 并发，其余参数（NVFP4-Fast + MTP2 + gpu_mem_util=0.6 + prefix caching）保持不变。", "3. 测量口径：单轮实测（非多轮中位数），每上下文 15s 预热 + 每并发 30s 稳态窗口，temperature=1，respect EOS，max_tokens=8192；吞吐含 MTP-2 接受率（均值 2.29 tok/step）影响。", "4. *256K 上限说明：max_model_len=262,144，预留 8,192 输出及 1,024 余量后目标为 252,928 tokens；因 count_tokens 超限回退单点标定，实测输入 248,180 (Decode) / 248,225 (Prefill) tokens（-1.88%，被 summarize.py ±0.5% 严格容差提示），0 错误 / 100% 有效并发。"], "footer_left": "Qwen/Qwen3.6-35B-A3B NVFP4-Fast · FLASHINFER_CUTLASS MoE + FlashInfer Attn + Triton/FLA GDN", "footer_right": "1× NVIDIA GB10 · 121.6 GiB Unified Mem · Single-round 2026-11-18"}</script>
+<script>
+const data = JSON.parse(document.getElementById("card-data").textContent);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, text = null) => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text !== null) node.textContent = text;
+  return node;
+};
+const svgEl = (tag, attrs = {}, text = null) => {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+  if (text !== null) node.textContent = text;
+  return node;
+};
+const fmtInt = v => (v === null || v === undefined || !Number.isFinite(v)) ? "未测" : Math.round(v).toLocaleString("en-US");
+const fmtDec = (v, d = 1) => (v === null || v === undefined || !Number.isFinite(v)) ? "未测" : v.toFixed(d);
+
+// Header
+document.getElementById("meta-right").textContent = `${data.endpoint} · ${data.date}`;
+document.getElementById("title").textContent = data.title;
+document.getElementById("subtitle").textContent = data.subtitle;
+
+const hwStrip = document.getElementById("hw-strip");
+data.hardware_pills.forEach((item, idx) => {
+  if (idx > 0) hwStrip.appendChild(el("span", {class: "hw-sep"}, "·"));
+  const span = el("span", {class: "hw-pill"});
+  span.appendChild(el("b", {}, item.k));
+  span.appendChild(document.createTextNode(" " + item.v));
+  hwStrip.appendChild(span);
+});
+
+// KPIs
+const kpis = document.getElementById("kpis");
+for (const k of data.kpis) {
+  const card = el("div", {class: "kpi", style: `--accent:${k.color}`});
+  card.appendChild(el("div", {class: "kpi-tag"}, k.tag));
+  const main = el("div", {class: "kpi-main"});
+  main.appendChild(el("span", {class: "kpi-val"}, k.value));
+  main.appendChild(el("span", {class: "kpi-unit"}, k.unit));
+  card.appendChild(main);
+  const sub = el("div", {class: "kpi-sub"});
+  k.lines.forEach((line, i) => {
+    if (i > 0) sub.appendChild(el("br"));
+    sub.appendChild(document.createTextNode(line.prefix || ""));
+    if (line.bold) sub.appendChild(el("strong", {}, line.bold));
+    sub.appendChild(document.createTextNode(line.suffix || ""));
+  });
+  card.appendChild(sub);
+  kpis.appendChild(card);
+}
+
+// Section 01: Grouped Bar Chart
+document.getElementById("decode-badge").textContent = data.decode_badge;
+const legend = document.getElementById("decode-legend");
+for (const ctx of data.decode.contexts) {
+  const item = el("span", {class: "legend-item"});
+  item.appendChild(el("i", {class: "swatch", style: `background:${ctx.color}`}));
+  item.appendChild(document.createTextNode(ctx.legend));
+  legend.appendChild(item);
+}
+
+(function renderDecodeChart() {
+  const svg = document.getElementById("decode-chart");
+  const W = 1184, H = 310;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const padL = 62, padR = 16, padT = 30, padB = 40;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const allVals = data.decode.contexts.flatMap(c => c.aggregate_tps).filter(v => Number.isFinite(v));
+  const rawMax = Math.max(...allVals, 100);
+  const step = rawMax <= 250 ? 50 : (rawMax <= 400 ? 50 : 100);
+  const yMax = Math.ceil((rawMax * 1.12) / step) * step;
+
+  for (let y = 0; y <= yMax; y += step) {
+    const py = padT + plotH * (1 - y / yMax);
+    svg.appendChild(svgEl("line", {
+      x1: padL, y1: py, x2: W - padR, y2: py,
+      stroke: y === 0 ? "#3c5f7a" : "#1a3347",
+      "stroke-width": y === 0 ? 1.5 : 1,
+      "stroke-dasharray": y === 0 ? "" : "4 4"
+    }));
+    svg.appendChild(svgEl("text", {
+      x: padL - 10, y: py + 5, "text-anchor": "end",
+      fill: "#8fa8bf", "font-size": 14, "font-family": "Noto Sans, sans-serif"
+    }, String(y)));
+  }
+
+  const levels = data.decode.concurrency;
+  const ctxs = data.decode.contexts;
+  const nGroups = levels.length;
+  const nBars = ctxs.length;
+  const groupW = plotW / nGroups;
+  const groupPad = 26;
+  const usableW = groupW - groupPad * 2;
+  const gap = 8;
+  const barW = (usableW - gap * (nBars - 1)) / nBars;
+
+  levels.forEach((cLevel, gi) => {
+    const gx = padL + gi * groupW + groupPad;
+    const center = padL + gi * groupW + groupW / 2;
+    svg.appendChild(svgEl("text", {
+      x: center, y: H - 10, "text-anchor": "middle",
+      fill: "#e5f1fc", "font-size": 17, "font-weight": 700, "font-family": "Noto Sans, sans-serif"
+    }, `并发 C${cLevel}`));
+
+    ctxs.forEach((ctx, bi) => {
+      const val = ctx.aggregate_tps[gi];
+      const bx = gx + bi * (barW + gap);
+      if (Number.isFinite(val)) {
+        const bh = Math.max(2, (val / yMax) * plotH);
+        const by = padT + plotH - bh;
+        svg.appendChild(svgEl("rect", {
+          x: bx, y: by, width: barW, height: bh, rx: 4,
+          fill: ctx.color, opacity: "0.92"
+        }));
+        svg.appendChild(svgEl("text", {
+          x: bx + barW / 2, y: by - 7, "text-anchor": "middle",
+          fill: "#f2f8ff", "font-size": 13.5, "font-weight": 700,
+          "font-family": "Noto Sans, sans-serif"
+        }, fmtInt(val)));
+      } else {
+        svg.appendChild(svgEl("text", {
+          x: bx + barW / 2, y: padT + plotH - 8, "text-anchor": "middle",
+          fill: "#94a3b8", "font-size": 12
+        }, "无效"));
+      }
+    });
+  });
+})();
+
+// Section 01 Matrix Table (per-user TPS & TPOT + delta)
+(function renderDecodeTable() {
+  const tbl = document.getElementById("decode-table");
+  const thead = el("thead");
+  const hr = el("tr");
+  const headers = ["上下文场景 (实际输入)", "C1 合计 / 单路", "C2 合计 / 单路", "C4 合计 / 单路", "C8 合计 / 单路", "C8 TPOT", "C8 vs 0K", "MTP 接受"];
+  headers.forEach(h => hr.appendChild(el("th", {}, h)));
+  thead.appendChild(hr);
+  tbl.appendChild(thead);
+
+  const tbody = el("tbody");
+  const baseC8 = data.decode.contexts[0].aggregate_tps[3];
+  for (const ctx of data.decode.contexts) {
+    const tr = el("tr");
+    const td0 = el("td");
+    td0.appendChild(el("span", {class: "ctx-dot", style: `background:${ctx.color}`}));
+    td0.appendChild(document.createTextNode(ctx.table_label));
+    tr.appendChild(td0);
+
+    for (let i = 0; i < 4; i++) {
+      const agg = ctx.aggregate_tps[i];
+      const usr = ctx.per_user_tps[i];
+      const td = el("td");
+      if (Number.isFinite(agg) && Number.isFinite(usr)) {
+        td.appendChild(el("strong", {}, fmtDec(agg, 1)));
+        td.appendChild(el("span", {class: "dim-val"}, ` / ${fmtDec(usr, 1)}`));
+      } else {
+        td.textContent = "无效";
+      }
+      tr.appendChild(td);
+    }
+    const tpotC8 = ctx.tpot_ms[3];
+    tr.appendChild(el("td", {}, Number.isFinite(tpotC8) ? `${fmtDec(tpotC8, 1)} ms` : "无效"));
+    const c8 = ctx.aggregate_tps[3];
+    const tdDelta = el("td");
+    if (ctx.id === "0") {
+      tdDelta.className = "delta-base";
+      tdDelta.textContent = "基线";
+    } else if (Number.isFinite(c8) && Number.isFinite(baseC8) && baseC8 > 0) {
+      const pct = (c8 / baseC8 - 1) * 100;
+      tdDelta.className = "delta-neg";
+      tdDelta.textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
+    } else {
+      tdDelta.textContent = "—";
+    }
+    tr.appendChild(tdDelta);
+    const acc = ctx.accept_len_avg;
+    tr.appendChild(el("td", {}, Number.isFinite(acc) ? `${fmtDec(acc, 2)} tok/step` : "—"));
+    tbody.appendChild(tr);
+  }
+  tbl.appendChild(tbody);
+})();
+
+// Section 02: Prefill TTFT (Left) & Prefill Throughput (Right)
+document.getElementById("prefill-badge").textContent = data.prefill_badge;
+
+(function renderPrefillCharts() {
+  const items = data.prefill;
+  // Left: TTFT vertical bar chart (seconds)
+  const svgL = document.getElementById("ttft-chart");
+  const W = 550, H = 236;
+  svgL.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const padL = 52, padR = 14, padT = 26, padB = 38;
+  const pW = W - padL - padR, pH = H - padT - padB;
+  const maxT = Math.max(...items.map(i => i.ttft_s).filter(Number.isFinite), 1);
+  const stepT = maxT <= 20 ? 5 : (maxT <= 60 ? 15 : (maxT <= 180 ? 30 : 50));
+  const yMax = Math.ceil((maxT * 1.15) / stepT) * stepT;
+
+  for (let y = 0; y <= yMax; y += stepT) {
+    const py = padT + pH * (1 - y / yMax);
+    svgL.appendChild(svgEl("line", {
+      x1: padL, y1: py, x2: W - padR, y2: py,
+      stroke: y === 0 ? "#3c5f7a" : "#1a3347",
+      "stroke-width": y === 0 ? 1.5 : 1,
+      "stroke-dasharray": y === 0 ? "" : "3 3"
+    }));
+    svgL.appendChild(svgEl("text", {
+      x: padL - 8, y: py + 4, "text-anchor": "end",
+      fill: "#8fa8bf", "font-size": 12.5
+    }, `${y}s`));
+  }
+
+  const slotW = pW / items.length;
+  const barW = Math.min(48, slotW * 0.56);
+  items.forEach((it, idx) => {
+    const cx = padL + idx * slotW + slotW / 2;
+    svgL.appendChild(svgEl("text", {
+      x: cx, y: H - 14, "text-anchor": "middle",
+      fill: "#d7e7f6", "font-size": 13.5, "font-weight": 700
+    }, it.label));
+    if (Number.isFinite(it.ttft_s)) {
+      const bh = Math.max(3, (it.ttft_s / yMax) * pH);
+      const by = padT + pH - bh;
+      svgL.appendChild(svgEl("rect", {
+        x: cx - barW / 2, y: by, width: barW, height: bh, rx: 4,
+        fill: it.color, opacity: "0.92"
+      }));
+      const lbl = it.ttft_s < 1 ? `${Math.round(it.ttft_s * 1000)}ms` : `${it.ttft_s.toFixed(2)}s`;
+      svgL.appendChild(svgEl("text", {
+        x: cx, y: by - 7, "text-anchor": "middle",
+        fill: "#ffffff", "font-size": 13, "font-weight": 700
+      }, lbl));
+    }
+  });
+
+  // Right: Prefill throughput horizontal bar chart (tok/s)
+  const svgR = document.getElementById("prefill-tps-chart");
+  svgR.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const tpsItems = items.filter(i => Number.isFinite(i.tok_per_sec) && i.tok_per_sec > 0);
+  const maxTps = Math.max(...tpsItems.map(i => i.tok_per_sec), 100);
+  const rPadL = 78, rPadR = 104, rPadT = 12, rPadB = 10;
+  const rW = W - rPadL - rPadR;
+  const rowH = (H - rPadT - rPadB) / tpsItems.length;
+
+  tpsItems.forEach((it, idx) => {
+    const cy = rPadT + idx * rowH + rowH / 2;
+    const bw = (it.tok_per_sec / (maxTps * 1.05)) * rW;
+    svgR.appendChild(svgEl("text", {
+      x: rPadL - 10, y: cy + 5, "text-anchor": "end",
+      fill: "#d7e7f6", "font-size": 14, "font-weight": 700
+    }, it.label));
+    svgR.appendChild(svgEl("rect", {
+      x: rPadL, y: cy - 11, width: rW, height: 22, rx: 5,
+      fill: "#152b3d"
+    }));
+    svgR.appendChild(svgEl("rect", {
+      x: rPadL, y: cy - 11, width: Math.max(4, bw), height: 22, rx: 5,
+      fill: it.color, opacity: "0.92"
+    }));
+    svgR.appendChild(svgEl("text", {
+      x: rPadL + rW + 10, y: cy + 5, "text-anchor": "start",
+      fill: "#ffffff", "font-size": 14, "font-weight": 700
+    }, `${fmtInt(it.tok_per_sec)} t/s`));
+  });
+})();
+
+// Section 03: Memory Bar & Breakdown
+document.getElementById("memory-badge").textContent = data.memory.badge;
+const memBar = document.getElementById("mem-bar");
+const memGrid = document.getElementById("mem-grid");
+const memTotal = data.memory.total_gib;
+for (const seg of data.memory.segments) {
+  const pct = (seg.gib / memTotal) * 100;
+  const s = el("div", {
+    class: "mem-seg" + (seg.light_text ? " light-txt" : ""),
+    style: `width:${pct.toFixed(2)}%;background:${seg.color}`
+  }, pct >= 9 ? `${seg.short} ${seg.gib.toFixed(1)} GiB` : "");
+  memBar.appendChild(s);
+
+  const box = el("div", {class: "mem-box"});
+  const head = el("div", {class: "mem-box-head"});
+  head.appendChild(el("i", {class: "swatch", style: `background:${seg.color};width:11px;height:11px`}));
+  head.appendChild(document.createTextNode(seg.name));
+  box.appendChild(head);
+  box.appendChild(el("div", {class: "mem-box-val"}, `${seg.gib.toFixed(2)} GiB`));
+  box.appendChild(el("div", {class: "mem-box-note"}, seg.note));
+  memGrid.appendChild(box);
+}
+
+// Section 04: Telemetry
+document.getElementById("tel-badge").textContent = data.telemetry.badge;
+const telCards = document.getElementById("tel-cards");
+for (const c of data.telemetry.highlights) {
+  const box = el("div", {class: "tel-mini"});
+  box.appendChild(el("div", {class: "tel-mini-label"}, c.label));
+  const val = el("div", {class: "tel-mini-val", style: c.color ? `color:${c.color}` : ""});
+  val.appendChild(document.createTextNode(c.value));
+  if (c.unit) val.appendChild(el("small", {}, c.unit));
+  box.appendChild(val);
+  box.appendChild(el("div", {class: "tel-mini-sub"}, c.sub));
+  telCards.appendChild(box);
+}
+
+const telTable = document.getElementById("tel-table");
+const tHead = el("thead");
+const tHr = el("tr");
+["运行阶段", "GPU 温度 (均/峰)", "SoC 传感器峰值", "GPU 功耗 (均/峰)", "核心频率 (均)", "GPU 利用率 (均/峰)", "vLLM 显存 / KV 峰值"].forEach(h => tHr.appendChild(el("th", {}, h)));
+tHead.appendChild(tHr);
+telTable.appendChild(tHead);
+const tBody = el("tbody");
+for (const r of data.telemetry.phases) {
+  const tr = el("tr");
+  tr.appendChild(el("td", {}, r.name));
+  tr.appendChild(el("td", {}, r.gpu_temp));
+  tr.appendChild(el("td", {}, r.soc_temp));
+  tr.appendChild(el("td", {}, r.power));
+  tr.appendChild(el("td", {}, r.clock));
+  tr.appendChild(el("td", {}, r.util));
+  tr.appendChild(el("td", {}, r.mem_kv));
+  tBody.appendChild(tr);
+}
+telTable.appendChild(tBody);
+
+// Footer
+const notes = document.getElementById("footer-notes");
+for (const n of data.notes) notes.appendChild(el("p", {}, n));
+document.getElementById("footer-left").textContent = data.footer_left;
+document.getElementById("footer-right").textContent = data.footer_right;
+
+// Responsive mobile fit (for --mobile-check and browser viewing)
+function fit() {
+  const stage = document.getElementById("stage");
+  const poster = document.getElementById("poster");
+  const naturalW = 1280;
+  const naturalH = poster.scrollHeight;
+  const scale = Math.min(1, window.innerWidth / naturalW);
+  poster.style.transform = scale < 1 ? `scale(${scale})` : "none";
+  stage.style.width = `${Math.floor(naturalW * scale)}px`;
+  stage.style.height = `${Math.ceil(naturalH * scale)}px`;
+}
+window.addEventListener("resize", fit);
+window.addEventListener("load", fit);
+fit();
+</script>
+</body>
+</html>

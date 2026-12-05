@@ -9,7 +9,8 @@ LLM 推理性能基准仓库：部署脚本、测试脚本、测试日志与汇�
 | `benchmark/` | 只放公共测试脚本：`run.py` / `summarize.py` / `llm_decode_bench.py` / `test_workflow.py` |
 | `deployment/` | 模型部署脚本：compose、deploy.sh、镜像补丁、Bento 迁移材料 |
 | `logging/` | 测试日志与原始记录，命名 `模型-引擎-TP-PP` |
-| `reports/` | 额外整理的测试报告（当前为空） |
+| `reports/` | 跨记录对比、知识库实测摘录和历史日志汇总 |
+| `tools/site/` | 静态站构建脚本、发布清单与页面素材 |
 | `site/` | 子仓库：`git@gitlab.pintechs.com:cgllm/ai-inference-performance-site.git` |
 
 各记录专属的 bench / smoke / 分析脚本跟随记录放在 `logging/<记录>/` 下，
@@ -246,16 +247,13 @@ rsync -avz -e "ssh -i ~/.ssh/test_server" \
 
 ## site 子仓库
 
-站点源码在 `site/`，已作为 git submodule 接入，指向
-`080f565`（`main`）。工作区保留了原有的未提交改动（`hardware.py`、
-`model_matrix.py`、`.openai/` 及新增的 `public/evidence/*`）。发布前从
-`public/` 复制到 `dist/`，再用 Sites 同步。
-
-更新报告：
+`site/public/` 保存编译好的 HTML。GitLab Pages 直接发布该目录。
+历史测试来源包括 [Kimi 等五模型 NVFP4 横测](reports/knowledge-benchmarks/model-screening.md)、
+[四模型归档日志汇总](reports/test-archive/README.md) 和
+[Qwen3.6 GB10 实测](logging/qwen3.6-35b-a3b-vllm-tp1-pp1-gb10/REPORT.md)。
+在主仓库根目录重建站点：
 
 ```bash
-cd site
-python3 -m pip install -r requirements.txt
-python3 import_archive.py <deployments 归档目录>
-python3 build.py
+python3 -m pip install -r tools/site/requirements.txt
+python3 tools/site/build.py
 ```

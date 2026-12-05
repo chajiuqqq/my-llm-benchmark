@@ -1,0 +1,375 @@
+INFO 2026-11-18 05:56:47.817 start_server.py:67] Starting nimlib 0.18.1 nim_sdk 0.12.5
+INFO 2026-11-18 05:56:47.817 proxy.py:185] No proxy configuration detected. Models will be downloaded directly from the internet.
+INFO 2026-11-18 05:56:47.817 standard_files.py:95] NIM VERSION:
+1.7.0-variant
+INFO 2026-11-18 05:56:47.818 standard_files.py:95] NIM banner.txt:
+============================================
+== NVIDIA Inference Microservice VLM NIM ==
+============================================
+
+NVIDIA Inference Microservice VLM NIM
+Model: Qwen/Qwen3.6-35B-A3B
+Version: 1.7.0-variant
+
+
+
+Container image Copyright (c) 2016-2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+The NIM container is governed by the NVIDIA Software License Agreement
+(https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and Product-Specific Terms for AI Products
+(https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/)
+
+The model is governed by the NVIDIA Community Model License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-community-models-license/).
+
+ADDITIONAL INFORMATION: MIT license.
+A copy of this license can be found under /opt/nim/LICENSE.
+INFO 2026-11-18 05:56:47.818 standard_files.py:95] NIM LICENSE:
+The NIM container is governed by the NVIDIA Software License Agreement (found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/) and the Product-Specific Terms for NVIDIA AI Products (found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/); except for the model which is governed by the NVIDIA AI Foundation Models Community License Agreement (found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-ai-foundation-models-community-license-agreement/).
+INFO 2026-11-18 05:56:47.818 nimutils.py:118] Creating new model manifest (first time)
+INFO 2026-11-18 05:56:48.206 api.py:281] VLLM logging config written to temporary file: /tmp/tmpk6ptz9jo.json
+INFO 2026-11-18 05:56:48.207 profiles.py:100] Registered custom profile selectors: []
+INFO 2026-11-18 05:56:48.207 profile_selection.py:111] NIM_MODEL_NAME detected; environment will override JSON for model
+INFO 2026-11-18 05:56:48.207 arg_utils.py:1661] Overriding configuration with individual environment variables...
+WARNING 2026-11-18 05:56:48.207 arg_utils.py:1699] Field 'enable_auto_tool_choice' not found in NimAsyncEngineArgs
+WARNING 2026-11-18 05:56:48.207 arg_utils.py:1699] Field 'tool_call_parser' not found in NimAsyncEngineArgs
+WARN 2026-11-18 05:56:48.210 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.217 lib.rs:165] File: config.json found in cache (repo revision): "/opt/nim/.cache/modelscope/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/snapshots/3c14ff14f64d4b442104c581c60b2b2e390f13b3/config.json"
+INFO 2026-11-18 05:56:48.217 tokio.rs:665] Skipping download, using cached copy of file: config.json at path: "/opt/nim/.cache/modelscope/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/snapshots/3c14ff14f64d4b442104c581c60b2b2e390f13b3/config.json"
+INFO 2026-11-18 05:56:48.217 profile_selection.py:538] Profile matched with 'tp': 1, 'pp': 1, 'gpu_arch': None
+WARN 2026-11-18 05:56:48.218 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.223 lib.rs:180] File: config.json found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/5331086ec631c8974212dbeae4e88256761488e6/config.json"
+INFO 2026-11-18 05:56:48.223 tokio.rs:665] Skipping download, using cached copy of file: config.json at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/5331086ec631c8974212dbeae4e88256761488e6/config.json"
+INFO 2026-11-18 05:56:48.224 profile_selection.py:538] Profile matched with 'tp': 1, 'pp': 1, 'gpu_arch': None
+WARN 2026-11-18 05:56:48.226 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.230 lib.rs:165] File: config.json found in cache (repo revision): "/opt/nim/.cache/modelscope/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/snapshots/3c14ff14f64d4b442104c581c60b2b2e390f13b3/config.json"
+INFO 2026-11-18 05:56:48.230 tokio.rs:665] Skipping download, using cached copy of file: config.json at path: "/opt/nim/.cache/modelscope/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/snapshots/3c14ff14f64d4b442104c581c60b2b2e390f13b3/config.json"
+INFO 2026-11-18 05:56:48.231 profile_selection.py:538] Profile matched with 'tp': 1, 'pp': 1, 'gpu_arch': None
+WARN 2026-11-18 05:56:48.232 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.236 lib.rs:165] File: config.json found in cache (repo revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4/snapshots/6d5f634e3a03bac1de87fb5c1a97af55bd766ff3/config.json"
+INFO 2026-11-18 05:56:48.236 tokio.rs:665] Skipping download, using cached copy of file: config.json at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4/snapshots/6d5f634e3a03bac1de87fb5c1a97af55bd766ff3/config.json"
+INFO 2026-11-18 05:56:48.237 profile_selection.py:538] Profile matched with 'tp': 1, 'pp': 1, 'gpu_arch': None
+INFO 2026-11-18 05:56:48.237 profiles.py:319] Detected 0 compatible profile(s).
+INFO 2026-11-18 05:56:48.237 profiles.py:330] Matched profile_id in manifest from LLMBasedProfileSelector 271fe9451edab1e935c63f7bc412a7b0f15418866b4e22bc4cea38c7bf35d03f with tags: {'gpu': 'gb10', 'llm_engine': 'vllm', 'precision': 'nvfp4_fast', 'recipe': 'mtp', 'tp': '1'}
+INFO 2026-11-18 05:56:48.237 nimutils.py:135] Model manifest cached successfully
+INFO 2026-11-18 05:56:48.237 nim_sdk.py:387] Using the profile selected by the profile selector: 271fe9451edab1e935c63f7bc412a7b0f15418866b4e22bc4cea38c7bf35d03f
+INFO 2026-11-18 05:56:48.237 nim_sdk.py:400] Downloading manifest profile: 271fe9451edab1e935c63f7bc412a7b0f15418866b4e22bc4cea38c7bf35d03f
+INFO 2026-11-18 05:56:48.238 repo.rs:239] Parallel download config: protocol=unknown, max_parallel_files=10, global_max=10
+WARN 2026-11-18 05:56:48.239 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.249 lib.rs:180] File: vocab.json found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/c165d818ea84331e90ddafc60989d0819e5ef84c/vocab.json"
+INFO 2026-11-18 05:56:48.249 tokio.rs:665] Skipping download, using cached copy of file: vocab.json at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/c165d818ea84331e90ddafc60989d0819e5ef84c/vocab.json"
+WARN 2026-11-18 05:56:48.250 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.259 lib.rs:180] File: tokenizer_config.json found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/f22a6f447624310d1867a5fac1c3adf2beff1613/tokenizer_config.json"
+INFO 2026-11-18 05:56:48.259 tokio.rs:665] Skipping download, using cached copy of file: tokenizer_config.json at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/f22a6f447624310d1867a5fac1c3adf2beff1613/tokenizer_config.json"
+WARN 2026-11-18 05:56:48.260 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.269 lib.rs:180] File: model.safetensors.index.json found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/95224abc257dce198549b2015b277b4fba8a376e/model.safetensors.index.json"
+INFO 2026-11-18 05:56:48.269 tokio.rs:665] Skipping download, using cached copy of file: model.safetensors.index.json at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/95224abc257dce198549b2015b277b4fba8a376e/model.safetensors.index.json"
+WARN 2026-11-18 05:56:48.270 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.279 lib.rs:180] File: chat_template.jinja found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/af6c15bf846404ad7ea5644853635d394a1a670b/chat_template.jinja"
+INFO 2026-11-18 05:56:48.279 tokio.rs:665] Skipping download, using cached copy of file: chat_template.jinja at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/af6c15bf846404ad7ea5644853635d394a1a670b/chat_template.jinja"
+WARN 2026-11-18 05:56:48.280 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.290 lib.rs:180] File: tokenizer.json found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/f1cfa586c97eca10e4e36a925fbb7cf7a9cf4214/tokenizer.json"
+INFO 2026-11-18 05:56:48.290 tokio.rs:665] Skipping download, using cached copy of file: tokenizer.json at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/f1cfa586c97eca10e4e36a925fbb7cf7a9cf4214/tokenizer.json"
+WARN 2026-11-18 05:56:48.291 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.298 lib.rs:165] File: model-00004-of-00005.safetensors found in cache (repo revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/2e503624ae3b3923dd1555637e45f4e6a89f9bf9/model-00004-of-00005.safetensors"
+INFO 2026-11-18 05:56:48.298 tokio.rs:665] Skipping download, using cached copy of file: model-00004-of-00005.safetensors at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/2e503624ae3b3923dd1555637e45f4e6a89f9bf9/model-00004-of-00005.safetensors"
+WARN 2026-11-18 05:56:48.298 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.303 lib.rs:180] File: README.md found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/04147e3a15e9a1adb6d45fd7ee907b6b9d4be033/README.md"
+INFO 2026-11-18 05:56:48.303 tokio.rs:665] Skipping download, using cached copy of file: README.md at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/04147e3a15e9a1adb6d45fd7ee907b6b9d4be033/README.md"
+WARN 2026-11-18 05:56:48.304 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.308 lib.rs:180] File: generation_config.json found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/f1f371dfc4792d2e6767bb3f655c9ad477f979f6/generation_config.json"
+INFO 2026-11-18 05:56:48.308 tokio.rs:665] Skipping download, using cached copy of file: generation_config.json at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/f1f371dfc4792d2e6767bb3f655c9ad477f979f6/generation_config.json"
+WARN 2026-11-18 05:56:48.309 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.313 lib.rs:180] File: model-00002-of-00005.safetensors found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/dddbd8db0af0c9dc82ce7a4815d7dbc7a1225a88/model-00002-of-00005.safetensors"
+INFO 2026-11-18 05:56:48.313 tokio.rs:665] Skipping download, using cached copy of file: model-00002-of-00005.safetensors at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/dddbd8db0af0c9dc82ce7a4815d7dbc7a1225a88/model-00002-of-00005.safetensors"
+WARN 2026-11-18 05:56:48.314 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.318 lib.rs:180] File: video_preprocessor_config.json found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/968b113c66efcdf3d0362b0e24d2199b4759d576/video_preprocessor_config.json"
+INFO 2026-11-18 05:56:48.318 tokio.rs:665] Skipping download, using cached copy of file: video_preprocessor_config.json at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/968b113c66efcdf3d0362b0e24d2199b4759d576/video_preprocessor_config.json"
+WARN 2026-11-18 05:56:48.319 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.323 lib.rs:180] File: preprocessor_config.json found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/e3e69f6709d5511e48d06042ea0dec68a13cac39/preprocessor_config.json"
+INFO 2026-11-18 05:56:48.323 tokio.rs:665] Skipping download, using cached copy of file: preprocessor_config.json at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/e3e69f6709d5511e48d06042ea0dec68a13cac39/preprocessor_config.json"
+WARN 2026-11-18 05:56:48.323 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.328 lib.rs:180] File: model-00001-of-00005.safetensors found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/4edd62df4a651525b3a4c2d58012e90608b430c1/model-00001-of-00005.safetensors"
+INFO 2026-11-18 05:56:48.328 tokio.rs:665] Skipping download, using cached copy of file: model-00001-of-00005.safetensors at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/4edd62df4a651525b3a4c2d58012e90608b430c1/model-00001-of-00005.safetensors"
+WARN 2026-11-18 05:56:48.328 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.333 lib.rs:180] File: config.json found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/5331086ec631c8974212dbeae4e88256761488e6/config.json"
+INFO 2026-11-18 05:56:48.333 tokio.rs:665] Skipping download, using cached copy of file: config.json at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/5331086ec631c8974212dbeae4e88256761488e6/config.json"
+WARN 2026-11-18 05:56:48.333 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.338 lib.rs:180] File: configuration.json found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/f6ea5230c5b592dd85d16dbd9d0204024932b9b7/configuration.json"
+INFO 2026-11-18 05:56:48.338 tokio.rs:665] Skipping download, using cached copy of file: configuration.json at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/f6ea5230c5b592dd85d16dbd9d0204024932b9b7/configuration.json"
+WARN 2026-11-18 05:56:48.338 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.342 lib.rs:180] File: model-00003-of-00005.safetensors found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/ed5cc8b20ce97f90c18e82a5aa1e801c5a91680e/model-00003-of-00005.safetensors"
+INFO 2026-11-18 05:56:48.342 tokio.rs:665] Skipping download, using cached copy of file: model-00003-of-00005.safetensors at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/ed5cc8b20ce97f90c18e82a5aa1e801c5a91680e/model-00003-of-00005.safetensors"
+WARN 2026-11-18 05:56:48.343 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.347 lib.rs:180] File: model-00005-of-00005.safetensors found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/8ed127592bca85fc5be10fe6e3d10294ec9972e6/model-00005-of-00005.safetensors"
+INFO 2026-11-18 05:56:48.347 tokio.rs:665] Skipping download, using cached copy of file: model-00005-of-00005.safetensors at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/8ed127592bca85fc5be10fe6e3d10294ec9972e6/model-00005-of-00005.safetensors"
+WARN 2026-11-18 05:56:48.348 tokio.rs:214] ModelScope: No token available, requests to private repositories will fail
+INFO 2026-11-18 05:56:48.352 lib.rs:180] File: processor_config.json found in cache (file-specific revision): "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/4e9f5fbeaa8fbb212d920e6aedfc4028975e6d87/processor_config.json"
+INFO 2026-11-18 05:56:48.352 tokio.rs:665] Skipping download, using cached copy of file: processor_config.json at path: "/opt/nim/.cache/modelscope/hub/models--unsloth--Qwen3.6-35B-A3B-NVFP4-Fast/snapshots/4e9f5fbeaa8fbb212d920e6aedfc4028975e6d87/processor_config.json"
+INFO 2026-11-18 05:56:48.353 nim_sdk.py:418] Using the workspace specified during init: /opt/nim/workspace
+INFO 2026-11-18 05:56:48.353 nim_sdk.py:424] Creating workspace at /opt/nim/workspace
+INFO 2026-11-18 05:56:48.353 nim_sdk.py:431] Materializing workspace to: /opt/nim/workspace
+INFO 2026-11-18 05:56:50.709 nimutils.py:262] Starting NIM inference server
+INFO 2026-11-18 05:56:50.709 model_config.py:66] Creating model config for model_name: Qwen/Qwen3.6-35B-A3B, model_path: /opt/nim/workspace, nim_type: llm
+INFO 2026-11-18 05:56:50.710 vllm.py:284] Final engine_extra_args: {'max_num_batched_tokens': 8192, 'gpu_memory_utilization': 0.6, 'trust_remote_code': True, 'enable_prefix_caching': True, 'max_model_len': 262144, 'max_num_seqs': 16, 'speculative_config': {'method': 'mtp', 'num_speculative_tokens': 2}, 'tensor_parallel_size': 1, 'data_parallel_size': 1, 'pipeline_parallel_size': 1, 'enable_log_requests': False, 'chat_template': None, 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen3_coder', 'guided_decoding_backend': 'xgrammar', 'tokenizer_mode': 'auto', 'enforce_eager': False, 'tool_parser_plugin': None, 'reasoning_parser': 'qwen3', 'reasoning_parser_plugin': None, 'nim_num_kv_cache_seq_lens': None, 'nim_relax_mem_constraints': False, 'nim_budget_control_enabled': False, 'thinking_start_str': '<think>', 'thinking_stop_str': '</think>', 'trust_request_chat_template': False, 'served_model_name': 'Qwen/Qwen3.6-35B-A3B', 'model': '/opt/nim/workspace'}
+WARN 2026-11-18 05:56:50.718 system.rs:190] Not supported error accessing attributes of Device with index: 0 error: the requested operation is not available on the target device
+INFO 2026-11-18 05:56:50.721 telemetry_handler.py:77] Telemetry mode TelemetryMode.OFF
+INFO 2026-11-18 05:56:50.726 vllm_api.py:337] Responses API is fully available in this vLLM version
+INFO 2026-11-18 05:56:50.861 vllm_api.py:128] vLLM version: 0.24.0
+INFO 2026-11-18 05:56:50.861 vllm_api.py:129] Backend type: vllm
+INFO 2026-11-18 05:56:50.861 vllm_api.py:131] VLLMNIMApiInterface initialized for backend_type: vllm
+INFO 2026-11-18 05:56:50.861 http_api.py:341] Starting HTTP Inference server, port: 8000, workers_count: 1, host: 0.0.0.0, log_level: info, SSL: disabled
+INFO 2026-11-18 05:56:50.889 server.py:92] Started server process [1]
+INFO 2026-11-18 05:56:50.889 on.py:48] Waiting for application startup.
+INFO 2026-11-18 05:56:50.890 vllm_api.py:170] Starting engine initialization with model: Qwen/Qwen3.6-35B-A3B
+INFO 2026-11-18 05:56:51.291 vllm_backend.py:803] Request logging is disabled
+INFO 2026-11-18 05:56:51.291 vllm_backend.py:200] Using model source for engine: /opt/nim/workspace
+WARNING 11-18 05:56:51 [envs.py:2004] Unknown vLLM environment variable detected: VLLM_MEDIA_MAX_FETCH_BYTES
+WARNING 11-18 05:56:51 [envs.py:2004] Unknown vLLM environment variable detected: VLLM_BUILD_URL
+WARNING 11-18 05:56:51 [envs.py:2004] Unknown vLLM environment variable detected: VLLM_VIDEO_MAX_DECODE_BYTES
+WARNING 11-18 05:56:51 [envs.py:2004] Unknown vLLM environment variable detected: VLLM_IMAGE_TAG
+WARNING 11-18 05:56:51 [envs.py:2004] Unknown vLLM environment variable detected: VLLM_VIDEO_CODEC_BACKEND
+WARNING 11-18 05:56:51 [envs.py:2004] Unknown vLLM environment variable detected: VLLM_VIDEO_MAX_FRAME_PIXELS
+WARNING 11-18 05:56:51 [envs.py:2004] Unknown vLLM environment variable detected: VLLM_BUILD_PIPELINE
+WARNING 11-18 05:56:51 [envs.py:2004] Unknown vLLM environment variable detected: VLLM_BUILD_COMMIT
+INFO 11-18 05:56:55 [model.py:598] Resolved architecture: Qwen3_5MoeForConditionalGeneration
+INFO 11-18 05:56:55 [model.py:1725] Using max model len 262144
+INFO 11-18 05:57:00 [model.py:598] Resolved architecture: Qwen3_5MoeMTP
+INFO 11-18 05:57:00 [model.py:1725] Using max model len 262144
+WARNING 11-18 05:57:00 [speculative.py:769] Enabling num_speculative_tokens > 1 will run multiple times of forward on same MTP layer,which may result in lower acceptance rate
+INFO 11-18 05:57:00 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=8192.
+WARNING 11-18 05:57:00 [config.py:422] Mamba cache mode is set to 'align' for Qwen3_5MoeForConditionalGeneration by default when prefix caching is enabled
+INFO 11-18 05:57:00 [config.py:442] Warning: Prefix caching in Mamba cache 'align' mode is currently enabled. Its support for Mamba layers is experimental. Please report any issues you may observe.
+INFO 11-18 05:57:00 [vllm.py:1006] Asynchronous scheduling is enabled.
+INFO 11-18 05:57:00 [kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+WARNING 11-18 05:57:07 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+(EngineCore pid=201) INFO 2026-11-18 05:57:11.232 core.py:114] Initializing a V1 LLM engine (v0.24.0) with config: model='/opt/nim/workspace', speculative_config=SpeculativeConfig(method='mtp', model='/opt/nim/workspace', num_spec_tokens=2), tokenizer='/opt/nim/workspace', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=262144, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=compressed-tensors, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='qwen3', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen3.6-35B-A3B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 96, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, moe_backend='auto', linear_backend='auto')
+(EngineCore pid=201) INFO 2026-11-18 05:57:12.349 parallel_state.py:1588] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.17.0.2:43629 backend=nccl
+(EngineCore pid=201) INFO 2026-11-18 05:57:12.409 parallel_state.py:1923] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0, EPLB rank N/A
+(EngineCore pid=201) INFO 2026-11-18 05:57:13.005 topk_topp_sampler.py:55] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=201) WARNING 2026-11-18 05:57:13.020 __init__.py:204] min_p and logit_bias parameters won't work with speculative decoding.
+(EngineCore pid=201) [transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+(EngineCore pid=201) INFO 2026-11-18 05:57:17.081 gpu_model_runner.py:5210] Starting to load model /opt/nim/workspace...
+(EngineCore pid=201) INFO 2026-11-18 05:57:17.300 cuda.py:539] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(EngineCore pid=201) INFO 2026-11-18 05:57:17.301 mm_encoder_attention.py:373] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(EngineCore pid=201) INFO 2026-11-18 05:57:17.392 __init__.py:594] Selected CutlassFP8ScaledMMLinearKernel for CompressedTensorsW8A8Fp8
+(EngineCore pid=201) INFO 2026-11-18 05:57:17.397 qwen_gdn_linear_attn.py:228] Using Triton/FLA GDN prefill kernel (requested=auto, head_k_dim=128).
+(EngineCore pid=201) INFO 2026-11-18 05:57:17.398 __init__.py:937] Using FlashInferCutlassNvFp4LinearKernel for NVFP4 GEMM
+(EngineCore pid=201) INFO 2026-11-18 05:57:17.407 nvfp4.py:270] Using 'FLASHINFER_CUTLASS' NvFp4 MoE backend out of potential backends: ['FLASHINFER_TRTLLM', 'FLASHINFER_CUTEDSL', 'FLASHINFER_CUTEDSL_BATCHED', 'FLASHINFER_CUTLASS', 'VLLM_CUTLASS', 'MARLIN', 'EMULATION'].
+(EngineCore pid=201) INFO 2026-11-18 05:57:17.525 cuda.py:480] Using FLASHINFER attention backend out of potential backends: ['FLASHINFER', 'TRITON_ATTN'].
+(EngineCore pid=201) INFO 2026-11-18 05:57:19.039 weight_utils.py:849] Filesystem type for checkpoints: EXT4. Checkpoint size: 22.02 GiB. Available RAM: 92.03 GiB.
+(EngineCore pid=201) INFO 2026-11-18 05:57:19.039 weight_utils.py:872] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=201) Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+(EngineCore pid=201) Loading safetensors checkpoint shards:  20% Completed | 1/5 [00:29<01:57, 29.41s/it]
+(EngineCore pid=201) Loading safetensors checkpoint shards:  40% Completed | 2/5 [00:59<01:28, 29.53s/it]
+(EngineCore pid=201) Loading safetensors checkpoint shards:  60% Completed | 3/5 [01:28<00:59, 29.60s/it]
+(EngineCore pid=201) Loading safetensors checkpoint shards:  80% Completed | 4/5 [01:58<00:29, 29.65s/it]
+(EngineCore pid=201) Loading safetensors checkpoint shards: 100% Completed | 5/5 [02:09<00:00, 23.04s/it]
+(EngineCore pid=201) Loading safetensors checkpoint shards: 100% Completed | 5/5 [02:09<00:00, 25.95s/it]
+(EngineCore pid=201) 
+(EngineCore pid=201) INFO 2026-11-18 05:59:28.879 default_loader.py:430] Loading weights took 129.84 seconds
+(EngineCore pid=201) INFO 2026-11-18 05:59:28.949 nvfp4.py:482] Using MoEPrepareAndFinalizeNoDPEPModular
+(EngineCore pid=201) INFO 2026-11-18 05:59:29.231 gpu_model_runner.py:5234] Loading drafter model...
+(EngineCore pid=201) INFO 2026-11-18 05:59:29.232 vllm.py:1006] Asynchronous scheduling is enabled.
+(EngineCore pid=201) INFO 2026-11-18 05:59:29.232 kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore pid=201) INFO 2026-11-18 05:59:29.271 unquantized.py:247] Using FlashInfer CUTLASS Unquantized MoE backend out of potential backends: ['FlashInfer TRTLLM', 'FlashInfer CUTLASS', 'TRITON', 'BATCHED_TRITON'].
+(EngineCore pid=201) INFO 2026-11-18 05:59:29.418 weight_utils.py:849] Filesystem type for checkpoints: EXT4. Checkpoint size: 22.02 GiB. Available RAM: 86.55 GiB.
+(EngineCore pid=201) Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+(EngineCore pid=201) Loading safetensors checkpoint shards:  20% Completed | 1/5 [00:09<00:39,  9.80s/it]
+(EngineCore pid=201) Loading safetensors checkpoint shards:  40% Completed | 2/5 [00:10<00:12,  4.17s/it]
+(EngineCore pid=201) Loading safetensors checkpoint shards:  60% Completed | 3/5 [00:10<00:04,  2.38s/it]
+(EngineCore pid=201) Loading safetensors checkpoint shards:  80% Completed | 4/5 [00:10<00:01,  1.54s/it]
+(EngineCore pid=201) Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:17<00:00,  3.33s/it]
+(EngineCore pid=201) Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:17<00:00,  3.40s/it]
+(EngineCore pid=201) 
+(EngineCore pid=201) INFO 2026-11-18 05:59:46.503 default_loader.py:430] Loading weights took 17.09 seconds
+(EngineCore pid=201) INFO 2026-11-18 05:59:46.551 unquantized.py:312] Using MoEPrepareAndFinalizeNoDPEPModular
+(EngineCore pid=201) INFO 2026-11-18 05:59:46.599 llm_base_proposer.py:1379] Detected MTP model. Sharing target model embedding weights with the draft model.
+(EngineCore pid=201) INFO 2026-11-18 05:59:46.599 llm_base_proposer.py:1435] Detected MTP model. Sharing target model lm_head weights with the draft model.
+(EngineCore pid=201) INFO 2026-11-18 05:59:46.966 gpu_model_runner.py:5305] Model loading took 22.15 GiB memory and 149.333433 seconds
+(EngineCore pid=201) INFO 2026-11-18 05:59:46.967 interface.py:773] Setting attention block size to 2128 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=201) INFO 2026-11-18 05:59:47.131 gpu_model_runner.py:6321] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 1 image items of the maximum feature size.
+(EngineCore pid=201) INFO 2026-11-18 06:00:01.111 backends.py:1089] Using cache directory: /home/nvs/.cache/vllm/torch_compile_cache/b48cd6c059/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=201) INFO 2026-11-18 06:00:01.112 backends.py:1148] Dynamo bytecode transform time: 7.69 s
+(EngineCore pid=201) [rank0]:W1118 06:00:05.564000 201 torch/_inductor/utils.py:1731] Not enough SMs to use max_autotune_gemm mode
+(EngineCore pid=201) INFO 2026-11-18 06:00:06.947 backends.py:378] Cache the graph of compile range (1, 8192) for later use
+(EngineCore pid=201) INFO 2026-11-18 06:00:32.925 backends.py:393] Compiling a graph for compile range (1, 8192) takes 31.62 s
+(EngineCore pid=201) INFO 2026-11-18 06:00:36.136 decorators.py:708] saved AOT compiled function to /home/nvs/.cache/vllm/torch_compile_cache/torch_aot_compile/4db67d4fb3f798ae58c64bb793350cc69701d389f6bb64c39575277b64c0a803/rank_0_0/model
+(EngineCore pid=201) INFO 2026-11-18 06:00:36.136 monitor.py:53] torch.compile took 42.71 s in total
+(EngineCore pid=201) INFO 2026-11-18 06:01:24.192 monitor.py:81] Initial profiling/warmup run took 48.06 s
+(EngineCore pid=201) INFO 2026-11-18 06:01:24.510 backends.py:1089] Using cache directory: /home/nvs/.cache/vllm/torch_compile_cache/b48cd6c059/rank_0_0/eagle_head for vLLM's torch.compile
+(EngineCore pid=201) INFO 2026-11-18 06:01:24.510 backends.py:1148] Dynamo bytecode transform time: 0.32 s
+(EngineCore pid=201) INFO 2026-11-18 06:01:31.412 backends.py:393] Compiling a graph for compile range (1, 8192) takes 6.90 s
+(EngineCore pid=201) INFO 2026-11-18 06:01:31.524 decorators.py:708] saved AOT compiled function to /home/nvs/.cache/vllm/torch_compile_cache/torch_aot_compile/39de0a6cfaff02b3d5049a0bae5869e864ab88d62820a5f6134579523475a150/rank_0_0/model
+(EngineCore pid=201) INFO 2026-11-18 06:01:31.524 monitor.py:53] torch.compile took 7.33 s in total
+(EngineCore pid=201) INFO 2026-11-18 06:01:32.746 monitor.py:81] Initial profiling/warmup run took 1.22 s
+(EngineCore pid=201) WARNING 2026-11-18 06:01:37.252 kv_cache_utils.py:1208] Add 3 padding layers, may waste at most 10.00% KV cache memory
+(EngineCore pid=201) WARNING 2026-11-18 06:01:37.260 compilation.py:1405] CUDAGraphMode.FULL_AND_PIECEWISE is not supported with spec-decode for attention backend FlashInferBackend (support: AttentionCGSupport.UNIFORM_SINGLE_TOKEN_DECODE); setting cudagraph_mode=PIECEWISE
+(EngineCore pid=201) INFO 2026-11-18 06:01:37.311 gpu_model_runner.py:6533] Profiling CUDA graph memory: PIECEWISE=15 (largest=96)
+(EngineCore pid=201) INFO 2026-11-18 06:01:38.660 gpu_model_runner.py:6638] Estimated CUDA graph memory: 0.00 GiB total
+(EngineCore pid=201) WARNING 2026-11-18 06:01:39.042 kv_cache_utils.py:1208] Add 3 padding layers, may waste at most 10.00% KV cache memory
+(EngineCore pid=201) INFO 2026-11-18 06:01:39.041 gpu_worker.py:511] Available KV cache memory: 45.54 GiB
+(EngineCore pid=201) INFO 2026-11-18 06:01:39.041 gpu_worker.py:526] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.6000 is equivalent to --gpu-memory-utilization=0.6000 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.6000. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=201) INFO 2026-11-18 06:01:39.042 kv_cache_utils.py:2146] GPU KV cache size: 3,932,160 tokens
+(EngineCore pid=201) INFO 2026-11-18 06:01:39.042 kv_cache_utils.py:2147] Maximum concurrency for 262,144 tokens per request: 15.00x
+(EngineCore pid=201) 2026-11-18 06:01:40,830 - INFO - autotuner.py:622 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=201) [AutoTuner]: Tuning fp4_gemm:   0%|          | 0/21 [00:00<?, ?profile/s][AutoTuner]: Tuning fp4_gemm:  14%|█▍        | 3/21 [00:00<00:00, 21.20profile/s][AutoTuner]: Tuning fp4_gemm:  29%|██▊       | 6/21 [00:00<00:00, 21.75profile/s][AutoTuner]: Tuning fp4_gemm:  43%|████▎     | 9/21 [00:00<00:00, 22.15profile/s][AutoTuner]: Tuning fp4_gemm:  57%|█████▋    | 12/21 [00:00<00:00, 22.21profile/s][AutoTuner]: Tuning fp4_gemm:  71%|███████▏  | 15/21 [00:00<00:00, 21.41profile/s][AutoTuner]: Tuning fp4_gemm:  86%|████████▌ | 18/21 [00:00<00:00, 19.69profile/s][AutoTuner]: Tuning fp4_gemm:  95%|█████████▌| 20/21 [00:01<00:00, 17.81profile/s][AutoTuner]: Tuning fp4_gemm: 100%|██████████| 21/21 [00:01<00:00, 18.48profile/s]
+(EngineCore pid=201) [AutoTuner]: Tuning fp4_gemm:   0%|          | 0/21 [00:00<?, ?profile/s][AutoTuner]: Tuning fp4_gemm:  14%|█▍        | 3/21 [00:00<00:00, 23.96profile/s][AutoTuner]: Tuning fp4_gemm:  29%|██▊       | 6/21 [00:00<00:00, 24.17profile/s][AutoTuner]: Tuning fp4_gemm:  43%|████▎     | 9/21 [00:00<00:00, 24.93profile/s][AutoTuner]: Tuning fp4_gemm:  57%|█████▋    | 12/21 [00:00<00:00, 24.75profile/s][AutoTuner]: Tuning fp4_gemm:  71%|███████▏  | 15/21 [00:00<00:00, 23.82profile/s][AutoTuner]: Tuning fp4_gemm:  86%|████████▌ | 18/21 [00:00<00:00, 20.84profile/s][AutoTuner]: Tuning fp4_gemm: 100%|██████████| 21/21 [00:01<00:00, 15.64profile/s][AutoTuner]: Tuning fp4_gemm: 100%|██████████| 21/21 [00:01<00:00, 19.25profile/s]
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm1:   0%|          | 0/8 [00:00<?, ?profile/s]2026-11-18 06:01:43,133 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 4 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) 2026-11-18 06:01:43,185 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 4 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm1:  25%|██▌       | 2/8 [00:00<00:00, 19.82profile/s]2026-11-18 06:01:43,257 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 4 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) 2026-11-18 06:01:43,356 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 4 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm1:  50%|█████     | 4/8 [00:00<00:00, 14.07profile/s]2026-11-18 06:01:43,502 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 4 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) 2026-11-18 06:01:43,729 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 4 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm1:  75%|███████▌  | 6/8 [00:00<00:00,  8.08profile/s]2026-11-18 06:01:44,052 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 4 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) 2026-11-18 06:01:44,391 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 4 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm1: 100%|██████████| 8/8 [00:01<00:00,  4.86profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1: 100%|██████████| 8/8 [00:01<00:00,  6.12profile/s]
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm2:   0%|          | 0/8 [00:00<?, ?profile/s]2026-11-18 06:01:44,466 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 10 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+(EngineCore pid=201) 2026-11-18 06:01:44,545 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 10 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm2:  25%|██▌       | 2/8 [00:00<00:00, 13.25profile/s]2026-11-18 06:01:44,644 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 10 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+(EngineCore pid=201) 2026-11-18 06:01:44,793 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 10 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm2:  50%|█████     | 4/8 [00:00<00:00,  9.61profile/s]2026-11-18 06:01:45,005 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 10 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+(EngineCore pid=201) 2026-11-18 06:01:45,283 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 10 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm2:  75%|███████▌  | 6/8 [00:00<00:00,  5.93profile/s]2026-11-18 06:01:45,603 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 10 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm2:  88%|████████▊ | 7/8 [00:01<00:00,  4.86profile/s]2026-11-18 06:01:45,976 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 10 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm2: 100%|██████████| 8/8 [00:01<00:00,  4.01profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2: 100%|██████████| 8/8 [00:01<00:00,  5.05profile/s]
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm1:   0%|          | 0/8 [00:00<?, ?profile/s]2026-11-18 06:01:46,921 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm1:  12%|█▎        | 1/8 [00:00<00:02,  3.22profile/s]2026-11-18 06:01:46,960 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) 2026-11-18 06:01:47,026 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm1:  38%|███▊      | 3/8 [00:00<00:00,  8.35profile/s]2026-11-18 06:01:47,135 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) 2026-11-18 06:01:47,312 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm1:  62%|██████▎   | 5/8 [00:00<00:00,  7.60profile/s]2026-11-18 06:01:47,571 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm1:  75%|███████▌  | 6/8 [00:00<00:00,  6.03profile/s]2026-11-18 06:01:47,934 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm1:  88%|████████▊ | 7/8 [00:01<00:00,  4.53profile/s]2026-11-18 06:01:48,348 - INFO - autotuner.py:1287 - flashinfer.jit: [Autotuner]: Skipped 2 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm1: 100%|██████████| 8/8 [00:01<00:00,  3.63profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1: 100%|██████████| 8/8 [00:01<00:00,  4.60profile/s]
+(EngineCore pid=201) [AutoTuner]: Tuning trtllm::fused_moe::gemm2:   0%|          | 0/8 [00:00<?, ?profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  50%|█████     | 4/8 [00:00<00:00, 28.29profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2:  88%|████████▊ | 7/8 [00:00<00:00,  9.62profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2: 100%|██████████| 8/8 [00:00<00:00,  8.80profile/s]
+(EngineCore pid=201) 2026-11-18 06:01:49,269 - INFO - autotuner.py:641 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=201) Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/15 [00:00<?, ?it/s]2026-11-18 06:01:49,761 - WARNING - autotuner.py:1147 - flashinfer.jit: [AutoTuner]: No tuned config covers trtllm::fused_moe::gemm1 input_shapes=(torch.Size([88, 1024]), torch.Size([256, 1024, 128]), torch.Size([0]), torch.Size([256, 2048, 32]), torch.Size([0])); falling back to runner=MoERunner tactic=-1.  This shape is outside the tuning bucket range -- expand tuning_buckets / max_num_tokens during the next tuning pass to avoid this perf cliff.
+(EngineCore pid=201) 2026-11-18 06:01:49,761 - WARNING - autotuner.py:1147 - flashinfer.jit: [AutoTuner]: No tuned config covers trtllm::fused_moe::gemm2 input_shapes=(torch.Size([88, 1024]), torch.Size([256, 1024, 128]), torch.Size([0]), torch.Size([256, 2048, 32]), torch.Size([0])); falling back to runner=MoERunner tactic=-1.  This shape is outside the tuning bucket range -- expand tuning_buckets / max_num_tokens during the next tuning pass to avoid this perf cliff.
+(EngineCore pid=201) 2026-11-18 06:01:49,796 - WARNING - autotuner.py:1147 - flashinfer.jit: [AutoTuner]: No tuned config covers trtllm::fused_moe::gemm1 input_shapes=(torch.Size([88, 2048]), torch.Size([256, 1024, 2048]), torch.Size([0]), torch.Size([256, 2048, 512]), torch.Size([0])); falling back to runner=MoERunner tactic=-1.  This shape is outside the tuning bucket range -- expand tuning_buckets / max_num_tokens during the next tuning pass to avoid this perf cliff.
+(EngineCore pid=201) 2026-11-18 06:01:49,796 - WARNING - autotuner.py:1147 - flashinfer.jit: [AutoTuner]: No tuned config covers trtllm::fused_moe::gemm2 input_shapes=(torch.Size([88, 2048]), torch.Size([256, 1024, 2048]), torch.Size([0]), torch.Size([256, 2048, 512]), torch.Size([0])); falling back to runner=MoERunner tactic=-1.  This shape is outside the tuning bucket range -- expand tuning_buckets / max_num_tokens during the next tuning pass to avoid this perf cliff.
+(EngineCore pid=201) Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  13%|█▎        | 2/15 [00:00<00:01, 13.00it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  27%|██▋       | 4/15 [00:00<00:00, 12.75it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  40%|████      | 6/15 [00:00<00:00, 13.02it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  53%|█████▎    | 8/15 [00:00<00:00, 13.41it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  67%|██████▋   | 10/15 [00:00<00:00, 13.62it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  80%|████████  | 12/15 [00:00<00:00, 14.04it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  93%|█████████▎| 14/15 [00:01<00:00, 14.02it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 15/15 [00:01<00:00, 10.98it/s]
+(EngineCore pid=201) INFO 2026-11-18 06:01:51.426 gpu_model_runner.py:6706] Graph capturing finished in 2 secs, took 0.39 GiB
+(EngineCore pid=201) INFO 2026-11-18 06:01:51.426 gpu_worker.py:670] CUDA graph pool memory: 0.39 GiB (actual), 0.0 GiB (estimated), difference: 0.39 GiB (99.8%).
+(EngineCore pid=201) INFO 2026-11-18 06:01:51.467 jit_monitor.py:60] Kernel JIT monitor activated — Triton JIT compilations during inference will be logged as warnings.
+(EngineCore pid=201) INFO 2026-11-18 06:01:51.859 core.py:337] init engine (profile, create kv cache, warmup model) took 124.89 s (compilation: 50.04 s)
+(EngineCore pid=201) INFO 2026-11-18 06:01:52.028 kernel.py:276] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 2026-11-18 06:01:52.076 vllm_backend.py:336] Initialized AsyncLLMEngine from /opt/nim/workspace
+INFO 2026-11-18 06:01:52.076 vllm_backend.py:349] Initializing model handler
+INFO 2026-11-18 06:01:52.076 vllm_backend.py:163] Initializing tokenizer
+INFO 2026-11-18 06:01:52.076 vllm_backend.py:164] Using tokenizer source: /opt/nim/workspace
+INFO 2026-11-18 06:01:52.761 vllm_backend.py:170] Tokenizer initialized successfully
+INFO 2026-11-18 06:01:52.763 vllm_backend.py:479] No chat template provided, attempting to use model's default template
+INFO 2026-11-18 06:01:52.763 vllm_backend.py:496] Attempting to get official chat template from model
+INFO 2026-11-18 06:01:52.763 vllm_backend.py:517] Successfully loaded chat template from model
+INFO 2026-11-18 06:01:52.763 vllm_backend.py:388] Starting warmup generation
+WARNING 11-18 06:01:52 [input_processor.py:282] Passing raw prompts to InputProcessor is deprecated and will be removed in v0.18. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+(EngineCore pid=201) WARNING 2026-11-18 06:01:52.802 jit_monitor.py:106] Triton kernel JIT compilation during inference: _zero_kv_blocks_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=201) WARNING 2026-11-18 06:01:52.991 jit_monitor.py:106] Triton kernel JIT compilation during inference: _compute_slot_mapping_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=201) WARNING 2026-11-18 06:01:53.146 jit_monitor.py:106] Triton kernel JIT compilation during inference: _copy_page_indices_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=201) WARNING 2026-11-18 06:01:53.425 jit_monitor.py:106] Triton kernel JIT compilation during inference: _causal_conv1d_fwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=201) WARNING 2026-11-18 06:01:53.677 jit_monitor.py:106] Triton kernel JIT compilation during inference: _fused_post_conv_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=201) WARNING 2026-11-18 06:01:53.965 jit_monitor.py:106] Triton kernel JIT compilation during inference: postprocess_mamba_fused_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=201) WARNING 2026-11-18 06:01:54.163 jit_monitor.py:106] Triton kernel JIT compilation during inference: eagle_prepare_next_token_padded_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=201) WARNING 2026-11-18 06:01:54.332 jit_monitor.py:106] Triton kernel JIT compilation during inference: eagle_step_slot_mapping_metadata_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+INFO 2026-11-18 06:01:54.456 vllm_backend.py:420] The server is up and ready to serve!
+INFO 11-18 06:01:54 [parser_manager.py:37] "auto" tool choice has been enabled.
+WARNING 11-18 06:01:54 [model.py:1477] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+WARNING 11-18 06:01:54 [serving.py:213] `VLLM_ENABLE_RESPONSES_API_STORE` is enabled. This may cause a memory leak since we never remove responses from the store.
+INFO 2026-11-18 06:01:54.464 vllm_backend.py:1127] Responses serving initialized
+INFO 2026-11-18 06:01:54.464 vllm_backend.py:1167] OpenAI serving implementation initialized for NIMType.LLM model
+INFO 2026-11-18 06:01:54.464 vllm_backend.py:1171] Tool calling enabled with parser: qwen3_coder
+INFO 2026-11-18 06:01:54.464 vllm_api.py:181] Engine initialization complete
+INFO 2026-11-18 06:01:54.464 http_api.py:201] Readying serving endpoints:
+  0.0.0.0:8000/v1/health/live (GET)
+  0.0.0.0:8000/v1/health/ready (GET)
+  0.0.0.0:8000/v1/metrics (GET)
+  0.0.0.0:8000/v1/license (GET)
+  0.0.0.0:8000/v1/metadata (GET)
+  0.0.0.0:8000/v1/version (GET)
+  0.0.0.0:8000/v1/manifest (GET)
+  0.0.0.0:8000/v1/models (GET)
+  0.0.0.0:8000/v1/completions (POST)
+  0.0.0.0:8000/v1/chat/completions (POST)
+  0.0.0.0:8000/v1/responses (POST)
+  0.0.0.0:8000/v1/responses/{response_id} (GET)
+  0.0.0.0:8000/v1/responses/{response_id}/cancel (POST)
+  0.0.0.0:8000/v1/messages (POST)
+  0.0.0.0:8000/v1/messages/count_tokens (POST)
+INFO 2026-11-18 06:01:54.464 http_api.py:211] Welcome! Application is ready to receive API requests.
+INFO 2026-11-18 06:01:54.464 curl_examples.py:66] An example cURL request for chat completions:
+INFO 2026-11-18 06:01:54.464 curl_examples.py:67] curl -X 'POST' \
+  'http://0.0.0.0:8000/v1/chat/completions' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "messages": [
+      {
+        "role":"user",
+        "content":"Hello! How are you?"
+      },
+      {
+        "role":"assistant",
+        "content":"Hi! I am quite well, how can I help you today?"
+      },
+      {
+        "role":"user",
+        "content":"Can you write me a song?"
+      }
+    ],
+    "top_p": 1,
+    "n": 1,
+    "max_tokens": 15,
+    "stream": true,
+    "frequency_penalty": 1.0,
+    "stop": ["hello"]
+  }'
+INFO 2026-11-18 06:01:54.464 curl_examples.py:97] An example cURL request for completions:
+INFO 2026-11-18 06:01:54.464 curl_examples.py:98] curl -X 'POST' \
+  'http://0.0.0.0:8000/v1/completions' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "prompt": "hello world!",
+    "top_p": 1,
+    "n": 1,
+    "max_tokens": 15,
+    "stream": true,
+    "frequency_penalty": 1.0,
+    "stop": ["hello"]
+  }'
+INFO 2026-11-18 06:01:54.464 curl_examples.py:115] Responses API examples:
+INFO 2026-11-18 06:01:54.464 curl_examples.py:116] curl -X 'POST' \
+  'http://0.0.0.0:8000/v1/responses' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "input": "Hello, how are you?",
+    "max_output_tokens": 128,
+    "stream": false
+  }'
+INFO 2026-11-18 06:01:54.464 curl_examples.py:127] curl -X 'GET' \
+  'http://0.0.0.0:8000/v1/responses/resp_123456' \
+  -H 'accept: application/json'
+INFO 2026-11-18 06:01:54.464 curl_examples.py:131] curl -X 'POST' \
+  'http://0.0.0.0:8000/v1/responses/resp_123456/cancel' \
+  -H 'accept: application/json'
+INFO 2026-11-18 06:01:54.464 curl_examples.py:137] Health check examples:
+INFO 2026-11-18 06:01:54.464 curl_examples.py:139] curl -X 'GET' \
+  'http://0.0.0.0:8000/v1/health/ready' \
+  -H 'accept: application/json'
+INFO 2026-11-18 06:01:54.464 curl_examples.py:143] curl -X 'GET' \
+  'http://0.0.0.0:8000/v1/health/live' \
+  -H 'accept: application/json'
+INFO 2026-11-18 06:01:54.464 curl_examples.py:149] Models endpoint example:
+INFO 2026-11-18 06:01:54.464 curl_examples.py:150] curl -X 'GET' \
+  'http://0.0.0.0:8000/v1/models' \
+  -H 'accept: application/json'
+INFO 2026-11-18 06:01:54.477 on.py:62] Application startup complete.
+INFO 2026-11-18 06:01:54.478 server.py:224] Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO 2026-11-18 06:01:56.350 httptools_impl.py:484] 192.168.39.240:52630 - "GET /v1/health/ready HTTP/1.1" 200
