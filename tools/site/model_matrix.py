@@ -11,20 +11,20 @@ SCREENING = f'{KNOWLEDGE_GROUP}/model-screening.md'
 KNOWLEDGE_MODELS = (
     {
         'model': 'DeepSeek-R1-0528', 'precision': 'NVFP4', 'tp': 8, 'source': SCREENING,
-        'note': 'GPU 型号未注明 · 实际平均输出约 1.70K',
+        'note': '实际平均输出约 1.70K', 'values': {8: 103.59},
     },
     {
         'model': 'DeepSeek-V4-Flash', 'precision': '',
         'source': f'{KNOWLEDGE_GROUP}/deepseek-v4-flash.md',
-        'note': '仅收录 C64 · v4 B12X，MTP 开启',
+        'note': '仅收录 C64 · v4 B12X，MTP 开启', 'counts': (2, 4),
     },
     {
         'model': 'GLM-5', 'precision': 'NVFP4', 'tp': 8, 'source': SCREENING,
-        'note': 'C8 88.32 tok/s · GPU 型号未注明',
+        'note': '约 4K 输入 / 4K 目标输出', 'values': {8: 88.32},
     },
     {
         'model': 'Kimi-K2.5', 'precision': 'NVFP4', 'tp': 8, 'source': f'{KNOWLEDGE_GROUP}/kimi-k2.5.md',
-        'note': 'C8 195.30 tok/s · GPU 型号未注明',
+        'note': '20 个成功请求', 'values': {8: 195.30},
     },
     {
         'model': 'MiMo-V2.5', 'precision': 'NVFP4',
@@ -33,46 +33,48 @@ KNOWLEDGE_MODELS = (
     },
     {
         'model': 'MiniMax-M2.5', 'precision': 'NVFP4', 'tp': 2, 'source': SCREENING,
-        'note': 'C8 230.80 tok/s · GPU 型号未注明',
+        'note': '约 4K 输入 / 4K 目标输出', 'values': {8: 230.80},
     },
     {
         'model': 'Qwen3-8B', 'precision': '',
         'source': f'{KNOWLEDGE_GROUP}/qwen3-8b.md',
-        'note': '有单卡和多卡实测 · GPU 型号未注明',
+        'note': '单卡 C128，另有八卡并行策略对照', 'counts': (1, 8),
     },
     {
         'model': 'Qwen3-32B', 'precision': '',
         'source': f'{KNOWLEDGE_GROUP}/qwen3-32b.md',
-        'note': '已收录 C32 · GPU 型号未注明',
+        'note': '已收录 C32 首字延迟',
     },
     {
         'model': 'Qwen3.5-397B-A17B', 'precision': 'NVFP4', 'tp': 4, 'source': SCREENING,
-        'note': 'C8 300.50 tok/s · GPU 型号未注明',
+        'note': '约 4K 输入 / 4K 目标输出', 'values': {8: 300.50},
     },
 )
 TEST_ARCHIVE_MODELS = (
     {
         'model': 'Gemma 4 31B', 'precision': '',
         'source': f'{TEST_ARCHIVE_GROUP}/gemma-4-31b.md',
-        'note': '并发测试 · GPU 型号未注明',
+        'note': 's1k 并发测试', 'values': {1: 21.63, 8: 131.49},
     },
     {
         'model': 'MiniMax-M2.5', 'precision': 'FP8',
         'source': f'{TEST_ARCHIVE_GROUP}/minimax-m2.5.md',
-        'note': 'FP8 来自 v3 启动日志 · GPU 型号未注明',
+        'note': 'v3 · s1k128 · PP1', 'tp': 4, 'values': {1: 79.22, 8: 277.78},
     },
     {
         'model': 'MiniMax-M2.7', 'precision': 'FP8',
         'source': f'{TEST_ARCHIVE_GROUP}/minimax-m2.7.md',
-        'note': 'FP8 来自 PP/TP 对照 · GPU 型号未注明',
+        'note': 's1k · PP1/TP4 与 PP2/TP2 对照，矩阵取 PP1/TP4', 'counts': (4,),
+        'matrix_tp': 4, 'values': {1: 77.83, 8: 279.16},
     },
     {
         'model': 'Qwen3.6-35B-A3B', 'precision': '',
         'source': f'{TEST_ARCHIVE_GROUP}/qwen3.6-35b.md',
-        'note': '并发测试 · GPU 型号未注明',
+        'note': 's1k 并发测试', 'values': {1: 148.05, 8: 392.98},
     },
 )
 REPORT_ROUNDS = {'pro5000-original': 5, 'pro5000-nvfp4': 5}
+SUPPLEMENTAL = (*KNOWLEDGE_MODELS, *TEST_ARCHIVE_MODELS)
 ARCHIVE_RUNS = (
     {
         'report': 'pro6000-tp4',
@@ -133,11 +135,17 @@ def matrix_rows(reports):
             current = row['cells'].get(key)
             if current is None or (candidate['tps'], -candidate['tp']) > (current['tps'], -current['tp']):
                 row['cells'][key] = candidate
-    for entry in (*KNOWLEDGE_MODELS, *TEST_ARCHIVE_MODELS):
+    for entry in SUPPLEMENTAL:
         row = grouped.setdefault((entry['model'], entry['precision']), {
             'model': entry['model'], 'precision': entry['precision'], 'sources': [], 'cells': {},
         })
         row['note'] = entry['note']
+        row['supplemental_source'] = entry['source']
+        for concurrency, tps in entry.get('values', {}).items():
+            row['cells']['pro6000', concurrency] = {
+                'tps': tps, 'tp': entry.get('matrix_tp', entry.get('tp')),
+                'source': entry['source'], 'variant': entry['note'], 'date': '', 'rounds': 1,
+            }
         if entry['source'] not in row['sources']:
             row['sources'].append(entry['source'])
     for model in REQUESTED_MODELS:

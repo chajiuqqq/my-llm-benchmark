@@ -15,7 +15,7 @@ from catalog import IMAGES, REPORTS
 from import_archive import ROOT, TOOLS, import_archive
 from publish import publish_html
 from hardware import COUNTS, FAMILIES as HARDWARE_FAMILIES, PERFORMANCE, best_decode, hardware_reports
-from model_matrix import GPUS as MATRIX_GPUS, KNOWLEDGE_MODELS, TEST_ARCHIVE_MODELS, matrix_rows
+from model_matrix import GPUS as MATRIX_GPUS, SUPPLEMENTAL, matrix_rows
 
 PUBLIC: Path
 EVIDENCE: Path
@@ -90,8 +90,9 @@ def home_card(report):
         model = e(report['model'])
         tp = report.get('tp', '')
         badge = f'<span class="badge">TP{tp}</span>' if tp else ''
-        return f'''<article class="report-card" data-family="" data-tp="{tp}" data-model="{model}">
-<div class="card-meta">{badge}</div><h3>{model}</h3><p class="variant">{e(report["precision"])}</p>
+        metrics = ' · '.join(f'C{concurrency} {value:.2f} tok/s' for concurrency, value in report.get('values', {}).items())
+        return f'''<article class="report-card" data-family="pro6000" data-tp="{tp}" data-model="{model}">
+<div class="card-meta">{badge}</div><div class="hardware">RTX PRO 6000</div><h3>{model}</h3><p class="variant">{e(report["precision"])} {metrics}</p>
 <p>{e(report["note"])}</p><a class="card-link" href="{archive_doc(report["source"])}"
 aria-label="查看 {model} {e(report["precision"])} 实测报告">查看实测报告 →</a></article>'''
     metrics = ''.join(f'<div><dt>C{c} 合计输出</dt><dd>{number(report["values"].get(c))}</dd></div>' for c in (1, 8))
@@ -104,13 +105,18 @@ aria-label="查看 {model} {e(report["precision"])} 实测报告">查看实测�
 <a class="card-link" href="reports/{report_id}.html" aria-label="查看 {e(report['hardware'])} · {e(report['model'])} · {e(report['variant'])} 实测报告">查看实测报告 <span aria-hidden="true">→</span></a></article>'''
 
 
+def supplemental_hardware(family, count):
+    return [entry for entry in SUPPLEMENTAL if family == 'pro6000'
+            and count in entry.get('counts', (entry.get('tp'),))]
+
+
 def render_hardware_matrix():
     headings = ''.join(f'<th scope="col">{count} 张</th>' for count in COUNTS)
     rows = []
     for family, label in HARDWARE_FAMILIES.items():
         cells = []
         for count in COUNTS:
-            reports = hardware_reports(REPORTS, family, count)
+            reports = hardware_reports(REPORTS, family, count) + supplemental_hardware(family, count)
             models = len({report['model'] for report in reports})
             status = f'{models} 个模型 · {len(reports)} 组实测' if reports else '缺失 · 暂无实测'
             chips = ''.join('<span></span>' for _ in range(count))
@@ -127,6 +133,7 @@ aria-label="{count} × {e(label)}：{status}"><span class="gpu-chips" aria-hidde
 
 def render_hardware(family, count):
     reports = hardware_reports(REPORTS, family, count)
+    extra = supplemental_hardware(family, count)
     title = f'{count} × {HARDWARE_FAMILIES[family]}'
     headings = ('模型名称', '精度', '推理引擎', 'prefill速度', 'decode速度', '并发数量', '数据来源', '日期')
     header = ''.join(f'<th scope="col">{name}</th>' for name in headings)
@@ -148,10 +155,15 @@ def render_hardware(family, count):
 <td>{prefill}</td><td>{decode}</td><td class="concurrency-cell">{concurrency}</td>
 <td class="source-cell"><a href="../{archive_doc(metadata["source"])}">阅读报告</a>{raw}</td>
 <td><time datetime="{report["date"]}">{report["date"]}</time></td></tr>''')
+    for entry in extra:
+        href = '../' + archive_doc(entry['source'])
+        rows.append(f'<tr><th scope="row"><a href="{href}">{e(entry["model"])}</a></th>'
+                    f'<td>{e(entry["precision"]) or missing}</td><td colspan="4">{e(entry["note"])}</td>'
+                    f'<td><a href="{href}">阅读报告</a></td><td>{missing}</td></tr>')
     if not rows:
         rows.append('<tr><td colspan="8" class="hardware-empty">缺失：尚未收录该硬件配置的模型性能实测。</td></tr>')
     content = f'''<p class="breadcrumbs"><a href="../index.html#hardware-matrix">返回硬件矩阵</a></p>
-<section class="detail-hero"><h1>{e(title)}</h1><p>{len({report["model"] for report in reports})} 个模型 · {len(reports)} 组实测配置</p></section>
+<section class="detail-hero"><h1>{e(title)}</h1><p>{len({report["model"] for report in reports + extra})} 个模型 · {len(reports + extra)} 组实测配置</p></section>
 <section><div class="section-heading"><div><h2>模型性能表现</h2><p>每组模型配置仅展示单用户 Decode TPS 最高的有效并发档位。</p></div></div>
 <div class="table-scroll" tabindex="0" role="region" aria-label="模型性能表，可横向滚动"><table class="hardware-performance"><caption class="visually-hidden">{e(title)} 模型性能表现</caption>
 <thead><tr>{header}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
@@ -178,12 +190,17 @@ def render_model_matrix():
                 if not (EVIDENCE / result['source']).is_file():
                     raise FileNotFoundError(result['source'])
                 basis = f'{result["rounds"]} 轮中位数' if result['rounds'] > 1 else '单轮'
-                label = f'{model["model"]} · {gpu} · C{concurrency} · {result["tps"]:.2f} TPS · TP{result["tp"]}'
-                title = f'{result["variant"]} · {basis} · {result["date"]}'
+                topology = f'TP{result["tp"]}' if result['tp'] else 'TP 未记录'
+                label = f'{model["model"]} · {gpu} · C{concurrency} · {result["tps"]:.2f} TPS · {topology}'
+                title = ' · '.join(filter(None, (result['variant'], basis, result['date'])))
                 metrics.append(f'''<a class="matrix-result" href="{href}"
 aria-label="{e(label)}，阅读测试报告" title="{e(title)}"><strong>{result["tps"]:,.2f}</strong>
-<small>C{concurrency} · TP{result["tp"]}</small></a>''')
+<small>C{concurrency} · {topology}</small></a>''')
             measured = any((family, concurrency) in model['cells'] for concurrency in (1, 8))
+            if not measured and family == 'pro6000' and model.get('supplemental_source'):
+                href = archive_doc(model['supplemental_source'])
+                cells.append(f'<td><a href="{href}">查看实测</a><small>缺 C1 / C8 吞吐</small></td>')
+                continue
             cells.append(f'<td class="matrix-measured"><div class="matrix-metrics">{"".join(metrics)}</div></td>'
                          if measured else f'<td>{missing}</td>')
         source_path = model['sources'][0] if model['sources'] else ''
@@ -220,7 +237,7 @@ aria-label="{e(label)}，阅读测试报告" title="{e(title)}"><strong>{result[
 
 
 def render_home():
-    reports = (*REPORTS, *KNOWLEDGE_MODELS, *TEST_ARCHIVE_MODELS)
+    reports = (*REPORTS, *SUPPLEMENTAL)
     gpu_options = ''.join(f'<option value="{key}">{e(label)}</option>' for key, label in FAMILIES.items())
     tp_options = ''.join(f'<option value="{tp}">TP{tp}</option>' for tp in sorted({r['tp'] for r in reports if 'tp' in r}))
     models = sorted({r['model'] for r in reports})
@@ -354,8 +371,10 @@ def render_source(path):
         toc = ''.join(f'<li><a href="#{quote(token["id"])}">{e(token["name"])}</a></li>' for token in toc_tokens[0]['children'] if token['level'] == 2)
     toc_html = f'<details class="doc-toc"><summary>报告目录</summary><ul>{toc}</ul></details>' if toc else ''
     title = markdown_title(path)
+    attribution = ('<p>测试硬件：RTX PRO 6000（由测试维护者补充确认）。</p>'
+                   if rel.parts[1] in {'knowledge-benchmarks', 'test-archive'} else '')
     content = f'''<p class="breadcrumbs"><a href="{prefix}index.html#reports">← 实测报告</a></p>
-<article class="document"><h1>{e(title)}</h1>{toc_html}{soup}</article>'''
+<article class="document"><h1>{e(title)}</h1>{attribution}{toc_html}{soup}</article>'''
     save(rel.with_suffix('.html'), page(title, content, prefix))
 
 
