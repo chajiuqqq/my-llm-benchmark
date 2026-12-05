@@ -1,0 +1,137 @@
+{
+  "record": "deepseek-v4.1-flash-nvfp4-vllm-tp8-pp1",
+  "round_dir": "evidence/oneshot-off",
+  "round_label": "oneshot-off 复测（两个 oneshot 阈值置 0）",
+  "backfilled": true,
+  "backfill_note": "2026-12-04 事后按 AGENTS.md 回填；缺失字段标 missing，不做推测。",
+  "test_window": {
+    "tz": "UTC",
+    "tz_evidence": "container.json 带 Z；结果 metadata.timestamp 无后缀但与 manifest created_utc 同时段",
+    "container_created": "2026-10-14T01:50:45.443658972Z",
+    "container_started": "2026-10-14T01:50:45.665671998Z",
+    "manifest_created_utc": "20261014T015841.604292Z",
+    "first_result_ts": "2026-10-14T02:02:57.275586",
+    "last_result_ts": "2026-10-14T03:34:28.979051",
+    "script_start": {"value": null, "status": "missing", "reason": "无独立脚本时间戳"},
+    "test_end": {"value": null, "status": "missing", "reason": "无 Finished 行与 finished 文件"},
+    "startup_to_ready_minutes": 7,
+    "startup_to_ready_note": "复用已缓存 runtime 卷；首轮约 36 分钟。来源 reports/performance-oneshot-off-20261013.md"
+  },
+  "deployment": {
+    "method": "docker compose",
+    "remote_dir": "/home/devv/ds41-flash-nvfp4-tp8",
+    "container": "ds41-flash-nvfp4-tp8",
+    "container_id_prefix": "5abb2600cc8228e167b0",
+    "container_recreated_vs_first_round": true,
+    "image_id": "sha256:cf8e87217901a88a258beeb545a52e893323671735b926cd25bd3879e48e965e",
+    "network_mode": "host",
+    "port": 8000,
+    "restart_count": 0,
+    "oom_killed": false,
+    "container_command": [
+      "--checkpoint", "original", "--engram-table-memory", "ram", "--mode", "dspark",
+      "--draft-tokens", "7", "--adaptive-verification=true",
+      "--adaptive-verification-cost-scale", "0.5"
+    ],
+    "api_base_loopback": "http://127.0.0.1:8000"
+  },
+  "host": {
+    "name": "aiserver-test",
+    "ip": "100.91.163.25",
+    "gpus": "8 x NVIDIA RTX PRO 5000 72GB Blackwell",
+    "per_gpu_total_mib": 73415,
+    "power_limit_w": 300.0,
+    "driver": {"value": null, "status": "missing", "reason": "本轮两个 gpu.csv 均无 driver_version 列；首轮的 595.99.02 不能直接沿用"}
+  },
+  "weights": {
+    "host_path": "/data/DeepSeek-V4.1-Flash-NVFP4",
+    "container_path": "/models/DeepSeek-V4.1-Flash-NVFP4",
+    "read_only": true,
+    "hf_hub_offline": true,
+    "transformers_offline": true,
+    "cache_volume": "ds41-flash-nvfp4-tp8-runtime",
+    "cache_volume_state": "复用首轮已缓存卷"
+  },
+  "startup_args": {
+    "source": "container Config.Env / Config.Cmd（无 server.log，非 vLLM 解析后参数）",
+    "MODEL": "/models/DeepSeek-V4.1-Flash-NVFP4",
+    "SERVED_MODEL_NAME": "DeepSeek-V4.1-Flash-NVFP4",
+    "TP": 8,
+    "MAX_MODEL_LEN": 131072,
+    "MAX_NUM_SEQS": 32,
+    "MAX_NUM_BATCHED_TOKENS": 4096,
+    "GPU_MEMORY_UTILIZATION": 0.95,
+    "B12X_AUTOTUNE": 1,
+    "VLLM_PCIE_ONESHOT_ALLREDUCE_MAX_SIZE": 0,
+    "VLLM_PCIE_ONESHOT_FUSED_ADD_RMS_NORM_MAX_SIZE": 0,
+    "speculative": "dspark, draft_tokens=7, adaptive_verification=true, cost_scale=0.5",
+    "engram": "table_memory=ram",
+    "dtype": {"value": null, "status": "missing", "reason": "无启动日志"},
+    "kv_cache_dtype": {"value": null, "status": "missing", "reason": "无启动日志"},
+    "pipeline_parallel_size": {"value": null, "status": "missing", "reason": "无启动日志"},
+    "diff_vs_first_round": "两个 oneshot 阈值由默认 98304 改为 0"
+  },
+  "readiness": {
+    "kv_cache_tokens": 7450435,
+    "available_kv_gib_per_gpu": 18.13,
+    "kv_source": "benchmarks manifest kv_budget 与 reports/performance-oneshot-off-20261013.md",
+    "kv_max_concurrency": {"value": null, "status": "missing", "reason": "无启动日志"},
+    "init_engine_seconds": {"value": null, "status": "missing", "reason": "无启动日志"},
+    "weights_and_nontorch_gib": {"value": null, "status": "missing", "reason": "无启动日志"},
+    "peak_activation_gib": {"value": null, "status": "missing", "reason": "无启动日志"},
+    "cudagraph_gib": {"value": null, "status": "missing", "reason": "无启动日志"},
+    "engram_host_ram": {"value": null, "status": "missing", "reason": "无启动日志"},
+    "pcie_allreduce_effective": {"value": null, "status": "missing", "reason": "无启动日志确认；仅容器 Env 为 0"},
+    "smoke_passed": true,
+    "smoke_groups": 8
+  },
+  "gpu_memory_samples": {
+    "before_test": {"value": null, "status": "missing"},
+    "after_ready": {
+      "file": "ready-gpu-oneshot-off.csv",
+      "memory_used_mib_range": [70181, 70225],
+      "utilization_pct": 99,
+      "power_draw_w_range": [173.26, 185.28],
+      "timestamp": {"value": null, "status": "missing", "reason": "csv 无时间戳列"},
+      "caveat": "利用率 99%、功耗 ~175 W 与首轮 ready 的空闲态不符，实际时点无法从证据确定；本文件按文件名前缀归为就绪后"
+    },
+    "during_test": {"value": null, "status": "missing"},
+    "after_test": {
+      "file": "final-gpu-oneshot-off.csv",
+      "memory_used_mib_range": [70207, 70229],
+      "utilization_pct": 0,
+      "power_draw_w_range": [3.18, 11.58],
+      "timestamp": {"value": null, "status": "missing", "reason": "csv 无时间戳列"},
+      "caveat": "该 csv 无表头行，仅 4 列（index/memory.used/utilization/power.draw），无 name、memory.total、driver_version、温度、时钟"
+    },
+    "after_cleanup": {"value": null, "status": "missing", "reason": "本轮未停止容器"}
+  },
+  "teardown_restore": {
+    "evidence_of_teardown": {"value": null, "status": "missing", "reason": "无 maintenance.log / *-before.json / 腾退脚本"},
+    "service_stopped": false,
+    "restore_result": {"value": null, "status": "not_applicable", "reason": "未执行腾退"}
+  },
+  "bench": {
+    "suite": "full",
+    "rounds": 5,
+    "kv_budget": 7450435,
+    "concurrency": "1,2,4,8,16,32",
+    "contexts": ["0", "4k", "32k", "128k(121856)"],
+    "prefill_contexts": ["8k", "32k"],
+    "jobs_total": 25,
+    "jobs_exit_0": 25,
+    "invalid_samples": [
+      {"file": "decode-1.json", "ctx": 0, "concurrency": 4, "reason": "capacity_limited=True"},
+      {"file": "decode-4k-4.json", "ctx": 4096, "concurrency": 4, "reason": "capacity_limited=True"},
+      {"file": "decode-128k-4.json", "ctx": 121856, "concurrency": 8, "reason": "capacity_limited=True"}
+    ]
+  },
+  "missing": [
+    "脚本起跑时刻与测试结束时刻",
+    "本轮启动日志（server.log）：non-default args、init engine、KV 最大并发、权重/激活/CUDA graph、Engram、PCIe all-reduce 生效值、dtype、kv_cache_dtype、pipeline_parallel_size",
+    "「测试前」与「测试进行中」两个时点采样",
+    "ready-gpu-oneshot-off.csv 的实际时点",
+    "两个 gpu.csv 的时间戳列；final-gpu-oneshot-off.csv 的表头与多数字段",
+    "本轮驱动版本"
+  ]
+}

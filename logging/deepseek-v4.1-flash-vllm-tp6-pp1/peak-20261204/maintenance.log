@@ -1,0 +1,53 @@
+singlenodedeployment.inference.cgllm.pintechs.com/d-705400127-v1 patched
+singlenodedeployment.inference.cgllm.pintechs.com/d-769001443-v1 patched
+singlenodedeployment.inference.cgllm.pintechs.com/d-705400127-v2 patched
+singlenodedeployment.inference.cgllm.pintechs.com/d-769001443-v2 patched
+deployment.apps/d-20 scaled
+38b76d97c15934739df49c81b052ad49be85e7e4f90a34ef385a90f1085f93c8
+Benchmark ready. Logical KV token budget 13713898
+{
+  "contexts": {
+    "0": 0
+  },
+  "local_dir": "/run-bench/results",
+  "rounds": 3
+}
+/opt/venv/bin/python /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48162 --model DeepSeek-V4.1-Flash --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 13713898 --skip-prefill --concurrency 1,2,4,8,16,32,48,64,96,128 --contexts 0 --duration 30 --output /run-bench/results/decode-1.json
+/opt/venv/bin/python /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48162 --model DeepSeek-V4.1-Flash --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 13713898 --prefill-only --contexts 0 --prefill-contexts 8k --prefill-duration 30 --prefill-metric client --output /run-bench/results/prefill-1.json
+/opt/venv/bin/python /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48162 --model DeepSeek-V4.1-Flash --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 13713898 --skip-prefill --concurrency 1,2,4,8,16,32,48,64,96,128 --contexts 0 --duration 30 --output /run-bench/results/decode-2.json
+/opt/venv/bin/python /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48162 --model DeepSeek-V4.1-Flash --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 13713898 --prefill-only --contexts 0 --prefill-contexts 8k --prefill-duration 30 --prefill-metric client --output /run-bench/results/prefill-2.json
+/opt/venv/bin/python /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48162 --model DeepSeek-V4.1-Flash --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 13713898 --skip-prefill --concurrency 1,2,4,8,16,32,48,64,96,128 --contexts 0 --duration 30 --output /run-bench/results/decode-3.json
+/opt/venv/bin/python /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48162 --model DeepSeek-V4.1-Flash --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 13713898 --prefill-only --contexts 0 --prefill-contexts 8k --prefill-duration 30 --prefill-metric client --output /run-bench/results/prefill-3.json
+Running decode-1.json
+Running prefill-1.json
+Running decode-2.json
+Running prefill-2.json
+Running decode-3.json
+Running prefill-3.json
+# Decode 上下文基准
+
+每格为各轮统计值的中位数；任一轮无效则整格标记 INVALID，原始值保留在 samples.csv。
+TPOT 来自 inter_token_latency（排除 TTFT），单请求 TPS 来自 output_tps_per_user；合计 TPS 使用稳态窗口。
+TPOT p50/p90 是请求平均 TPOT 的分位数，再跨轮取中位数；不是所有 token 间隔的分位数。
+
+| 场景 | 目标输入 | 并发 | 样本数 | 实际输入 | 合计 TPS | 单请求 TPS | TPOT avg ms | TPOT p50 ms | TPOT p90 ms | TPS vs 0 | TPOT vs 0 | 状态 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 0 | 0 | 1 | 3 | 91.00 | 197.94 | 197.91 | 5.05 | 5.05 | 5.07 | — | — | ok |
+| 0 | 0 | 2 | 3 | 91.00 | 288.84 | 142.61 | 7.01 | 7.01 | 7.16 | — | — | ok |
+| 0 | 0 | 4 | 3 | 91.00 | 418.44 | 104.47 | 9.58 | 9.57 | 9.90 | — | — | ok |
+| 0 | 0 | 8 | 3 | 91.00 | 590.80 | 74.20 | 13.49 | 13.57 | 14.05 | — | — | ok |
+| 0 | 0 | 16 | 3 | 91.00 | 812.06 | 52.03 | 19.28 | 19.10 | 20.17 | — | — | ok |
+| 0 | 0 | 32 | 3 | 91.00 | 1290.61 | 40.93 | 24.46 | 24.53 | 25.56 | — | — | ok |
+| 0 | 0 | 48 | 3 | 91.00 | 1517.73 | 32.26 | 31.05 | 30.96 | 32.35 | — | — | ok |
+| 0 | 0 | 64 | 3 | 91.00 | 1710.64 | 27.29 | 36.69 | 36.90 | 38.53 | — | — | ok |
+| 0 | 0 | 96 | 3 | 91.00 | 1857.03 | 19.62 | 51.03 | 51.08 | 53.56 | — | — | ok |
+| 0 | 0 | 128 | 3 | 91.00 | 1781.33 | 14.02 | 71.39 | 71.74 | 73.11 | — | — | ok |
+
+Artifacts: /run-bench/results
+singlenodedeployment.inference.cgllm.pintechs.com/d-705400127-v1 patched
+singlenodedeployment.inference.cgllm.pintechs.com/d-769001443-v1 patched
+singlenodedeployment.inference.cgllm.pintechs.com/d-705400127-v2 patched
+singlenodedeployment.inference.cgllm.pintechs.com/d-769001443-v2 patched
+deployment.apps/d-20 scaled
+Waiting for deployment "d-705400127" rollout to finish: 0 of 1 updated replicas are available...
+Waiting for deployment "d-705400127" rollout to finish: 0 of 1 updated replicas are available...

@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text card</title>
+<style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #0b0b0b; }
+    .stage { position: relative; margin: 0 auto; overflow: hidden; }
+
+    #poster {
+      --font-body: "Noto Sans CJK SC", "Noto Sans", sans-serif;
+      --font-display: "Noto Sans Display", "Noto Sans CJK SC", sans-serif;
+      --font-serif: "Noto Serif CJK SC", "Noto Serif", serif;
+      position: relative;
+      width: 1152px;
+      padding: 46px;
+      display: grid;
+      gap: 20px;
+      transform-origin: top left;
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    /* ---------- theme: technical (dark data console) ---------- */
+    #poster[data-theme="technical"] {
+      color-scheme: dark;
+      --bg: #06111d; --panel: #0a1928; --ink: #f4f8fd; --muted: #a4b9ce; --line: #243c50;
+      --accent: #ff943c; --rule: #2a6080; --hairline: #355066;
+      --c1: #ff943c; --c2: #36a6ff; --c3: #53dda4; --c4: #b18cff;
+      --surface: linear-gradient(125deg, #0c2032b0, #07121ed9);
+      --card-surface: linear-gradient(150deg, #0d1d2c, #07131e 70%);
+      --chip-bg: #0e2131; --chip-border: #2c526e; --chip-ink: #d6e6f2;
+      --badge-bg: #0b1a27; --radius: 18px;
+      background:
+        radial-gradient(ellipse at 4% 0%, #12344a99, transparent 37%),
+        radial-gradient(ellipse at 100% 45%, #092c4380, transparent 50%),
+        radial-gradient(ellipse at 48% 106%, #083753aa, transparent 32%),
+        var(--bg);
+    }
+    #poster[data-theme="technical"]::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .24;
+      background-image:
+        linear-gradient(#77b8e90a 1px, transparent 1px),
+        linear-gradient(90deg, #77b8e90a 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    #poster[data-theme="technical"] h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -1.6px; }
+    #poster[data-theme="technical"] .panel { background: var(--surface); }
+    #poster[data-theme="technical"] .card { background: var(--card-surface); border-color: color-mix(in srgb, var(--accent) 46%, #23405a); }
+    #poster[data-theme="technical"] .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); }
+    #poster[data-theme="technical"] .chip { background: var(--chip-bg); border: 1px solid var(--chip-border); color: var(--chip-ink); }
+    #poster[data-theme="technical"] .badge { background: var(--badge-bg); border: 1.5px solid color-mix(in srgb, var(--c) 62%, transparent); color: var(--c); }
+    #poster[data-theme="technical"] .badge.soft { background: color-mix(in srgb, var(--c) 12%, #0b1a27); }
+    #poster[data-theme="technical"] .badge.dashed { border-style: dashed; border-color: color-mix(in srgb, var(--c) 45%, transparent); color: #eaf4ff; }
+    #poster[data-theme="technical"] .stack .seg { background: color-mix(in srgb, var(--c) 40%, #0b1a27); box-shadow: inset 0 3px 0 var(--c); }
+    #poster[data-theme="technical"] .seg .pv { color: color-mix(in srgb, var(--c) 70%, #ffffff); }
+    #poster[data-theme="technical"] footer { border-top: 1px solid var(--hairline); }
+    #poster[data-theme="technical"] .step { background: #0b1c2b; border-color: #2f5a78; }
+
+    /* ---------- theme: minimal (Claude palette) ---------- */
+    #poster[data-theme="minimal"] {
+      color-scheme: light;
+      --bg: #FAF9F5; --panel: #FFFFFF; --ink: #1F1E1D; --muted: #6B6A67; --line: #E5E4DE;
+      --accent: #D97757; --rule: #E5E4DE; --hairline: #E5E4DE;
+      --c1: #D97757; --c2: #6A8EA4; --c3: #8A9A5B; --c4: #B5838D;
+      --surface: #FFFFFF;
+      --card-surface: #FFFFFF;
+      --chip-bg: #F1EFE9; --chip-border: transparent; --chip-ink: #4A4845;
+      --badge-bg: #FFFFFF; --radius: 10px;
+      background:
+        radial-gradient(ellipse at 100% 0%, #F3E7DF80, transparent 42%),
+        radial-gradient(ellipse at 0% 100%, #EDEFEA80, transparent 40%),
+        var(--bg);
+    }
+    #poster[data-theme="minimal"]::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background-image: radial-gradient(#C9C2B633 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    #poster[data-theme="minimal"] h1 { font-family: var(--font-serif); font-weight: 700; letter-spacing: 0; }
+    #poster[data-theme="minimal"] .panel { background: var(--surface); border-color: var(--line); box-shadow: 0 1px 2px rgba(31,30,29,.04); }
+    #poster[data-theme="minimal"] .card { background: var(--card-surface); border-color: var(--line); }
+    #poster[data-theme="minimal"] .card::before { display: none; }
+    #poster[data-theme="minimal"] .chip { background: var(--chip-bg); border: 1px solid transparent; color: var(--chip-ink); }
+    #poster[data-theme="minimal"] .card-index { color: color-mix(in srgb, var(--accent) 78%, #1F1E1D); }
+    #poster[data-theme="minimal"] .card-tag { color: color-mix(in srgb, var(--accent) 78%, #1F1E1D); }
+    #poster[data-theme="minimal"] .badge { background: color-mix(in srgb, var(--c) 10%, #FFFFFF); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); color: color-mix(in srgb, var(--c) 82%, #1F1E1D); }
+    #poster[data-theme="minimal"] .badge.soft { background: #F1EFE9; border-color: transparent; color: #4A4845; }
+    #poster[data-theme="minimal"] .badge.dashed { border-style: dashed; background: #FFFFFF; }
+    #poster[data-theme="minimal"] .stack .seg { background: color-mix(in srgb, var(--c) 14%, #FFFFFF); box-shadow: inset 0 -3px 0 var(--c); }
+    #poster[data-theme="minimal"] .seg .nm { color: var(--ink); }
+    #poster[data-theme="minimal"] .seg .pv { color: color-mix(in srgb, var(--c) 70%, #1F1E1D); }
+    #poster[data-theme="minimal"] footer { border-top: 1px solid var(--hairline); }
+    #poster[data-theme="minimal"] .step { background: #FFFFFF; border-color: var(--line); }
+
+    #poster > * { position: relative; z-index: 1; }
+
+    /* ---------- shared layout ---------- */
+    .topline { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font: 500 18px/24px var(--font-display); letter-spacing: 1.1px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: color-mix(in srgb, var(--muted) 70%, var(--ink)); }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--accent); }
+    h1 { margin: 18px 0 0; font-size: 54px; line-height: 1.16; text-align: center; }
+    .subtitle { margin: 12px 0 0; text-align: center; font-size: 24px; font-weight: 700; color: color-mix(in srgb, var(--ink) 72%, var(--muted)); }
+    .subtitle .sep { color: var(--muted); margin: 0 10px; opacity: .7; }
+    .header-note { margin: 12px 0 0; text-align: center; font-size: 18px; color: var(--muted); }
+
+    .panel { border: 1px solid var(--rule); border-radius: var(--radius); padding: 20px 24px; }
+    .panel-heading { display: flex; align-items: baseline; gap: 16px; }
+    h2 { margin: 0; font-size: 26px; line-height: 36px; letter-spacing: -.2px; white-space: nowrap; }
+    .section-number { color: var(--accent); font: 700 16px/1 var(--font-display); margin-right: 12px; vertical-align: 4px; }
+    .panel-note { margin-left: auto; color: var(--muted); font-size: 17px; text-align: right; }
+    .panel-note b { color: var(--ink); }
+
+    /* cards */
+    .cards { display: grid; gap: 18px; margin-top: 16px; }
+    .card {
+      --accent: var(--c1);
+      position: relative; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px 22px 18px; display: flex; flex-direction: column; min-width: 0;
+    }
+    .card-head { display: flex; align-items: center; gap: 12px; }
+    .card-index { font: 800 19px/1 var(--font-display); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 8px; padding: 7px 10px; letter-spacing: .5px; }
+    .card-title { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 800; }
+    .card-tag { margin-left: auto; font-size: 16px; font-weight: 700; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+    .chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { font-size: 17px; line-height: 1.3; padding: 6px 11px; border-radius: 8px; }
+    .bullets { margin: 12px 0 0; padding: 0; list-style: none; }
+    .bullets li { position: relative; padding-left: 19px; font-size: 17px; line-height: 1.55; color: color-mix(in srgb, var(--ink) 78%, var(--muted)); }
+    .bullets li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+    .bullets li b { color: var(--ink); font-weight: 700; }
+    .bullets li span { color: var(--muted); }
+    .block-title { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 800; color: color-mix(in srgb, var(--muted) 80%, var(--ink)); letter-spacing: .4px; margin-top: 16px; }
+    .block-title::before { content: ""; width: 3px; height: 15px; background: var(--accent); border-radius: 2px; }
+
+    /* table */
+    table.grid { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 16px; table-layout: fixed; }
+    table.grid th, table.grid td { padding: 0; text-align: left; vertical-align: middle; }
+    table.grid thead th { padding-bottom: 12px; }
+    table.grid thead th .ph { font-size: 20px; font-weight: 800; }
+    table.grid thead th .pw { font-size: 15px; color: var(--muted); margin-left: 7px; font-weight: 600; }
+    table.grid thead th .focus { display: block; font-size: 15px; color: var(--muted); font-weight: 500; margin-top: 4px; line-height: 1.35; }
+    table.grid tbody tr + tr td, table.grid tbody tr + tr th { border-top: 1px solid var(--line); }
+    table.grid tbody td { padding: 13px 0; }
+    .rowhead { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; }
+    .rowhead i { width: 9px; height: 24px; border-radius: 3px; background: var(--c); flex: 0 0 9px; }
+    .cell { display: flex; align-items: center; gap: 12px; }
+    .cell-text { font-size: 18px; line-height: 1.45; color: color-mix(in srgb, var(--ink) 82%, var(--muted)); }
+    .cell-text b { color: var(--ink); }
+    .badge {
+      --c: var(--c1);
+      display: inline-block; min-width: 88px; text-align: center; padding: 9px 14px; border-radius: 10px;
+      font: 800 26px/1 var(--font-display); letter-spacing: -.4px; white-space: nowrap;
+    }
+    .badge sup { font-size: 16px; vertical-align: super; }
+    .badge-hint { font-size: 15px; color: var(--muted); }
+    .ticks { display: flex; gap: 5px; align-items: center; }
+    .ticks i { width: 20px; height: 8px; border-radius: 3px; background: var(--line); display: block; }
+    .ticks i.on { background: var(--c); }
+    .ticks i.half { background: linear-gradient(90deg, var(--c) 50%, var(--line) 50%); }
+    .cell-chip { display: inline-block; font-size: 16px; line-height: 1.3; padding: 5px 10px; border-radius: 8px; background: var(--chip-bg); color: var(--chip-ink); }
+
+    /* bars */
+    .bars { margin-top: 16px; display: grid; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; }
+    .bar-label .ph { font-size: 20px; font-weight: 800; }
+    .bar-label .pw { font-size: 15px; color: var(--muted); }
+    .stack { display: flex; height: 60px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+    .seg { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-right: 1px solid var(--bg); }
+    .seg:last-child { border-right: 0; }
+    .seg .nm { font-size: 17px; font-weight: 700; line-height: 1.2; }
+    .seg .pv { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .legend { display: flex; gap: 20px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+    .legend .item { display: flex; align-items: center; gap: 8px; font-size: 17px; }
+    .legend .swatch { width: 13px; height: 13px; border-radius: 3px; background: var(--c); }
+    .legend .hint { margin-left: auto; color: var(--muted); font-size: 16px; }
+
+    /* steps */
+    .steps { display: grid; gap: 12px; margin-top: 16px; align-items: end; }
+    .step { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .step .lv { font: 800 25px/1 var(--font-display); color: var(--ink); }
+    .step .lv em { font-style: normal; font-size: 17px; color: var(--muted); margin-left: 7px; font-weight: 600; }
+    .step .ev { font-size: 15px; color: var(--muted); line-height: 1.4; margin-top: 7px; }
+
+    /* tree */
+    .tree-group + .tree-group { margin-top: 20px; }
+    .tree-title { font-size: 17px; font-weight: 700; color: var(--muted); margin: 16px 0 6px; }
+    .tree-row { display: grid; grid-template-columns: 40px 292px 1fr; align-items: baseline; column-gap: 10px; padding: 7px 0; }
+    .tree-row .tk { font: 600 18px/1.4 "DejaVu Sans Mono", "Noto Sans Mono", ui-monospace, monospace; color: var(--muted); white-space: pre; }
+    .tree-row .tn { font: 700 19px/1.4 "DejaVu Sans Mono", "Noto Sans Mono", ui-monospace, monospace; color: var(--ink); white-space: nowrap; }
+    .tree-row .td { font-size: 17px; line-height: 1.45; color: color-mix(in srgb, var(--ink) 78%, var(--muted)); }
+    .tree-row.root .tn { color: var(--accent); }
+
+    /* list */
+    .list { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px 26px; }
+    .list li { position: relative; padding-left: 18px; font-size: 16px; line-height: 1.45; color: color-mix(in srgb, var(--ink) 78%, var(--muted)); }
+    .list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+    .list li b { color: var(--ink); font-weight: 700; }
+
+    footer { border-top: 1px solid var(--hairline); padding-top: 18px; }
+    .footer-label { color: color-mix(in srgb, var(--muted) 80%, var(--ink)); font-size: 18px; font-weight: 700; margin-bottom: 10px; letter-spacing: 1.6px; }
+    footer p { margin: 6px 0 0; color: var(--muted); font-size: 17px; line-height: 1.45; }
+
+    @media print {
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      #poster { transform: none !important; }
+    }
+</style>
+</head>
+<body>
+<div class="stage">
+<main id="poster" aria-label="文本可视化图">
+  <header>
+    <div class="topline"><span class="eyebrow" id="eyebrow"></span><span id="meta"></span></div>
+    <h1 id="title"></h1>
+    <p class="subtitle" id="subtitle"></p>
+    <p class="header-note" id="header-note"></p>
+  </header>
+  <div id="sections"></div>
+  <footer id="footer"></footer>
+</main>
+</div>
+<script>
+    const data = {"theme":"minimal","eyebrow":"my-llm-benchmark · 接手指南","meta":"2026-12-04","title":"一张图看懂这个仓库","subtitle":"目录结构\u003cspan class=\"sep\">·\u003c/span>怎么跑一条记录\u003cspan class=\"sep\">·\u003c/span>文档怎么写","header_note":"摘自 README.md / AGENTS.md / benchmark/README.md；完整口径以 benchmark/README.md 为准","sections":[{"type":"tree","title":"目录结构：每个目录只放一类东西","note":"改动前先看 AGENTS.md","groups":[{"title":"仓库根目录","rows":[{"root":true,"name":"my-llm-benchmark/","note":"LLM 推理性能基准：部署脚本、测试脚本、日志与报告"},{"glyph":"├──","name":"benchmark/","note":"公共测试脚本：run.py · summarize.py · llm_decode_bench.py · test_workflow.py"},{"glyph":"├──","name":"deployment/","note":"部署脚本：compose · deploy.sh · 镜像补丁 · Bento 迁移材料"},{"glyph":"├──","name":"logging/","note":"测试记录，按 模型-引擎-TP-PP 命名；记录专属脚本也放这里"},{"glyph":"├──","name":"reports/","note":"额外整理的跨记录对比报告"},{"glyph":"├──","name":"site/","note":"子仓库：AI 推理性能实测站点（git submodule）"},{"glyph":"├──","name":"AGENTS.md","note":"规则：目录约定 · 命名规则 · 改动原则"},{"glyph":"└──","name":"README.md","note":"流程：benchmark 步骤 · 记录表 · 服务器连接 · site 更新"}]},{"title":"logging/ 下一条记录里有什么","rows":[{"root":true,"name":"logging/\u003c模型-引擎-TP-PP>/","note":"例：deepseek-v4.1-flash-vllm-tp8-pp1"},{"glyph":"├──","name":"README.md","note":"结论 · 配置 · Benchmark · 测试口径 · 运维 · 目录索引"},{"glyph":"├──","name":"bench.sh","note":"调 $script_dir/../../benchmark/run.py 跑公共流程"},{"glyph":"└──","name":"results/","note":"decode*.json · samples.csv · manifest.json · summary.md · 完整日志"}]}]},{"type":"steps","title":"怎么跑一条记录：4 步","note":"命令从仓库根目录执行；结果目录必须尚不存在","columns":2,"items":[{"label":"01 部署并记参数","text":"用 deployment/ 起服务；从当次启动日志取 KV cache size → --kv-budget，/v1/models 的 max_model_len → --model-context-limit"},{"label":"02 冒烟","text":"/health 返回 200 → 一条真实生成确认输出非空 → smoke.py；视觉模型另跑 vision_input_test.py"},{"label":"03 跑基准","text":"先 --dry-run 预览计划，再跑完整矩阵（默认 5 轮取中位数）；任一轮无效则整格 INVALID"},{"label":"04 归档","text":"结果目录归入 logging/\u003c模型-引擎-TP-PP>/，清掉 __pycache__；跨记录对比写进 reports/"}]},{"type":"list","title":"文档怎么写：四个文件，四种用途","note":"写之前先想清楚是给谁看的","columns":2,"items":[{"label":"AGENTS.md","text":"只写规则：每个目录放什么 / 不放什么、命名格式、只增不改、改完 benchmark/ 跑 unittest 自检"},{"label":"根 README.md","text":"写给人看：目录结构、logging 记录表、benchmark 步骤、服务器连接信息"},{"label":"benchmark/README.md","text":"写完整口径：测试矩阵、命令、产物解读、指标定义（TPOT / 合计 TPS / 单用户 TPS）"},{"label":"记录 README.md","text":"写证据：结论 → 配置 → Benchmark → 测试口径与证据边界 → 运维 → 目录索引"}]}],"footer":{"label":"三条底线","items":["记录目录是历史证据，\u003cb>只增不改\u003c/b>：修脚本不改数据，补说明不改原始日志。","目录名里的 TP/PP 必须与启动日志的 tensor_parallel_size / pipeline_parallel_size 一致，不凭报告标题推断。","峰值判定、256K 必测、INVALID 规则等完整标准见根 README.md §5–§7。"]}};
+
+    const escaped = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    const poster = document.querySelector("#poster");
+    poster.dataset.theme = data.theme === "technical" ? "technical" : "minimal";
+    const PALETTE = ["#ff943c", "#36a6ff", "#53dda4", "#b18cff"];
+    const colorAt = (index, explicit) => explicit || PALETTE[index % PALETTE.length];
+
+    const renderSection = (section, index) => {
+      const heading = section.title
+        ? `<div class="panel-heading"><h2><span class="section-number">${String(index + 1).padStart(2, "0")}</span>${escaped(section.title)}</h2>${section.note ? `<span class="panel-note">${section.note}</span>` : ""}</div>`
+        : "";
+      let body = "";
+      if (section.type === "cards") {
+        const columns = section.columns || 2;
+        body = `<div class="cards" style="grid-template-columns:repeat(${columns},1fr)">${section.items.map((item, i) => {
+          const accent = colorAt(i, item.color);
+          const blocks = (item.blocks || []).map(block => {
+            const title = block.title ? `<div class="block-title">${escaped(block.title)}</div>` : "";
+            const chips = (block.chips || []).map(chip => `<span class="chip">${escaped(chip)}</span>`).join("");
+            const bullets = (block.bullets || []).map(bullet => {
+              const text = typeof bullet === "string" ? bullet : `<b>${escaped(bullet.label)}</b>${bullet.text ? ` <span>· ${escaped(bullet.text)}</span>` : ""}`;
+              return `<li>${text}</li>`;
+            }).join("");
+            return `${title}${chips ? `<div class="chips">${chips}</div>` : ""}${bullets ? `<ul class="bullets">${bullets}</ul>` : ""}`;
+          }).join("");
+          return `<article class="card" style="--accent:${accent}">
+            <div class="card-head">
+              ${item.index ? `<span class="card-index">${escaped(item.index)}</span>` : ""}
+              <h3 class="card-title">${escaped(item.title)}</h3>
+              ${item.tag ? `<span class="card-tag">${escaped(item.tag)}</span>` : ""}
+            </div>
+            ${blocks}
+          </article>`;
+        }).join("")}</div>`;
+      } else if (section.type === "table") {
+        const head = (section.columns || []).map(col => `<th style="width:${col.width || "auto"}"><span class="ph">${escaped(col.title)}${col.sub ? `<span class="pw">${escaped(col.sub)}</span>` : ""}</span>${col.focus ? `<span class="focus">${escaped(col.focus)}</span>` : ""}</th>`).join("");
+        const bodyRows = (section.rows || []).map(row => {
+          const cells = (row.cells || []).map(cell => {
+            if (cell.type === "rowhead") return `<th><span class="rowhead" style="--c:${cell.color || "var(--c1)"}"><i></i>${escaped(cell.text)}</span></th>`;
+            if (cell.type === "badge") {
+              const color = cell.color || "var(--c1)";
+              const variant = cell.variant ? ` ${cell.variant}` : "";
+              return `<td><div class="cell"><span class="badge${variant}" style="--c:${color}">${escaped(cell.text)}${cell.sup ? `<sup>${escaped(cell.sup)}</sup>` : ""}</span>${cell.hint ? `<span class="badge-hint">${escaped(cell.hint)}</span>` : ""}</div></td>`;
+            }
+            if (cell.type === "meter") {
+              const segments = cell.segments || 4;
+              const filled = Math.max(0, Math.min(segments, Math.round((cell.value || 0) * segments)));
+              const half = cell.half ? filled + 1 : false;
+              let ticks = "";
+              for (let i = 0; i < segments; i++) ticks += `<i class="${i < filled ? "on" : (half && i === filled ? "half" : "")}"></i>`;
+              return `<td><div class="cell"><span class="ticks" style="--c:${cell.color || "var(--c1)"}">${ticks}</span>${cell.label ? `<span class="badge-hint">${escaped(cell.label)}</span>` : ""}</div></td>`;
+            }
+            if (cell.type === "chip") return `<td><span class="cell-chip">${escaped(cell.text)}</span></td>`;
+            if (cell.type === "empty") return `<td></td>`;
+            return `<td><div class="cell-text">${cell.text ? escaped(cell.text) : ""}</div></td>`;
+          }).join("");
+          return `<tr>${cells}</tr>`;
+        }).join("");
+        body = `<table class="grid"><thead><tr>${head}</tr></thead><tbody>${bodyRows}</tbody></table>`;
+      } else if (section.type === "bars") {
+        const rows = (section.rows || []).map(row => {
+          const total = row.segments.reduce((sum, segment) => sum + (segment.value || 0), 0) || 1;
+          const segments = row.segments.map((segment, i) => `<div class="seg" style="--c:${colorAt(i, segment.color)};width:${(segment.value || 0) / total * 100}%"><span class="nm">${escaped(segment.name)}</span><span class="pv">${segment.tag ? `${escaped(segment.tag)} · ` : ""}${segment.value}%</span></div>`).join("");
+          return `<div class="bar-row"><div class="bar-label"><div class="ph">${escaped(row.label)}</div>${row.sub ? `<div class="pw">${escaped(row.sub)}</div>` : ""}</div><div class="stack">${segments}</div></div>`;
+        }).join("");
+        const legend = (section.legend || []).map((item, i) => `<span class="item" style="--c:${colorAt(i, item.color)}"><i class="swatch"></i>${escaped(item.name)}</span>`).join("");
+        body = `<div class="bars">${rows}</div>${legend ? `<div class="legend">${legend}${section.legend_hint ? `<span class="hint">${section.legend_hint}</span>` : ""}</div>` : ""}`;
+      } else if (section.type === "steps") {
+        const items = (section.items || []).map(item => `<div class="step"><div class="lv">${escaped(item.label)}${item.name ? `<em>${escaped(item.name)}</em>` : ""}</div>${item.text ? `<div class="ev">${escaped(item.text)}</div>` : ""}</div>`).join("");
+        body = `<div class="steps" style="grid-template-columns:repeat(${section.columns || (section.items || []).length},1fr)">${items}</div>`;
+      } else if (section.type === "tree") {
+        const groups = (section.groups || []).map(group => {
+          const title = group.title ? `<div class="tree-title">${escaped(group.title)}</div>` : "";
+          const rows = (group.rows || []).map(row => `<div class="tree-row${row.root ? " root" : ""}"><span class="tk">${escaped(row.glyph || "")}</span><span class="tn">${escaped(row.name)}</span><span class="td">${escaped(row.note || "")}</span></div>`).join("");
+          return `<div class="tree-group">${title}${rows}</div>`;
+        }).join("");
+        body = `<div class="tree">${groups}</div>`;
+      } else if (section.type === "list") {
+        const items = (section.items || []).map(item => `<li>${item.label ? `<b>${escaped(item.label)}</b> ` : ""}${escaped(item.text || "")}</li>`).join("");
+        body = `<ul class="list" style="grid-template-columns:repeat(${section.columns || 2},1fr)">${items}</ul>`;
+      }
+      return `<section class="panel">${heading}${body}</section>`;
+    };
+
+    document.querySelector("#eyebrow").textContent = data.eyebrow || "";
+    document.querySelector("#meta").textContent = data.meta || "";
+    document.querySelector("#title").textContent = data.title || "";
+    document.querySelector("#subtitle").innerHTML = data.subtitle || "";
+    document.querySelector("#header-note").textContent = data.header_note || "";
+    document.querySelector("#title").style.display = data.title ? "" : "none";
+    document.querySelector("#subtitle").style.display = data.subtitle ? "" : "none";
+    document.querySelector("#header-note").style.display = data.header_note ? "" : "none";
+    document.querySelector("#sections").innerHTML = (data.sections || []).map(renderSection).join("");
+    document.querySelector("#footer").innerHTML = data.footer
+      ? `<div class="footer-label">${escaped(data.footer.label || "")}</div>${(data.footer.items || []).map(item => `<p>${item}</p>`).join("")}`
+      : "";
+    document.querySelector("#footer").style.display = data.footer ? "" : "none";
+
+    function fitPoster() {
+      const scale = Math.min(1, innerWidth / 1152);
+      poster.style.transform = `scale(${scale})`;
+      const stage = document.querySelector(".stage");
+      stage.style.width = `${1152 * scale}px`;
+      stage.style.height = `${poster.getBoundingClientRect().height * scale}px`;
+    }
+    fitPoster();
+    addEventListener("resize", fitPoster);
+    document.fonts.ready.then(() => { window.posterReady = true; });
+</script>
+</body>
+</html>

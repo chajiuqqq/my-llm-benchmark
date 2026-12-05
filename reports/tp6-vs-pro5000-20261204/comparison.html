@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance comparison</title>
+<style>
+    :root {
+      color-scheme: dark;
+      --background: #06111d;
+      --panel: #0a1928;
+      --white: #f4f8fd;
+      --muted: #a4b9ce;
+      --line: #243c50;
+      --orange: #ff943c;
+      --blue: #36a6ff;
+      --green: #53dda4;
+      --body-font: "Noto Sans CJK SC", sans-serif;
+      --number-font: "Noto Sans Display", "Noto Sans CJK SC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #030b12; color: var(--white); font-family: var(--body-font); }
+    .stage { position: relative; margin: 0 auto; overflow: hidden; }
+    #poster {
+      position: relative;
+      width: 1152px;
+      height: 2048px;
+      padding: 48px;
+      display: grid;
+      grid-template-rows: 264px 352px 536px 306px 128px 282px;
+      gap: 24px;
+      transform-origin: top left;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 4% 0%, #12344a99, transparent 37%),
+        radial-gradient(ellipse at 100% 45%, #092c4380, transparent 50%),
+        radial-gradient(ellipse at 48% 106%, #083753aa, transparent 32%),
+        var(--background);
+    }
+    #poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .24;
+      background-image:
+        linear-gradient(#77b8e90a 1px, transparent 1px),
+        linear-gradient(90deg, #77b8e90a 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    #poster::after {
+      content: "";
+      position: absolute;
+      width: 1600px;
+      height: 500px;
+      left: -224px;
+      bottom: -320px;
+      background-image:
+        linear-gradient(#2676ad66 1px, transparent 1px),
+        linear-gradient(90deg, #2676ad66 1px, transparent 1px);
+      background-size: 80px 64px;
+      transform: perspective(460px) rotateX(48deg);
+      pointer-events: none;
+    }
+    #poster > * { position: relative; z-index: 1; }
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font: 500 19px/26px var(--number-font);
+      letter-spacing: 1.2px;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: #c0d6e9; }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--green); }
+    h1 {
+      margin: 22px 0 0;
+      font: 800 70px/1.16 var(--number-font);
+      letter-spacing: -2.3px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .subtitle { margin: 10px 0 0; text-align: center; font-size: 34px; font-weight: 700; color: #b7d8f5; }
+    .hardware { margin-top: 23px; text-align: center; }
+    .hardware strong { font: 700 28px/1.35 var(--number-font); letter-spacing: .3px; }
+    .hardware small { display: block; margin-top: 6px; font-size: 20px; color: var(--muted); letter-spacing: .8px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      --accent: var(--orange);
+      position: relative;
+      border: 1px solid color-mix(in srgb, var(--accent) 66%, transparent);
+      border-radius: 19px;
+      padding: 18px 22px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 9%, #0a1621), #07131e);
+      overflow: hidden;
+    }
+    .card::before { content: ""; position: absolute; top: 0; left: 24px; right: 24px; height: 3px; background: var(--accent); }
+    
+    
+    .card-heading { margin: 0 0 7px; display: flex; justify-content: space-between; align-items: center; }
+    .card-heading strong { color: var(--accent); font: 800 38px/52px var(--number-font); }
+    .card-heading span { font-size: 24px; font-weight: 700; color: var(--accent); }
+    .metric { display: grid; grid-template-columns: 1fr auto auto; gap: 7px; align-items: center; height: 71px; border-top: 1px solid #35506680; }
+    .metric-label { color: #b8cadb; font-size: 23px; white-space: nowrap; }
+    .metric-value { font: 800 56px/1 var(--number-font); letter-spacing: -1.2px; font-variant-numeric: tabular-nums; }
+    .metric-unit { color: #b5c7d9; font: 400 18px/1 var(--number-font); }
+    .card-footer { border-top: 1px solid #35506680; padding-top: 12px; font: 500 18px/25px var(--number-font); color: var(--accent); }
+    .card-footer .numa { display: inline-block; margin-left: 7px; padding: 0 6px; font-size: 15px; border: 1px solid #53dda466; border-radius: 4px; }
+    .panel { border: 1px solid #2a6080; border-radius: 20px; background: linear-gradient(125deg, #0c2032b0, #07121ed9); padding: 26px 28px; }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    h2 { margin: 0; font-size: 30px; line-height: 44px; letter-spacing: -.3px; }
+    .section-number { color: #6287a5; font: 500 17px/1 var(--number-font); margin-right: 13px; vertical-align: 3px; }
+    .badge { color: var(--green); background: #123529; border: 1px solid #327255; padding: 7px 11px; border-radius: 6px; white-space: nowrap; font-size: 19px; }
+    .chart-legend { display: flex; justify-content: flex-end; align-items: center; gap: 25px; margin: 12px 0 0; color: #d0deeb; font: 500 21px/28px var(--number-font); }
+    .chart-legend span { display: flex; align-items: center; gap: 9px; }
+    .chart-legend i { width: 15px; height: 15px; border-radius: 3px; background: var(--color); }
+    .chart-legend .window { margin-right: auto; font-size: 17px; color: #8cabc4; }
+    #throughput-chart { display: block; width: 100%; height: 362px; margin-top: 9px; overflow: visible; }
+    .chart-caption { margin: 12px 0 0; text-align: center; color: var(--muted); font-size: 19px; }
+    .kv-panel h2 { margin-bottom: 14px; }
+    .kv-row { display: grid; grid-template-columns: 208px 1fr 207px 65px; align-items: center; gap: 16px; height: 52px; }
+    .kv-label { font: 800 24px/1 var(--number-font); color: var(--accent); white-space: nowrap; }
+    .kv-track { height: 22px; background: #24384a; border-radius: 5px; overflow: hidden; }
+    .kv-fill { width: var(--share); height: 100%; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 78%, #fff)); border-radius: 5px; }
+    .kv-value { text-align: right; font: 700 27px/1 var(--number-font); font-variant-numeric: tabular-nums; }
+    .kv-share { text-align: right; font: 700 24px/1 var(--number-font); color: var(--accent); }
+    .kv-caption { margin: 17px 0 0; padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: 18px; text-align: center; }
+    .insights { padding: 12px 0 0; text-align: center; }
+    .insights p { margin: 0; font-size: 31px; line-height: 1.65; font-weight: 700; letter-spacing: -.7px; }
+    .insights .secondary { font-size: 29px; color: #ccdeed; }
+    .orange { color: var(--orange); }
+    .green { color: var(--green); }
+    .ratio { color: var(--white); font: 800 39px/1 var(--number-font); margin: 0 5px; }
+    footer { border-top: 1px solid #356381; padding-top: 20px; }
+    .footer-label { color: #c4d9e8; font-size: 19px; font-weight: 700; margin-bottom: 12px; letter-spacing: 2px; }
+    footer p { margin: 6px 0 0; color: #a4b9ce; font-size: 17px; line-height: 1.34; }
+    .footer-bottom { margin-top: 15px; display: flex; justify-content: space-between; color: #66849b; font: 500 16px/1.4 var(--number-font); letter-spacing: .6px; }
+    @media print {
+      @page { size: 1152px 2048px; margin: 0; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      #poster { transform: none !important; }
+      .stage { width: 1152px !important; height: 2048px !important; }
+    }
+
+    .throughput-panel.no-capacity #throughput-chart { height: 724px; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <main id="poster" aria-label="性能对比图">
+      <header>
+        <div class="topline"><span class="eyebrow">LOCAL INFERENCE / BENCHMARK</span><span id="metadata"></span></div>
+        <h1 id="title"></h1>
+        <p class="subtitle" id="subtitle"></p>
+        <div class="hardware"><strong id="hardware"></strong><small id="hardware-details"></small></div>
+      </header>
+      <section class="cards" id="cards" aria-label="核心指标"></section>
+      <section class="panel throughput-panel" id="throughput-panel">
+        <div class="panel-heading"><h2><span class="section-number">01</span>不同并发下的输出速度 <span id="chart-unit" style="font-size:24px;color:var(--muted)"></span></h2><span class="badge" id="gain"></span></div>
+        <div class="chart-legend" id="legend"></div>
+        <svg id="throughput-chart" role="img" aria-label="并发吞吐柱状图"></svg>
+        <p class="chart-caption" id="chart-caption"></p>
+      </section>
+      <section class="panel kv-panel" id="kv-panel">
+        <div class="panel-heading"><h2><span class="section-number">02</span>KV 缓存容量 <span style="font-size:24px;color:var(--muted)">(tokens)</span></h2><span id="kv-reference" style="font-size:17px;color:var(--muted)"></span></div>
+        <div id="kv-rows"></div><p class="kv-caption" id="kv-caption"></p>
+      </section>
+      <section class="insights" id="insights" aria-label="对比结论"></section>
+      <footer><div class="footer-label">测试口径 / 实测条件与统计说明</div><div id="notes"></div><div class="footer-bottom"><span id="footer-tag"></span><span id="concurrency-key"></span></div></footer>
+    </main>
+  </div>
+<script>
+    const data = {"title": "DeepSeek-V4.1-Flash", "subtitle": "6 × RTX PRO 6000 (TP6) vs 8 × RTX PRO 5000 (TP8) 实测对比", "endpoint": "aiserver03 · aiserver-test", "date": "2026.12.04 / 2026.10.13", "hardware": "NVIDIA RTX PRO 6000 Blackwell vs RTX PRO 5000", "hardware_details": "PRO 6000: 96GB × 6 · PCIe 无 NVLink · 驱动 580.178.04　|　PRO 5000: 72GB × 8 · 驱动 595.99.02", "unit": "tok/s", "concurrency": [1, 8, 32, 64, 96, 128], "window_note": "context=0（实际 91 tokens）· 稳态输出 · 每档 30 秒", "configurations": [{"label": "PRO 6000 TP6", "devices": 6, "color": "#ff943c", "device_label": "6 卡全占", "backend": "B12X · oneshot off", "note": "槽位 128", "throughput": [197.93571629053375, 590.796160906501, 1290.6107072823552, 1710.6414284929954, 1857.0312394858709, 1781.3307545703813], "capacity_tokens": 13713898}, {"label": "PRO 5000 TP8", "devices": 8, "color": "#36a6ff", "device_label": "8 卡全占", "backend": "B12X · oneshot off", "note": "槽位 32", "throughput": [185.3632037570825, 631.6737313929698, 1252.3594608633814, null, null, null], "capacity_tokens": 5244362}], "highlight": "PRO 6000 峰值 C96 = 1857 tok/s", "insights": ["PRO 6000 系统峰值 1857 tok/s（C96），承载并发 C64 = 1711 tok/s", "C32 可比档：总吞吐 ×1.03，每卡吞吐 ×1.37；PRO 5000 未测峰值"], "notes": ["合计输出吞吐（aggregate_tps，稳态窗口）· 3 轮 / 5 轮中位数 · 标签取整，图形按原始数值绘制", "PRO 6000：本轮 2026-12-04，3 轮中位数，KV 13,713,898，MAX_NUM_SEQS=128，B12X_AUTOTUNE=0，驱动 580.178.04", "PRO 5000：v6 记录 2026-10-13，5 轮中位数，KV 5,244,362，MAX_NUM_SEQS=32，B12X_AUTOTUNE=1，驱动 595.99.02", "严格可比范围仅 C1–C32：卡数、显存、KV 预算、槽位、轮数、日期与驱动均不同，总吞吐比不能归因于单一硬件因素", "PRO 5000 槽位为 32 且 C32 吞吐仍在增长（+59.6%），无峰值数据；C64 以上标「未测」，不作零值", "每卡效率 = 同一并发下合计吞吐 ÷ 卡数，不是单请求速度 · 两侧均开启 dspark K7 自适应验证，吞吐含接受长度影响"], "footer_tag": "DSpark K7 · FP8 KV CACHE · 131072 CONTEXT"};
+    const configs = data.configurations;
+    const levels = data.concurrency;
+    const finite = value => typeof value === "number" && Number.isFinite(value) && value >= 0;
+    if (!Array.isArray(configs) || configs.length < 2 || configs.length > 3) throw new Error("Template requires two or three configurations.");
+    if (!Array.isArray(levels) || levels.length < 1 || levels.length > 6 || levels.some((v,i) => !Number.isInteger(v) || v <= 0 || (i > 0 && v <= levels[i-1]))) throw new Error("Concurrency must contain one to six increasing positive integers.");
+    for (const config of configs) {
+      if (!Number.isInteger(config.devices) || config.devices <= 0) throw new Error("Device count must be a positive integer.");
+      if (!/^#[0-9a-f]{6}$/i.test(config.color)) throw new Error("Colors must be six-digit hex values.");
+      if (!Array.isArray(config.throughput) || config.throughput.length !== levels.length || config.throughput.some(v => v !== null && !finite(v))) throw new Error("Throughput must match concurrency; use null for unavailable measurements.");
+      if (config.capacity_tokens != null && !finite(config.capacity_tokens)) throw new Error("Capacity must be nonnegative or null.");
+    }
+    const escaped = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    const text = (selector, value) => document.querySelector(selector).textContent = value ?? "";
+    const unit = data.unit || "tok/s";
+    const last = levels.length - 1;
+    const measured = value => finite(value) ? String(Math.round(value)) : "未测";
+    document.title = data.title || "Performance comparison";
+    text("#title", data.title);
+    text("#subtitle", data.subtitle);
+    text("#metadata", [data.endpoint, data.date].filter(Boolean).join(" · "));
+    text("#hardware", data.hardware);
+    text("#hardware-details", data.hardware_details);
+    text("#chart-unit", `(${unit})`);
+    text("#gain", data.highlight);
+    if (!data.highlight) document.querySelector("#gain").hidden = true;
+    document.querySelector("#cards").style.gridTemplateColumns = `repeat(${configs.length}, 1fr)`;
+    const metric = (label, value) => `<div class="metric"><span class="metric-label">${escaped(label)}</span><strong class="metric-value">${measured(value)}</strong><span class="metric-unit">${escaped(unit)}</span></div>`;
+    document.querySelector("#cards").innerHTML = configs.map(config => `
+      <article class="card" style="--accent:${config.color}">
+        <h2 class="card-heading"><strong>${escaped(config.label)}</strong><span>${config.devices} 张卡</span></h2>
+        ${metric(levels[0] === 1 ? "单请求" : `${levels[0]} 并发`, config.throughput[0])}
+        ${metric(`${levels[last]} 并发`, config.throughput[last])}
+        ${metric(`每卡(C${levels[last]})`, finite(config.throughput[last]) ? config.throughput[last] / config.devices : null)}
+        <div class="card-footer">${escaped([config.device_label, config.backend].filter(Boolean).join(" · "))}${config.note ? `<span class="numa">${escaped(config.note)}</span>` : ""}</div>
+      </article>`).join("");
+    document.querySelector("#legend").innerHTML = `<span class="window">${escaped(data.window_note)}</span>` + configs.map(config => `<span><i style="--color:${config.color}"></i>${escaped(config.label)}</span>`).join("");
+    text("#chart-caption", `总吞吐；每卡效率 = C${levels[last]} 总吞吐 ÷ 卡数`);
+
+    const hasCapacity = configs.some(config => finite(config.capacity_tokens));
+    const completeCapacity = configs.every(config => finite(config.capacity_tokens));
+    const svg = document.querySelector("#throughput-chart");
+    const bottom = hasCapacity ? 318 : 680;
+    const plotHeight = bottom - 22;
+    svg.setAttribute("viewBox", `0 0 1000 ${bottom + 48}`);
+    const maximum = Math.max(1, ...configs.flatMap(config => config.throughput.filter(finite)));
+    const magnitude = 10 ** Math.floor(Math.log10(maximum / 4));
+    const step = Math.ceil(maximum / 4 / magnitude) * magnitude;
+    const axisMaximum = step * 4;
+    const ns = "http://www.w3.org/2000/svg";
+    function draw(tag, attrs, content) {
+      const element = document.createElementNS(ns, tag);
+      Object.entries(attrs).forEach(([key, value]) => element.setAttribute(key, value));
+      if (content !== undefined) element.textContent = content;
+      svg.appendChild(element);
+    }
+    for (let tick = 0; tick <= 4; tick++) {
+      const value = step * tick;
+      const y = bottom - value / axisMaximum * plotHeight;
+      draw("line", { x1:62, y1:y, x2:992, y2:y, stroke:tick === 0 ? "#7896ad" : "#35516a", "stroke-width":tick === 0 ? 1.5 : 1, "stroke-dasharray":tick === 0 ? "none" : "5 6" });
+      draw("text", { x:45, y:y+8, fill:"#a4b9ce", "text-anchor":"end", "font-size":22, "font-family":"Noto Sans Display" }, Number(value.toPrecision(8)));
+    }
+    const groupWidth = 930 / levels.length;
+    const clusterWidth = Math.min(176, groupWidth * .76);
+    const gap = 10;
+    const barWidth = (clusterWidth - gap * (configs.length - 1)) / configs.length;
+    levels.forEach((level,index) => {
+      const center = 62 + groupWidth * (index + .5);
+      configs.forEach((config,series) => {
+        const x = center - clusterWidth / 2 + series * (barWidth + gap);
+        const value = config.throughput[index];
+        const height = finite(value) ? value / axisMaximum * plotHeight : 0;
+        if (finite(value)) draw("rect", { x, y:bottom-height, width:barWidth, height, rx:3, fill:config.color });
+        draw("text", { x:x+barWidth/2, y:bottom-height-12, fill:finite(value) ? "#f4f8fd" : "#8ca5ba", "text-anchor":"middle", "font-size":finite(value) ? 25 : 18, "font-weight":700, "font-family":"Noto Sans Display, Noto Sans CJK SC" }, measured(value));
+      });
+      draw("text", { x:center, y:bottom+36, fill:"#c4d9e8", "text-anchor":"middle", "font-size":24, "font-weight":600, "font-family":"Noto Sans Display" }, `C${level}`);
+    });
+    if (!hasCapacity) {
+      document.querySelector("#kv-panel").hidden = true;
+      document.querySelector("#poster").style.gridTemplateRows = "264px 352px 898px 128px 282px";
+      document.querySelector("#throughput-panel").classList.add("no-capacity");
+    } else {
+      const reference = configs.reduce((best,config) => finite(config.capacity_tokens) && (!best || config.capacity_tokens > best.capacity_tokens) ? config : best, null);
+      text("#kv-reference", completeCapacity && reference.capacity_tokens > 0 ? `以 ${reference.label} 容量为 100%` : "容量数据，未测不作零值处理");
+      document.querySelector("#kv-rows").innerHTML = configs.map(config => {
+        const share = reference.capacity_tokens > 0 && finite(config.capacity_tokens) ? config.capacity_tokens / reference.capacity_tokens * 100 : null;
+        return `<div class="kv-row" style="--accent:${config.color};--share:${share ?? 0}%"><span class="kv-label">${escaped(config.label)}</span>${completeCapacity && reference.capacity_tokens > 0 ? '<div class="kv-track"><div class="kv-fill"></div></div>' : '<span></span>'}<strong class="kv-value">${finite(config.capacity_tokens) ? config.capacity_tokens.toLocaleString("en-US") : "未测"}</strong><span class="kv-share">${share !== null ? Math.round(share)+"%" : "—"}</span></div>`;
+      }).join("");
+      text("#kv-caption", "每卡容量：" + configs.map(config => `${config.label} ${finite(config.capacity_tokens) ? Math.round(config.capacity_tokens / config.devices).toLocaleString("en-US") : "未测"}`).join(" / ") + " tokens");
+    }
+    document.querySelector("#insights").innerHTML = (data.insights || []).slice(0,2).map((line,index) => `<p${index ? ' class="secondary"' : ''}>${escaped(line)}</p>`).join("");
+    document.querySelector("#notes").innerHTML = (data.notes || []).map(line => `<p>${escaped(line)}</p>`).join("");
+    text("#footer-tag", data.footer_tag);
+    text("#concurrency-key", levels.map(level => `C${level}`).join(" / ") + " = 并发 " + levels.join(" / "));
+    function fitPoster() {
+      const scale = Math.min(1, innerWidth / 1152);
+      document.querySelector("#poster").style.transform = `scale(${scale})`;
+      const stage = document.querySelector(".stage");
+      stage.style.width = `${1152 * scale}px`;
+      stage.style.height = `${2048 * scale}px`;
+    }
+    fitPoster();
+    addEventListener("resize", fitPoster);
+    document.fonts.ready.then(() => {
+      const title = document.querySelector("#title");
+      let fontSize = 70;
+      while (title.scrollWidth > title.clientWidth && fontSize > 38) title.style.fontSize = `${--fontSize}px`;
+      window.posterReady = true;
+    });
+</script>
+</body>
+</html>

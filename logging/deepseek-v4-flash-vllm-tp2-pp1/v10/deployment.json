@@ -1,0 +1,674 @@
+{
+  "record": "deepseek-v4-flash-vllm-tp2-pp1",
+  "round_dir": "v10",
+  "round_label": "v10 KK TP2 B12X util 0.965 最后记录配置",
+  "backfilled": true,
+  "backfill_note": "2026-12-04 事后按 AGENTS.md 回填；缺失字段标 missing，不做推测。",
+  "status": "measured",
+  "test_window": {
+    "script_start": {
+      "value": null,
+      "status": "missing",
+      "reason": "无 finished 文件与脚本时间戳"
+    },
+    "test_end": {
+      "value": null,
+      "status": "missing",
+      "reason": "无 Finished 行"
+    },
+    "first_result_ts": "2026-10-11T05:47:54.534839",
+    "last_result_ts": "2026-10-11T07:41:07.562893",
+    "result_files": 53,
+    "record_dates": [
+      "2026-10-11"
+    ],
+    "tz": {
+      "value": null,
+      "status": "missing",
+      "reason": "metadata.timestamp 无时区后缀，无其它带时区证据"
+    }
+  },
+  "deployment": {
+    "method": "docker run",
+    "image": "ghcr.io/local-inference-lab/vllm@sha256:bf2c8f5da6f1de82b345367102b528692231a23eadc1b49c180c82c397c77522",
+    "profile": "ds4-flash",
+    "hardware_profile": "rtx-pro-6000-pcie",
+    "gpus": [
+      0,
+      1
+    ],
+    "port": 48000,
+    "restart_policy": "unless-stopped",
+    "servers": [
+      "http://10.10.80.30:48000"
+    ],
+    "container_id": {
+      "value": null,
+      "status": "missing",
+      "reason": "无 container.json / deployment-state.json"
+    },
+    "container_started_at": {
+      "value": null,
+      "status": "missing"
+    },
+    "restart_count": {
+      "value": null,
+      "status": "missing"
+    },
+    "oom": {
+      "value": null,
+      "status": "missing"
+    },
+    "bench_tool": "llm_decode_bench.py（本机直接调用）"
+  },
+  "host": {
+    "name": "aiserver03",
+    "ip": "10.10.80.30",
+    "user": "pindev",
+    "gpus_used": [
+      0,
+      1
+    ],
+    "gpu_model": {
+      "value": null,
+      "status": "missing",
+      "reason": "本版本无 nvidia-smi 快照"
+    },
+    "driver": {
+      "value": null,
+      "status": "missing",
+      "reason": "本版本无 nvidia-smi 快照"
+    },
+    "per_gpu_total_mib": {
+      "value": null,
+      "status": "missing"
+    },
+    "power_limit": {
+      "value": null,
+      "status": "missing"
+    }
+  },
+  "weights": {
+    "model_path": "/data2/DeepSeek-V4-Flash-0731",
+    "served_model_name": "DeepSeek-V4-Flash-0731",
+    "container_mount": {
+      "value": null,
+      "status": "missing",
+      "reason": "本版本无容器/挂载证据"
+    },
+    "hf_hub_offline": {
+      "value": null,
+      "status": "missing",
+      "reason": "本版本无 env 证据"
+    }
+  },
+  "startup_args": {
+    "source": "config.json（计划配置，非实测解析值；本版本无 vLLM 启动日志）",
+    "tp": 2,
+    "dcp": 1,
+    "mode": "dspark",
+    "draft_tokens": 5,
+    "gpu_memory_utilization": 0.965,
+    "max_model_len": 1048576,
+    "max_num_seqs": 8,
+    "max_num_batched_tokens": 4096,
+    "max_cudagraph_capture_size": 48,
+    "block_size": 256,
+    "allreduce_mode": "default",
+    "tp_allreduce_backend": [
+      "B12X_PCIE",
+      "PYNCCL"
+    ],
+    "kernel": null,
+    "dtype": {
+      "value": null,
+      "status": "missing",
+      "reason": "config.json 未记"
+    },
+    "kv_cache_dtype": {
+      "value": null,
+      "status": "missing",
+      "reason": "config.json 未记"
+    },
+    "pipeline_parallel_size": {
+      "value": null,
+      "status": "missing"
+    },
+    "engram_config": {
+      "value": null,
+      "status": "missing"
+    },
+    "attention_backend": {
+      "value": null,
+      "status": "missing",
+      "reason": "config.json 仅记 kernel: B12X"
+    },
+    "moe_backend": {
+      "value": null,
+      "status": "missing"
+    },
+    "linear_backend": {
+      "value": null,
+      "status": "missing"
+    }
+  },
+  "readiness": {
+    "startup_result": "started",
+    "fail_reason": null,
+    "fail_evidence": null,
+    "kv_cache_tokens": 1145270,
+    "kv_budget_in_results": [
+      1145270
+    ],
+    "init_engine_seconds": {
+      "value": null,
+      "status": "missing",
+      "reason": "无启动日志"
+    },
+    "kv_max_concurrency": {
+      "value": null,
+      "status": "missing"
+    },
+    "available_kv_gib_per_gpu": {
+      "value": null,
+      "status": "missing"
+    },
+    "weights_and_nontorch_gib": {
+      "value": null,
+      "status": "missing"
+    },
+    "peak_activation_gib": {
+      "value": null,
+      "status": "missing"
+    },
+    "cudagraph_gib": {
+      "value": null,
+      "status": "missing"
+    },
+    "engram_host_ram": {
+      "value": null,
+      "status": "missing"
+    },
+    "pcie_allreduce_effective": {
+      "value": null,
+      "status": "missing"
+    },
+    "smoke": [
+      "[smoke] RESULT: PASS (3/3 cases)",
+      "[smoke] RESULT: PASS (3/3 cases)"
+    ]
+  },
+  "gpu_memory_samples": {
+    "before_test": {
+      "value": null,
+      "status": "missing"
+    },
+    "after_ready": {
+      "value": null,
+      "status": "missing"
+    },
+    "during_test": {
+      "value": null,
+      "status": "missing"
+    },
+    "after_cleanup": {
+      "value": null,
+      "status": "missing"
+    },
+    "reason": "本版本无 gpu.csv / hardware.txt / 任何 nvidia-smi 快照"
+  },
+  "teardown_restore": {
+    "evidence_of_teardown": {
+      "value": null,
+      "status": "missing",
+      "reason": "无 maintenance.log / *-before.json"
+    },
+    "restore_result": {
+      "value": null,
+      "status": "missing"
+    },
+    "shared_port_note": "各版本共用端口 48000（v7 为 48001）与 GPU；v10 为最后记录配置"
+  },
+  "bench": {
+    "manifest": {
+      "value": null,
+      "status": "missing",
+      "reason": "未走 benchmark/run.py"
+    },
+    "result_files": [
+      {
+        "file": "experiments/standard/decode.json",
+        "ts": "2026-10-11T05:47:54.534839",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1,2,4,8",
+        "contexts": "0"
+      },
+      {
+        "file": "experiments/standard/prefill.json",
+        "ts": "2026-10-11T05:48:51.271399",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1,2,4,8,16,32,64,128",
+        "contexts": "0,16k,32k,64k,128k"
+      },
+      {
+        "file": "experiments/context/decode-ctx-mid.json",
+        "ts": "2026-10-11T05:55:51.546631",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1,4",
+        "contexts": "0,8k,32k,128k"
+      },
+      {
+        "file": "experiments/context/decode-ctx-long.json",
+        "ts": "2026-10-11T06:07:25.509084",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "256k,512k"
+      },
+      {
+        "file": "experiments/context/prefill-ctx.json",
+        "ts": "2026-10-11T06:10:37.420058",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1,2,4,8,16,32,64,128",
+        "contexts": "0,16k,32k,64k,128k"
+      },
+      {
+        "file": "experiments/context/re-C4-32k.json",
+        "ts": "2026-10-11T06:11:55.004775",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "4",
+        "contexts": "32k"
+      },
+      {
+        "file": "experiments/context/re-C4-128k.json",
+        "ts": "2026-10-11T06:13:34.662338",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "4",
+        "contexts": "128k"
+      },
+      {
+        "file": "experiments/context/re-C1-256k.json",
+        "ts": "2026-10-11T06:15:42.792596",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "256k"
+      },
+      {
+        "file": "experiments/context/re-C1-512k.json",
+        "ts": "2026-10-11T06:20:10.894551",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "512k"
+      },
+      {
+        "file": "experiments/standard/reruns/pass1.json",
+        "ts": "2026-10-11T06:23:46.184178",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1,2,4,8",
+        "contexts": "0"
+      },
+      {
+        "file": "experiments/standard/reruns/pass2.json",
+        "ts": "2026-10-11T06:26:42.716885",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1,2,4,8",
+        "contexts": "0"
+      },
+      {
+        "file": "experiments/context/cells/ctx-0-C1.json",
+        "ts": "2026-10-11T06:32:38.579648",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "0"
+      },
+      {
+        "file": "experiments/context/cells/ctx-8k-C1.json",
+        "ts": "2026-10-11T06:33:40.760126",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "8k"
+      },
+      {
+        "file": "experiments/context/cells/ctx-32k-C1.json",
+        "ts": "2026-10-11T06:34:48.738810",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "32k"
+      },
+      {
+        "file": "experiments/context/cells/ctx-128k-C1.json",
+        "ts": "2026-10-11T06:36:25.112188",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "128k"
+      },
+      {
+        "file": "experiments/context/cells/ctx-256k-C1.json",
+        "ts": "2026-10-11T06:38:42.120072",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "256k"
+      },
+      {
+        "file": "experiments/context/cells/ctx-512k-C1.json",
+        "ts": "2026-10-11T06:42:47.416017",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "512k"
+      },
+      {
+        "file": "experiments/context/cells/ctx-0-C2.json",
+        "ts": "2026-10-11T06:43:49.593981",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "2",
+        "contexts": "0"
+      },
+      {
+        "file": "experiments/context/cells/ctx-8k-C2.json",
+        "ts": "2026-10-11T06:44:52.053720",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "2",
+        "contexts": "8k"
+      },
+      {
+        "file": "experiments/context/cells/ctx-32k-C2.json",
+        "ts": "2026-10-11T06:46:04.188898",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "2",
+        "contexts": "32k"
+      },
+      {
+        "file": "experiments/context/cells/ctx-128k-C2.json",
+        "ts": "2026-10-11T06:47:40.874787",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "2",
+        "contexts": "128k"
+      },
+      {
+        "file": "experiments/context/cells/ctx-0-C4.json",
+        "ts": "2026-10-11T06:48:43.749749",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "4",
+        "contexts": "0"
+      },
+      {
+        "file": "experiments/context/cells/ctx-8k-C4.json",
+        "ts": "2026-10-11T06:49:50.819403",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "4",
+        "contexts": "8k"
+      },
+      {
+        "file": "experiments/context/cells/ctx-32k-C4.json",
+        "ts": "2026-10-11T06:51:01.988026",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "4",
+        "contexts": "32k"
+      },
+      {
+        "file": "experiments/context/cells/ctx-128k-C4.json",
+        "ts": "2026-10-11T06:52:40.174309",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "4",
+        "contexts": "128k"
+      },
+      {
+        "file": "experiments/context/cells/ctx-256k-C4.json",
+        "ts": "2026-10-11T06:55:04.873351",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "4",
+        "contexts": "256k"
+      },
+      {
+        "file": "experiments/context/cells/ctx-0-C8.json",
+        "ts": "2026-10-11T06:56:06.965407",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "8",
+        "contexts": "0"
+      },
+      {
+        "file": "experiments/context/cells/ctx-8k-C8.json",
+        "ts": "2026-10-11T06:57:12.458263",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "8",
+        "contexts": "8k"
+      },
+      {
+        "file": "experiments/context/cells/ctx-32k-C8.json",
+        "ts": "2026-10-11T06:58:21.482521",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "8",
+        "contexts": "32k"
+      },
+      {
+        "file": "experiments/context/cells-repeat/ctx-256k-C1.json",
+        "ts": "2026-10-11T07:00:49.368076",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "256k"
+      },
+      {
+        "file": "experiments/context/cells-repeat/ctx-8k-C8.json",
+        "ts": "2026-10-11T07:01:52.308954",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "8",
+        "contexts": "8k"
+      },
+      {
+        "file": "experiments/context/cells-repeat/ctx-256k-C4.json",
+        "ts": "2026-10-11T07:04:12.617270",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "4",
+        "contexts": "256k"
+      },
+      {
+        "file": "experiments/context/cells-repeat/ctx-0-C1.json",
+        "ts": "2026-10-11T07:05:14.576570",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "0"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-0-C8.json",
+        "ts": "2026-10-11T07:06:25.823888",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "8",
+        "contexts": "0"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-8k-C8.json",
+        "ts": "2026-10-11T07:07:29.615514",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "8",
+        "contexts": "8k"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-32k-C8.json",
+        "ts": "2026-10-11T07:08:44.573225",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "8",
+        "contexts": "32k"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-0-C4.json",
+        "ts": "2026-10-11T07:09:47.344228",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "4",
+        "contexts": "0"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-8k-C4.json",
+        "ts": "2026-10-11T07:10:50.419988",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "4",
+        "contexts": "8k"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-32k-C4.json",
+        "ts": "2026-10-11T07:12:00.154736",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "4",
+        "contexts": "32k"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-128k-C4.json",
+        "ts": "2026-10-11T07:13:39.068544",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "4",
+        "contexts": "128k"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-256k-C4.json",
+        "ts": "2026-10-11T07:16:04.502521",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "4",
+        "contexts": "256k"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-0-C2.json",
+        "ts": "2026-10-11T07:17:06.558881",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "2",
+        "contexts": "0"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-8k-C2.json",
+        "ts": "2026-10-11T07:18:12.294814",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "2",
+        "contexts": "8k"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-32k-C2.json",
+        "ts": "2026-10-11T07:19:20.600470",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "2",
+        "contexts": "32k"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-128k-C2.json",
+        "ts": "2026-10-11T07:20:57.878551",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "2",
+        "contexts": "128k"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-0-C1.json",
+        "ts": "2026-10-11T07:21:59.833253",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "0"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-8k-C1.json",
+        "ts": "2026-10-11T07:23:02.189059",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "8k"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-32k-C1.json",
+        "ts": "2026-10-11T07:24:10.613508",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "32k"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-128k-C1.json",
+        "ts": "2026-10-11T07:25:49.105507",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "128k"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-256k-C1.json",
+        "ts": "2026-10-11T07:28:06.729124",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "256k"
+      },
+      {
+        "file": "experiments/context/cells2/ctx-512k-C1.json",
+        "ts": "2026-10-11T07:32:11.532101",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "512k"
+      },
+      {
+        "file": "experiments/context/cells3/ctx-512k-C1.json",
+        "ts": "2026-10-11T07:38:49.395782",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "512k"
+      },
+      {
+        "file": "experiments/context/cells3/ctx-256k-C1.json",
+        "ts": "2026-10-11T07:41:07.562893",
+        "server": "http://10.10.80.30:48000",
+        "kv_budget": 1145270,
+        "concurrency": "1",
+        "contexts": "256k"
+      }
+    ]
+  },
+  "missing": [
+    "脚本起跑时刻与测试结束时刻（无 finished 文件、无 Finished 行）",
+    "四个时点的带时间戳 nvidia-smi 显存采样（本版本无任何整卡快照）",
+    "vLLM 启动日志（non-default args、init engine 耗时、KV 最大并发、权重/激活/CUDA graph 占用、Engram、PCIe all-reduce 生效值）",
+    "容器 ID、容器启动时刻、重启次数、OOM 状态（无 container.json / deployment-state.json）",
+    "manifest.json（无 created_utc、suite、rounds、jobs 退出码）",
+    "pipeline_parallel_size 显式取值（无启动日志可证）",
+    "卡型全称、驱动版本、每卡总显存、功耗上限的本轮证据"
+  ]
+}

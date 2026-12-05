@@ -1,0 +1,196 @@
+{
+  "record": "deepseek-v4-flash-vllm-tp2-pp1",
+  "round_dir": "v2/experiments/document-five-rounds",
+  "round_label": "v2 文档配置 TP2 五轮复测",
+  "backfilled": true,
+  "backfill_note": "2026-12-04 事后按 AGENTS.md 回填；缺失字段标 missing，不做推测。",
+  "test_window": {
+    "gpu_before_snapshot_ts_raw": "Sun Oct 11 03:38:04 2026",
+    "container_started_at": "2026-10-11T03:51:45.228227674Z",
+    "smoke_created_unix": 1791692622,
+    "smoke_created_utc": "2026-10-11T00:23:42Z",
+    "decode_ts_range": ["2026-10-11T00:26:05.462815", "2026-10-11T00:36:38.808030"],
+    "prefill_ts_range": ["2026-10-11T00:27:03.203915", "2026-10-11T00:37:32.775591"],
+    "gpu_telemetry_ts_range_raw": ["2026/10/11 04:20:42.552", "2026/10/11 04:50:41.263"],
+    "script_start": {"value": null, "status": "missing", "reason": "deploy.sh / bench.sh 未记录时间戳"},
+    "test_end": {"value": null, "status": "missing", "reason": "无 Finished 行"},
+    "snapshot_tz": {
+      "value": null,
+      "status": "unresolved",
+      "reason": "gpu-before.txt / gpu-telemetry.csv 时间戳无时区；与文件 mtime 差 4 小时，与 UTC+8 不符"
+    },
+    "container_start_vs_test_window_conflict": {
+      "status": "unresolved",
+      "detail": "deployment-state.json started_at 03:51:45Z 晚于测试窗口 00:26-00:37Z；可能非同一运行或时区基准不同",
+      "action": "仅记录矛盾，不下结论"
+    }
+  },
+  "deployment": {
+    "method": "docker run",
+    "container": "ds4-0731-kk-tp2-20261010",
+    "container_id": "3bcdbc503fa85b903a85e2f5b33e428f57a37751ab204ab361b875dc9725863e",
+    "image_tag": "ghcr.io/local-inference-lab/vllm:karmic-kraken-beta-20260922-3221ccacf71002ea",
+    "image_id": "sha256:bf2c8f5da6f1de82b345367102b528692231a23eadc1b49c180c82c397c77522",
+    "entrypoint": "/usr/local/bin/lil-entrypoint",
+    "gpus": ["0", "1"],
+    "port": 48000,
+    "host": "0.0.0.0",
+    "container_state": "running",
+    "restart_count": 0,
+    "previous_container": {
+      "name": "ds4-0731-r27",
+      "state": "exited",
+      "action": "docker stop，未删除，原挂载与缓存保留"
+    },
+    "image_transfer": "远端拉取 45s 未完成，改本机 docker pull + docker save|pigz|ssh docker load，约 11.9 GiB",
+    "bench_tool": "llm_decode_bench.py（本机 bench.sh 调用）"
+  },
+  "host": {
+    "name": "aiserver03",
+    "ip": "10.10.80.30",
+    "user": "pindev",
+    "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "architecture": "Blackwell",
+    "driver": "580.178.04",
+    "cuda_version_nvidia_smi": "13.0",
+    "attached_gpus": 7,
+    "per_gpu_total_mib": 97887,
+    "power_limit_w": 600.0,
+    "power_limit_min_w": 300.0,
+    "power_limit_max_w": 600.0,
+    "gpu_topology": "GPU0/1 在 NUMA0，拓扑 NODE",
+    "evidence": "gpu-before.txt",
+    "hardware_caveat": "文档参考机为 Max-Q 325W、显存 +6000；本机 600W / 97887 MiB，不能当作相同硬件条件"
+  },
+  "weights": {
+    "host_path": "/data2/DeepSeek-V4-Flash-0731",
+    "container_path": "/model",
+    "read_only": true,
+    "hf_cache_mount": "/root/.cache/huggingface",
+    "runtime_volume": "ds4-0731-kk-tp2-20261010-runtime",
+    "hf_hub_offline": {"value": null, "status": "missing", "reason": "selected_env 与 argv 均未设置"},
+    "revision_check": "config / generation_config / safetensors index 的 SHA256 与仓库文档样本一致；未做全部权重逐字节比对",
+    "revision_caveat": "下载记录 repository SHA 7872f01b… 与文档 profile revision 9e165c30… 不同，不能声称 checkpoint revision 完全一致"
+  },
+  "startup_args": {
+    "source": "resolved-profile.json argv（65 项）",
+    "model": "/model",
+    "served_model_name": "DeepSeek-V4-Flash-0731",
+    "tensor_parallel_size": 2,
+    "pipeline_parallel_size": 1,
+    "decode_context_parallel_size": 1,
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "fp8",
+    "max_model_len": 1048576,
+    "max_num_seqs": 8,
+    "max_num_batched_tokens": 4096,
+    "gpu_memory_utilization": 0.975,
+    "block_size": 256,
+    "max_cudagraph_capture_size": 48,
+    "attention_backend": "B12X",
+    "moe_backend": "b12x",
+    "compilation_config": {"cudagraph_mode": "FULL_AND_PIECEWISE", "custom_ops": ["all"]},
+    "compilation_runtime_note": "运行期因模型不支持 compiled submodule / breakable graphs，实际降为 FULL_DECODE_ONLY",
+    "load_format": "instanttensor",
+    "enable_prefix_caching": true,
+    "enable_chunked_prefill": true,
+    "async_scheduling": true,
+    "prefix_cache_retention_interval": 4096,
+    "scheduler_reserve_full_isl": false,
+    "enable_flashinfer_autotune": true,
+    "tokenizer_mode": "deepseek_v4",
+    "reasoning_parser": "deepseek_v4",
+    "tool_call_parser": "deepseek_v4",
+    "override_generation_config": {"temperature": 1.0, "top_p": 1.0},
+    "default_chat_template_kwargs": {"thinking": true, "reasoning_effort": "high"},
+    "speculative_config": {
+      "method": "dspark",
+      "draft_sample_method": "probabilistic",
+      "rejection_sample_method": "standard",
+      "num_speculative_tokens": 5,
+      "model": "/model"
+    },
+    "tp_allreduce_backends": ["B12X_PCIE", "PYNCCL"],
+    "container_env": {
+      "TP": "2", "DCP": "1", "PORT": "48000", "MAX_NUM_SEQS": "8",
+      "MAX_NUM_BATCHED_TOKENS": "4096", "MAX_MODEL_LEN": "1048576",
+      "PROFILE": "ds4-flash", "HARDWARE_PROFILE": "rtx-pro-6000-pcie",
+      "GPU_MEMORY_UTILIZATION": "0.975"
+    },
+    "engram_config": {"value": null, "status": "missing", "reason": "argv 与 selected_env 均无 --engram-table-memory"},
+    "swa_block_size": {"value": null, "status": "missing", "reason": "argv 未含"},
+    "linear_backend": {"value": null, "status": "missing", "reason": "argv 未含"},
+    "prefill_compute_share": {"value": null, "status": "missing", "reason": "argv 未含"}
+  },
+  "readiness": {
+    "vllm_version": "0.1.dev21691+g622912b9b",
+    "service_fingerprint": "vllm-0.1.dev21691+g622912b9b-tp2-c1a6bb5c",
+    "nccl": "2.31.2",
+    "smoke_passed": true,
+    "smoke_response": "4",
+    "prometheus_snapshot": "server-before.prom",
+    "init_engine_seconds": {"value": null, "status": "missing", "reason": "startup-stack*.log 是 py-spy 进程栈，非 vLLM 启动日志"},
+    "kv_cache_tokens": {"value": null, "status": "missing", "reason": "无 vLLM 启动日志"},
+    "available_kv_gib_per_gpu": {"value": null, "status": "missing"},
+    "weights_and_nontorch_gib": {"value": null, "status": "missing"},
+    "peak_activation_gib": {"value": null, "status": "missing"},
+    "cudagraph_gib": {"value": null, "status": "missing"},
+    "pcie_allreduce_effective": {"value": null, "status": "missing"}
+  },
+  "gpu_memory_samples": {
+    "before_test": {
+      "file": "gpu-before.txt",
+      "timestamp_raw": "Sun Oct 11 03:38:04 2026",
+      "timestamp": {"value": null, "status": "missing", "reason": "无时区标注；与文件 mtime 差 4 小时"},
+      "status": "partial",
+      "attached_gpus_declared": 7,
+      "parsed_gpus": [
+        {"gpu": "0B:00.0", "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "total_mib": 97887, "used_mib": 0, "power_limit_w": 600.0},
+        {"gpu": "5C:00.0", "model": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "total_mib": 97887, "used_mib": 0, "power_limit_w": 600.0}
+      ],
+      "unparsed_gpus": 5,
+      "reason": "文件声明 7 卡，但仅 2 卡段含完整 FB Memory Usage 字段"
+    },
+    "after_ready": {"value": null, "status": "missing"},
+    "during_test": {
+      "file": "gpu-telemetry.csv",
+      "timestamp_raw_range": ["2026/10/11 04:20:42.552", "2026/10/11 04:50:41.263"],
+      "rows": 1800,
+      "rows_per_gpu": 900,
+      "memory_used_mib_range": {"0": [95061, 97061], "1": [95061, 97073]},
+      "utilization_pct_range": [0, 100],
+      "status": "uncertain",
+      "reason": "遥测窗口（04:20-04:50）与五轮测试窗口（UTC 00:26-00:37）不重合，不能确认为本轮测试期间采样"
+    },
+    "after_cleanup": {"value": null, "status": "missing"}
+  },
+  "teardown_restore": {
+    "evidence_of_k8s_teardown": {"value": null, "status": "missing", "reason": "无 maintenance.log / *-before.json"},
+    "previous_container_action": "ds4-0731-r27 执行 docker stop，未删除",
+    "other_gpu_workloads_stopped": false,
+    "rollback_commands": ["docker stop ds4-0731-kk-tp2-20261010", "docker start ds4-0731-r27"],
+    "rollback_executed": {"value": null, "status": "missing", "reason": "无执行记录"},
+    "port_conflict": "两套服务共用端口 48000 与部分 GPU，不能同时启动"
+  },
+  "bench": {
+    "rounds": 5,
+    "method": "每轮 C1/C8 分别预热后测 30 秒，冷 32K prefill 测约 30 秒，取窗口中位数",
+    "summarize": "summarize.py 检查错误、循环、容量受限与预热超时，不丢弃失败样本",
+    "server": "http://10.10.80.30:48000",
+    "server_note": "LAN IP，非 loopback",
+    "manifest": {"value": null, "status": "missing", "reason": "本轮未走 benchmark/run.py 的 manifest 流程"},
+    "result_files": ["decode-1..5.json", "prefill-1..5.json"]
+  },
+  "missing": [
+    "脚本起跑时刻与测试结束时刻",
+    "gpu-before.txt / gpu-telemetry.csv 时间戳的时区",
+    "deployment-state.json started_at 晚于测试窗口的矛盾解释",
+    "vLLM 启动日志（init engine、KV tokens、可用 KV、权重/激活/CUDA graph、PCIe all-reduce 生效值）",
+    "gpu-before.txt 其余 5 张卡的显存占用",
+    "服务就绪后与清理后两个时点的显存采样",
+    "gpu-telemetry.csv 与本轮测试的时间对应关系",
+    "engram_config、swa_block_size、linear_backend、prefill_compute_share",
+    "HF_HUB_OFFLINE / TRANSFORMERS_OFFLINE",
+    "回滚是否已执行"
+  ]
+}

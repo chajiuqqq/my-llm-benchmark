@@ -1,0 +1,162 @@
+{
+  "record": "deepseek-v4-flash-vision-vllm-tp2-pp1",
+  "round_dir": ".",
+  "round_label": "v2（GPU0/1，端口 48000，8 槽，输出上限 16k）",
+  "backfilled": true,
+  "backfill_note": "2026-12-04 事后按 AGENTS.md 回填；缺失字段标 missing，不做推测。",
+  "test_window": {
+    "server_log_first_ts": "11-03 06:11:13",
+    "init_engine_done_ts": "11-03 06:20:33",
+    "manifest_created_utc": "20261103T062839.319600Z",
+    "decode_ctx0_ts": "2026-11-03T06:31:47.869806",
+    "decode_4k_ts": "2026-11-03T06:34:55.021599",
+    "decode_32k_ts": "2026-11-03T06:38:02.585058",
+    "decode_128k_ts": "2026-11-03T06:41:10.397245",
+    "prefill_ts": "2026-11-03T06:42:45.309063",
+    "shared_flow_window": "06:31:47 -> 06:42:45",
+    "ttft_probe_ts": {"value": null, "status": "missing", "reason": "ttft-c1-*.json 无时间戳字段；与共享流程的先后顺序无法确定"},
+    "script_start": {"value": null, "status": "missing", "reason": "deploy.sh / bench.sh 未记录时间戳"},
+    "test_end": {"value": null, "status": "missing", "reason": "无 Finished 行"},
+    "tz": {"value": null, "status": "missing", "reason": "metadata.timestamp 无后缀；created_utc 带 Z 但无其它带时区证据"}
+  },
+  "deployment": {
+    "method": "docker run",
+    "container": "ds4-vision-tp2-01-20261103",
+    "image": "ghcr.io/local-inference-lab/vllm@sha256:bf2c8f5da6f1de82b345367102b528692231a23eadc1b49c180c82c397c77522",
+    "gpus": "device=0,1",
+    "network": "host",
+    "port": 48000,
+    "restart_policy": "unless-stopped",
+    "runtime_volume": "ds4-vision-tp2-45-runtime",
+    "runtime_volume_note": "复用 v1 的 JIT 缓存，故 init engine 483.74 s（v1 约 997 s）",
+    "container_id": {"value": null, "status": "missing", "reason": "无 container.json"},
+    "container_started_at": {"value": null, "status": "missing", "reason": "无 container.json"},
+    "restart_count": {"value": null, "status": "missing", "reason": "无容器状态证据"},
+    "oom": {"value": null, "status": "missing", "reason": "无容器状态证据"},
+    "bench_tool": "benchmark/run.py -> llm_decode_bench.py（docker exec 入容器）"
+  },
+  "host": {
+    "name": "aiserver03",
+    "ip": "10.10.80.30",
+    "user": "pindev",
+    "gpus_used": "GPU0/1 (NUMA0)",
+    "gpu_model_full": {"value": null, "status": "missing", "reason": "本记录无 nvidia-smi 快照"},
+    "driver": {"value": null, "status": "missing", "reason": "本记录无 nvidia-smi 快照；同机 2026-12-04 记录的 580.178.04 不能作为本轮证据"},
+    "power_limit": {"value": null, "status": "missing"},
+    "per_gpu_total_gib": 94.97,
+    "per_gpu_total_evidence": "evidence/startup.log Free memory on device (93.15/94.97 GiB)"
+  },
+  "weights": {
+    "host_path": "/data2/DeepSeek-V4-Flash-Vision-Exp",
+    "container_path": "/model",
+    "read_only": true,
+    "revision": "6821d6ad3681a4b137b066b76094fa82ebd0a380",
+    "hf_cache_mount": "/root/.cache/huggingface",
+    "bench_client_mount": "/home/pindev/bench-client -> /opt/lil/bench (ro)",
+    "hf_hub_offline": {"value": null, "status": "missing", "reason": "deploy.sh 未设置 HF_HUB_OFFLINE / TRANSFORMERS_OFFLINE"}
+  },
+  "startup_args": {
+    "model": "/model",
+    "served_model_name": "DeepSeek-V4-Flash-Vision-Exp",
+    "tensor_parallel_size": 2,
+    "pipeline_parallel_size": {"value": null, "status": "missing", "reason": "non-default args 未列出"},
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "fp8",
+    "max_model_len_arg": -1,
+    "max_model_len_resolved": 1048576,
+    "max_num_seqs": 8,
+    "max_num_batched_tokens": 4096,
+    "gpu_memory_utilization": 0.965,
+    "block_size": 256,
+    "max_cudagraph_capture_size": 32,
+    "cudagraph_capture_sizes_resolved": [1, 2, 4, 8, 16, 24, 32],
+    "attention_backend": "B12X",
+    "moe_backend": "b12x",
+    "prefill_compute_share": "auto",
+    "prefill_policy": "decode-aware",
+    "max_parallel_prefills": "auto",
+    "load_format": "instanttensor",
+    "tokenizer_mode": "deepseek_v4",
+    "reasoning_parser": "deepseek_v4",
+    "tool_call_parser": "deepseek_v4",
+    "speculative_config": {
+      "method": "dspark",
+      "draft_sample_method": "probabilistic",
+      "rejection_sample_method": "standard",
+      "num_speculative_tokens": 3
+    },
+    "override_generation_config": {"temperature": 1.0, "top_p": 0.95, "max_new_tokens": 16384},
+    "engram_config": {"value": null, "status": "missing", "reason": "本轮 non-default args 未提取到"},
+    "linear_backend": {"value": null, "status": "missing", "reason": "本轮未提取到"},
+    "swa_block_size": {"value": null, "status": "missing", "reason": "本轮未提取到"}
+  },
+  "readiness": {
+    "init_engine_seconds": 483.74,
+    "models_200": true,
+    "models_max_model_len": 1048576,
+    "auto_fit": "full model context length 1048576 fits in available GPU memory",
+    "kv_cache_tokens": 1104453,
+    "kv_max_concurrency_1048576": 1.05,
+    "available_kv_gib_per_gpu": 7.32,
+    "weights_and_nontorch_gib_per_gpu": 82.65,
+    "peak_activation_gib": 1.25,
+    "cudagraph_gib": "0.29-0.30",
+    "free_mem_on_startup_gib": "93.15/94.97",
+    "pcie_allreduce": "algorithm=oneshot, one-shot max=65536, fused max=86016, two-shot bf16 max=off, DMA min=6291456",
+    "smoke_passed": "4/4",
+    "vision_input_test": "4/4",
+    "output_cap_check": {"requested_max_tokens": 20000, "completion_tokens": 16384, "finish_reason": "length"}
+  },
+  "gpu_memory_samples": {
+    "before_test": {"value": null, "status": "missing"},
+    "after_ready": {"value": null, "status": "missing"},
+    "during_test": {"value": null, "status": "missing"},
+    "after_cleanup": {"value": null, "status": "missing"},
+    "reason": "本记录无 gpu.csv / hardware.txt / 任何 nvidia-smi 快照",
+    "vllm_self_reported_only": true
+  },
+  "teardown_restore": {
+    "evidence_of_k8s_teardown": {"value": null, "status": "missing", "reason": "无 maintenance.log / *-before.json"},
+    "port_takeover": {
+      "stopped_container": "ds4-0731-kk-tp2-u965-20261011",
+      "action": "stopped, not removed",
+      "took_over": "GPU0/1 + port 48000",
+      "evidence": "README.md / config.json notes"
+    },
+    "restore_commands": ["docker stop ds4-vision-tp2-01-20261103", "docker start ds4-0731-kk-tp2-u965-20261011"],
+    "restore_executed": {"value": null, "status": "missing", "reason": "无执行记录"},
+    "stale_container_rename": "deploy.sh 会把同名旧容器改名为 <name>-prev-<UTC 时间戳>"
+  },
+  "bench": {
+    "flow": "benchmark/run.py",
+    "suite": "full",
+    "rounds": 1,
+    "concurrency": "1,2,4,8",
+    "kv_budget": 1104453,
+    "model_context_limit": 1048576,
+    "max_tokens": 8192,
+    "host": "http://127.0.0.1:48000",
+    "jobs_total": 5,
+    "jobs_exit_0": 5,
+    "invalid_cells": [
+      {"cell": "128k/C8", "reason": "8 x (131072+8192) = 1,114,112 > KV 1,104,453（超 0.9%），工具按 KV 超预算跳过"}
+    ],
+    "ttft_probe": {
+      "tool": "ttft_probe.py",
+      "targets": ["8k", "200k", "500k"],
+      "not_shared_flow": true,
+      "artifacts": ["results/ttft-c1-long.json", "results/ttft-c1-8k.json", "results/ttft-c1-long.log"],
+      "timestamp": {"value": null, "status": "missing"}
+    }
+  },
+  "missing": [
+    "脚本起跑时刻与测试结束时刻",
+    "ttft-c1-*.json 时间戳及与共享流程的先后顺序",
+    "四个时点 nvidia-smi 显存采样（本记录无任何整卡快照）",
+    "驱动版本、卡型全称、功耗上限",
+    "容器 ID、启动时刻、重启次数、OOM 状态",
+    "pipeline_parallel_size、engram_config、linear_backend、swa_block_size",
+    "HF_HUB_OFFLINE / TRANSFORMERS_OFFLINE",
+    "端口 48000 接管后是否已恢复 ds4-0731 文本服务"
+  ]
+}

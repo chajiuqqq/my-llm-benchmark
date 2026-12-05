@@ -1,0 +1,469 @@
+{
+  "theme": "technical",
+  "eyebrow": "my-llm-benchmark · 接手指南",
+  "meta": "2026-12-04 工作区快照",
+  "title": "目录结构、用法与文档写法",
+  "subtitle": "5 个固定目录<span class=\"sep\">·</span>8 步跑完一条记录<span class=\"sep\">·</span>AGENTS.md 与 README 怎么写",
+  "header_note": "内容摘自根 README.md、AGENTS.md、benchmark/README.md；完整口径以 benchmark/README.md 为准",
+  "sections": [
+    {
+      "type": "table",
+      "title": "目录地图：每个目录只放一类东西",
+      "note": "目录职责固定，改动前先看 AGENTS.md",
+      "columns": [
+        {
+          "title": "路径",
+          "width": "19%"
+        },
+        {
+          "title": "放什么",
+          "focus": "职责"
+        },
+        {
+          "title": "不放什么",
+          "focus": "越界即错位"
+        },
+        {
+          "title": "现状",
+          "width": "17%",
+          "focus": "2026-12-04"
+        }
+      ],
+      "rows": [
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "benchmark/",
+              "color": "#D97757"
+            },
+            {
+              "type": "text",
+              "text": "公共测试脚本：run.py / summarize.py / llm_decode_bench.py / test_workflow.py"
+            },
+            {
+              "type": "text",
+              "text": "记录专属脚本、原始测试数据、部署脚本"
+            },
+            {
+              "type": "text",
+              "text": "4 脚本 + README"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "deployment/",
+              "color": "#6A8EA4"
+            },
+            {
+              "type": "text",
+              "text": "compose、deploy.sh、镜像补丁、Bento 迁移材料"
+            },
+            {
+              "type": "text",
+              "text": "任何 .log / .csv / decode*.json 测试数据"
+            },
+            {
+              "type": "text",
+              "text": "5 子目录 + 12 文件"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "logging/",
+              "color": "#8A9A5B"
+            },
+            {
+              "type": "text",
+              "text": "测试日志与原始记录；该记录专属的 bench / smoke / 分析脚本"
+            },
+            {
+              "type": "text",
+              "text": "部署脚本、跨记录复用的公共脚本"
+            },
+            {
+              "type": "text",
+              "text": "8 条记录"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "reports/",
+              "color": "#B5838D"
+            },
+            {
+              "type": "text",
+              "text": "额外整理的测试报告：跨记录汇总、对比结论"
+            },
+            {
+              "type": "text",
+              "text": "原始 benchmark JSON"
+            },
+            {
+              "type": "text",
+              "text": "2 个对比报告"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "site/",
+              "color": "#6A8EA4"
+            },
+            {
+              "type": "text",
+              "text": "子仓库：AI 推理性能实测站点"
+            },
+            {
+              "type": "text",
+              "text": "手工编辑生成的 public/ 产物"
+            },
+            {
+              "type": "text",
+              "text": "git submodule"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "AGENTS.md",
+              "color": "#D97757"
+            },
+            {
+              "type": "text",
+              "text": "目录约定、命名规则、改动原则"
+            },
+            {
+              "type": "text",
+              "text": "—"
+            },
+            {
+              "type": "text",
+              "text": "改动前先看"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "README.md",
+              "color": "#D97757"
+            },
+            {
+              "type": "text",
+              "text": "目录结构、logging 记录表、benchmark 流程、服务器连接、site 更新"
+            },
+            {
+              "type": "text",
+              "text": "—"
+            },
+            {
+              "type": "text",
+              "text": "12.6K"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "用法：跑一条新记录的 8 步",
+      "note": "命令从仓库根目录执行；结果目录必须尚不存在",
+      "columns": 2,
+      "items": [
+        {
+          "label": "01 部署服务",
+          "text": "用 deployment/ 脚本起服务：权重只读挂载、--ulimit memlock=-1、持久 /cache、固定镜像 digest、离线环境变量"
+        },
+        {
+          "label": "02 记录关键参数",
+          "text": "从当次启动日志取 GPU KV cache size → --kv-budget；/v1/models 的 max_model_len → --model-context-limit"
+        },
+        {
+          "label": "03 冒烟验证",
+          "text": "/health 返回 200 → 一条真实生成确认输出非空 → smoke.py；视觉模型另跑 vision_input_test.py"
+        },
+        {
+          "label": "04 跑基准",
+          "text": "先 --dry-run 预览计划，再跑完整矩阵（默认 5 轮）；快测用 --rounds 1 --concurrency 1,4,8"
+        },
+        {
+          "label": "05 上下文与 256K",
+          "text": "max_model_len ≥ 262144 必须测 256k（需显式 --contexts）；跑完核对 manifest 的实际输入目标"
+        },
+        {
+          "label": "06 峰值与承载并发",
+          "text": "并发阶梯递增到拐点之后至少一档；建议 --rounds 3 取中位数，避免抖动误判"
+        },
+        {
+          "label": "07 产物与判定",
+          "text": "保留原始 JSON、完整日志、manifest.json、samples.csv、summary.md；任一轮无效则整格 INVALID"
+        },
+        {
+          "label": "08 收尾归档",
+          "text": "结果目录归入 logging/<模型-引擎-TP-PP>/，清理 __pycache__，必要时在 reports/ 写跨记录对比"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "测试标准：判定口径",
+      "note": "§ 为根 README.md 的小节号",
+      "columns": [
+        {
+          "title": "判定项",
+          "width": "20%"
+        },
+        {
+          "title": "标准",
+          "focus": "按此判定，不凭感觉"
+        },
+        {
+          "title": "出处",
+          "width": "15%"
+        }
+      ],
+      "rows": [
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "轮数与窗口",
+              "color": "#D97757"
+            },
+            {
+              "type": "text",
+              "text": "默认 5 轮取中位数；每个 decode 上下文单独启动工具，预热 15 s，全并发就绪后测量 30 s"
+            },
+            {
+              "type": "text",
+              "text": "README §4"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "固定口径",
+              "color": "#D97757"
+            },
+            {
+              "type": "text",
+              "text": "temperature=1、respect EOS、max_tokens=8192、exact /tokenize 校准，关闭硬件监控与 resume"
+            },
+            {
+              "type": "text",
+              "text": "README §4"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "256K 必测",
+              "color": "#6A8EA4"
+            },
+            {
+              "type": "text",
+              "text": "max_model_len ≥ 262144 时基础测试必须含 256k（需显式 --contexts）；支持时实际输入应为 252928 tokens"
+            },
+            {
+              "type": "text",
+              "text": "README §5"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "128K 降档",
+              "color": "#6A8EA4"
+            },
+            {
+              "type": "text",
+              "text": "131072 服务上 128k 实际输入为 121856（119K）；不加 --strict-contexts 超限会被静默压低"
+            },
+            {
+              "type": "text",
+              "text": "README §5"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "峰值判定",
+              "color": "#8A9A5B"
+            },
+            {
+              "type": "text",
+              "text": "合计 TPS 相对上一档增幅 < 5%，或单用户 TPS < 20 tok/s，满足任一条即认为已达峰值"
+            },
+            {
+              "type": "text",
+              "text": "README §6"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "承载并发",
+              "color": "#8A9A5B"
+            },
+            {
+              "type": "text",
+              "text": "峰值触发前最后一个同时满足「增幅 ≥ 5% 且单用户 TPS ≥ 20 tok/s」的档位"
+            },
+            {
+              "type": "text",
+              "text": "README §6"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "有效性",
+              "color": "#B5838D"
+            },
+            {
+              "type": "text",
+              "text": "任一轮无效则整格 INVALID 并返回非零退出码；容量跳过、循环、错误、预热超时、并发不足不出中位数"
+            },
+            {
+              "type": "text",
+              "text": "README §7"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "指标口径",
+              "color": "#B5838D"
+            },
+            {
+              "type": "text",
+              "text": "合计 TPS = aggregate_tps；单请求 TPS = output_tps_per_user_avg（≠ 合计 / C）；TPOT 不含 TTFT"
+            },
+            {
+              "type": "text",
+              "text": "README §7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "title": "AGENTS.md 怎么写：命名规则与改动原则",
+      "note": "原文 8 条，压缩表述",
+      "columns": 2,
+      "items": [
+        {
+          "label": "命名格式",
+          "text": "logging/ 目录名 = 模型-引擎-TP-PP，例 deepseek-v4.1-flash-vllm-tp8-pp1"
+        },
+        {
+          "label": "限定词",
+          "text": "同模型同并行度但不同 checkpoint 或硬件时追加，如 -nvfp4、-uncensored-fp8、-v1-gpu45"
+        },
+        {
+          "label": "TP/PP 取值",
+          "text": "必须与启动日志的 tensor_parallel_size / pipeline_parallel_size 一致，不凭报告标题推断"
+        },
+        {
+          "label": "脚本归属",
+          "text": "记录专属 bench / smoke / 分析脚本放 logging/<记录>/；跨记录复用的才进 benchmark/"
+        },
+        {
+          "label": "只增不改",
+          "text": "记录目录是历史证据：修脚本不改数据，补说明不改原始日志"
+        },
+        {
+          "label": "路径同步",
+          "text": "移动文件后修正相对路径（记录目录 bench.sh 通过 $script_dir/../../benchmark/run.py 调公共流程）"
+        },
+        {
+          "label": "改后自检",
+          "text": "改动 benchmark/ 公共流程后跑 python3 -m unittest discover -s benchmark -p 'test_*.py'"
+        },
+        {
+          "label": "文档分工",
+          "text": "详细 benchmark 流程看 benchmark/README.md，服务器连接信息看根 README.md"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "记录 README 怎么写：章节骨架",
+      "note": "来自现有 8 条记录的 README / REPORT 标题",
+      "columns": 2,
+      "items": [
+        {
+          "label": "H1 标题",
+          "text": "模型 + 硬件 + 引擎 + 并行度，一句话写清当前采用配置与日期"
+        },
+        {
+          "label": "结论 / 实测要点",
+          "text": "先给结论与当前配置，再展开过程；未采用的实验也保留版本号"
+        },
+        {
+          "label": "配置",
+          "text": "本次参数、相对上一版的变化、版本号按服务配置分配的规则"
+        },
+        {
+          "label": "启动要点与 Smoke",
+          "text": "启动耗时与踩坑点；/health、真实生成、smoke.py 与图片输入结果"
+        },
+        {
+          "label": "Benchmark",
+          "text": "测试矩阵、实际命令、并发 × 上下文结果表，标明轮数与中位数口径"
+        },
+        {
+          "label": "测试口径与证据边界",
+          "text": "KV budget 取自当次日志、实际输入 tokens、INVALID 格子、不能归因的部分"
+        },
+        {
+          "label": "运维",
+          "text": "部署 / 状态 / 停止命令，常驻与持久卷说明"
+        },
+        {
+          "label": "目录结构与索引",
+          "text": "tree + 旧目录到新目录对应表 + 报告与原始数据索引"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "label": "口径说明",
+    "items": [
+      "现状按 2026-12-04 工作区统计：logging/ 8 条记录、deployment/ 5 个子目录 + 12 个脚本/配置、reports/ 2 个对比报告。",
+      "根 README.md 仍写「reports/ 当前为空」，实际已有 2 个报告目录；接手时以工作区为准。",
+      "logging/deepseek-v4.1-flash-vllm-tp6-pp1 尚无顶层 README.md（仅 peak-20261204/README.md），可作为接手后的第一项补齐。",
+      "未包含：site/ 子仓库内部结构、各记录的历史版本细节与具体性能数值。"
+    ]
+  }
+}

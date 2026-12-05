@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek-V4.1-Flash TP6 标准 benchmark</title>
+<style>
+:root { color-scheme:dark; --bg:#06111d; --white:#f4f8fd; --muted:#a4b9ce;
+  --body:"Noto Sans CJK SC",sans-serif; --num:"Noto Sans Display","Noto Sans CJK SC",sans-serif; }
+* { box-sizing:border-box; } html,body { margin:0; }
+body { background:#030b12; color:var(--white); font-family:var(--body); }
+.stage { position:relative; margin:0 auto; overflow:hidden; }
+#poster { position:relative; width:1152px; height:3020px; padding:36px 48px;
+  display:grid; grid-template-rows:auto; gap:16px; align-content:start;
+  transform-origin:top left; overflow:hidden;
+  background: radial-gradient(ellipse at 4% 0%,#12344a99,transparent 37%),
+              radial-gradient(ellipse at 100% 45%,#092c4380,transparent 50%),
+              radial-gradient(ellipse at 48% 106%,#083753aa,transparent 32%), var(--bg); }
+#poster::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.22;
+  background-image:linear-gradient(#77b8e90a 1px,transparent 1px),linear-gradient(90deg,#77b8e90a 1px,transparent 1px);
+  background-size:48px 48px; }
+#poster > * { position:relative; z-index:1; }
+.topline { display:flex; justify-content:space-between; color:var(--muted);
+  font:500 18px/24px var(--num); letter-spacing:1.1px; }
+.eyebrow { display:flex; align-items:center; gap:10px; color:#c0d6e9; }
+.eyebrow::before { content:""; width:8px; height:8px; background:#53dda4; }
+h1 { margin:12px 0 0; font:800 48px/1.18 var(--num); letter-spacing:-1.4px; text-align:center; }
+.subtitle { margin:6px 0 0; text-align:center; font-size:26px; font-weight:700; color:#b7d8f5; }
+.hardware { margin-top:10px; text-align:center; color:var(--muted); font-size:18.5px; letter-spacing:.4px; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.card { --accent:#ff943c; position:relative; border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);
+  border-radius:18px; padding:13px 18px; background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 9%,#0a1621),#07131e); }
+.card::before { content:""; position:absolute; top:0; left:20px; right:20px; height:3px; background:var(--accent); }
+.card-label { color:#b8cadb; font-size:19px; margin-bottom:5px; }
+.card-value { font:800 42px/1 var(--num); letter-spacing:-1.1px; font-variant-numeric:tabular-nums; color:var(--accent); }
+.card-value small { font:400 17px/1 var(--num); color:#b5c7d9; margin-left:5px; letter-spacing:0; }
+.card-note { margin-top:7px; font-size:16px; color:var(--muted); line-height:1.32; }
+.panel { border:1px solid #2a6080; border-radius:20px; background:linear-gradient(125deg,#0c2032b0,#07121ed9); padding:18px 24px; }
+.panel-head { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+h2 { margin:0; font-size:26px; line-height:36px; letter-spacing:-.2px; }
+.sec { color:#6287a5; font:500 16px/1 var(--num); margin-right:12px; vertical-align:3px; }
+.badge { color:#53dda4; background:#123529; border:1px solid #327255; padding:6px 11px; border-radius:6px; white-space:nowrap; font-size:17.5px; }
+.legend { display:flex; justify-content:flex-end; align-items:center; gap:22px; margin:6px 0 0; color:#d0deeb; font:500 18.5px/26px var(--num); }
+.legend span { display:flex; align-items:center; gap:8px; }
+.legend i { width:14px; height:14px; border-radius:3px; }
+.caption { margin:6px 0 0; text-align:center; color:var(--muted); font-size:17.5px; }
+svg { display:block; width:100%; margin-top:4px; overflow:visible; }
+table { width:100%; border-collapse:collapse; margin-top:8px; font-variant-numeric:tabular-nums; }
+th,td { padding:6px 10px; text-align:right; font:600 20px/1.25 var(--num); border-bottom:1px solid #24384a; }
+th { color:#b7d8f5; font-size:18.5px; font-weight:700; }
+th:first-child,td.c { text-align:left; color:#c4d9e8; }
+td small { display:block; font:500 15px/1.25 var(--num); color:var(--muted); }
+td.neg small { color:#ff8f7e; } td.pos small { color:#53dda4; }
+.insights { text-align:center; padding:2px 0 0; }
+.insights p { margin:0; font-size:25px; line-height:1.45; font-weight:700; letter-spacing:-.5px; }
+.insights .s2 { font-size:22px; color:#ccdeed; }
+footer { border-top:1px solid #356381; padding-top:14px; }
+.footer-label { color:#c4d9e8; font-size:17.5px; font-weight:700; margin-bottom:8px; letter-spacing:1.7px; }
+footer p { margin:4px 0 0; color:#a4b9ce; font-size:15.5px; line-height:1.32; }
+.footer-bottom { margin-top:11px; display:flex; justify-content:space-between; color:#66849b; font:500 15px/1.4 var(--num); letter-spacing:.5px; }
+@media print { @page { size:1152px 3020px; margin:0; }
+  body { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  #poster { transform:none !important; } .stage { width:1152px !important; height:3020px !important; } }
+</style></head><body>
+<div class="stage"><main id="poster" aria-label="DeepSeek-V4.1-Flash TP6 标准 benchmark">
+<header>
+  <div class="topline"><span class="eyebrow">LOCAL INFERENCE / BENCHMARK</span><span>aiserver03 · 2026.12.04–12.05</span></div>
+  <h1>DeepSeek-V4.1-Flash 标准 benchmark</h1>
+  <p class="subtitle">6 × RTX PRO 6000 Blackwell · TP6 · 峰值吞吐与长上下文</p>
+  <div class="hardware">96GB × 6 · PCIe 无 NVLink · 驱动 580.178.04 · KV 13,713,898 tokens · 槽位 128 · 131072 上下文</div>
+</header>
+
+<section class="cards">
+  <article class="card" style="--accent:#ff943c">
+    <div class="card-label">系统峰值吞吐</div>
+    <div class="card-value">1857<small>tok/s</small></div>
+    <div class="card-note">C96 · 单请求 19.62 tok/s</div>
+  </article>
+  <article class="card" style="--accent:#ffb347">
+    <div class="card-label">承载并发</div>
+    <div class="card-value">C64<small>1711 tok/s</small></div>
+    <div class="card-note">单请求 27.29 tok/s ≥ 20</div>
+  </article>
+  <article class="card" style="--accent:#36a6ff">
+    <div class="card-label">128K @ C32 衰减</div>
+    <div class="card-value">-1.92<small>%</small></div>
+    <div class="card-note">1260.94 vs ctx=0 1285.60</div>
+  </article>
+  <article class="card" style="--accent:#ff6b5e">
+    <div class="card-label">128K @ C32 TTFT</div>
+    <div class="card-value">5.18<small>s</small></div>
+    <div class="card-note">ctx=0 为 0.67 s，约 7.7 倍</div>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2><span class="sec">01</span>系统峰值：合计吞吐阶梯 <span style="font-size:20px;color:var(--muted)">(tok/s)</span></h2><span class="badge">峰值 C96 = 1857 tok/s</span></div>
+  <svg id="c1" viewBox="0 0 1000 360" role="img" aria-label="峰值吞吐阶梯">
+<line x1="78" y1="306.0" x2="976" y2="306.0" stroke="#7896ad" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="66" y="313.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">0</text>
+<line x1="78" y1="236.0" x2="976" y2="236.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="243.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">500</text>
+<line x1="78" y1="166.0" x2="976" y2="166.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="173.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">1000</text>
+<line x1="78" y1="96.0" x2="976" y2="96.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="103.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">1500</text>
+<line x1="78" y1="26.0" x2="976" y2="26.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="33.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">2000</text>
+<rect x="95.1" y="278.3" width="55.7" height="27.7" rx="3" fill="#2f6f96"/>
+<text x="122.9" y="269.3" fill="#f4f8fd" text-anchor="middle" font-size="18" font-weight="700" font-family="Noto Sans Display">198</text>
+<text x="122.9" y="342" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C1</text>
+<rect x="184.9" y="265.6" width="55.7" height="40.4" rx="3" fill="#2f6f96"/>
+<text x="212.7" y="256.6" fill="#f4f8fd" text-anchor="middle" font-size="18" font-weight="700" font-family="Noto Sans Display">289</text>
+<text x="212.7" y="342" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C2</text>
+<rect x="274.7" y="247.4" width="55.7" height="58.6" rx="3" fill="#2f6f96"/>
+<text x="302.5" y="238.4" fill="#f4f8fd" text-anchor="middle" font-size="18" font-weight="700" font-family="Noto Sans Display">418</text>
+<text x="302.5" y="342" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C4</text>
+<rect x="364.5" y="223.3" width="55.7" height="82.7" rx="3" fill="#2f6f96"/>
+<text x="392.3" y="214.3" fill="#f4f8fd" text-anchor="middle" font-size="18" font-weight="700" font-family="Noto Sans Display">591</text>
+<text x="392.3" y="342" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C8</text>
+<rect x="454.3" y="192.3" width="55.7" height="113.7" rx="3" fill="#2f6f96"/>
+<text x="482.1" y="183.3" fill="#f4f8fd" text-anchor="middle" font-size="18" font-weight="700" font-family="Noto Sans Display">812</text>
+<text x="482.1" y="342" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C16</text>
+<rect x="544.1" y="125.3" width="55.7" height="180.7" rx="3" fill="#2f6f96"/>
+<text x="571.9" y="116.3" fill="#f4f8fd" text-anchor="middle" font-size="18" font-weight="700" font-family="Noto Sans Display">1291</text>
+<text x="571.9" y="342" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C32</text>
+<rect x="633.9" y="93.5" width="55.7" height="212.5" rx="3" fill="#2f6f96"/>
+<text x="661.7" y="84.5" fill="#f4f8fd" text-anchor="middle" font-size="18" font-weight="700" font-family="Noto Sans Display">1518</text>
+<text x="661.7" y="342" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C48</text>
+<rect x="723.7" y="66.5" width="55.7" height="239.5" rx="3" fill="#ff943c"/>
+<text x="751.5" y="57.5" fill="#f4f8fd" text-anchor="middle" font-size="18" font-weight="700" font-family="Noto Sans Display">1711</text>
+<text x="751.5" y="342" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C64</text>
+<rect x="813.5" y="46.0" width="55.7" height="260.0" rx="3" fill="#ff943c"/>
+<text x="841.3" y="37.0" fill="#f4f8fd" text-anchor="middle" font-size="18" font-weight="700" font-family="Noto Sans Display">1857</text>
+<text x="841.3" y="342" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C96</text>
+<rect x="903.3" y="56.6" width="55.7" height="249.4" rx="3" fill="#2f6f96"/>
+<text x="931.1" y="47.6" fill="#f4f8fd" text-anchor="middle" font-size="18" font-weight="700" font-family="Noto Sans Display">1781</text>
+<text x="931.1" y="342" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C128</text>
+<text x="841.3" y="12.0" fill="#ffd9a8" text-anchor="middle" font-size="18" font-weight="700" font-family="Noto Sans CJK SC">峰值</text>
+<text x="751.5" y="32.5" fill="#ffd9a8" text-anchor="middle" font-size="18" font-weight="700" font-family="Noto Sans CJK SC">承载</text>
+</svg>
+  <p class="caption">context=0 · 3 轮中位数 · 橙色为峰值档 C96 与承载并发 C64；C128 回落 4.08% 确认已过拐点</p>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2><span class="sec">02</span>单请求吞吐与 20 tok/s 下限</h2><span class="badge">C96 触发下限</span></div>
+  <svg id="c2" viewBox="0 0 1000 300" role="img" aria-label="单请求吞吐与 20 tok/s 阈值">
+<line x1="78" y1="250.0" x2="976" y2="250.0" stroke="#7896ad" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="66" y="257.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">0</text>
+<line x1="78" y1="192.5" x2="976" y2="192.5" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="199.5" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">50</text>
+<line x1="78" y1="135.0" x2="976" y2="135.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="142.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">100</text>
+<line x1="78" y1="77.5" x2="976" y2="77.5" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="84.5" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">150</text>
+<line x1="78" y1="20.0" x2="976" y2="20.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="27.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">200</text>
+<line x1="78" y1="227.0" x2="976" y2="227.0" stroke="#ff6b5e" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="88" y="217.0" fill="#ff8f7e" text-anchor="start" font-size="18" font-weight="700" font-family="Noto Sans CJK SC">单请求 20 tok/s 下限</text>
+<polyline points="78.0,22.4 177.8,86.0 277.6,129.9 377.3,164.7 477.1,190.2 576.9,202.9 676.7,212.9 776.4,218.6 876.2,227.4 976.0,233.9" fill="none" stroke="#36a6ff" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="78.0" cy="22.4" r="5" fill="#36a6ff"/>
+<circle cx="177.8" cy="86.0" r="5" fill="#36a6ff"/>
+<circle cx="277.6" cy="129.9" r="5" fill="#36a6ff"/>
+<circle cx="377.3" cy="164.7" r="5" fill="#36a6ff"/>
+<circle cx="477.1" cy="190.2" r="5" fill="#36a6ff"/>
+<circle cx="576.9" cy="202.9" r="5" fill="#36a6ff"/>
+<circle cx="676.7" cy="212.9" r="5" fill="#36a6ff"/>
+<circle cx="776.4" cy="218.6" r="7" fill="#ff943c"/>
+<circle cx="876.2" cy="227.4" r="7" fill="#ff943c"/>
+<circle cx="976.0" cy="233.9" r="5" fill="#36a6ff"/>
+<text x="78.0" y="284" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C1</text>
+<text x="177.8" y="284" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C2</text>
+<text x="277.6" y="284" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C4</text>
+<text x="377.3" y="284" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C8</text>
+<text x="477.1" y="284" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C16</text>
+<text x="576.9" y="284" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C32</text>
+<text x="676.7" y="284" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C48</text>
+<text x="776.4" y="284" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C64</text>
+<text x="876.2" y="284" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C96</text>
+<text x="976.0" y="284" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C128</text>
+</svg>
+  <p class="caption">峰值判定：吞吐增幅 &lt; 5% 或单请求 &lt; 20 tok/s。C96 单请求 19.62 触发下限；C64 为触发前最后一个有效档位</p>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2><span class="sec">03</span>各上下文合计吞吐 <span style="font-size:20px;color:var(--muted)">(tok/s)</span></h2><span class="badge">长上下文衰减 &lt; 2%</span></div>
+  <div class="legend"><span><i style="background:#53dda4"></i>ctx=0</span><span><i style="background:#36a6ff"></i>4K</span><span><i style="background:#ffb347"></i>32K</span><span><i style="background:#ff6b5e"></i>128K</span></div>
+  <svg id="c3" viewBox="0 0 1000 320" role="img" aria-label="各上下文合计吞吐">
+<line x1="78" y1="270.0" x2="976" y2="270.0" stroke="#7896ad" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="66" y="277.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">0</text>
+<line x1="78" y1="210.0" x2="976" y2="210.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="217.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">400</text>
+<line x1="78" y1="150.0" x2="976" y2="150.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="157.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">800</text>
+<line x1="78" y1="90.0" x2="976" y2="90.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="97.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">1200</text>
+<line x1="78" y1="30.0" x2="976" y2="30.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="37.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">1600</text>
+<rect x="94.5" y="239.2" width="24.7" height="30.8" rx="3" fill="#53dda4"/>
+<text x="106.8" y="231.2" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">206</text>
+<rect x="125.1" y="239.6" width="24.7" height="30.4" rx="3" fill="#36a6ff"/>
+<text x="137.5" y="214.6" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">203</text>
+<rect x="155.8" y="239.5" width="24.7" height="30.5" rx="3" fill="#ffb347"/>
+<text x="168.2" y="231.5" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">204</text>
+<rect x="186.5" y="239.1" width="24.7" height="30.9" rx="3" fill="#ff6b5e"/>
+<text x="198.9" y="214.1" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">206</text>
+<text x="152.8" y="304" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C1</text>
+<rect x="244.1" y="226.8" width="24.7" height="43.2" rx="3" fill="#53dda4"/>
+<text x="256.5" y="218.8" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">288</text>
+<rect x="274.8" y="226.0" width="24.7" height="44.0" rx="3" fill="#36a6ff"/>
+<text x="287.2" y="201.0" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">293</text>
+<rect x="305.5" y="227.3" width="24.7" height="42.7" rx="3" fill="#ffb347"/>
+<text x="317.8" y="219.3" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">285</text>
+<rect x="336.2" y="227.4" width="24.7" height="42.6" rx="3" fill="#ff6b5e"/>
+<text x="348.5" y="202.4" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">284</text>
+<text x="302.5" y="304" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C2</text>
+<rect x="393.8" y="207.5" width="24.7" height="62.5" rx="3" fill="#53dda4"/>
+<text x="406.1" y="199.5" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">417</text>
+<rect x="424.5" y="207.3" width="24.7" height="62.7" rx="3" fill="#36a6ff"/>
+<text x="436.8" y="182.3" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">418</text>
+<rect x="455.2" y="207.7" width="24.7" height="62.3" rx="3" fill="#ffb347"/>
+<text x="467.5" y="199.7" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">415</text>
+<rect x="485.9" y="206.9" width="24.7" height="63.1" rx="3" fill="#ff6b5e"/>
+<text x="498.2" y="181.9" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">420</text>
+<text x="452.2" y="304" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C4</text>
+<rect x="543.5" y="183.0" width="24.7" height="87.0" rx="3" fill="#53dda4"/>
+<text x="555.8" y="175.0" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">580</text>
+<rect x="574.1" y="181.0" width="24.7" height="89.0" rx="3" fill="#36a6ff"/>
+<text x="586.5" y="156.0" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">593</text>
+<rect x="604.8" y="182.5" width="24.7" height="87.5" rx="3" fill="#ffb347"/>
+<text x="617.2" y="174.5" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">583</text>
+<rect x="635.5" y="183.1" width="24.7" height="86.9" rx="3" fill="#ff6b5e"/>
+<text x="647.9" y="158.1" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">580</text>
+<text x="601.8" y="304" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C8</text>
+<rect x="693.1" y="149.1" width="24.7" height="120.9" rx="3" fill="#53dda4"/>
+<text x="705.5" y="141.1" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">806</text>
+<rect x="723.8" y="146.0" width="24.7" height="124.0" rx="3" fill="#36a6ff"/>
+<text x="736.2" y="121.0" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">827</text>
+<rect x="754.5" y="147.3" width="24.7" height="122.7" rx="3" fill="#ffb347"/>
+<text x="766.8" y="139.3" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">818</text>
+<rect x="785.2" y="150.5" width="24.7" height="119.5" rx="3" fill="#ff6b5e"/>
+<text x="797.5" y="125.5" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">796</text>
+<text x="751.5" y="304" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C16</text>
+<rect x="842.8" y="77.2" width="24.7" height="192.8" rx="3" fill="#53dda4"/>
+<text x="855.1" y="69.2" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">1286</text>
+<rect x="873.5" y="75.2" width="24.7" height="194.8" rx="3" fill="#36a6ff"/>
+<text x="885.8" y="50.2" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">1299</text>
+<rect x="904.2" y="78.1" width="24.7" height="191.9" rx="3" fill="#ffb347"/>
+<text x="916.5" y="70.1" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">1280</text>
+<rect x="934.9" y="80.9" width="24.7" height="189.1" rx="3" fill="#ff6b5e"/>
+<text x="947.2" y="55.9" fill="#f4f8fd" text-anchor="middle" font-size="15" font-weight="700" font-family="Noto Sans Display">1261</text>
+<text x="901.2" y="304" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C32</text>
+</svg>
+  <p class="caption">full 套件 · 5 轮中位数 · 128K 输入目标为 121856 tokens（受 131072 总上下文限制）</p>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2><span class="sec">04</span>首 token 延迟 TTFT p50 <span style="font-size:20px;color:var(--muted)">(秒)</span></h2><span class="badge">长上下文代价集中在延迟</span></div>
+  <div class="legend"><span><i style="background:#53dda4"></i>ctx=0</span><span><i style="background:#36a6ff"></i>4K</span><span><i style="background:#ffb347"></i>32K</span><span><i style="background:#ff6b5e"></i>128K</span></div>
+  <svg id="c4" viewBox="0 0 1000 280" role="img" aria-label="TTFT 随上下文与并发变化">
+<line x1="78" y1="230.0" x2="976" y2="230.0" stroke="#7896ad" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="66" y="237.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">0.0</text>
+<line x1="78" y1="177.5" x2="976" y2="177.5" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="184.5" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">2.0</text>
+<line x1="78" y1="125.0" x2="976" y2="125.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="132.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">4.0</text>
+<line x1="78" y1="72.5" x2="976" y2="72.5" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="79.5" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">6.0</text>
+<line x1="78" y1="20.0" x2="976" y2="20.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="66" y="27.0" fill="#a4b9ce" text-anchor="end" font-size="20" font-family="Noto Sans Display">8.0</text>
+<polyline points="78.0,221.1 257.6,218.7 437.2,214.8 616.8,212.8 796.4,212.9 976.0,212.4" fill="none" stroke="#53dda4" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="78.0" cy="221.1" r="5" fill="#53dda4"/>
+<circle cx="257.6" cy="218.7" r="5" fill="#53dda4"/>
+<circle cx="437.2" cy="214.8" r="5" fill="#53dda4"/>
+<circle cx="616.8" cy="212.8" r="5" fill="#53dda4"/>
+<circle cx="796.4" cy="212.9" r="5" fill="#53dda4"/>
+<circle cx="976.0" cy="212.4" r="5" fill="#53dda4"/>
+<polyline points="78.0,221.5 257.6,217.1 437.2,213.0 616.8,212.5 796.4,210.7 976.0,209.7" fill="none" stroke="#36a6ff" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="78.0" cy="221.5" r="5" fill="#36a6ff"/>
+<circle cx="257.6" cy="217.1" r="5" fill="#36a6ff"/>
+<circle cx="437.2" cy="213.0" r="5" fill="#36a6ff"/>
+<circle cx="616.8" cy="212.5" r="5" fill="#36a6ff"/>
+<circle cx="796.4" cy="210.7" r="5" fill="#36a6ff"/>
+<circle cx="976.0" cy="209.7" r="5" fill="#36a6ff"/>
+<polyline points="78.0,218.7 257.6,214.6 437.2,209.8 616.8,206.8 796.4,182.8 976.0,176.6" fill="none" stroke="#ffb347" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="78.0" cy="218.7" r="5" fill="#ffb347"/>
+<circle cx="257.6" cy="214.6" r="5" fill="#ffb347"/>
+<circle cx="437.2" cy="209.8" r="5" fill="#ffb347"/>
+<circle cx="616.8" cy="206.8" r="5" fill="#ffb347"/>
+<circle cx="796.4" cy="182.8" r="5" fill="#ffb347"/>
+<circle cx="976.0" cy="176.6" r="5" fill="#ffb347"/>
+<polyline points="78.0,211.9 257.6,206.8 437.2,192.9 616.8,177.7 796.4,152.6 976.0,94.0" fill="none" stroke="#ff6b5e" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="78.0" cy="211.9" r="5" fill="#ff6b5e"/>
+<circle cx="257.6" cy="206.8" r="5" fill="#ff6b5e"/>
+<circle cx="437.2" cy="192.9" r="5" fill="#ff6b5e"/>
+<circle cx="616.8" cy="177.7" r="5" fill="#ff6b5e"/>
+<circle cx="796.4" cy="152.6" r="5" fill="#ff6b5e"/>
+<circle cx="976.0" cy="94.0" r="5" fill="#ff6b5e"/>
+<text x="78.0" y="264" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C1</text>
+<text x="257.6" y="264" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C2</text>
+<text x="437.2" y="264" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C4</text>
+<text x="616.8" y="264" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C8</text>
+<text x="796.4" y="264" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C16</text>
+<text x="976.0" y="264" fill="#c4d9e8" text-anchor="middle" font-size="20" font-weight="600" font-family="Noto Sans Display">C32</text>
+</svg>
+  <p class="caption">128K @ C32 达 5.18 s，约为 ctx=0 的 7.7 倍；吞吐几乎不变而首字等待显著变长</p>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2><span class="sec">05</span>数值表：合计 TPS 与相对 ctx=0 变化</h2></div>
+  <table><thead><tr><th>并发</th><th>ctx=0</th><th>4K</th><th>32K</th><th>128K</th></tr></thead><tbody><tr><td class="c">C1</td><td>205.58</td><td class="neg">202.58<small>-1.46%</small></td><td class="neg">203.64<small>-0.94%</small></td><td class="pos">206.22<small>+0.31%</small></td></tr><tr><td class="c">C2</td><td>288.18</td><td class="pos">293.21<small>+1.75%</small></td><td class="neg">284.80<small>-1.17%</small></td><td class="neg">283.70<small>-1.55%</small></td></tr><tr><td class="c">C4</td><td>416.96</td><td class="pos">417.67<small>+0.17%</small></td><td class="neg">415.12<small>-0.44%</small></td><td class="pos">420.48<small>+0.84%</small></td></tr><tr><td class="c">C8</td><td>580.15</td><td class="pos">593.47<small>+2.30%</small></td><td class="pos">583.10<small>+0.51%</small></td><td class="neg">579.51<small>-0.11%</small></td></tr><tr><td class="c">C16</td><td>805.97</td><td class="pos">826.64<small>+2.56%</small></td><td class="pos">817.84<small>+1.47%</small></td><td class="neg">796.35<small>-1.19%</small></td></tr><tr><td class="c">C32</td><td>1285.60</td><td class="pos">1299.00<small>+1.04%</small></td><td class="neg">1279.61<small>-0.47%</small></td><td class="neg">1260.94<small>-1.92%</small></td></tr></tbody></table>
+</section>
+
+<section class="insights">
+  <p>系统峰值 1857 tok/s（C96），承载并发 C64 = 1711 tok/s</p>
+  <p class="s2">长上下文对稳态吞吐影响很小（128K @ C32 -1.92%），代价主要落在首字延迟</p>
+</section>
+
+<footer>
+  <div class="footer-label">测试口径 / 实测条件与统计说明</div>
+  <p>峰值数据：logging/deepseek-v4.1-flash-vllm-tp6-pp1/peak-20261204（3 轮中位数）· 上下文数据：同目录 full-20261204（5 轮中位数）</p>
+  <p>6 × RTX PRO 6000 96GB · TP6/PP1 · 驱动 580.178.04 · KV 13,713,898 · MAX_NUM_SEQS=128 · B12X_AUTOTUNE=0 · oneshot off · dspark K7 自适应验证</p>
+  <p>稳态输出 30 秒 · 预热 15 秒 · respect EOS · max_tokens=8192 · temperature 1 · exact /tokenize 校准 · 关闭硬件监控与 resume</p>
+  <p>全部样本 ok：峰值 30 行、full 120 行，均无请求错误、无容量限制、无排队、无预热超时、无 underfilled</p>
+  <p>「128K」输入目标为 121856 tokens（预留 8192 输出 + 1024 校准余量），不是完整 131072</p>
+  <p>full 套件最高并发为 C32，未覆盖 C48 以上；更高并发下长上下文衰减可能更大，本图不作外推</p>
+  <p>吞吐含推测解码接受长度影响 · 标签取整，图形与百分比按原始数值计算</p>
+  <div class="footer-bottom"><span>DSpark K7 · FP8 KV CACHE · 131072 CONTEXT</span><span>峰值 C1–C128 / 上下文 C1–C32</span></div>
+</footer>
+</main></div>
+<script>
+function fitPoster(){
+  const s=Math.min(1,innerWidth/1152);
+  document.querySelector('#poster').style.transform=`scale(${s})`;
+  const st=document.querySelector('.stage');
+  st.style.width=`${1152*s}px`; st.style.height=`${3020*s}px`;
+}
+fitPoster(); addEventListener('resize',fitPoster);
+document.fonts.ready.then(()=>{window.posterReady=true;});
+</script>
+</body></html>

@@ -1,0 +1,68 @@
+{
+  "title": "DeepSeek-V4.1-Flash",
+  "subtitle": "6 × RTX PRO 6000 (TP6) vs 8 × RTX PRO 5000 (TP8) 实测对比",
+  "endpoint": "aiserver03 · aiserver-test",
+  "date": "2026.12.04 / 2026.10.13",
+  "hardware": "NVIDIA RTX PRO 6000 Blackwell vs RTX PRO 5000",
+  "hardware_details": "PRO 6000: 96GB × 6 · PCIe 无 NVLink · 驱动 580.178.04　|　PRO 5000: 72GB × 8 · 驱动 595.99.02",
+  "unit": "tok/s",
+  "concurrency": [
+    1,
+    8,
+    32,
+    64,
+    96,
+    128
+  ],
+  "window_note": "context=0（实际 91 tokens）· 稳态输出 · 每档 30 秒",
+  "configurations": [
+    {
+      "label": "PRO 6000 TP6",
+      "devices": 6,
+      "color": "#ff943c",
+      "device_label": "6 卡全占",
+      "backend": "B12X · oneshot off",
+      "note": "槽位 128",
+      "throughput": [
+        197.93571629053375,
+        590.796160906501,
+        1290.6107072823552,
+        1710.6414284929954,
+        1857.0312394858709,
+        1781.3307545703813
+      ],
+      "capacity_tokens": 13713898
+    },
+    {
+      "label": "PRO 5000 TP8",
+      "devices": 8,
+      "color": "#36a6ff",
+      "device_label": "8 卡全占",
+      "backend": "B12X · oneshot off",
+      "note": "槽位 32",
+      "throughput": [
+        185.3632037570825,
+        631.6737313929698,
+        1252.3594608633814,
+        null,
+        null,
+        null
+      ],
+      "capacity_tokens": 5244362
+    }
+  ],
+  "highlight": "PRO 6000 峰值 C96 = 1857 tok/s",
+  "insights": [
+    "PRO 6000 系统峰值 1857 tok/s（C96），承载并发 C64 = 1711 tok/s",
+    "C32 可比档：总吞吐 ×1.03，每卡吞吐 ×1.37；PRO 5000 未测峰值"
+  ],
+  "notes": [
+    "合计输出吞吐（aggregate_tps，稳态窗口）· 3 轮 / 5 轮中位数 · 标签取整，图形按原始数值绘制",
+    "PRO 6000：本轮 2026-12-04，3 轮中位数，KV 13,713,898，MAX_NUM_SEQS=128，B12X_AUTOTUNE=0，驱动 580.178.04",
+    "PRO 5000：v6 记录 2026-10-13，5 轮中位数，KV 5,244,362，MAX_NUM_SEQS=32，B12X_AUTOTUNE=1，驱动 595.99.02",
+    "严格可比范围仅 C1–C32：卡数、显存、KV 预算、槽位、轮数、日期与驱动均不同，总吞吐比不能归因于单一硬件因素",
+    "PRO 5000 槽位为 32 且 C32 吞吐仍在增长（+59.6%），无峰值数据；C64 以上标「未测」，不作零值",
+    "每卡效率 = 同一并发下合计吞吐 ÷ 卡数，不是单请求速度 · 两侧均开启 dspark K7 自适应验证，吞吐含接受长度影响"
+  ],
+  "footer_tag": "DSpark K7 · FP8 KV CACHE · 131072 CONTEXT"
+}

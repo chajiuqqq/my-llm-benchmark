@@ -23,6 +23,41 @@ LLM 推理性能基准仓库。目录职责固定，改动前先看这里。
 - 目录名里的 TP/PP 必须与该记录启动日志中的 `tensor_parallel_size` /
   `pipeline_parallel_size` 一致，不要凭报告标题推断。
 
+## 每次测试必须落盘的部署记录
+
+每次测试都要在 `logging/<记录>/<本轮目录>/` 下留一份 `deployment.md`（人类可读的
+部署说明）和一份 `deployment.json`（机器可读，供后续汇总）。**测试跑完但这两份文件
+缺失，视为本轮记录不完整，不得据其出报告或做跨记录对比。**
+
+必须落盘的内容：
+
+| 字段 | 要求 |
+|---|---|
+| 测试开始时间 | ISO 8601 带时区，脚本起跑时刻（不是服务启动时刻） |
+| 测试结束时间 | ISO 8601 带时区，全部轮次跑完时刻；异常退出时也必须写 |
+| 部署方式 | `docker run` / compose / k8s；容器名、镜像 digest、端口 |
+| 主机与硬件 | 主机名/IP、卡型、卡数、驱动版本、有无 NVLink |
+| 权重与离线 | 权重路径、挂载方式、是否 `HF_HUB_OFFLINE=1` |
+| 关键启动参数 | TP/PP、上下文上限、槽位、batched tokens、显存利用率、KV dtype、推测解码与 Engram 等本轮实际取值 |
+| 服务就绪情况 | 启动到就绪耗时、`/v1/models` 校验结果、冒烟结果、KV cache tokens |
+| 显存占用 | **四个时点**各一份 `nvidia-smi` 原始输出：测试前（腾退后/服务启动前）、服务就绪后、测试进行中、测试结束且容器清理后；每份带时间戳 |
+| 腾退与恢复 | 停用/缩容了哪些 deployment 或版本，恢复结果与退出码 |
+
+显存采样用完整字段，不要只留合计数：
+
+```bash
+# 四次采样都写进同一份 gpu-memory.log，前面各带时间戳
+{
+  echo "### $(date -Is) <时点说明>"
+  nvidia-smi --query-gpu=index,name,memory.total,memory.used,utilization.gpu,temperature.gpu,power.draw \
+    --format=csv
+} >> gpu-memory.log
+```
+
+时间与显存都要由脚本现场采集，不要事后手填或从别的记录复制。`deployment.md` 可以
+手写补充背景和判断，但时间、显存、镜像 digest、启动参数必须能在同目录的
+`server.log`、`gpu-memory.log`、`maintenance.log` 里找到对应证据。
+
 ## 改动原则
 
 - 记录目录是历史证据，只增不改：修脚本不改数据，补说明不改原始日志。
@@ -30,4 +65,7 @@ LLM 推理性能基准仓库。目录职责固定，改动前先看这里。
   `$script_dir/../../benchmark/run.py` 调用公共流程）。
 - `benchmark/` 的公共流程改动后跑一次自检：
   `python3 -m unittest discover -s benchmark -p 'test_*.py'`。
+- 新增或修改记录脚本时，必须在脚本里加上时间戳与显存采样（见上一节），并把
+  `deployment.md` / `deployment.json` / `gpu-memory.log` 的写入放进 `trap` 的收尾
+  流程，保证中断和失败也能落盘。
 - 详细 benchmark 流程见 `benchmark/README.md`，服务器连接信息见 `README.md`。

@@ -1,0 +1,140 @@
+{
+  "record": "deepseek-v4.1-flash-vllm-tp6-pp1",
+  "round_dir": "results-20261204",
+  "backfilled": true,
+  "backfill_note": "2026-12-04 事后按 AGENTS.md 回填；缺失字段标 missing，不做推测。",
+  "test_window": {
+    "script_start": {"value": null, "status": "missing", "reason": "脚本未记录，无 finished 文件"},
+    "test_end": {"value": null, "status": "missing", "reason": "无 Finished 行与 finished 文件"},
+    "manifest_created_utc": "2026-12-04T14:45:16.959354Z",
+    "server_log_first_ts": "12-04 14:34:36",
+    "server_log_last_engine_ts": "12-04 14:50:35",
+    "server_log_tz": {"value": null, "status": "missing", "reason": "日志时间戳不带时区"}
+  },
+  "deployment": {
+    "method": "docker run",
+    "server_container": "ds41-tp6-test-1204",
+    "client_container": "ds41-tp6-benchmark-1204",
+    "image": "sha256:bf2c8f5da6f1de82b345367102b528692231a23eadc1b49c180c82c397c77522",
+    "host_port": "127.0.0.1:48161",
+    "container_port": 8000,
+    "container_label": "ds41.run=<run_dir>",
+    "bench_client_sha256": "e8c75b34e5ecbf1f0aca99cb1dfe9660f3838bbc79b81369321db80dbb5e5faa"
+  },
+  "host": {
+    "name": "aiserver03",
+    "ip": "10.10.80.30",
+    "gpus": "6 x RTX PRO 6000 Blackwell Server Edition 96GB",
+    "driver": "580.178.04",
+    "nvlink": false,
+    "per_gpu_total_gib": 94.97,
+    "evidence_note": "卡型与驱动取自同记录 peak-20261204/README.md（跨轮引用），本轮日志未记录"
+  },
+  "weights": {
+    "host_path": "/data2/DeepSeek-V4.1-Flash",
+    "container_path": "/models/DeepSeek-V4.1-Flash",
+    "read_only": true,
+    "hf_hub_offline": true,
+    "transformers_offline": true,
+    "cache_mount": "$run_dir/cache:/cache"
+  },
+  "startup_args": {
+    "model": "/models/DeepSeek-V4.1-Flash",
+    "served_model_name": "DeepSeek-V4.1-Flash",
+    "tensor_parallel_size": 6,
+    "pipeline_parallel_size": {"value": null, "status": "missing", "reason": "non-default args 未列出，本轮未显式设置"},
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "fp8",
+    "max_model_len": 131072,
+    "max_num_seqs": 32,
+    "max_num_batched_tokens": 4096,
+    "gpu_memory_utilization": 0.95,
+    "block_size": 256,
+    "swa_block_size": 128,
+    "max_cudagraph_capture_size": 128,
+    "attention_backend": "B12X",
+    "moe_backend": "b12x",
+    "linear_backend": "b12x",
+    "prefill_compute_share": 0.4,
+    "load_format": "instanttensor",
+    "safetensors_load_strategy": "lazy",
+    "tokenizer_mode": "deepseek_v41",
+    "reasoning_parser": "deepseek_v41",
+    "tool_call_parser": "deepseek_v41",
+    "speculative_config": {
+      "method": "dspark",
+      "attention_backend": "B12X",
+      "draft_sample_method": "greedy",
+      "rejection_sample_method": "standard",
+      "num_speculative_tokens": 7,
+      "draft_tensor_parallel_size": 6,
+      "enable_adaptive_verification": true,
+      "adaptive_verification_cost_scale": 0.5
+    },
+    "engram_config": {
+      "cpu_offload": false,
+      "embedding_across_dp": false,
+      "dp_shared_memory": false,
+      "table_memory": "ram",
+      "disk_resident_scales": false,
+      "projection_tp": false
+    },
+    "script_env": {
+      "PROFILE": "ds41-flash",
+      "HARDWARE_PROFILE": "rtx-pro-6000-pcie",
+      "TP": "6",
+      "PORT": "8000",
+      "B12X_AUTOTUNE": "0",
+      "VLLM_PCIE_ONESHOT_ALLREDUCE_MAX_SIZE": "0",
+      "VLLM_PCIE_ONESHOT_FUSED_ADD_RMS_NORM_MAX_SIZE": "0"
+    }
+  },
+  "readiness": {
+    "init_engine_seconds": 404.6,
+    "models_endpoint_verified": true,
+    "smoke_passed": true,
+    "kv_cache_tokens": 14409722,
+    "kv_max_concurrency_131072": 109.94,
+    "available_kv_gib_per_gpu": 35.08,
+    "weights_and_nontorch_gib_per_gpu": 52.84,
+    "peak_activation_gib": 0.8,
+    "cudagraph_gib": "1.68-1.70",
+    "engram_host_ram_gib": 188.83,
+    "engram_host_available_gib": 1447.78,
+    "pcie_allreduce": "algorithm=oneshot, one-shot max=0, fused max=0, two-shot bf16 max=off, DMA min=6291456"
+  },
+  "gpu_memory_samples": {
+    "before_test": {"value": null, "status": "missing"},
+    "after_ready": {"value": null, "status": "missing"},
+    "during_test": {"value": null, "status": "missing"},
+    "after_cleanup": {"value": null, "status": "missing"},
+    "reason": "脚本仅在腾退轮询与收尾打印 nvidia-smi，均未落盘；本轮无 maintenance.log",
+    "vllm_self_reported_only": true
+  },
+  "teardown_restore": {
+    "checked_deployments": ["cg-local/d-705400127", "cg-local/d-769001443", "cg-tenant/d-20"],
+    "disabled_versions": ["d-705400127-v1", "d-769001443-v1", "d-705400127-v2", "d-769001443-v2"],
+    "scaled_to_zero": ["cg-tenant/d-20"],
+    "restore_mechanism": "trap restore EXIT; trap 'exit 130' INT TERM",
+    "restore_result": {"value": null, "status": "missing", "reason": "无 Finished 行与 finished 文件"},
+    "before_snapshots": {"value": null, "status": "missing", "reason": "脚本会写 *-before.json，本目录未保留"}
+  },
+  "bench": {
+    "suite": "legacy",
+    "rounds": 1,
+    "kv_budget": 14409722,
+    "host": "http://127.0.0.1:48161",
+    "concurrency": "1,2,4,8,16,32",
+    "jobs_exit_code": {"decode.json": 0, "prefill.json": 0}
+  },
+  "missing": [
+    "脚本起跑时刻",
+    "测试结束时刻",
+    "四个时点 nvidia-smi 显存采样",
+    "恢复结果与退出码",
+    "测试前 deployment 快照",
+    "pipeline_parallel_size 显式取值",
+    "models.json",
+    "本轮卡型与驱动版本的直接证据"
+  ]
+}
