@@ -1,0 +1,29 @@
+singlenodedeployment.inference.cgllm.pintechs.com/d-705400127-v1 patched
+singlenodedeployment.inference.cgllm.pintechs.com/d-769001443-v1 patched
+singlenodedeployment.inference.cgllm.pintechs.com/d-705400127-v2 patched
+singlenodedeployment.inference.cgllm.pintechs.com/d-769001443-v2 patched
+GPU 2,3,4,5 released
+b72ef0ff5763647a20545d38c9785772e8a9e577aa95f08977a0f5562ee3c08b
+container exited during startup
+singlenodedeployment.inference.cgllm.pintechs.com/d-705400127-v1 patched
+singlenodedeployment.inference.cgllm.pintechs.com/d-769001443-v1 patched
+singlenodedeployment.inference.cgllm.pintechs.com/d-705400127-v2 patched
+singlenodedeployment.inference.cgllm.pintechs.com/d-769001443-v2 patched
+Waiting for deployment "d-705400127" rollout to finish: 0 of 1 updated replicas are available...
+Waiting for deployment "d-705400127" rollout to finish: 0 of 1 updated replicas are available...
+deployment "d-705400127" successfully rolled out
+NAME          DESIRED   READY   AVAILABLE
+d-705400127   1         1       1
+deployment "d-769001443" successfully rolled out
+NAME          DESIRED   READY   AVAILABLE
+d-769001443   1         1       1
+index, memory.used [MiB], utilization.gpu [%]
+0, 86799 MiB, 0 %
+1, 0 MiB, 0 %
+2, 24397 MiB, 0 %
+3, 24397 MiB, 0 %
+4, 0 MiB, 0 %
+5, 0 MiB, 0 %
+Finished 2026-12-05T19:41:53+00:00 work_exit=4 restore_exit=0
+wrote deployment.json
+wrote deployment.md

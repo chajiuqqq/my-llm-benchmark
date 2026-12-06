@@ -1,0 +1,315 @@
+{
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+        "annotations": {
+            "deployment.kubernetes.io/revision": "1"
+        },
+        "creationTimestamp": "2026-12-05T12:26:30Z",
+        "generation": 1,
+        "labels": {
+            "cgllm/deploy-id": "d-705400127",
+            "cgllm/inference-runtime": "single-node",
+            "cgllm/serving": "true"
+        },
+        "name": "d-705400127",
+        "namespace": "cg-local",
+        "resourceVersion": "90160940",
+        "uid": "bf4bb02b-fd0b-4512-b52a-5572d06d0d86"
+    },
+    "spec": {
+        "progressDeadlineSeconds": 1500,
+        "replicas": 1,
+        "revisionHistoryLimit": 1,
+        "selector": {
+            "matchLabels": {
+                "cgllm/deploy-id": "d-705400127",
+                "cgllm/inference-runtime": "single-node",
+                "cgllm/serving": "true"
+            }
+        },
+        "strategy": {
+            "type": "Recreate"
+        },
+        "template": {
+            "metadata": {
+                "annotations": {
+                    "cgllm.pintechs.com/gpu-allocation-mode": "2",
+                    "cgllm/rebuild-at": "2026-12-03T05:17:34.029662303Z",
+                    "nvidia.com/use-gpuuuid": "GPU-3f4f17b6-feac-9d3f-505a-c04c826d60ff,GPU-5344ff38-c0f9-39e6-6bfe-0cba20b01761,GPU-b7bc0da6-1a87-ed25-a1d2-0fc0554cbd1d,GPU-c4137e73-d673-79cf-57eb-f4aa86b28232",
+                    "prometheus.io/path": "/metrics",
+                    "prometheus.io/port": "8000",
+                    "prometheus.io/scrape": "true"
+                },
+                "labels": {
+                    "cgllm/deploy-id": "d-705400127",
+                    "cgllm/inference-runtime": "single-node",
+                    "cgllm/serving": "true",
+                    "cgllm/version": "v2",
+                    "cgllm/workflow": "d-705400127-v2",
+                    "model-deploy-name": "d-705400127",
+                    "model-id": "deploy-inference-m1njs1-live-model",
+                    "model-svc-name": "deploy-inference-m1njs1-live",
+                    "model-type": "Text"
+                }
+            },
+            "spec": {
+                "affinity": {
+                    "nodeAffinity": {
+                        "requiredDuringSchedulingIgnoredDuringExecution": {
+                            "nodeSelectorTerms": [
+                                {
+                                    "matchFields": [
+                                        {
+                                            "key": "metadata.name",
+                                            "operator": "In",
+                                            "values": [
+                                                "aiserver03"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "args": [
+                            "/models",
+                            "--host",
+                            "0.0.0.0",
+                            "--port",
+                            "8000",
+                            "--served-model-name",
+                            "model-50",
+                            "--max-model-len",
+                            "1536",
+                            "--max-num-seqs",
+                            "6",
+                            "--tensor-parallel-size",
+                            "1",
+                            "--pipeline-parallel-size",
+                            "1",
+                            "--gpu-memory-utilization",
+                            "0.72000",
+                            "--enforce-eager",
+                            "--otlp-traces-endpoint",
+                            "http://jaeger.jaeger.svc.cluster.local:4317"
+                        ],
+                        "command": [
+                            "vllm",
+                            "serve"
+                        ],
+                        "env": [
+                            {
+                                "name": "HF_HUB_OFFLINE",
+                                "value": "1"
+                            },
+                            {
+                                "name": "TRANSFORMERS_OFFLINE",
+                                "value": "1"
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "OTEL_SERVICE_NAME",
+                                "value": "deploy-inference-m1njs1-live"
+                            },
+                            {
+                                "name": "OTEL_EXPORTER_OTLP_TRACES_PROTOCOL",
+                                "value": "grpc"
+                            },
+                            {
+                                "name": "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
+                                "value": "http://jaeger.jaeger.svc.cluster.local:4317"
+                            },
+                            {
+                                "name": "OTEL_RESOURCE_ATTRIBUTES",
+                                "value": "cg.deployment=d-705400127,cg.model_id=50,cg.model_service=deploy-inference-m1njs1-live,k8s.namespace.name=cg-local,k8s.pod.name=$(POD_NAME),service.instance.id=$(POD_NAME),service.namespace=cg-local"
+                            }
+                        ],
+                        "image": "registry.pintechs.com/cg-img-base/vllm/vllm-openai@sha256:a2521e4ae578acce0574f0dcca296ee4ac48f04afa31568011a6ec390e1d22fa",
+                        "imagePullPolicy": "Never",
+                        "name": "engine",
+                        "ports": [
+                            {
+                                "containerPort": 8000,
+                                "name": "metrics",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 2,
+                            "httpGet": {
+                                "path": "/health",
+                                "port": 8000,
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 4
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "4",
+                                "hami.io/vgpu-cores": "20",
+                                "hami.io/vgpu-gpu": "1",
+                                "hami.io/vgpu-mem": "32768",
+                                "memory": "24Gi"
+                            },
+                            "requests": {
+                                "cpu": "4",
+                                "hami.io/vgpu-cores": "20",
+                                "hami.io/vgpu-gpu": "1",
+                                "hami.io/vgpu-mem": "32768",
+                                "memory": "24Gi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 135,
+                            "httpGet": {
+                                "path": "/health",
+                                "port": 8000,
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 5
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/models",
+                                "name": "model",
+                                "readOnly": true,
+                                "subPath": "Qwen3-8B"
+                            },
+                            {
+                                "mountPath": "/dev/shm",
+                                "name": "shm"
+                            }
+                        ]
+                    },
+                    {
+                        "env": [
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "CGLLM_MODEL_ATTRIBUTION",
+                                "value": "eyJpZCI6NTAsInR5cGUiOjEsIm5hbWUiOiJkZXBsb3ktaW5mZXJlbmNlLW0xbmpzMS1saXZlLW1vZGVsIn0"
+                            },
+                            {
+                                "name": "OTEL_SERVICE_NAME",
+                                "value": "deploy-inference-m1njs1-live"
+                            },
+                            {
+                                "name": "OTEL_EXPORTER_OTLP_TRACES_PROTOCOL",
+                                "value": "grpc"
+                            },
+                            {
+                                "name": "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
+                                "value": "http://jaeger.jaeger.svc.cluster.local:4317"
+                            },
+                            {
+                                "name": "OTEL_RESOURCE_ATTRIBUTES",
+                                "value": "cg.deployment=d-705400127,cg.model_id=50,cg.model_service=deploy-inference-m1njs1-live,k8s.namespace.name=cg-local,k8s.pod.name=$(POD_NAME),service.instance.id=$(POD_NAME),service.namespace=cg-local"
+                            },
+                            {
+                                "name": "CGLLM_WARMUP_MODEL",
+                                "value": "model-50"
+                            }
+                        ],
+                        "image": "registry.pintechs.com/library/cg-single/inference-proxy@sha256:88cad232438db61eb1ea947d960a60841bdc8cfd23a637ed4e2ccd3bd5026c6b",
+                        "imagePullPolicy": "Never",
+                        "name": "inference-proxy",
+                        "ports": [
+                            {
+                                "containerPort": 3000,
+                                "name": "http",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/health",
+                                "port": 3000,
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 3
+                        },
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File"
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "restartPolicy": "Always",
+                "runtimeClassName": "nvidia",
+                "schedulerName": "hami-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 30,
+                "volumes": [
+                    {
+                        "name": "model",
+                        "persistentVolumeClaim": {
+                            "claimName": "qwen3-8b-models-pvc",
+                            "readOnly": true
+                        }
+                    },
+                    {
+                        "emptyDir": {
+                            "medium": "Memory",
+                            "sizeLimit": "24Gi"
+                        },
+                        "name": "shm"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "availableReplicas": 1,
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-12-05T12:28:48Z",
+                "lastUpdateTime": "2026-12-05T12:28:48Z",
+                "message": "Deployment has minimum availability.",
+                "reason": "MinimumReplicasAvailable",
+                "status": "True",
+                "type": "Available"
+            },
+            {
+                "lastTransitionTime": "2026-12-05T12:26:30Z",
+                "lastUpdateTime": "2026-12-05T12:28:48Z",
+                "message": "ReplicaSet \"d-705400127-7494cbbdc8\" has successfully progressed.",
+                "reason": "NewReplicaSetAvailable",
+                "status": "True",
+                "type": "Progressing"
+            }
+        ],
+        "observedGeneration": 1,
+        "readyReplicas": 1,
+        "replicas": 1,
+        "updatedReplicas": 1
+    }
+}

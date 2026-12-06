@@ -220,7 +220,7 @@ footer p {{ margin:4px 0 0; color:#a4b9ce; font-size:15.5px; line-height:1.32; }
 
 <footer>
   <div class="footer-label">测试口径 / 实测条件与统计说明</div>
-  <p>数据来源：logging/deepseek-v4.1-flash-vllm-tp8-pp1/bench-oneshot-off-ctx-20261013（v6 配置，2026-10-13 UTC）</p>
+  <p>数据来源：logging/pro5000-deepseek-v4.1-flash-vllm-tp8-pp1/bench-oneshot-off-ctx-20261013（v6 配置，2026-10-13 UTC）</p>
   <p>8 × RTX PRO 5000 72GB · TP8/PP1 · 驱动 595.99.02 · KV 5,244,362 tokens · MAX_NUM_SEQS=32 · B12X_AUTOTUNE=1 · oneshot off</p>
   <p>每格 5 轮取中位数，24 个 decode 单元格全部 ok：无请求错误、无容量限制、无排队、无预热超时</p>
   <p>「128K」受 131072 总上下文限制，输入目标为 121856 tokens（预留 8192 输出 + 1024 校准余量），不是完整 131072</p>

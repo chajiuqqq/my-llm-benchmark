@@ -8,7 +8,7 @@ LLM 推理性能基准仓库：部署脚本、测试脚本、测试日志与汇�
 |---|---|
 | `benchmark/` | 只放公共测试脚本：`run.py` / `summarize.py` / `llm_decode_bench.py` / `test_workflow.py` |
 | `deployment/` | 模型部署脚本：compose、deploy.sh、镜像补丁、Bento 迁移材料 |
-| `logging/` | 测试日志与原始记录，命名 `模型-引擎-TP-PP` |
+| `logging/` | 测试日志与原始记录，命名 `显卡-模型-引擎-TP-PP`（显卡前缀如 `pro6000` / `pro5000` / `gb10`） |
 | `reports/` | 跨记录对比、知识库实测摘录和历史日志汇总 |
 | `tools/site/` | 静态站构建脚本、发布清单与页面素材 |
 | `site/` | 子仓库：`git@gitlab.pintechs.com:cgllm/ai-inference-performance-site.git` |
@@ -20,14 +20,18 @@ LLM 推理性能基准仓库：部署脚本、测试脚本、测试日志与汇�
 
 | 记录目录 | 模型 | 引擎 | TP/PP | 主机 | 状态 |
 |---|---|---|---|---|---|
-| `deepseek-v4-flash-vllm-tp2-pp1` | DeepSeek-V4-Flash-0731 | vLLM | TP2/PP1（v1–v10，含 TP3/TP4 对照） | aiserver03 `10.10.80.30` | 归档 2026-10-11，v10 为最后记录配置 |
-| `deepseek-v4-flash-vllm-tp2-pp1-bento-debug-20261125-26` | DeepSeek-V4-Flash-0731 | vLLM（Bento/LIL） | TP2/PP1 | aiserver03 `10.10.80.30` + `cg-prod/BentoDeployment/d-5` | 排障纪要 |
-| `deepseek-v4-flash-vision-vllm-tp2-pp1` | DeepSeek-V4-Flash-Vision-Exp | vLLM | TP2/PP1（GPU0/1，8 槽） | aiserver03 `10.10.80.30` | v2，端口 48000 |
-| `deepseek-v4-flash-vision-vllm-tp2-pp1-v1-gpu45` | DeepSeek-V4-Flash-Vision-Exp | vLLM | TP2/PP1（GPU4/5，4 槽） | aiserver03 `10.10.80.30` | v1，已停止 |
-| `deepseek-v4.1-flash-vllm-tp8-pp1` | DeepSeek-V4.1-Flash（原始 checkpoint） | vLLM | TP8/PP1 | aiserver-test `100.91.163.25` | v6 为当前配置 |
-| `deepseek-v4.1-flash-nvfp4-vllm-tp8-pp1` | DeepSeek-V4.1-Flash-NVFP4 | vLLM | TP8/PP1 | aiserver-test `100.91.163.25` | 与上一条共用 8 卡，已停止 |
-| `deepseek-v4.1-flash-vllm-tp6-pp1` | DeepSeek-V4.1-Flash | vLLM | TP6/PP1 | aiserver03 `10.10.80.30`（6 卡全占） | 2026-12-04 单轮 legacy 套件 |
-| `deepseek-v4.1-flash-uncensored-fp8-vllm-tp8-pp1` | DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8 | vLLM | TP8/PP1 | aiserver-test02 `100.110.78.23` | 2026-11-11，性能数据来自 131072 上下文旧配置 |
+| `pro6000-deepseek-v4-flash-vllm-tp2-pp1` | DeepSeek-V4-Flash-0731 | vLLM | TP2/PP1（v1–v10，含 TP3/TP4 对照） | aiserver03 `10.10.80.30` | 归档 2026-10-11，v10 为最后记录配置 |
+| `pro6000-deepseek-v4-flash-vllm-tp2-pp1-bento-debug-20261125-26` | DeepSeek-V4-Flash-0731 | vLLM（Bento/LIL） | TP2/PP1 | aiserver03 `10.10.80.30` + `cg-prod/BentoDeployment/d-5` | 排障纪要 |
+| `pro6000-deepseek-v4-flash-vision-vllm-tp2-pp1` | DeepSeek-V4-Flash-Vision-Exp | vLLM | TP2/PP1（GPU0/1，8 槽） | aiserver03 `10.10.80.30` | v2，端口 48000 |
+| `pro6000-deepseek-v4-flash-vision-vllm-tp2-pp1-v1-gpu45` | DeepSeek-V4-Flash-Vision-Exp | vLLM | TP2/PP1（GPU4/5，4 槽） | aiserver03 `10.10.80.30` | v1，已停止 |
+| `pro5000-deepseek-v4.1-flash-vllm-tp8-pp1` | DeepSeek-V4.1-Flash（原始 checkpoint） | vLLM | TP8/PP1 | aiserver-test `100.91.163.25` | v6 为当前配置 |
+| `pro5000-deepseek-v4.1-flash-nvfp4-vllm-tp8-pp1` | DeepSeek-V4.1-Flash-NVFP4 | vLLM | TP8/PP1 | aiserver-test `100.91.163.25` | 与上一条共用 8 卡，已停止 |
+| `pro6000-deepseek-v4.1-flash-vllm-tp6-pp1` | DeepSeek-V4.1-Flash | vLLM | TP6/PP1 | aiserver03 `10.10.80.30`（6 卡全占） | 2026-12-04 单轮 legacy 套件 |
+| `pro6000-deepseek-v4.1-flash-vllm-tp4-pp1` | DeepSeek-V4.1-Flash | vLLM | TP4/PP1（GPU2/3/4/5，NUMA1） | aiserver03 `10.10.80.30` | 2026-12-05，full + peak |
+| `pro6000-deepseek-v4.1-flash-nvfp4-vllm-tp4-pp1` | DeepSeek-V4.1-Flash-NVFP4 | vLLM | TP4/PP1 | aiserver03 `10.10.80.30` | 2026-12-05 可行性验证（含 Engram 变体） |
+| `pro5000-deepseek-v4.1-flash-uncensored-fp8-vllm-tp8-pp1` | DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8 | vLLM | TP8/PP1 | aiserver-test02 `100.110.78.23` | 2026-11-11，性能数据来自 131072 上下文旧配置 |
+| `pro6000-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1` | Qwen3.6-35B-A3B-NVFP4 | vLLM | TP1/PP1（GPU5） | aiserver03 `10.10.80.30` | 2026-12-06 full 矩阵 |
+| `gb10-qwen3.6-35b-a3b-vllm-tp1-pp1` | Qwen3.6-35B-A3B（NVFP4-Fast + MTP2） | vLLM（NIM） | TP1/PP1 | aitopatom-ae7f `192.168.39.82` | 2026-11-18，见 `REPORT.md` |
 
 所有记录的 PP 均为 1（启动日志 `pipeline_parallel_size=1`），DCP 均为 1。
 
@@ -166,7 +170,7 @@ SHA-256；`samples.csv` 存每轮指标；`summary.md` 按输入目标与并发�
 
 ### 8. 收尾
 
-把结果目录归入 `logging/<模型-引擎-TP-PP>/`，清理 `__pycache__`，必要时在
+把结果目录归入 `logging/<显卡-模型-引擎-TP-PP>/`，清理 `__pycache__`，必要时在
 `reports/` 写跨记录对比。
 
 ### 口径注意事项（来自历史报告的教训）
@@ -189,9 +193,68 @@ SHA-256；`samples.csv` 存每轮指标；`summary.md` 按输入目标与并发�
 | GPU | 6 × NVIDIA RTX PRO 6000 Blackwell Server Edition（96GB，SM120，PCIe 无 NVLink） |
 | CPU / 内存 | 64 核，约 1.5 TiB |
 | 驱动 | 580.178.04 |
-| 权重路径 | `/data2/DeepSeek-V4-Flash-0731`、`/data2/DeepSeek-V4.1-Flash` |
+| 磁盘 | `/data` 1.8T（剩 296G）、`/data2` 3.5T（剩 82G，98% 已用）、`/` 2.6T（剩 1.1T） |
 | 常用端口 | 48000（ds4-0731 / ds4-vision v2）、48001（NUMA1 TP4 对照）、48010（ds4-vision v1） |
 | 备注 | GPU 常被其他服务占用（ComfyUI、bge-m3 嵌入等），压测前先确认目标卡空闲 |
+
+#### 模型权重路径
+
+LLM 推理用权重（`config.json` 存在，可直接起服务）：
+
+| 路径 | 大小 | 来源仓库 |
+|---|---|---|
+| `/data2/DeepSeek-V4.1-Flash-NVFP4` | 400G | `nv-community/DeepSeek-V4.1-Flash-NVFP4` |
+| `/data2/DeepSeek-V4.1-Flash` | 476G | `deepseek-ai/DeepSeek-V4.1-Flash` |
+| `/data2/DeepSeek-V4-Flash-0731-NVFP4` | 164G | `nv-community/DeepSeek-V4-Flash-0731-NVFP4` |
+| `/data2/DeepSeek-V4-Flash-0731` | 156G | `deepseek-ai/DeepSeek-V4-Flash-0731` |
+| `/data2/DeepSeek-V4-Flash-Vision-Exp` | 157G | `deepseek-ai/DeepSeek-V4-Flash-Vision-Exp` |
+| `/data2/Qwen3.8-27B` | 52G | `Qwen/Qwen3.8-27B` |
+| `/data2/Qwen3.8-27B-NVFP4-QAD` | 19G | `nv-community/Qwen3.8-27B-NVFP4-QAD` |
+| `/data2/Qwen3.8-27B-Uncensored-FP8` | 29G | `orcarouter/Qwen3.8-27B-Uncensored-FP8` |
+| `/data2/Qwen3.6-35B-A3B-NVFP4` | 22G | `nv-community/Qwen3.6-35B-A3B-NVFP4` |
+| `/data2/Qwen3.6-27B-NVFP4` | 21G | `nvidia/Qwen3.6-27B-NVFP4` |
+| `/data2/Qwen3.5-397B-A17B-NVFP4` | 234G | `nvidia/Qwen3.5-397B-A17B-NVFP4` |
+| `/data2/MiMo-V2.5-0703-NVFP4` | 171G | `mitomtuna/MiMo-V2.5-0703-NVFP4` |
+| `/data2/lukealonso-MiMo-V2.5-NVFP4` | 171G | `lukealonso/MiMo-V2.5-NVFP4` |
+| `/data2/mimo-dflash` | 2.8G | `XiaomiMiMo/MiMo-V2.5-DFlash` |
+| `/data/Qwen4-35B-A3B` | 106G | `Qwen/Qwen4-35B-A3B` |
+| `/data/Qwen3.6-35B-A3B` | 67G | `Qwen/Qwen3.6-35B-A3B` |
+| `/data/DeepSeek-V4-Flash` | 149G | `deepseek-ai/DeepSeek-V4-Flash` |
+| `/data/MiniMax-M2.7` | 215G | `MiniMaxAI/MiniMax-M2.7` |
+| `/data/gemma4-31B` | 59G | 未记录 |
+| `/data/Qwen3.5-0.8B` | 1.7G | `Qwen/Qwen3.5-0.8B` |
+| `/data2/Qwen3-Embedding-4B` | 7.6G | `Qwen/Qwen3-Embedding-4B` |
+| `/data2/Qwen3-Reranker-4B-seq-cls` | 7.6G | `tomaarsen/Qwen3-Reranker-4B-seq-cls` |
+| `/data2/bge-m3` | 4.3G | `BAAI/bge-m3` |
+| `/data2/bge-reranker-v2-m3` | 2.2G | `BAAI/bge-reranker-v2-m3` |
+
+非 LLM 推理资产（图像/视频/量化中间产物，无 `config.json`，不要当权重挂载）：
+
+| 路径 | 大小 | 来源仓库 |
+|---|---|---|
+| `/data2/Qwen3.8-27B-Uncensored-GGUF` | 216G | `JonathanColetti/Qwen3.8-27B-Uncensored-GGUF` |
+| `/data2/Qwen-Image-2.1` | 114G | `Comfy-Org/Qwen-Image-2.1` |
+| `/data2/Minimax-H3` | 44G | `Abiray/Minimax-H3-nvfp4-INT4-INT8-Convrot` |
+| `/data2/Wan_2.2_ComfyUI_Repackaged` | 36G | `Comfy-Org/Wan_2.2_ComfyUI_Repackaged` |
+| `/data2/frame_interpolation` | 22M | `Comfy-Org/frame_interpolation` |
+| `/data2/Qwen3.6-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking-NEO-CODE-Di-IMatrix-MAX-GGUF` | 40G | `DavidAU/Qwen3.6-40B-...` |
+
+`/data2/comfyui-models`（254G）、`/data2/wLiu`（20G）、`/data2/repack-bundle`（46G）、
+`/data/bundle`（46G）、`/data/images`（70G）、`/data/models`（619G）不是模型权重目录，
+压测前不要误挂。`/data/models` 是 bundle 预置模型叠加层（8 个预置模型，合计约 664.6GB，
+均为真实目录而非软链接），其 `README.md` 描述的软链接方案并未在本机采用，详见该目录下的
+`README.md` 与 `models.yaml`。
+
+#### 权重来源与校验说明
+
+- 来源仓库取自各目录 `.hfd/repo_metadata.json`；本机新下载的 5 个 NVFP4/Qwen4 目录
+  没有 `.hfd`，来源以本仓库记录为准。
+- ModelScope 上**没有 `nvidia/` 命名空间**，对应的 NVFP4 权重实际在 `nv-community/` 下。
+  已逐文件比对 sha256：权重文件与 NVIDIA 官方仓库（经 hf-mirror）完全一致，仅
+  `.gitattributes` / `LICENSE` 等文本文件不同。
+- 机器上共 4 块 NVMe，全部已分配给 LVM，**没有空闲盘也没有未分配 extent**；
+  `sda`–`sdd` 是 0 字节的 AMI Virtual HDisk 占位。如需扩容要 sudo 查 RAID/BMC。
+- `/data2` 已用 98%，再放模型前先确认容量；新的大模型建议放 `/data`。
 
 ### aiserver-test — 8 × RTX PRO 5000 72GB
 
@@ -250,7 +313,7 @@ rsync -avz -e "ssh -i ~/.ssh/test_server" \
 `site/public/` 保存编译好的 HTML。GitLab Pages 直接发布该目录。
 历史测试来源包括 [Kimi 等五模型 NVFP4 横测](reports/knowledge-benchmarks/model-screening.md)、
 [四模型归档日志汇总](reports/test-archive/README.md) 和
-[Qwen3.6 GB10 实测](logging/qwen3.6-35b-a3b-vllm-tp1-pp1-gb10/REPORT.md)。
+[Qwen3.6 GB10 实测](logging/gb10-qwen3.6-35b-a3b-vllm-tp1-pp1/REPORT.md)。
 在主仓库根目录重建站点：
 
 ```bash

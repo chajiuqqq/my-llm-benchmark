@@ -27,7 +27,7 @@
         {
           "title": "logging/ 下一条记录里有什么",
           "rows": [
-            { "root": true, "name": "logging/<模型-引擎-TP-PP>/", "note": "例：deepseek-v4.1-flash-vllm-tp8-pp1" },
+            { "root": true, "name": "logging/<模型-引擎-TP-PP>/", "note": "例：pro5000-deepseek-v4.1-flash-vllm-tp8-pp1" },
             { "glyph": "├──", "name": "README.md", "note": "结论 · 配置 · Benchmark · 测试口径 · 运维 · 目录索引" },
             { "glyph": "├──", "name": "bench.sh", "note": "调 $script_dir/../../benchmark/run.py 跑公共流程" },
             { "glyph": "└──", "name": "results/", "note": "decode*.json · samples.csv · manifest.json · summary.md · 完整日志" }

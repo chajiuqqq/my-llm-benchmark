@@ -1,0 +1,139 @@
+{
+  "record": "pro6000-deepseek-v4-flash-vllm-tp2-pp1",
+  "round_dir": "v1",
+  "round_label": "v1 旧 r27 TP3 基线",
+  "backfilled": true,
+  "backfill_note": "2026-12-04 事后按 AGENTS.md 回填；缺失字段标 missing，不做推测。",
+  "test_window": {
+    "record_date": "2026-10-10",
+    "server_log_last_start_ts": "10-10 08:59:18",
+    "kv_allocated_ts": "10-10 09:01:32",
+    "container_started_at": "2026-10-10T08:58:31.510884116Z",
+    "decode_ts": "2026-10-10T05:27:03.077860",
+    "prefill_ts": "2026-10-10T05:28:59.646826",
+    "script_start": {"value": null, "status": "missing", "reason": "bench.sh 未记录时间戳"},
+    "test_end": {"value": null, "status": "missing", "reason": "无 Finished 行"},
+    "tz": {
+      "value": null,
+      "status": "unresolved",
+      "reason": "日志 08:59:18 与测试 05:27:03 数值不重合；即使按 UTC+8 换算（00:59Z）仍早于测试，关系无法确定"
+    },
+    "log_contains_multiple_starts": {
+      "count": 4,
+      "starts": ["08-14 08:27:04", "09-10 09:53:02", "09-18 04:10:59", "10-10 08:59:18"],
+      "kv_per_start": {"08-14": 1658649, "09-10": 1658649, "09-18": 1763552, "10-10": 1658649},
+      "note": "只有最后一次（10-10 08:59:18，KV 1,658,649）对应本轮；09-18 的 1,763,552 不要混入"
+    }
+  },
+  "deployment": {
+    "method": "docker run",
+    "container": "ds4-0731-r27",
+    "container_id": "df22e23d1dec58e49f24c8fe6e133c1cb37bd1d378bdd11f47006f262711c4c5",
+    "image": "voipmonitor/vllm:gilded-gnosis-v20-vllm966d57c-sibbbdccc-fi801d57a-cu132-20260803-r27",
+    "image_id": "sha256:2605fda01797f33239af4c95ec7449505fe57d9b9de9687792f5b8273d3201a7",
+    "entrypoint": "/usr/local/bin/serve-ds4-flash.sh",
+    "gpus": "CUDA_VISIBLE_DEVICES=0,1,2",
+    "port": 48000,
+    "container_state": "exited",
+    "restart_count": 0,
+    "bench_tool": "llm_decode_bench.py（本机 bench.sh 直接调用，非 benchmark/run.py）",
+    "bench_client_path": "/tmp/ds-endpoint-bench-client-20261010/llm_decode_bench.py"
+  },
+  "host": {
+    "name": "aiserver03",
+    "ip": "10.10.80.30",
+    "user": "pindev",
+    "gpus_used": [0, 1, 2],
+    "gpu_model": {"value": null, "status": "missing", "reason": "本记录无 nvidia-smi 快照"},
+    "driver": {"value": null, "status": "missing", "reason": "本记录无 nvidia-smi 快照；v2 的 580.178.04 属 2026-10-11，不能作为本轮证据"},
+    "per_gpu_total_mib": {"value": null, "status": "missing"},
+    "power_limit": {"value": null, "status": "missing"}
+  },
+  "weights": {
+    "host_path": "/data2",
+    "container_path": "/root/models",
+    "model_path_env": "/root/models/DeepSeek-V4-Flash-0731",
+    "read_only": true,
+    "hf_cache_mount": "/root/.cache/huggingface",
+    "compile_cache_mount": "/home/pindev/Work/blackwell-llm-docker/examples/cache/ds4-v20-r27 -> /cache",
+    "tmp_mount": "/home/pindev/Work/blackwell-llm-docker/examples/cache/ds4-v20-r27/tmp -> /container-tmp",
+    "hf_hub_offline": {"value": null, "status": "missing", "reason": "selected_env 未设置"}
+  },
+  "startup_args": {
+    "source": "deployment-state.json selected_env + config.json（无 resolved-profile.json，r27 config 行被截断）",
+    "TP_SIZE": 3,
+    "DCP_SIZE": 1,
+    "DSPARK_TOKENS": 5,
+    "MODE": "dspark",
+    "GPU_MEMORY_UTILIZATION": 0.88,
+    "PORT": 48000,
+    "MODEL_PATH": "/root/models/DeepSeek-V4-Flash-0731",
+    "MAX_MODEL_LEN": 1000000,
+    "MAX_NUM_BATCHED_TOKENS": 8192,
+    "MAX_NUM_SEQS": 16,
+    "tp_allreduce_backends": ["PYNCCL"],
+    "tp_allreduce_note": "B12X PCIe oneshot 因 unsupported world size 3 初始化失败后回退 PYNCCL",
+    "vllm_version": "0.11.2.dev280+gilded.gnosis.v20.vllm966d57c.sibbbdccc.fi801d57a.cu132.20260803.r27",
+    "dtype": {"value": null, "status": "missing", "reason": "r27 config 行被截断"},
+    "kv_cache_dtype": {"value": null, "status": "missing", "reason": "r27 config 行被截断"},
+    "block_size": {"value": null, "status": "missing"},
+    "max_cudagraph_capture_size": {"value": null, "status": "missing"},
+    "attention_backend": {"value": null, "status": "missing"},
+    "moe_backend": {"value": null, "status": "missing"},
+    "pipeline_parallel_size": {"value": null, "status": "missing"},
+    "engram_config": {"value": null, "status": "missing", "reason": "r27 无 Engram 集成记录"}
+  },
+  "readiness": {
+    "kv_cache_tokens": 1658649,
+    "available_kv_gib_per_gpu": 17.99,
+    "allreduce": "B12X PCIe oneshot 初始化失败（unsupported world size 3），回退 ['PYNCCL']",
+    "init_engine_seconds": {"value": null, "status": "missing", "reason": "r27 日志无该行"},
+    "kv_max_concurrency": {"value": null, "status": "missing", "reason": "r27 日志无 Maximum concurrency 行"},
+    "weights_and_nontorch_gib": {"value": null, "status": "missing", "reason": "r27 日志无 Free memory on device 行"},
+    "peak_activation_gib": {"value": null, "status": "missing"},
+    "cudagraph_gib": {"value": null, "status": "missing"},
+    "smoke_passed": {"value": null, "status": "missing", "reason": "本轮无 smoke.json / smoke.log"},
+    "models_endpoint_verified": {"value": null, "status": "missing"}
+  },
+  "gpu_memory_samples": {
+    "before_test": {"value": null, "status": "missing"},
+    "after_ready": {"value": null, "status": "missing"},
+    "during_test": {"value": null, "status": "missing"},
+    "after_cleanup": {"value": null, "status": "missing"},
+    "reason": "本记录无 gpu.csv / hardware.txt / 任何 nvidia-smi 快照",
+    "vllm_self_reported_only": true
+  },
+  "teardown_restore": {
+    "evidence_of_k8s_teardown": {"value": null, "status": "missing", "reason": "无 maintenance.log / *-before.json"},
+    "container_state": "exited（v2 轮执行 docker stop，未删除）",
+    "restore_command": "docker start ds4-0731-r27",
+    "restore_executed": {"value": null, "status": "missing", "reason": "无执行记录"},
+    "port_conflict": "与 v2/v10 的 KK 容器共用端口 48000 与 GPU0/1，不能同时启动"
+  },
+  "bench": {
+    "tool": "llm_decode_bench.py",
+    "host": "http://10.10.80.30:48000",
+    "temperature": 1,
+    "token_targeting": "exact",
+    "max_tokens": 8192,
+    "decode_warmup_seconds": 15,
+    "kv_budget": 1658649,
+    "decode": {"concurrency": "1,2,4,8,16,32", "contexts": "0", "duration": 30},
+    "prefill": {"contexts": "8k,32k", "duration": 30, "metric": "client"},
+    "manifest": {"value": null, "status": "missing", "reason": "未走 benchmark/run.py"},
+    "samples_csv": {"value": null, "status": "missing"},
+    "summary_md": {"value": null, "status": "missing"}
+  },
+  "missing": [
+    "脚本起跑时刻与测试结束时刻",
+    "启动日志与测试时间戳的时区关系",
+    "四个时点 nvidia-smi 显存采样",
+    "卡型、驱动版本、每卡总显存、功耗上限",
+    "完整启动参数（r27 config 行被截断）：dtype、kv_cache_dtype、block_size、max_cudagraph_capture_size、attention_backend、moe_backend、pipeline_parallel_size、Engram",
+    "init engine 耗时、KV 最大并发、权重/激活/CUDA graph 占用",
+    "冒烟与 /v1/models 校验记录",
+    "manifest.json / samples.csv / summary.md",
+    "HF_HUB_OFFLINE / TRANSFORMERS_OFFLINE",
+    "恢复 ds4-0731-r27 是否已执行"
+  ]
+}

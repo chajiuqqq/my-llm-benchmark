@@ -1,0 +1,97 @@
+{
+    "apiVersion": "inference.cgllm.pintechs.com/v1alpha1",
+    "kind": "SingleNodeDeployment",
+    "metadata": {
+        "annotations": {
+            "cgllm/cancel-placeholder": "",
+            "cgllm/cancel-run": "",
+            "cgllm/rebuild-at": "2026-12-03T05:06:37.501001043Z",
+            "cgllm/run-authorized": "2026-12-03T05:06:37.501001043Z"
+        },
+        "creationTimestamp": "2026-12-03T05:06:37Z",
+        "generation": 16,
+        "labels": {
+            "cgllm/bento": "d-705400127",
+            "cgllm/deploy-id": "d-705400127",
+            "cgllm/task-id": "289"
+        },
+        "name": "d-705400127-v1",
+        "namespace": "cg-local",
+        "resourceVersion": "90159650",
+        "uid": "30728403-e949-402a-a61c-1a337255295a"
+    },
+    "spec": {
+        "args": [
+            "--max-model-len",
+            "1024",
+            "--max-num-seqs",
+            "4",
+            "--tensor-parallel-size",
+            "1",
+            "--pipeline-parallel-size",
+            "1",
+            "--gpu-memory-utilization",
+            "0.72000",
+            "--enforce-eager"
+        ],
+        "deployName": "d-705400127",
+        "deploymentVersion": 1,
+        "enabled": true,
+        "engine": "vllm",
+        "gpuAllocationMode": 2,
+        "gpuCountPerReplica": 1,
+        "hamiGPU": {
+            "coreResourceName": "hami.io/vgpu-cores",
+            "coresPercent": 20,
+            "countResourceName": "hami.io/vgpu-gpu",
+            "gpuUUIDs": [
+                "GPU-3f4f17b6-feac-9d3f-505a-c04c826d60ff",
+                "GPU-5344ff38-c0f9-39e6-6bfe-0cba20b01761",
+                "GPU-b7bc0da6-1a87-ed25-a1d2-0fc0554cbd1d",
+                "GPU-c4137e73-d673-79cf-57eb-f4aa86b28232"
+            ],
+            "memoryFactor": 1,
+            "memoryMiB": 32768,
+            "memoryResourceName": "hami.io/vgpu-mem",
+            "runtimeClassName": "nvidia",
+            "schedulerName": "hami-scheduler"
+        },
+        "image": "registry.pintechs.com/cg-img-base/vllm/vllm-openai@sha256:a2521e4ae578acce0574f0dcca296ee4ac48f04afa31568011a6ec390e1d22fa",
+        "imageSource": 2,
+        "model": {
+            "claimName": "qwen3-8b-models-pvc",
+            "id": 50,
+            "name": "deploy-inference-m1njs1-live-model",
+            "source": 2,
+            "subPath": "Qwen3-8B",
+            "type": 1,
+            "version": "1b1bdd49bd0dc3f7877ccae72e5562bea98fe088e73efa38a6af2c2a5d35120b"
+        },
+        "modelName": "deploy-inference-m1njs1-live-model",
+        "modelTypeLabel": "Text",
+        "nodeSelector": [
+            "aiserver03"
+        ],
+        "replicas": 1,
+        "runtime": {
+            "cpu_request": "4",
+            "memory_request": "24Gi"
+        },
+        "svcIdentifier": "deploy-inference-m1njs1-live",
+        "tracing": {
+            "endpoint": "http://jaeger.jaeger.svc.cluster.local:4317",
+            "protocol": "grpc",
+            "resourceAttributes": {}
+        },
+        "warmup": true
+    },
+    "status": {
+        "currentStep": "ready",
+        "healthyReplicas": 1,
+        "lastError": "",
+        "observedGeneration": 2,
+        "observedRebuildAt": "2026-12-03T05:06:37.501001043Z",
+        "phase": "Succeeded",
+        "totalReplicas": 1
+    }
+}

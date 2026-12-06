@@ -1,0 +1,600 @@
+{
+  "theme": "navy",
+  "width": 372,
+  "hero": {
+    "eyebrow": "Qwen3.6-35B-A3B · 同为 GB10 128GB",
+    "title": "我的 GB10 实测\nvs GPUwerk 站点",
+    "subtitle": "同一颗芯片、同一档模型，慢在配置不在硬件"
+  },
+  "sections": [
+    {
+      "type": "lead",
+      "title": "一句话结论",
+      "text": "硬件同代：GB10 + 128GB LPDDR5X + 273 GB/s，两边都认各机型同速。==单路我慢 11%==（73.0 vs 82.0 tok/s，同无 MTP 配置）。\n\n差距主因是配置四项同时不同：==MTP draft 2 vs 3==、上下文 262K vs 32K、槽位 16 vs 64、vLLM 0.24 vs 0.34。"
+    },
+    {
+      "type": "metrics",
+      "columns": 2,
+      "items": [
+        {
+          "label": "单路 decode",
+          "value": "-11%",
+          "note": "我 73.0 vs 站点 82.0 tok/s（均无 MTP）",
+          "tone": "green"
+        },
+        {
+          "label": "对 MTP3 配置",
+          "value": "-39%",
+          "note": "我 73.0 vs 站点 120.0 tok/s",
+          "tone": "green"
+        },
+        {
+          "label": "长上下文",
+          "value": "128K",
+          "note": "我独有 · 站点只测到 32K",
+          "tone": "blue"
+        },
+        {
+          "label": "8 并发能效",
+          "value": "10.8",
+          "note": "我 10.80 vs 站点 6.15 / 7.95 tok/J",
+          "tone": "blue"
+        }
+      ]
+    },
+    {
+      "type": "groupbars",
+      "title": "单请求 decode（短 prompt ≈77 tokens）",
+      "unit": "tok/s",
+      "scale": 120,
+      "series": [
+        {
+          "name": "我的实测 MTP2",
+          "tone": "blue"
+        },
+        {
+          "name": "GPUwerk 无 MTP",
+          "tone": "green"
+        },
+        {
+          "name": "GPUwerk MTP3",
+          "tone": "amber"
+        }
+      ],
+      "rows": [
+        {
+          "label": "1 路",
+          "values": {
+            "我的实测 MTP2": 73.0,
+            "GPUwerk 无 MTP": 82.0,
+            "GPUwerk MTP3": 120.0
+          }
+        },
+        {
+          "label": "2 路",
+          "values": {
+            "我的实测 MTP2": 58.28,
+            "GPUwerk 无 MTP": 62.9,
+            "GPUwerk MTP3": 91.9
+          }
+        },
+        {
+          "label": "4 路",
+          "values": {
+            "我的实测 MTP2": 45.71,
+            "GPUwerk 无 MTP": 48.8,
+            "GPUwerk MTP3": 66.5
+          }
+        },
+        {
+          "label": "8 路",
+          "values": {
+            "我的实测 MTP2": 38.41,
+            "GPUwerk 无 MTP": 38.5,
+            "GPUwerk MTP3": 52.0
+          }
+        }
+      ],
+      "note": "我取 per_user_tps，站点取 decode_mean，都是每请求生成速度，是口径最接近的一组。"
+    },
+    {
+      "type": "groupbars",
+      "title": "合计吞吐（口径不同，不可直接相减）",
+      "unit": "tok/s",
+      "scale": 315.4,
+      "series": [
+        {
+          "name": "我的实测（稳态窗口）",
+          "tone": "blue"
+        },
+        {
+          "name": "GPUwerk MTP3（全程 wall）",
+          "tone": "amber"
+        }
+      ],
+      "rows": [
+        {
+          "label": "1 路",
+          "values": {
+            "我的实测（稳态窗口）": 72.43,
+            "GPUwerk MTP3（全程 wall）": 117.4
+          }
+        },
+        {
+          "label": "2 路",
+          "values": {
+            "我的实测（稳态窗口）": 116.02,
+            "GPUwerk MTP3（全程 wall）": 177.0
+          }
+        },
+        {
+          "label": "4 路",
+          "values": {
+            "我的实测（稳态窗口）": 181.79,
+            "GPUwerk MTP3（全程 wall）": 257.1
+          }
+        },
+        {
+          "label": "8 路",
+          "values": {
+            "我的实测（稳态窗口）": 302.36,
+            "GPUwerk MTP3（全程 wall）": 315.4
+          }
+        }
+      ],
+      "callout": {
+        "tone": "warn",
+        "text": "8 路我 302.4 vs 站点无 MTP 235.5（+28%），但这不是性能优势：我取预热 15s 后的 30s 稳态窗口，站点用 Σ生成token ÷ 全程 wall（含 prefill 与 ramp-up）。"
+      }
+    },
+    {
+      "type": "bars",
+      "title": "我独有的长上下文衰减（站点无此数据）",
+      "unit": "tok/s",
+      "scale": 73.0,
+      "rows": [
+        {
+          "label": "0K",
+          "sub": "77 tok 输入",
+          "value": 73.0,
+          "display": "73.00",
+          "tone": "strong"
+        },
+        {
+          "label": "4K",
+          "sub": "4,096",
+          "value": 69.69,
+          "display": "69.69（-4.5%）",
+          "tone": "blue"
+        },
+        {
+          "label": "32K",
+          "sub": "32,768",
+          "value": 66.98,
+          "display": "66.98（-8.1%）",
+          "tone": "blue"
+        },
+        {
+          "label": "128K",
+          "sub": "131,072",
+          "value": 57.0,
+          "display": "57.00（-22.2%）",
+          "tone": "blue"
+        },
+        {
+          "label": "~242K",
+          "sub": "248,180",
+          "value": 50.06,
+          "display": "50.06（-31.8%）",
+          "tone": "blue"
+        }
+      ],
+      "note": "站点用 --max-model-len 32768，没有任何 >32K 的 decode 数据。抗衰减来自 Gated DeltaNet 线性注意力层（恒定状态）+ 仅 10 层保留逐 token KV。"
+    },
+    {
+      "type": "table",
+      "title": "配置逐项对照",
+      "columns": [
+        {
+          "title": "项目",
+          "width": "21%"
+        },
+        {
+          "title": "我的实测",
+          "tone": "blue",
+          "width": "28%"
+        },
+        {
+          "title": "GPUwerk",
+          "tone": "green",
+          "width": "28%"
+        },
+        {
+          "title": "可比",
+          "width": "23%"
+        }
+      ],
+      "rows": [
+        {
+          "label": "机器",
+          "cells": [
+            {
+              "text": "AI TOP ATOM"
+            },
+            {
+              "text": "DGX Spark"
+            },
+            {
+              "text": "同 GB10",
+              "tone": "ink"
+            }
+          ]
+        },
+        {
+          "label": "引擎",
+          "cells": [
+            {
+              "text": "vLLM 0.24.0"
+            },
+            {
+              "text": "0.34.1rc1"
+            },
+            {
+              "text": "差 10 版",
+              "tone": "amber"
+            }
+          ]
+        },
+        {
+          "label": "权重",
+          "cells": [
+            {
+              "text": "Unsloth NVFP4-Fast"
+            },
+            {
+              "text": "nvidia NVFP4"
+            },
+            {
+              "text": "同为 NVFP4"
+            }
+          ]
+        },
+        {
+          "label": "MTP draft",
+          "cells": [
+            {
+              "text": "2 token"
+            },
+            {
+              "text": "无 / 3 token"
+            },
+            {
+              "text": "关键差异",
+              "tone": "amber"
+            }
+          ]
+        },
+        {
+          "label": "上下文上限",
+          "cells": [
+            {
+              "text": "262,144"
+            },
+            {
+              "text": "32,768"
+            },
+            {
+              "text": "关键差异",
+              "tone": "amber"
+            }
+          ]
+        },
+        {
+          "label": "并发槽位",
+          "cells": [
+            {
+              "text": "16"
+            },
+            {
+              "text": "64"
+            },
+            {
+              "text": "关键差异",
+              "tone": "amber"
+            }
+          ]
+        },
+        {
+          "label": "前缀缓存",
+          "cells": [
+            {
+              "text": "开启"
+            },
+            {
+              "text": "关闭"
+            },
+            {
+              "text": "影响 TTFT",
+              "tone": "amber"
+            }
+          ]
+        },
+        {
+          "label": "接受长度",
+          "cells": [
+            {
+              "text": "2.29 tok/step"
+            },
+            {
+              "text": "2.84–3.18"
+            },
+            {
+              "text": "差 20–28%",
+              "tone": "amber"
+            }
+          ]
+        },
+        {
+          "label": "轮数",
+          "cells": [
+            {
+              "text": "单轮"
+            },
+            {
+              "text": "每档 2 轮"
+            },
+            {
+              "text": "无中位数",
+              "tone": "amber"
+            }
+          ]
+        },
+        {
+          "label": "显存利用率",
+          "cells": [
+            {
+              "text": "0.6"
+            },
+            {
+              "text": "0.6"
+            },
+            {
+              "text": "一致",
+              "tone": "ink"
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "info",
+        "text": "站点自己把这几项列为「同硬件数字互相矛盾」的原因：引擎、负载形态、量化格式、sm_121 内核、补丁 fork、固件。"
+      }
+    },
+    {
+      "type": "table",
+      "title": "能效对照（GPU power.draw）",
+      "unit": "tok/J",
+      "columns": [
+        {
+          "title": "并发",
+          "width": "16%"
+        },
+        {
+          "title": "我的实测",
+          "tone": "blue",
+          "width": "28%"
+        },
+        {
+          "title": "GPUwerk 无 MTP",
+          "tone": "green",
+          "width": "28%"
+        },
+        {
+          "title": "GPUwerk MTP3",
+          "tone": "amber",
+          "width": "28%"
+        }
+      ],
+      "rows": [
+        {
+          "label": "1 路",
+          "cells": [
+            {
+              "text": "3.32",
+              "sub": "21.8 W"
+            },
+            {
+              "text": "2.44",
+              "sub": "33.4 W"
+            },
+            {
+              "text": "3.35",
+              "sub": "35.0 W"
+            }
+          ]
+        },
+        {
+          "label": "2 路",
+          "cells": [
+            {
+              "text": "4.85",
+              "sub": "23.9 W"
+            },
+            {
+              "text": "3.65",
+              "sub": "34.2 W"
+            },
+            {
+              "text": "4.81",
+              "sub": "36.8 W"
+            }
+          ]
+        },
+        {
+          "label": "4 路",
+          "cells": [
+            {
+              "text": "7.21",
+              "sub": "25.2 W"
+            },
+            {
+              "text": "5.26",
+              "sub": "36.6 W"
+            },
+            {
+              "text": "6.74",
+              "sub": "38.2 W"
+            }
+          ]
+        },
+        {
+          "label": "8 路",
+          "cells": [
+            {
+              "text": "10.80",
+              "sub": "28.0 W",
+              "tone": "blue"
+            },
+            {
+              "text": "6.15",
+              "sub": "38.3 W"
+            },
+            {
+              "text": "7.95",
+              "sub": "39.7 W"
+            }
+          ]
+        }
+      ],
+      "note": "我按 vllm_running_reqs 分组取 1Hz 遥测均值；站点按每档 wall_s 窗口切分其 2 秒 nvidia-smi 采样。两边都只算 GPU power.draw，不含整机。"
+    },
+    {
+      "type": "table",
+      "title": "冷 Prefill TTFT（我独有）",
+      "unit": "C1 · 零前缀缓存命中",
+      "columns": [
+        {
+          "title": "档位",
+          "width": "20%"
+        },
+        {
+          "title": "TTFT",
+          "tone": "blue",
+          "width": "26%"
+        },
+        {
+          "title": "吞吐 tok/s",
+          "tone": "blue",
+          "width": "27%"
+        },
+        {
+          "title": "实际输入",
+          "width": "27%"
+        }
+      ],
+      "rows": [
+        {
+          "label": "4K",
+          "cells": [
+            {
+              "text": "0.680 s"
+            },
+            {
+              "text": "6,136"
+            },
+            {
+              "text": "4,170"
+            }
+          ]
+        },
+        {
+          "label": "8K",
+          "cells": [
+            {
+              "text": "1.397 s"
+            },
+            {
+              "text": "5,863"
+            },
+            {
+              "text": "8,192"
+            }
+          ]
+        },
+        {
+          "label": "32K",
+          "cells": [
+            {
+              "text": "6.619 s"
+            },
+            {
+              "text": "4,880"
+            },
+            {
+              "text": "32,300"
+            }
+          ]
+        },
+        {
+          "label": "128K",
+          "cells": [
+            {
+              "text": "47.955 s"
+            },
+            {
+              "text": "2,684"
+            },
+            {
+              "text": "128,717"
+            }
+          ]
+        },
+        {
+          "label": "~242K",
+          "cells": [
+            {
+              "text": "146.654 s"
+            },
+            {
+              "text": "1,693"
+            },
+            {
+              "text": "248,225"
+            }
+          ]
+        }
+      ],
+      "note": "站点 12-03 一轮 prompt 仅 70–80 tokens 且关闭前缀缓存，不构成冷 prefill 场景。吞吐随长度下降与站点「prefill 速率随长度下降」趋势一致。"
+    },
+    {
+      "type": "insights",
+      "title": "从这组对比能得出什么",
+      "items": [
+        {
+          "text": "**硬件不是变量**：两边同 GB10 + 128GB LPDDR5X，站点称各厂商机型差距不超过跑测波动。"
+        },
+        {
+          "text": "**慢在配置**：draft 2 vs 3、上下文 262K vs 32K、槽位 16 vs 64、vLLM 0.24 vs 0.34，四项同时不同。"
+        },
+        {
+          "text": "**接受长度差 20–28%**：我 2.29 tok/step（MTP-2）对站点 2.84–3.18（MTP-3），是单路 73.0 vs 120.0 的主要解释。"
+        },
+        {
+          "text": "**8 路合计与能效我更好，但别当优势读**：稳态窗口 vs 全程 wall 两种口径所致。"
+        },
+        {
+          "text": "**我补上了站点的空白**：128K 单路 57.0、~242K 单路 50.1 tok/s，以及 4K–242K 冷 Prefill TTFT。"
+        },
+        {
+          "text": "**要对齐需重跑**：同权重 + 同槽位 64 + MTP 2/3 A/B + 多轮中位数 + 同口径统计。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "我的实测：logging/gb10-qwen3.6-35b-a3b-vllm-tp1-pp1/REPORT.md（2026-11-18，NIM 1.7.0 → vLLM 0.24.0，Unsloth NVFP4-Fast @04147e3a，MTP-2，262,144 上下文，max_num_seqs 16，单轮）。",
+    "站点数据：gpuwerk.com/docs/benchmarks/ 与 /blog/dgx-spark-load-test-qwen-gpt-oss/（2026-12-03，vLLM 0.34.1rc1 nightly，nvidia NVFP4 @1355db6a0524，MTP 3，32,768 上下文，--max-num-seqs 64，每档 2 轮）。",
+    "能效为本次整理的二次计算：我按 vllm_running_reqs 分组遥测均值，站点按每档 wall_s 切分其公开 nvidia-smi 采样；均只含 GPU power.draw。",
+    "~242K 档目标输入 252,928、实测 248,180（-1.88%），超出 summarize.py 的 ±0.5% 容差，原始 summary.md 标 INVALID；4 格均 0 错误、有效并发完整。"
+  ]
+}

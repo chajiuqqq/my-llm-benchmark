@@ -1,0 +1,525 @@
+W1205 19:34:30.154000 7 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1205 19:34:30.155000 7 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1205 19:34:30.155000 7 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1205 19:34:35.619000 7 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1205 19:34:35.652000 7 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+(APIServer pid=7) INFO 12-05 19:34:40 [api_utils.py:347] 
+(APIServer pid=7) INFO 12-05 19:34:40 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=7) INFO 12-05 19:34:40 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.1.dev21823+g19f2c20ed
+(APIServer pid=7) INFO 12-05 19:34:40 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /models/DeepSeek-V4.1-Flash-NVFP4
+(APIServer pid=7) INFO 12-05 19:34:40 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=7) INFO 12-05 19:34:40 [api_utils.py:347] 
+(APIServer pid=7) INFO 12-05 19:34:40 [api_utils.py:286] non-default args: {'model_tag': '/models/DeepSeek-V4.1-Flash-NVFP4', 'default_chat_template_kwargs': {'thinking': True, 'reasoning_effort': 'high'}, 'enable_auto_tool_choice': True, 'tool_call_parser': 'deepseek_v41', 'enable_prompt_tokens_details': True, 'enable_force_include_usage': True, 'host': '0.0.0.0', 'enable_request_id_headers': True, 'model': '/models/DeepSeek-V4.1-Flash-NVFP4', 'tokenizer_mode': 'deepseek_v41', 'dtype': 'bfloat16', 'max_model_len': 131072, 'served_model_name': ['DeepSeek-V4.1-Flash-NVFP4'], 'generation_config': 'vllm', 'override_generation_config': {'temperature': 1.0, 'top_p': 0.95}, 'load_format': 'instanttensor', 'safetensors_load_strategy': 'lazy', 'attention_backend': 'B12X', 'reasoning_parser': 'deepseek_v41', 'tensor_parallel_size': 4, 'block_size': 256, 'swa_block_size': 128, 'gpu_memory_utilization': 0.95, 'kv_cache_dtype': 'fp8', 'enable_prefix_caching': True, 'max_num_batched_tokens': 4096, 'max_num_seqs': 128, 'enable_chunked_prefill': True, 'scheduler_reserve_full_isl': False, 'prefill_compute_share': 0.4, 'async_scheduling': True, 'max_cudagraph_capture_size': 128, 'moe_backend': 'b12x', 'linear_backend': 'b12x', 'speculative_config': {'method': 'dspark', 'attention_backend': 'B12X', 'draft_sample_method': 'probabilistic', 'rejection_sample_method': 'standard', 'num_speculative_tokens': 7, 'draft_tensor_parallel_size': 4, 'enable_adaptive_verification': True, 'adaptive_verification_cost_scale': 0.5}, 'compilation_config': {'mode': None, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'engram_config': EngramConfig(cpu_offload=False, embedding_across_dp=False, dp_shared_memory=False, table_memory='ram', disk_resident_scales=False, projection_tp=False)}
+(APIServer pid=7) WARNING 12-05 19:34:40 [envs.py:2635] Unknown vLLM environment variable detected: VLLM_CACHE_DIR
+(APIServer pid=7) INFO 12-05 19:34:40 [config.py:852] Detected quantization_config.scale_fmt=ue8m0; enabling UE8M0 for DeepGEMM.
+(APIServer pid=7) INFO 12-05 19:34:55 [model.py:693] Resolved architecture: DeepseekV41ForCausalLM
+(APIServer pid=7) INFO 12-05 19:34:55 [model.py:2061] Using max model len 131072
+(APIServer pid=7) WARNING 12-05 19:34:55 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+(APIServer pid=7) [fastokens] patch_transformers: successfully patched transformers v5.15.0
+(APIServer pid=7) INFO 12-05 19:34:58 [cache.py:369] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(APIServer pid=7) INFO 12-05 19:34:58 [model.py:693] Resolved architecture: DeepseekV41ForCausalLM
+(APIServer pid=7) INFO 12-05 19:34:58 [model.py:2061] Using max model len 1048576
+(APIServer pid=7) [fastokens] patch_transformers: already patched.
+(APIServer pid=7) INFO 12-05 19:35:12 [speculative.py:1816] Overriding draft model max model len from 1048576 to 131072
+(APIServer pid=7) INFO 12-05 19:35:12 [scheduler.py:403] Chunked prefill is enabled with max_num_batched_tokens=4096.
+(APIServer pid=7) INFO 12-05 19:35:12 [engram.py:146] Engram mapped-host RAM: 188.83 GiB packed tables across TP4, 1433.62 GiB available, 4 GiB reserve
+(APIServer pid=7) INFO 12-05 19:35:12 [vllm.py:1497] Resolved Engram configuration: EngramConfig(cpu_offload=False, embedding_across_dp=False, dp_shared_memory=False, table_memory='ram', disk_resident_scales=False, projection_tp=False)
+(APIServer pid=7) INFO 12-05 19:35:12 [kernel.py:430] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=7) WARNING 12-05 19:35:12 [vllm.py:2385] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(APIServer pid=7) INFO 12-05 19:35:13 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant, allreduce_rms
+(APIServer pid=7) INFO 12-05 19:35:13 [base.py:261] Multi-modal warmup completed in 0.092s
+(APIServer pid=7) INFO 12-05 19:35:13 [base.py:261] Readonly multi-modal warmup completed in 0.054s
+W1205 19:35:15.870000 951 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1205 19:35:15.871000 951 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1205 19:35:15.871000 951 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1205 19:35:19.463000 951 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1205 19:35:19.491000 951 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+(EngineCore pid=951) INFO 12-05 19:35:22 [core.py:124] Initializing a V1 LLM engine (v0.1.dev21823+g19f2c20ed) with config: model='/models/DeepSeek-V4.1-Flash-NVFP4', speculative_config=SpeculativeConfig(method='dspark', model='/models/DeepSeek-V4.1-Flash-NVFP4', num_spec_tokens=7), tokenizer='/models/DeepSeek-V4.1-Flash-NVFP4', skip_tokenizer_init=False, tokenizer_mode=deepseek_v41, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=instanttensor, tensor_parallel_size=4, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=deepseek_v41_fp8, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=fp8, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='deepseek_v41', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=DeepSeek-V4.1-Flash-NVFP4, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['+quant_fp8', 'none', '+quant_fp8'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': True, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 128, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_b12x_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='b12x', sparse_indexer_topk_backend='auto', linear_backend='b12x', linear_backend_per_quant=None)
+(EngineCore pid=951) INFO 12-05 19:35:22 [multiproc_executor.py:280] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=172.17.0.2 (local), world_size=4, local_world_size=4
+W1205 19:35:25.209000 996 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1205 19:35:25.209000 999 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1205 19:35:25.210000 996 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1205 19:35:25.210000 996 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1205 19:35:25.210000 999 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1205 19:35:25.211000 999 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1205 19:35:25.220000 998 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1205 19:35:25.222000 998 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1205 19:35:25.222000 998 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1205 19:35:25.308000 997 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1205 19:35:25.309000 997 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1205 19:35:25.309000 997 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1205 19:35:29.433000 998 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1205 19:35:29.438000 999 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1205 19:35:29.460000 998 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1205 19:35:29.466000 999 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1205 19:35:29.574000 997 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1205 19:35:29.601000 997 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1205 19:35:29.736000 996 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1205 19:35:29.765000 996 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+WARNING 12-05 19:35:33 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+WARNING 12-05 19:35:33 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+WARNING 12-05 19:35:33 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+WARNING 12-05 19:35:33 [indexer_topk.py:29] Failed to import the DeepSelect extension (vllm._deepselect_C): No module named 'vllm._deepselect_C'
+[fastokens] patch_transformers: successfully patched transformers v5.15.0
+(Worker pid=996) INFO 12-05 19:35:36 [parallel_state.py:1909] world_size=4 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_3f70a1b615c247aab9b2d1f03dfc83e0 backend=nccl
+[fastokens] patch_transformers: successfully patched transformers v5.15.0
+(Worker pid=998) INFO 12-05 19:35:37 [parallel_state.py:1909] world_size=4 rank=2 local_rank=2 distributed_init_method=file:///tmp/vllm_dist_3f70a1b615c247aab9b2d1f03dfc83e0 backend=nccl
+[fastokens] patch_transformers: successfully patched transformers v5.15.0
+(Worker pid=997) INFO 12-05 19:35:37 [parallel_state.py:1909] world_size=4 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_3f70a1b615c247aab9b2d1f03dfc83e0 backend=nccl
+[fastokens] patch_transformers: successfully patched transformers v5.15.0
+(Worker pid=999) INFO 12-05 19:35:37 [parallel_state.py:1909] world_size=4 rank=3 local_rank=3 distributed_init_method=file:///tmp/vllm_dist_3f70a1b615c247aab9b2d1f03dfc83e0 backend=nccl
+(Worker pid=999) INFO 12-05 19:35:39 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=997) INFO 12-05 19:35:39 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=998) INFO 12-05 19:35:39 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=996) INFO 12-05 19:35:39 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=996) INFO 12-05 19:35:39 [pynccl.py:148] vLLM is using nccl==2.31.2
+(Worker pid=996) INFO 12-05 19:35:41 [b12x_pcie_all_reduce.py:326] Using B12X PCIe all-reduce (algorithm=oneshot, one-shot max=0, fused max=0, two-shot bf16 max=off, DMA min=6291456).
+(Worker pid=999) WARNING 12-05 19:35:41 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+(Worker pid=996) WARNING 12-05 19:35:41 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+(Worker pid=996) INFO 12-05 19:35:41 [cuda_communicator.py:420] Using ['B12X_PCIE', 'PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'B12X_PCIE', 'B12X_ROCENANTE', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=998) WARNING 12-05 19:35:41 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+(Worker pid=997) WARNING 12-05 19:35:41 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.0 not supported, communicator is not available.
+(Worker pid=999) INFO 12-05 19:35:41 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=997) INFO 12-05 19:35:41 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=996) INFO 12-05 19:35:41 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=998) INFO 12-05 19:35:41 [nccl.py:25] Found nccl from environment variable VLLM_NCCL_SO_PATH=/opt/venv/lib/python3.12/site-packages/local_inference_nccl/lib/libnccl.so.2.31.2
+(Worker pid=996) INFO 12-05 19:35:41 [cuda_communicator.py:420] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'ep:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'B12X_PCIE', 'B12X_ROCENANTE', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=996) INFO 12-05 19:35:41 [parallel_state.py:2349] rank 0 in world size 4 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(Worker pid=996) INFO 12-05 19:35:41 [gpu_worker.py:480] Using V2 Model Runner
+(Worker_TP0 pid=996) INFO 12-05 19:35:42 [model_runner.py:424] Loading model from scratch...
+(Worker_TP0 pid=996) INFO 12-05 19:35:45 [nvfp4.py:261] Using 'B12X' NvFp4 MoE backend out of potential backends: ['FLASHINFER_TRTLLM', 'FLASHINFER_CUTEDSL', 'FLASHINFER_CUTLASS', 'VLLM_CUTLASS', 'MARLIN', 'HUMMING', 'EMULATION'].
+(Worker_TP0 pid=996) INFO 12-05 19:35:45 [engram.py:438] Engram layer 1 TP rank 0: allocating 23.60 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP3 pid=999) INFO 12-05 19:35:45 [engram.py:438] Engram layer 1 TP rank 3: allocating 23.60 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP2 pid=998) INFO 12-05 19:35:45 [engram.py:438] Engram layer 1 TP rank 2: allocating 23.60 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP1 pid=997) INFO 12-05 19:36:22 [engram.py:438] Engram layer 1 TP rank 1: allocating 23.60 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP3 pid=999) INFO 12-05 19:36:46 [engram.py:438] Engram layer 14 TP rank 3: allocating 23.60 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP0 pid=996) INFO 12-05 19:37:07 [engram.py:438] Engram layer 14 TP rank 0: allocating 23.60 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP2 pid=998) INFO 12-05 19:37:27 [engram.py:438] Engram layer 14 TP rank 2: allocating 23.60 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP1 pid=997) INFO 12-05 19:37:50 [engram.py:438] Engram layer 14 TP rank 1: allocating 23.60 GiB mapped-host RAM (packed E4M3 weights and E8M0 scales)
+(Worker_TP3 pid=999) WARNING 12-05 19:38:13 [vllm.py:3651] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash-NVFP4 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP0 pid=996) WARNING 12-05 19:38:13 [compilation.py:1361] Op 'quant_fp8' not present in model, enabling with '+quant_fp8' has no effect
+(Worker_TP0 pid=996) WARNING 12-05 19:38:13 [vllm.py:3651] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash-NVFP4 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP2 pid=998) WARNING 12-05 19:38:13 [vllm.py:3651] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash-NVFP4 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP1 pid=997) WARNING 12-05 19:38:14 [vllm.py:3651] `torch.compile` is turned on, but the model /models/DeepSeek-V4.1-Flash-NVFP4 does not support it. Please open an issue on GitHub if you want it to be supported.
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:   0% Completed | 0.00/302G [00:00<?, ?B/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:   1% Completed | 3.10G/302G [00:01<01:55, 2.78GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:   4% Completed | 13.1G/302G [00:02<00:43, 7.12GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:   7% Completed | 21.2G/302G [00:03<00:38, 7.80GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  10% Completed | 28.7G/302G [00:04<00:38, 7.55GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  12% Completed | 35.9G/302G [00:05<00:37, 7.57GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  14% Completed | 43.0G/302G [00:06<00:38, 7.28GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  17% Completed | 49.9G/302G [00:07<00:38, 7.11GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  19% Completed | 56.5G/302G [00:08<00:37, 6.94GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  21% Completed | 63.2G/302G [00:09<00:36, 7.00GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  23% Completed | 70.5G/302G [00:10<00:34, 7.24GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  26% Completed | 77.4G/302G [00:11<00:33, 7.30GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  28% Completed | 84.2G/302G [00:12<00:32, 7.30GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  30% Completed | 91.0G/302G [00:13<00:31, 7.27GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  32% Completed | 97.8G/302G [00:14<00:30, 7.26GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  35% Completed | 105G/302G [00:15<00:28, 7.31GB/s]
+(Worker_TP0 pid=996)  Loading safetensors using InstantTensor loader:  37% Completed | 112G/302G [00:16<00:27, 7.36GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  39% Completed | 119G/302G [00:17<00:26, 7.43GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  42% Completed | 126G/302G [00:18<00:25, 7.50GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  44% Completed | 133G/302G [00:19<00:23, 7.59GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  47% Completed | 140G/302G [00:20<00:22, 7.66GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  49% Completed | 148G/302G [00:21<00:22, 7.50GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  51% Completed | 155G/302G [00:22<00:21, 7.44GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  53% Completed | 162G/302G [00:23<00:20, 7.33GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  56% Completed | 168G/302G [00:24<00:19, 7.18GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  58% Completed | 175G/302G [00:25<00:19, 7.10GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  60% Completed | 182G/302G [00:26<00:18, 7.09GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  62% Completed | 188G/302G [00:27<00:17, 7.02GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  65% Completed | 195G/302G [00:28<00:16, 7.06GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  67% Completed | 202G/302G [00:29<00:15, 7.09GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  69% Completed | 208G/302G [00:30<00:14, 7.13GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  71% Completed | 215G/302G [00:31<00:13, 7.13GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  73% Completed | 222G/302G [00:32<00:12, 7.16GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  76% Completed | 229G/302G [00:33<00:10, 7.18GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  78% Completed | 236G/302G [00:34<00:09, 7.28GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  80% Completed | 242G/302G [00:35<00:08, 7.34GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  83% Completed | 250G/302G [00:36<00:07, 7.44GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  85% Completed | 257G/302G [00:37<00:06, 7.55GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  88% Completed | 264G/302G [00:38<00:05, 7.63GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  90% Completed | 271G/302G [00:40<00:04, 7.54GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  92% Completed | 278G/302G [00:41<00:03, 7.48GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  94% Completed | 285G/302G [00:42<00:02, 7.46GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader:  97% Completed | 292G/302G [00:43<00:01, 7.43GB/s]
+(Worker_TP0 pid=996) Loading safetensors using InstantTensor loader: 100% Completed | 302G/302G [00:43<00:00, 7.43GB/s]
+(Worker_TP0 pid=996) 
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073] WorkerProc failed to start.
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073] Traceback (most recent call last):
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 1040, in worker_main
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     worker = WorkerProc(*args, **kwargs)
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return func(*args, **kwargs)
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 807, in __init__
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     self.worker.load_model()
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 549, in load_model
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 428, in load_model
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     self.model = model_loader.load_model(
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                  ^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return func(*args, **kwargs)
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/base_loader.py", line 75, in load_model
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     self.load_weights(model, model_config)
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return func(*args, **kwargs)
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/default_loader.py", line 556, in load_weights
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     loaded_weights = model.load_weights(self.get_all_weights(model_config, model))
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/nvidia/vl_model.py", line 179, in load_weights
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return AutoWeightsLoader(self).load_weights(
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/torchao_decorator.py", line 50, in patched_model_load_weights
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return original_load_weights(self, weights, *args, **kwargs)
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 445, in load_weights
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     autoloaded_weights = set(self._load_module("", self.module, weights))
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 382, in _load_module
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     yield from self._load_module(
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 359, in _load_module
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     loaded_params = module_load_weights(weights)
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/nvidia/model.py", line 988, in load_weights
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return loader.load_weights(weights, mapper=self.hf_to_vllm_mapper)
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/torchao_decorator.py", line 50, in patched_model_load_weights
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return original_load_weights(self, weights, *args, **kwargs)
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 445, in load_weights
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     autoloaded_weights = set(self._load_module("", self.module, weights))
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 382, in _load_module
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     yield from self._load_module(
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 359, in _load_module
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     loaded_params = module_load_weights(weights)
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/nvidia/model.py", line 790, in load_weights
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     for loaded in embedding.load_weights(((leaf, loaded_weight),))
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/common/engram.py", line 530, in load_weights
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     _load_table(getattr(self, name), value)
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/common/engram.py", line 386, in _load_table
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     raise ValueError("Engram source must be the unpadded global checkpoint table")
+(Worker_TP1 pid=997) ERROR 12-05 19:39:05 [multiproc_executor.py:1073] ValueError: Engram source must be the unpadded global checkpoint table
+(EngineCore pid=951) INFO 12-05 19:39:05 [multiproc_executor.py:599] [shutdown] Executor: waiting for worker exit count=4
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073] WorkerProc failed to start.
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073] Traceback (most recent call last):
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 1040, in worker_main
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     worker = WorkerProc(*args, **kwargs)
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return func(*args, **kwargs)
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 807, in __init__
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     self.worker.load_model()
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 549, in load_model
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 428, in load_model
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     self.model = model_loader.load_model(
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                  ^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return func(*args, **kwargs)
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/base_loader.py", line 75, in load_model
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     self.load_weights(model, model_config)
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return func(*args, **kwargs)
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/default_loader.py", line 556, in load_weights
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     loaded_weights = model.load_weights(self.get_all_weights(model_config, model))
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/nvidia/vl_model.py", line 179, in load_weights
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return AutoWeightsLoader(self).load_weights(
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/torchao_decorator.py", line 50, in patched_model_load_weights
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return original_load_weights(self, weights, *args, **kwargs)
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 445, in load_weights
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     autoloaded_weights = set(self._load_module("", self.module, weights))
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 382, in _load_module
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     yield from self._load_module(
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 359, in _load_module
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     loaded_params = module_load_weights(weights)
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/nvidia/model.py", line 988, in load_weights
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return loader.load_weights(weights, mapper=self.hf_to_vllm_mapper)
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/torchao_decorator.py", line 50, in patched_model_load_weights
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return original_load_weights(self, weights, *args, **kwargs)
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 445, in load_weights
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     autoloaded_weights = set(self._load_module("", self.module, weights))
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 382, in _load_module
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     yield from self._load_module(
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 359, in _load_module
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     loaded_params = module_load_weights(weights)
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/nvidia/model.py", line 790, in load_weights
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     for loaded in embedding.load_weights(((leaf, loaded_weight),))
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/common/engram.py", line 530, in load_weights
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     _load_table(getattr(self, name), value)
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/common/engram.py", line 386, in _load_table
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     raise ValueError("Engram source must be the unpadded global checkpoint table")
+(Worker_TP2 pid=998) ERROR 12-05 19:39:05 [multiproc_executor.py:1073] ValueError: Engram source must be the unpadded global checkpoint table
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073] WorkerProc failed to start.
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073] Traceback (most recent call last):
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 1040, in worker_main
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     worker = WorkerProc(*args, **kwargs)
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return func(*args, **kwargs)
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 807, in __init__
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     self.worker.load_model()
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 549, in load_model
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 428, in load_model
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     self.model = model_loader.load_model(
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                  ^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return func(*args, **kwargs)
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/base_loader.py", line 75, in load_model
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     self.load_weights(model, model_config)
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return func(*args, **kwargs)
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/default_loader.py", line 556, in load_weights
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     loaded_weights = model.load_weights(self.get_all_weights(model_config, model))
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/nvidia/vl_model.py", line 179, in load_weights
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return AutoWeightsLoader(self).load_weights(
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/torchao_decorator.py", line 50, in patched_model_load_weights
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return original_load_weights(self, weights, *args, **kwargs)
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 445, in load_weights
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     autoloaded_weights = set(self._load_module("", self.module, weights))
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 382, in _load_module
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     yield from self._load_module(
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 359, in _load_module
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     loaded_params = module_load_weights(weights)
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/nvidia/model.py", line 988, in load_weights
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return loader.load_weights(weights, mapper=self.hf_to_vllm_mapper)
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/torchao_decorator.py", line 50, in patched_model_load_weights
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     return original_load_weights(self, weights, *args, **kwargs)
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 445, in load_weights
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     autoloaded_weights = set(self._load_module("", self.module, weights))
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 382, in _load_module
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     yield from self._load_module(
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 359, in _load_module
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     loaded_params = module_load_weights(weights)
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/nvidia/model.py", line 790, in load_weights
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     for loaded in embedding.load_weights(((leaf, loaded_weight),))
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/common/engram.py", line 530, in load_weights
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     _load_table(getattr(self, name), value)
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/common/engram.py", line 386, in _load_table
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073]     raise ValueError("Engram source must be the unpadded global checkpoint table")
+(Worker_TP3 pid=999) ERROR 12-05 19:39:05 [multiproc_executor.py:1073] ValueError: Engram source must be the unpadded global checkpoint table
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073] WorkerProc failed to start.
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073] Traceback (most recent call last):
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 1040, in worker_main
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     worker = WorkerProc(*args, **kwargs)
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     return func(*args, **kwargs)
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 807, in __init__
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     self.worker.load_model()
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 549, in load_model
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 428, in load_model
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     self.model = model_loader.load_model(
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]                  ^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     return func(*args, **kwargs)
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/base_loader.py", line 75, in load_model
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     self.load_weights(model, model_config)
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     return func(*args, **kwargs)
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/default_loader.py", line 556, in load_weights
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     loaded_weights = model.load_weights(self.get_all_weights(model_config, model))
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/nvidia/vl_model.py", line 179, in load_weights
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     return AutoWeightsLoader(self).load_weights(
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/torchao_decorator.py", line 50, in patched_model_load_weights
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     return original_load_weights(self, weights, *args, **kwargs)
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 445, in load_weights
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     autoloaded_weights = set(self._load_module("", self.module, weights))
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 382, in _load_module
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     yield from self._load_module(
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 359, in _load_module
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     loaded_params = module_load_weights(weights)
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/nvidia/model.py", line 988, in load_weights
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     return loader.load_weights(weights, mapper=self.hf_to_vllm_mapper)
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/reload/torchao_decorator.py", line 50, in patched_model_load_weights
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     return original_load_weights(self, weights, *args, **kwargs)
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 445, in load_weights
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     autoloaded_weights = set(self._load_module("", self.module, weights))
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 382, in _load_module
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     yield from self._load_module(
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 359, in _load_module
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     loaded_params = module_load_weights(weights)
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/nvidia/model.py", line 790, in load_weights
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     for loaded in embedding.load_weights(((leaf, loaded_weight),))
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/common/engram.py", line 530, in load_weights
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     _load_table(getattr(self, name), value)
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]   File "/opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/common/engram.py", line 386, in _load_table
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073]     raise ValueError("Engram source must be the unpadded global checkpoint table")
+(Worker_TP0 pid=996) ERROR 12-05 19:39:06 [multiproc_executor.py:1073] ValueError: Engram source must be the unpadded global checkpoint table
+[rank1]:[W1205 19:39:07.979941916 ProcessGroupNCCL.cpp:1622] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[rank3]:[W1205 19:39:07.985092370 ProcessGroupNCCL.cpp:1622] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[rank0]:[W1205 19:39:07.234461912 ProcessGroupNCCL.cpp:1622] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+[rank2]:[W1205 19:39:07.357529761 ProcessGroupNCCL.cpp:1622] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+(EngineCore pid=951) WARNING 12-05 19:39:10 [multiproc_executor.py:611] [shutdown] Executor: workers still running after grace period; sending SIGTERM count=4
+(EngineCore pid=951) WARNING 12-05 19:39:14 [multiproc_executor.py:621] [shutdown] Executor: workers still running after SIGTERM; sending SIGKILL count=3
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509] EngineCore failed to start.
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509] Traceback (most recent call last):
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1471, in run_engine_core
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]     return func(*args, **kwargs)
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1228, in __init__
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]     super().__init__(
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 135, in __init__
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 231, in __init__
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]     super().__init__(vllm_config)
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]     return func(*args, **kwargs)
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 148, in __init__
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]     self._init_executor()
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 341, in _init_executor
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 937, in wait_for_ready
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509]     raise e from None
+(EngineCore pid=951) ERROR 12-05 19:39:14 [core.py:1509] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+(EngineCore pid=951) Process EngineCore:
+(EngineCore pid=951) Traceback (most recent call last):
+(EngineCore pid=951)   File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore pid=951)     self.run()
+(EngineCore pid=951)   File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+(EngineCore pid=951)     self._target(*self._args, **self._kwargs)
+(EngineCore pid=951)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1513, in run_engine_core
+(EngineCore pid=951)     raise e
+(EngineCore pid=951)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1471, in run_engine_core
+(EngineCore pid=951)     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=951)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=951)   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=951)     return func(*args, **kwargs)
+(EngineCore pid=951)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=951)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1228, in __init__
+(EngineCore pid=951)     super().__init__(
+(EngineCore pid=951)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 135, in __init__
+(EngineCore pid=951)     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=951)                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=951)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 231, in __init__
+(EngineCore pid=951)     super().__init__(vllm_config)
+(EngineCore pid=951)   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=951)     return func(*args, **kwargs)
+(EngineCore pid=951)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=951)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 148, in __init__
+(EngineCore pid=951)     self._init_executor()
+(EngineCore pid=951)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 341, in _init_executor
+(EngineCore pid=951)     self.workers = WorkerProc.wait_for_ready(unready_workers)
+(EngineCore pid=951)                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=951)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 937, in wait_for_ready
+(EngineCore pid=951)     raise e from None
+(EngineCore pid=951) Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+(APIServer pid=7) INFO 12-05 19:39:28 [utils.py:632] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=7) Traceback (most recent call last):
+(APIServer pid=7)   File "<frozen runpy>", line 198, in _run_module_as_main
+(APIServer pid=7)   File "<frozen runpy>", line 88, in _run_code
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/cli/main.py", line 112, in <module>
+(APIServer pid=7)     main()
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/cli/main.py", line 106, in main
+(APIServer pid=7)     args.dispatch_function(args)
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/cli/serve.py", line 184, in cmd
+(APIServer pid=7)     uvloop.run(run_server(args))
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/uvloop/__init__.py", line 96, in run
+(APIServer pid=7)     return __asyncio.run(
+(APIServer pid=7)            ^^^^^^^^^^^^^^
+(APIServer pid=7)   File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+(APIServer pid=7)     return runner.run(main)
+(APIServer pid=7)            ^^^^^^^^^^^^^^^^
+(APIServer pid=7)   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+(APIServer pid=7)     return self._loop.run_until_complete(task)
+(APIServer pid=7)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=7)   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/uvloop/__init__.py", line 48, in wrapper
+(APIServer pid=7)     return await main
+(APIServer pid=7)            ^^^^^^^^^^
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 176, in run_server
+(APIServer pid=7)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 190, in run_server_worker
+(APIServer pid=7)     async with build_async_engine_client(
+(APIServer pid=7)   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+(APIServer pid=7)     return await anext(self.gen)
+(APIServer pid=7)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 58, in build_async_engine_client
+(APIServer pid=7)     async with build_async_engine_client_from_engine_args(
+(APIServer pid=7)   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+(APIServer pid=7)     return await anext(self.gen)
+(APIServer pid=7)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 94, in build_async_engine_client_from_engine_args
+(APIServer pid=7)     async_llm = AsyncLLM.from_vllm_config(
+(APIServer pid=7)                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py", line 238, in from_vllm_config
+(APIServer pid=7)     return cls(
+(APIServer pid=7)            ^^^^
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py", line 172, in __init__
+(APIServer pid=7)     self.engine_core = EngineCoreClient.make_async_mp_client(
+(APIServer pid=7)                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(APIServer pid=7)     return func(*args, **kwargs)
+(APIServer pid=7)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 163, in make_async_mp_client
+(APIServer pid=7)     return AsyncMPClient(
+(APIServer pid=7)            ^^^^^^^^^^^^^^
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(APIServer pid=7)     return func(*args, **kwargs)
+(APIServer pid=7)            ^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 1096, in __init__
+(APIServer pid=7)     super().__init__(
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 681, in __init__
+(APIServer pid=7)     with launch_core_engines(
+(APIServer pid=7)   File "/usr/lib/python3.12/contextlib.py", line 144, in __exit__
+(APIServer pid=7)     next(self.gen)
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1253, in launch_core_engines
+(APIServer pid=7)     wait_for_engine_startup(
+(APIServer pid=7)   File "/opt/venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1333, in wait_for_engine_startup
+(APIServer pid=7)     raise RuntimeError(
+(APIServer pid=7) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}

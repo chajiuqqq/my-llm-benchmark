@@ -384,7 +384,7 @@
       "items": [
         {
           "label": "命名格式",
-          "text": "logging/ 目录名 = 模型-引擎-TP-PP，例 deepseek-v4.1-flash-vllm-tp8-pp1"
+          "text": "logging/ 目录名 = 模型-引擎-TP-PP，例 pro5000-deepseek-v4.1-flash-vllm-tp8-pp1"
         },
         {
           "label": "限定词",
@@ -462,7 +462,7 @@
     "items": [
       "现状按 2026-12-04 工作区统计：logging/ 8 条记录、deployment/ 5 个子目录 + 12 个脚本/配置、reports/ 2 个对比报告。",
       "根 README.md 仍写「reports/ 当前为空」，实际已有 2 个报告目录；接手时以工作区为准。",
-      "logging/deepseek-v4.1-flash-vllm-tp6-pp1 尚无顶层 README.md（仅 peak-20261204/README.md），可作为接手后的第一项补齐。",
+      "logging/pro6000-deepseek-v4.1-flash-vllm-tp6-pp1 尚无顶层 README.md（仅 peak-20261204/README.md），可作为接手后的第一项补齐。",
       "未包含：site/ 子仓库内部结构、各记录的历史版本细节与具体性能数值。"
     ]
   }

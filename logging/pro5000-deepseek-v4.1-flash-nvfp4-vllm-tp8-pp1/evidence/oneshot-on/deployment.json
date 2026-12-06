@@ -1,0 +1,154 @@
+{
+  "record": "pro5000-deepseek-v4.1-flash-nvfp4-vllm-tp8-pp1",
+  "round_dir": "evidence/oneshot-on",
+  "round_label": "oneshot-on 首轮（打补丁后首次成功部署）",
+  "backfilled": true,
+  "backfill_note": "2026-12-04 事后按 AGENTS.md 回填；缺失字段标 missing，不做推测。",
+  "test_window": {
+    "tz": "UTC",
+    "tz_evidence": "validation-status.json / client-discovery.json / container.json 均带 +00:00 或 Z",
+    "container_created": "2026-10-13T06:18:12.709505219Z",
+    "container_started": "2026-10-13T06:18:12.845141215Z",
+    "validation_started": "2026-10-13T06:18:13.182481+00:00",
+    "service_ready": "2026-10-13T06:54:34.886611+00:00",
+    "client_discovery_checked": "2026-10-13T06:56:02.644671+00:00",
+    "tuned_manifest_created_utc": "2026-10-13T06:54:42.931097Z",
+    "full_manifest_created_utc": "2026-10-13T07:05:03.995552Z",
+    "validation_completed": "2026-10-13T07:24:00.447416+00:00",
+    "script_start": {"value": null, "status": "missing", "reason": "无独立脚本起跑时间戳与 Finished 行"},
+    "startup_to_ready_minutes": 36
+  },
+  "deployment": {
+    "method": "docker compose",
+    "remote_dir": "/home/devv/ds41-flash-nvfp4-tp8",
+    "container": "ds41-flash-nvfp4-tp8",
+    "container_id_prefix": "028aa15510d7644c23a5",
+    "image_id": "sha256:cf8e87217901a88a258beeb545a52e893323671735b926cd25bd3879e48e965e",
+    "network_mode": "host",
+    "port": 8000,
+    "restart_count": 0,
+    "oom_killed": false,
+    "container_command": [
+      "--checkpoint", "original", "--engram-table-memory", "ram", "--mode", "dspark",
+      "--draft-tokens", "7", "--adaptive-verification=true",
+      "--adaptive-verification-cost-scale", "0.5"
+    ],
+    "overlay_mount": "./overlays/quant_config.py -> /opt/venv/lib/python3.12/site-packages/vllm/models/deepseek_v4_1/quant_config.py:ro",
+    "api_base_loopback": "http://127.0.0.1:8000",
+    "api_base_tailscale": "http://100.91.163.25:8000"
+  },
+  "host": {
+    "name": "aiserver-test",
+    "ip": "100.91.163.25",
+    "gpus": "8 x NVIDIA RTX PRO 5000 72GB Blackwell",
+    "driver": "595.99.02",
+    "per_gpu_total_mib": 73415,
+    "power_limit_w": 300.0,
+    "evidence": "ready-gpu.csv name / driver_version / memory.total / power.limit 列"
+  },
+  "weights": {
+    "host_path": "/data/DeepSeek-V4.1-Flash-NVFP4",
+    "container_path": "/models/DeepSeek-V4.1-Flash-NVFP4",
+    "read_only": true,
+    "revision": "3431dde3247c13b5957f682b1e3c6fcae2566079",
+    "hf_hub_offline": true,
+    "transformers_offline": true,
+    "cache_volume": "ds41-flash-nvfp4-tp8-runtime",
+    "cache_volume_state": "本轮为新建卷，故首次 B12X 调优约 36 分钟",
+    "checkpoint_validation": "84 个文件大小符合、48 个 safetensors 分片存在（未验证哈希）"
+  },
+  "startup_args": {
+    "model": "/models/DeepSeek-V4.1-Flash-NVFP4",
+    "served_model_name": "DeepSeek-V4.1-Flash-NVFP4",
+    "tensor_parallel_size": 8,
+    "pipeline_parallel_size": {"value": null, "status": "missing", "reason": "non-default args 未列出"},
+    "dtype": "bfloat16",
+    "kv_cache_dtype": "fp8",
+    "max_model_len": 131072,
+    "max_num_seqs": 32,
+    "max_num_batched_tokens": 4096,
+    "gpu_memory_utilization": 0.95,
+    "speculative": "dspark, draft_tokens=7, adaptive_verification=true, cost_scale=0.5",
+    "engram": "table_memory=ram",
+    "container_env": {
+      "PROFILE": "ds41-flash",
+      "HARDWARE_PROFILE": "rtx-pro-6000-pcie",
+      "TP": "8",
+      "PORT": "8000",
+      "B12X_AUTOTUNE": "1",
+      "MAX_MODEL_LEN": "131072",
+      "MAX_NUM_SEQS": "32",
+      "MAX_NUM_BATCHED_TOKENS": "4096",
+      "GPU_MEMORY_UTILIZATION": "0.95"
+    },
+    "oneshot_env_present_in_container": false,
+    "oneshot_note": "本轮容器 Env 无 VLLM_PCIE_ONESHOT_*，走 profile 默认 98304；compose.yaml 现为 0 属 oneshot-off 轮配置"
+  },
+  "readiness": {
+    "vllm_version": "0.1.dev21823+g19f2c20ed",
+    "model_loading_seconds": 156.36,
+    "model_loading_gib_per_gpu": 44.87,
+    "init_engine_seconds": 1942.19,
+    "kv_cache_tokens": 7442674,
+    "kv_max_concurrency_131072": 56.78,
+    "available_kv_gib_per_gpu": 18.12,
+    "weights_and_nontorch_gib_per_gpu": "46.99-47.01",
+    "peak_activation_gib": 0.81,
+    "cudagraph_gib": 1.73,
+    "engram_host_ram": "188.83 GiB packed tables across TP8, 1473.54 GiB available, 4 GiB reserve",
+    "pcie_allreduce": "algorithm=oneshot, one-shot max=98304, fused max=98304, two-shot bf16 max=off, DMA min=6291456",
+    "health_200": true,
+    "models_200": true,
+    "smoke_exit_code": 0,
+    "smoke_groups_passed": 8
+  },
+  "gpu_memory_samples": {
+    "before_test": {"value": null, "status": "missing", "reason": "本轮无该时点采样"},
+    "after_ready": {
+      "file": "ready-gpu.csv",
+      "memory_used_mib_range": [70131, 70195],
+      "temperature_c_range": [31, 32],
+      "power_draw_w_range": [3.99, 34.56],
+      "sm_clock_mhz_range": [180, 330],
+      "timestamp": {"value": null, "status": "missing", "reason": "gpu.csv 无时间戳列；时点依文件名与 validation-status.json ready_utc 推断"}
+    },
+    "during_test": {"value": null, "status": "missing", "reason": "本轮无该时点采样"},
+    "after_test": {
+      "file": "final-gpu.csv",
+      "memory_used_mib_range": [70161, 70207],
+      "temperature_c_range": [50, 52],
+      "power_draw_w_range": [68.49, 80.53],
+      "sm_clock_mhz_range": [2587, 2625],
+      "timestamp": {"value": null, "status": "missing", "reason": "gpu.csv 无时间戳列；时点依文件名与 updated_utc 推断"}
+    },
+    "after_cleanup": {"value": null, "status": "missing", "reason": "本轮未停止容器，无清理后采样"}
+  },
+  "teardown_restore": {
+    "evidence_of_teardown": {"value": null, "status": "missing", "reason": "无 maintenance.log / *-before.json / 腾退脚本"},
+    "service_stopped": false,
+    "note": "测试后容器仍 running，ready/final container.json 的 StartedAt 相同、RestartCount=0",
+    "restore_result": {"value": null, "status": "not_applicable", "reason": "未执行腾退"}
+  },
+  "bench": {
+    "validation_status": {
+      "phase": "complete",
+      "healthy": true,
+      "all_benchmark_cells_valid": true,
+      "kv_budget": 7442674
+    },
+    "suites": [
+      {"suite": "tuned", "dir": "benchmarks/bench-tuned-20261013T065442Z/",
+       "manifest_created_utc": "2026-10-13T06:54:42.931097Z", "jobs": 4, "all_exit_0": true},
+      {"suite": "full", "dir": "benchmarks/bench-full-20261013T070503Z/",
+       "manifest_created_utc": "2026-10-13T07:05:03.995552Z", "jobs": 5, "all_exit_0": true}
+    ],
+    "valid_decode_windows": 36,
+    "prefill_completed": 2
+  },
+  "missing": [
+    "脚本起跑时刻与独立 Finished 行",
+    "「测试前」与「测试进行中」两个时点的 nvidia-smi 采样",
+    "gpu.csv 自身的时间戳列",
+    "pipeline_parallel_size 显式取值"
+  ]
+}

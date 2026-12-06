@@ -135,7 +135,7 @@
       "note": "原文 8 条，压缩表述",
       "columns": 2,
       "items": [
-        { "label": "命名格式", "text": "logging/ 目录名 = 模型-引擎-TP-PP，例 deepseek-v4.1-flash-vllm-tp8-pp1" },
+        { "label": "命名格式", "text": "logging/ 目录名 = 模型-引擎-TP-PP，例 pro5000-deepseek-v4.1-flash-vllm-tp8-pp1" },
         { "label": "限定词", "text": "同模型同并行度但不同 checkpoint 或硬件时追加，如 -nvfp4、-uncensored-fp8、-v1-gpu45" },
         { "label": "TP/PP 取值", "text": "必须与启动日志的 tensor_parallel_size / pipeline_parallel_size 一致，不凭报告标题推断" },
         { "label": "脚本归属", "text": "记录专属 bench / smoke / 分析脚本放 logging/<记录>/；跨记录复用的才进 benchmark/" },
@@ -167,7 +167,7 @@
     "items": [
       "现状按 2026-12-04 工作区统计：logging/ 8 条记录、deployment/ 5 个子目录 + 12 个脚本/配置、reports/ 2 个对比报告。",
       "根 README.md 仍写「reports/ 当前为空」，实际已有 2 个报告目录；接手时以工作区为准。",
-      "logging/deepseek-v4.1-flash-vllm-tp6-pp1 尚无顶层 README.md（仅 peak-20261204/README.md），可作为接手后的第一项补齐。",
+      "logging/pro6000-deepseek-v4.1-flash-vllm-tp6-pp1 尚无顶层 README.md（仅 peak-20261204/README.md），可作为接手后的第一项补齐。",
       "未包含：site/ 子仓库内部结构、各记录的历史版本细节与具体性能数值。"
     ]
   }

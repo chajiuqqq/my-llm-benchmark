@@ -8,7 +8,7 @@ LLM 推理性能基准仓库。目录职责固定，改动前先看这里。
 |---|---|---|
 | `benchmark/` | 只放公共测试脚本：`run.py` / `summarize.py` / `llm_decode_bench.py` / `test_workflow.py` | 各记录专属脚本、测试产出的原始数据、部署脚本 |
 | `deployment/` | 模型部署脚本：compose、deploy.sh、镜像补丁、Bento 迁移材料 | 任何 `.log` / `.csv` / `decode*.json` 等测试数据 |
-| `logging/` | 测试日志与原始记录，按 `模型-引擎-TP-PP` 命名；**该记录专属的 bench/smoke/分析脚本也放在这里** | 部署脚本（应归入 `deployment/`）、跨记录复用的公共脚本（应归入 `benchmark/`） |
+| `logging/` | 测试日志与原始记录，按 `显卡-模型-引擎-TP-PP` 命名；**该记录专属的 bench/smoke/分析脚本也放在这里** | 部署脚本（应归入 `deployment/`）、跨记录复用的公共脚本（应归入 `benchmark/`） |
 | `reports/` | 额外整理的测试报告（跨记录汇总、对比结论） | 原始 benchmark JSON |
 | `tools/site/` | 站点构建脚本、发布清单和页面素材 | 测试原始记录 |
 | `site/` | 子仓库，AI 推理性能实测站点 | 手工编辑生成的 `public/` 产物 |
@@ -17,9 +17,15 @@ LLM 推理性能基准仓库。目录职责固定，改动前先看这里。
 
 ## 命名规则
 
-- `logging/` 下的目录名格式：`模型-引擎-TP-PP`，例如
-  `deepseek-v4.1-flash-vllm-tp8-pp1`。同一模型同一并行度但不同 checkpoint 或
-  硬件时，追加限定词（如 `-nvfp4`、`-uncensored-fp8`、`-v1-gpu45`）。
+- `logging/` 下的目录名格式：`显卡-模型-引擎-TP-PP`，例如
+  `pro5000-deepseek-v4.1-flash-vllm-tp8-pp1`、`pro6000-deepseek-v4-flash-vllm-tp2-pp1`、
+  `gb10-qwen3.6-35b-a3b-vllm-tp1-pp1`。同一模型同一并行度但不同 checkpoint 或
+  硬件时，在末尾追加限定词（如 `-nvfp4`、`-uncensored-fp8`、`-v1-gpu45`、
+  `-bento-debug-20261125-26`）。
+- 显卡前缀取该记录实测卡型的简写，全小写、无空格：`pro6000`（RTX PRO 6000）、
+  `pro5000`（RTX PRO 5000）、`gb10`（NVIDIA GB10）。前缀必须与该记录
+  `deployment.md` / `gpu-memory.log` 里的卡型一致，不要凭报告标题推断；同一卡型
+  不同容量或功耗版本（如 Max-Q）时追加限定词。
 - 目录名里的 TP/PP 必须与该记录启动日志中的 `tensor_parallel_size` /
   `pipeline_parallel_size` 一致，不要凭报告标题推断。
 

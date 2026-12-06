@@ -7,13 +7,13 @@ from catalog import DEPLOYMENTS, PRO6000, ORIGINAL, NVFP4, UNCENSORED, VISION1, 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parents[1]
 RECORDS = {
-    PRO6000: 'deepseek-v4-flash-vllm-tp2-pp1',
-    ORIGINAL: 'deepseek-v4.1-flash-vllm-tp8-pp1',
-    NVFP4: 'deepseek-v4.1-flash-nvfp4-vllm-tp8-pp1',
-    UNCENSORED: 'deepseek-v4.1-flash-uncensored-fp8-vllm-tp8-pp1',
-    VISION1: 'deepseek-v4-flash-vision-vllm-tp2-pp1-v1-gpu45',
-    VISION2: 'deepseek-v4-flash-vision-vllm-tp2-pp1',
-    GB10: 'qwen3.6-35b-a3b-vllm-tp1-pp1-gb10',
+    PRO6000: 'pro6000-deepseek-v4-flash-vllm-tp2-pp1',
+    ORIGINAL: 'pro5000-deepseek-v4.1-flash-vllm-tp8-pp1',
+    NVFP4: 'pro5000-deepseek-v4.1-flash-nvfp4-vllm-tp8-pp1',
+    UNCENSORED: 'pro5000-deepseek-v4.1-flash-uncensored-fp8-vllm-tp8-pp1',
+    VISION1: 'pro6000-deepseek-v4-flash-vision-vllm-tp2-pp1-v1-gpu45',
+    VISION2: 'pro6000-deepseek-v4-flash-vision-vllm-tp2-pp1',
+    GB10: 'gb10-qwen3.6-35b-a3b-vllm-tp1-pp1',
 }
 IP = re.compile(r'(?<![\w.])(?:10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2}|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])(?:\.\d{1,3}){2})(?![\w.])')
 CREDENTIAL = re.compile(r'(?im)(?:^\s*(?:[\w-]*[-_])?(?:password|api[-_]?key|auth[-_]?token|secret)\s*[:=]\s*["\']?[A-Za-z0-9_/-]{8,}|\b(?:(?:ghp_|glpat-|sk-)[A-Za-z0-9_-]{20,}|hf_[A-Za-z0-9]{24,})|\bBearer\s+[A-Za-z0-9_.-]{16,})')

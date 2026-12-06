@@ -1,0 +1,51 @@
+{
+  "record": "gb10-qwen3.6-35b-a3b-vllm-tp1-pp1",
+  "round_dir": "results/run-20261118-seq16",
+  "backfilled": true,
+  "status": "incomplete_historical_record",
+  "test_window": {
+    "script_start": null,
+    "test_end": null,
+    "manifest_created_utc": "2026-11-18T06:03:35.782596Z"
+  },
+  "deployment": {
+    "runtime": "Docker (NVIDIA NIM)",
+    "launch_method": null,
+    "container": "nim-qwen3.6-35b-a3b-spark",
+    "port": 8000,
+    "image_digest": null
+  },
+  "host": {
+    "name": "aitopatom-ae7f",
+    "ip": "192.168.39.82",
+    "gpus": "1 × NVIDIA GB10",
+    "driver": "580.178.04",
+    "inter_gpu_nvlink": "not_applicable"
+  },
+  "weights": {
+    "checkpoint": "unsloth/Qwen3.6-35B-A3B-NVFP4-Fast",
+    "host_path": null,
+    "mount": null,
+    "hf_hub_offline": null
+  },
+  "startup_args": {
+    "tensor_parallel_size": 1,
+    "pipeline_parallel_size": 1,
+    "max_model_len": 262144,
+    "max_num_seqs": 16,
+    "max_num_batched_tokens": 8192,
+    "gpu_memory_utilization": 0.6,
+    "kv_cache_dtype": "auto",
+    "speculative_config": {"method": "mtp", "num_speculative_tokens": 2},
+    "engram": null
+  },
+  "readiness": {
+    "kv_cache_tokens": 3932160,
+    "startup_to_ready_seconds": null,
+    "models_check": null,
+    "smoke_check": null
+  },
+  "gpu_memory": {"during_run_telemetry": "gpu-telemetry.csv", "four_phase_snapshots": null},
+  "maintenance_restore": null,
+  "sources": ["manifest.json", "../../evidence/seq16-startup.log", "../../evidence/hardware.txt", "../../REPORT.md"]
+}

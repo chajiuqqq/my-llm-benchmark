@@ -1,0 +1,161 @@
+{
+  "record": "pro5000-deepseek-v4.1-flash-vllm-tp8-pp1",
+  "round_dir": "bench-tuned-k7-20261011",
+  "round_label": "tuned-k7（固定 K7，未采用）",
+  "backfilled": true,
+  "backfill_note": "2026-12-04 事后按 AGENTS.md 回填；缺失字段标 missing，不做推测。",
+  "test_window": {
+    "script_start": {
+      "value": null,
+      "status": "missing",
+      "reason": "脚本未记录，无 finished 文件"
+    },
+    "test_end": {
+      "value": null,
+      "status": "missing",
+      "reason": "无 Finished 行"
+    },
+    "first_result_ts": "2026-10-11T03:35:58.436502",
+    "last_result_ts": "2026-10-11T03:42:21.845847",
+    "last_result_file": "decode-repeat-high.json",
+    "manifest_created_utc": {
+      "value": null,
+      "status": "missing"
+    },
+    "server_log_first_ts": "10-11 03:01:25",
+    "server_log_last_ts": "10-11 03:42:31",
+    "server_log_covers_bench": true,
+    "tz": {
+      "value": null,
+      "status": "missing",
+      "reason": "日志与结果时间戳均不带时区"
+    }
+  },
+  "deployment": {
+    "method": "docker compose",
+    "compose_path": "/home/devv/ds41-flash-tp8/compose.yaml",
+    "container": "ds41-flash-tp8",
+    "api_base": "http://127.0.0.1:8000",
+    "image_id": {
+      "value": null,
+      "status": "missing"
+    },
+    "container_started_at": {
+      "value": null,
+      "status": "missing"
+    },
+    "restart_count": {
+      "value": null,
+      "status": "missing"
+    },
+    "container_command": {
+      "value": null,
+      "status": "missing"
+    }
+  },
+  "host": {
+    "name": "aiserver-test",
+    "ip": "100.91.163.25",
+    "gpus": "8 x NVIDIA RTX PRO 5000 72GB Blackwell",
+    "driver": "595.99.02",
+    "per_gpu_total_gib": 71.12
+  },
+  "weights": {
+    "host_path": "/data/DeepSeek-V4.1-Flash",
+    "container_path": "/models/DeepSeek-V4.1-Flash",
+    "read_only": true,
+    "hf_hub_offline": true,
+    "transformers_offline": true,
+    "cache_volume": "ds41-flash-tp8-runtime"
+  },
+  "startup_args": {
+    "model": "/models/DeepSeek-V4.1-Flash",
+    "dtype": "bfloat16",
+    "max_model_len": "131072",
+    "tensor_parallel_size": "8",
+    "max_num_seqs": "32",
+    "max_num_batched_tokens": "4096",
+    "gpu_memory_utilization": "0.95",
+    "kv_cache_dtype": "fp8",
+    "attention_backend": "B12X",
+    "moe_backend": "b12x",
+    "linear_backend": "b12x",
+    "block_size": "256",
+    "swa_block_size": "128",
+    "max_cudagraph_capture_size": "128",
+    "prefill_compute_share": "0.4",
+    "load_format": "instanttensor",
+    "safetensors_load_strategy": "lazy",
+    "tokenizer_mode": "deepseek_v41",
+    "reasoning_parser": "deepseek_v41",
+    "tool_call_parser": "deepseek_v41"
+  },
+  "pipeline_parallel_size": {
+    "value": null,
+    "status": "missing",
+    "reason": "non-default args 未列出"
+  },
+  "speculative_config_raw": "{'method': 'dspark', 'attention_backend': 'B12X', 'draft_sample_method': 'probabilistic', 'rejection_sample_method': 'standard', 'num_speculative_tokens': 7, 'draft_tensor_parallel_size': 8, 'enable_adaptive_verification': False, 'adaptive_verification_cost_scale': 1.0}",
+  "engram_config_raw": "EngramConfig(cpu_offload=False, embedding_across_dp=False, dp_shared_memory=False, table_memory='ram', disk_resident_scales=False, projection_tp=False)",
+  "oneshot_thresholds": {
+    "VLLM_PCIE_ONESHOT_ALLREDUCE_MAX_SIZE": "98304",
+    "VLLM_PCIE_ONESHOT_FUSED_ADD_RMS_NORM_MAX_SIZE": "98304",
+    "source": "按轮次标签与 README 记载"
+  },
+  "readiness": {
+    "init_engine_seconds": 1537.26,
+    "kv_cache_tokens": 5722954,
+    "kv_max_concurrency": "131,072 -> 43.66x",
+    "available_kv_gib_per_gpu": [
+      "13.95"
+    ],
+    "engram_host_ram": "188.83 GiB packed tables across TP8, 1475.11 GiB available, 4 GiB reserve",
+    "pcie_allreduce": "(algorithm=oneshot, one-shot max=98304, fused max=98304, two-shot bf16 max=off, DMA min=6291456)",
+    "smoke_passed": false
+  },
+  "gpu_memory_samples": {
+    "before_test": {
+      "value": null,
+      "status": "missing"
+    },
+    "after_ready": {
+      "value": null,
+      "status": "missing"
+    },
+    "during_test": {
+      "value": null,
+      "status": "missing"
+    },
+    "after_cleanup": {
+      "value": null,
+      "status": "missing"
+    },
+    "undated_samples": {},
+    "vllm_self_reported_only": true
+  },
+  "teardown_restore": {
+    "evidence_of_teardown": {
+      "value": null,
+      "status": "missing",
+      "reason": "无 maintenance.log / *-before.json / 腾退脚本"
+    },
+    "restore_result": {
+      "value": null,
+      "status": "missing"
+    }
+  },
+  "bench": {
+    "value": null,
+    "status": "missing",
+    "reason": "无 manifest.json",
+    "result_files": 4
+  },
+  "missing": [
+    "脚本起跑时刻（无 finished 文件、无脚本时间戳）",
+    "测试结束时刻（无 Finished 行）",
+    "四个时点的带时间戳 nvidia-smi 采样",
+    "任何整卡显存占用数值",
+    "manifest.json（无 created_utc、suite、rounds、jobs 退出码）",
+    "container.json（镜像 ID、容器启动时间、重启次数）"
+  ]
+}

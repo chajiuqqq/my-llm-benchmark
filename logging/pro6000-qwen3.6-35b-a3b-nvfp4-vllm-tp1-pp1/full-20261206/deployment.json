@@ -1,0 +1,83 @@
+{
+  "record": "pro6000-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1",
+  "round_dir": "full-20261206",
+  "status": "incomplete",
+  "test_window": {
+    "script_start": "2026-12-06T07:48:27+00:00",
+    "test_end": "2026-12-06T09:51:06+00:00",
+    "work_exit": 1
+  },
+  "deployment": {
+    "runtime": "Docker + vLLM 0.29.0",
+    "launch_method": "docker run",
+    "server_container": "qwen36-35b-a3b-nvfp4-tp1-20261206",
+    "client_container": "qwen36-35b-a3b-nvfp4-tp1-bench-20261206",
+    "image": "registry.pintechs.com/cg-img-base/vllm/vllm-openai@sha256:a2521e4ae578acce0574f0dcca296ee4ac48f04afa31568011a6ec390e1d22fa",
+    "image_id": "sha256:a2521e4ae578acce0574f0dcca296ee4ac48f04afa31568011a6ec390e1d22fa",
+    "host_port": "127.0.0.1:48170",
+    "container_port": 8000
+  },
+  "host": {
+    "name": "aiserver03",
+    "ip": "10.10.80.30",
+    "gpus": "6 × NVIDIA RTX PRO 6000 Blackwell Server Edition (97887 MiB)",
+    "tested_gpu_index": 5,
+    "driver": "580.178.04",
+    "inter_gpu_nvlink": false
+  },
+  "weights": {
+    "checkpoint": "Qwen3.6-35B-A3B-NVFP4 (modelopt MIXED_PRECISION, W4A16_NVFP4 experts + FP8 linear)",
+    "host_path": "/data2/Qwen3.6-35B-A3B-NVFP4",
+    "mount": "bind read-only at /model",
+    "hf_hub_offline": true
+  },
+  "startup_args": {
+    "tensor_parallel_size": "1",
+    "pipeline_parallel_size": "1",
+    "max_model_len": "262144",
+    "max_num_seqs": "64",
+    "max_num_batched_tokens": "8192",
+    "gpu_memory_utilization": "0.85",
+    "kv_cache_dtype": "fp8",
+    "speculative_config": "{'method': 'mtp', 'num_speculative_tokens': 2}",
+    "engram": null
+  },
+  "readiness": {
+    "startup_to_ready_seconds": 164,
+    "models_check": true,
+    "smoke_check": true,
+    "kv_cache_tokens": 4747504,
+    "max_model_len_reported": "262144"
+  },
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "after_ready",
+      "during_test",
+      "after_cleanup"
+    ]
+  },
+  "benchmark": {
+    "suite": "full",
+    "rounds": 5,
+    "contexts": "0,4k,32k,128k,256k",
+    "prefill_contexts": "8k,32k",
+    "concurrency": "1,2,4,8,16,32",
+    "model_context_limit": 262144,
+    "client_exit_code": 1
+  },
+  "teardown_restore": {
+    "server_container_removed": true,
+    "no_cluster_workloads_touched": true,
+    "note": "GPU5 was already idle; no deployment or version was disabled or scaled.",
+    "restore_exit": 0
+  },
+  "sources": [
+    "manifest.json",
+    "server.log",
+    "gpu-memory.log",
+    "models.json",
+    "smoke.json"
+  ]
+}

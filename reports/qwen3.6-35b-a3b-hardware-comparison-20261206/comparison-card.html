@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report card</title>
+<style>
+  :root {
+    --page: #f5f6fa;
+    --card: #ffffff;
+    --ink: #10182a;
+    --ink-soft: #3c4756;
+    --muted: #6b7280;
+    --faint: #8b929c;
+    --line: #e7e9ee;
+    --hero: #0b2540;
+    --hero-accent: #1379b9;
+    --hero-mark: #6ea851;
+    --blue: #1681c5;
+    --blue-strong: #0b5c91;
+    --blue-ink: #0b5c91;
+    --green: #77b550;
+    --green-ink: #4a7a2a;
+    --amber: #c77d12;
+    --amber-bg: #fff5e1;
+    --info-bg: #e8f4fc;
+    --info-ink: #0b5c91;
+    --track: #eef1f4;
+    --radius: 9px;
+    --pad: 16px;
+    --gap: 16px;
+    --font: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --num: "Noto Sans", "Noto Sans CJK SC", "DejaVu Sans", sans-serif;
+  }
+  #poster[data-theme="slate"] {
+    --page: #f3f4f6;
+    --hero: #1e293b;
+    --hero-accent: #475569;
+    --hero-mark: #f59e0b;
+    --blue: #4f6f8f;
+    --blue-strong: #33475c;
+    --blue-ink: #33475c;
+    --green: #d97706;
+    --green-ink: #b45309;
+    --amber: #b91c1c;
+    --amber-bg: #fef2f2;
+    --info-bg: #eef2f6;
+    --info-ink: #33475c;
+    --hl: #b45309;
+  }
+  #poster[data-theme="paper"] {
+    --page: #faf9f5;
+    --card: #ffffff;
+    --ink: #1f1e1d;
+    --ink-soft: #4a4845;
+    --muted: #6b6a67;
+    --faint: #8a8884;
+    --line: #e5e4de;
+    --hero: #f1efe9;
+    --hero-accent: #e4dfd4;
+    --hero-mark: #d97757;
+    --blue: #6a8ea4;
+    --blue-strong: #4f7186;
+    --blue-ink: #4f7186;
+    --green: #8a9a5b;
+    --green-ink: #6f7d45;
+    --amber: #b45309;
+    --amber-bg: #fdf3e7;
+    --info-bg: #f1efe9;
+    --info-ink: #4f7186;
+    --track: #f1efe9;
+    --hl: #c2603f;
+  }
+  #poster[data-theme="paper"] .hero { color: var(--ink); }
+  #poster[data-theme="paper"] .eyebrow { color: var(--muted); }
+  #poster[data-theme="paper"] .hero .subtitle { color: var(--ink-soft); }
+  #poster[data-theme="paper"] .hero .subtitle b { color: var(--ink); }
+  #poster[data-theme="paper"] .insights { background: var(--hero); color: var(--ink); }
+  #poster[data-theme="paper"] .insights h2 { color: var(--ink); }
+  #poster[data-theme="paper"] .insights li { color: var(--ink-soft); }
+  #poster[data-theme="paper"] .insights li b { color: var(--ink); }
+  #poster[data-theme="paper"] .insights .n { color: var(--hl); }
+  #poster[data-theme="paper"] .insights li:nth-child(n+4) .n { color: var(--blue-ink); }
+  #poster[data-theme="slate"] .insights .n { color: #fbbf24; }
+  #poster[data-theme="slate"] .insights li:nth-child(n+4) .n { color: #93c5fd; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #dfe2e8; color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  .stage { display: flex; justify-content: center; }
+  #poster {
+    width: 372px;
+    background: var(--page);
+    padding-bottom: 20px;
+    overflow: hidden;
+  }
+  #poster > * + * { margin-top: var(--gap); }
+  strong, b { font-weight: 700; }
+
+  /* hero */
+  .hero { position: relative; padding: 22px 20px 20px; background: var(--hero); color: #fff; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; top: 0; right: 0; width: 76px; height: 91px; background: var(--hero-accent);
+  }
+  .hero::after {
+    content: ""; position: absolute; top: 66px; left: 264px; width: 50px; height: 50px;
+    border-radius: 9px; background: linear-gradient(135deg, #7bb85f, var(--hero-mark) 62%);
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .eyebrow { margin: 0; font-size: 8px; letter-spacing: 1.6px; color: #9fc3dd; }
+  .hero h1 { margin: 11px 0 0; font: 800 25.5px/1.24 var(--num); letter-spacing: -.2px; white-space: pre-line; }
+  .hero .subtitle { margin: 9px 0 0; font-size: 9.5px; line-height: 1.6; color: #c5d8e8; }
+  .hero .subtitle b { color: #fff; }
+
+  /* cards */
+  .card { margin: 0 var(--pad); padding: 16px 16px 17px; background: var(--card); border-radius: var(--radius); }
+  .card h2 { margin: 0 0 12px; font-size: 14px; line-height: 1.3; font-weight: 700; letter-spacing: -.2px; }
+  .card h2 .unit { margin-left: 6px; font: 700 10px/1 var(--num); color: var(--faint); letter-spacing: 0; }
+  .lead { margin: 0; font-size: 9.5px; line-height: 1.78; color: var(--ink-soft); white-space: pre-line; }
+  .lead b, .lead strong { color: var(--ink); }
+  .hl { color: var(--hl, var(--blue-ink)); font-weight: 700; }
+
+  /* table */
+  .table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.5px; line-height: 1.5; }
+  .table th, .table td { padding: 5px 5px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  .table thead th { border-top: 0; padding-top: 0; font-weight: 700; }
+  .table th:first-child, .table td:first-child { width: 17%; padding-left: 0; color: var(--faint); font-weight: 400; }
+  .table th[style], .table td[style] { width: auto; }
+  .table tbody th:first-child { padding-top: 6px; color: var(--muted); font-weight: 700; }
+  .table .c-blue { color: var(--blue-ink); }
+  .table .c-green { color: var(--green-ink); }
+  .table .c-amber { color: var(--amber); }
+  .table .c-ink { color: var(--ink); }
+  .table .muted { color: var(--faint); font-weight: 400; }
+  .table small { display: block; margin-top: 1px; font-size: 7.5px; color: var(--faint); }
+
+  /* bars */
+  .bars { display: grid; gap: 10px; }
+  .bar-row { display: grid; gap: 4px; }
+  .bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 9.5px; line-height: 1.25; }
+  .bar-label { color: var(--ink); font-weight: 700; white-space: nowrap; }
+  .bar-label span { color: var(--faint); font-weight: 400; }
+  .bar-value { font: 700 10px/1.25 var(--num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track { height: 9px; border-radius: 2px; background: var(--track); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 2px; }
+  .tone-strong .bar-fill { background: var(--blue-strong); }
+  .tone-strong .bar-value { color: var(--blue-strong); }
+  .tone-blue .bar-fill { background: var(--blue); }
+  .tone-blue .bar-value { color: var(--blue); }
+  .tone-green .bar-fill { background: var(--green); }
+  .tone-green .bar-value { color: var(--green-ink); }
+
+  /* callouts */
+  .callout { margin-top: 14px; padding: 9px 11px; border-radius: 6px; font-size: 9.5px; line-height: 1.75; }
+  .callout.info { background: var(--info-bg); color: var(--ink-soft); }
+  .callout.info .hl { color: var(--info-ink); }
+  .callout.warn { background: var(--amber-bg); color: var(--amber); font-weight: 700; }
+  .callout.warn b { color: #8a4b00; }
+  .card-note { margin: 11px 0 0; font-size: 8px; line-height: 1.6; color: var(--faint); }
+
+  /* metric cards */
+  .metrics { display: grid; gap: 9px; margin: 0 var(--pad); }
+  .metric-card { padding: 9px 12px 10px; background: var(--card); border-radius: var(--radius); }
+  .metric-card .k { margin: 0; font-size: 8.5px; color: var(--muted); }
+  .metric-card .v { margin: 3px 0 0; font: 800 19px/1.15 var(--num); letter-spacing: -.3px; font-variant-numeric: tabular-nums; }
+  .metric-card .d { margin: 4px 0 0; font-size: 8px; line-height: 1.5; color: var(--faint); }
+  .metric-card.tone-blue .v { color: var(--blue); }
+  .metric-card.tone-strong .v { color: var(--blue-strong); }
+  .metric-card.tone-green .v { color: var(--green-ink); }
+  .metric-card.tone-amber .v { color: var(--amber); }
+  .metric-card.tone-ink .v { color: var(--ink); }
+
+  /* grouped bars */
+  .gb-legend { display: flex; gap: 14px; margin: 0 0 12px; font-size: 9px; color: var(--muted); }
+  .gb-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .gb-legend i { width: 8px; height: 8px; border-radius: 2px; background: var(--color); }
+  .gb-rows { display: grid; gap: 9px; }
+  .gb-row { display: grid; gap: 4px; }
+  .gb-label { font-size: 10px; font-weight: 700; }
+  .gb-line { display: grid; grid-template-columns: 1fr 62px; gap: 10px; align-items: center; }
+  .gb-track { height: 9px; border-radius: 2px; background: var(--track); overflow: hidden; }
+  .gb-fill { height: 100%; border-radius: 2px; }
+  .gb-value { font: 700 10px/1.2 var(--num); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .gb-line.tone-blue .gb-fill { background: var(--blue); }
+  .gb-line.tone-blue .gb-value { color: var(--blue); }
+  .gb-line.tone-strong .gb-fill { background: var(--blue-strong); }
+  .gb-line.tone-strong .gb-value { color: var(--blue-strong); }
+  .gb-line.tone-green .gb-fill { background: var(--green); }
+  .gb-line.tone-green .gb-value { color: var(--green-ink); }
+  .gb-line.tone-amber .gb-fill { background: var(--amber); }
+  .gb-line.tone-amber .gb-value { color: var(--amber); }
+  .gb-line.tone-ink .gb-fill { background: var(--ink); }
+  .gb-line.tone-ink .gb-value { color: var(--ink); }
+  .gb-line.is-na .gb-value { color: var(--faint); font-weight: 400; }
+
+  /* insights */
+  .insights { margin: 0 var(--pad); padding: 18px 16px 6px; background: var(--hero); border-radius: var(--radius); color: #fff; }
+  .insights h2 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #dbe8f3; }
+  .insights ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .insights li { display: grid; grid-template-columns: 22px 1fr; gap: 5px; font-size: 9.5px; line-height: 1.78; color: #e4edf5; }
+  .insights li b { color: #fff; }
+  .insights .n { font: 800 11px/1.78 var(--num); color: #5cb4ee; }
+  .insights li:nth-child(n+4) .n { color: #f0a52c; }
+
+  /* footer */
+  .sources { margin: 0 var(--pad); font-size: 7.5px; line-height: 1.7; color: var(--faint); }
+  .sources b { color: var(--muted); }
+
+  @media (min-width: 760px) {
+    .stage { padding: 24px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <main id="poster"></main>
+</div>
+<script id="data" type="application/json">{"theme":"navy","width":372,"hero":{"eyebrow":"Qwen3.6-35B-A3B · 同为 GB10 128GB","title":"我的 GB10 实测\nvs GPUwerk 站点","subtitle":"同一颗芯片、同一档模型，慢在配置不在硬件"},"sections":[{"type":"lead","title":"一句话结论","text":"硬件同代：GB10 + 128GB LPDDR5X + 273 GB/s，两边都认各机型同速。==单路我慢 11%==（73.0 vs 82.0 tok/s，同无 MTP 配置）。\n\n差距主因是配置四项同时不同：==MTP draft 2 vs 3==、上下文 262K vs 32K、槽位 16 vs 64、vLLM 0.24 vs 0.34。"},{"type":"metrics","columns":2,"items":[{"label":"单路 decode","value":"-11%","note":"我 73.0 vs 站点 82.0 tok/s（均无 MTP）","tone":"green"},{"label":"对 MTP3 配置","value":"-39%","note":"我 73.0 vs 站点 120.0 tok/s","tone":"green"},{"label":"长上下文","value":"128K","note":"我独有 · 站点只测到 32K","tone":"blue"},{"label":"8 并发能效","value":"10.8","note":"我 10.80 vs 站点 6.15 / 7.95 tok/J","tone":"blue"}]},{"type":"groupbars","title":"单请求 decode（短 prompt ≈77 tokens）","unit":"tok/s","scale":120,"series":[{"name":"我的实测 MTP2","tone":"blue"},{"name":"GPUwerk 无 MTP","tone":"green"},{"name":"GPUwerk MTP3","tone":"amber"}],"rows":[{"label":"1 路","values":{"我的实测 MTP2":73.0,"GPUwerk 无 MTP":82.0,"GPUwerk MTP3":120.0}},{"label":"2 路","values":{"我的实测 MTP2":58.28,"GPUwerk 无 MTP":62.9,"GPUwerk MTP3":91.9}},{"label":"4 路","values":{"我的实测 MTP2":45.71,"GPUwerk 无 MTP":48.8,"GPUwerk MTP3":66.5}},{"label":"8 路","values":{"我的实测 MTP2":38.41,"GPUwerk 无 MTP":38.5,"GPUwerk MTP3":52.0}}],"note":"我取 per_user_tps，站点取 decode_mean，都是每请求生成速度，是口径最接近的一组。"},{"type":"groupbars","title":"合计吞吐（口径不同，不可直接相减）","unit":"tok/s","scale":315.4,"series":[{"name":"我的实测（稳态窗口）","tone":"blue"},{"name":"GPUwerk MTP3（全程 wall）","tone":"amber"}],"rows":[{"label":"1 路","values":{"我的实测（稳态窗口）":72.43,"GPUwerk MTP3（全程 wall）":117.4}},{"label":"2 路","values":{"我的实测（稳态窗口）":116.02,"GPUwerk MTP3（全程 wall）":177.0}},{"label":"4 路","values":{"我的实测（稳态窗口）":181.79,"GPUwerk MTP3（全程 wall）":257.1}},{"label":"8 路","values":{"我的实测（稳态窗口）":302.36,"GPUwerk MTP3（全程 wall）":315.4}}],"callout":{"tone":"warn","text":"8 路我 302.4 vs 站点无 MTP 235.5（+28%），但这不是性能优势：我取预热 15s 后的 30s 稳态窗口，站点用 Σ生成token ÷ 全程 wall（含 prefill 与 ramp-up）。"}},{"type":"bars","title":"我独有的长上下文衰减（站点无此数据）","unit":"tok/s","scale":73.0,"rows":[{"label":"0K","sub":"77 tok 输入","value":73.0,"display":"73.00","tone":"strong"},{"label":"4K","sub":"4,096","value":69.69,"display":"69.69（-4.5%）","tone":"blue"},{"label":"32K","sub":"32,768","value":66.98,"display":"66.98（-8.1%）","tone":"blue"},{"label":"128K","sub":"131,072","value":57.0,"display":"57.00（-22.2%）","tone":"blue"},{"label":"~242K","sub":"248,180","value":50.06,"display":"50.06（-31.8%）","tone":"blue"}],"note":"站点用 --max-model-len 32768，没有任何 >32K 的 decode 数据。抗衰减来自 Gated DeltaNet 线性注意力层（恒定状态）+ 仅 10 层保留逐 token KV。"},{"type":"table","title":"配置逐项对照","columns":[{"title":"项目","width":"21%"},{"title":"我的实测","tone":"blue","width":"28%"},{"title":"GPUwerk","tone":"green","width":"28%"},{"title":"可比","width":"23%"}],"rows":[{"label":"机器","cells":[{"text":"AI TOP ATOM"},{"text":"DGX Spark"},{"text":"同 GB10","tone":"ink"}]},{"label":"引擎","cells":[{"text":"vLLM 0.24.0"},{"text":"0.34.1rc1"},{"text":"差 10 版","tone":"amber"}]},{"label":"权重","cells":[{"text":"Unsloth NVFP4-Fast"},{"text":"nvidia NVFP4"},{"text":"同为 NVFP4"}]},{"label":"MTP draft","cells":[{"text":"2 token"},{"text":"无 / 3 token"},{"text":"关键差异","tone":"amber"}]},{"label":"上下文上限","cells":[{"text":"262,144"},{"text":"32,768"},{"text":"关键差异","tone":"amber"}]},{"label":"并发槽位","cells":[{"text":"16"},{"text":"64"},{"text":"关键差异","tone":"amber"}]},{"label":"前缀缓存","cells":[{"text":"开启"},{"text":"关闭"},{"text":"影响 TTFT","tone":"amber"}]},{"label":"接受长度","cells":[{"text":"2.29 tok/step"},{"text":"2.84–3.18"},{"text":"差 20–28%","tone":"amber"}]},{"label":"轮数","cells":[{"text":"单轮"},{"text":"每档 2 轮"},{"text":"无中位数","tone":"amber"}]},{"label":"显存利用率","cells":[{"text":"0.6"},{"text":"0.6"},{"text":"一致","tone":"ink"}]}],"callout":{"tone":"info","text":"站点自己把这几项列为「同硬件数字互相矛盾」的原因：引擎、负载形态、量化格式、sm_121 内核、补丁 fork、固件。"}},{"type":"table","title":"能效对照（GPU power.draw）","unit":"tok/J","columns":[{"title":"并发","width":"16%"},{"title":"我的实测","tone":"blue","width":"28%"},{"title":"GPUwerk 无 MTP","tone":"green","width":"28%"},{"title":"GPUwerk MTP3","tone":"amber","width":"28%"}],"rows":[{"label":"1 路","cells":[{"text":"3.32","sub":"21.8 W"},{"text":"2.44","sub":"33.4 W"},{"text":"3.35","sub":"35.0 W"}]},{"label":"2 路","cells":[{"text":"4.85","sub":"23.9 W"},{"text":"3.65","sub":"34.2 W"},{"text":"4.81","sub":"36.8 W"}]},{"label":"4 路","cells":[{"text":"7.21","sub":"25.2 W"},{"text":"5.26","sub":"36.6 W"},{"text":"6.74","sub":"38.2 W"}]},{"label":"8 路","cells":[{"text":"10.80","sub":"28.0 W","tone":"blue"},{"text":"6.15","sub":"38.3 W"},{"text":"7.95","sub":"39.7 W"}]}],"note":"我按 vllm_running_reqs 分组取 1Hz 遥测均值；站点按每档 wall_s 窗口切分其 2 秒 nvidia-smi 采样。两边都只算 GPU power.draw，不含整机。"},{"type":"table","title":"冷 Prefill TTFT（我独有）","unit":"C1 · 零前缀缓存命中","columns":[{"title":"档位","width":"20%"},{"title":"TTFT","tone":"blue","width":"26%"},{"title":"吞吐 tok/s","tone":"blue","width":"27%"},{"title":"实际输入","width":"27%"}],"rows":[{"label":"4K","cells":[{"text":"0.680 s"},{"text":"6,136"},{"text":"4,170"}]},{"label":"8K","cells":[{"text":"1.397 s"},{"text":"5,863"},{"text":"8,192"}]},{"label":"32K","cells":[{"text":"6.619 s"},{"text":"4,880"},{"text":"32,300"}]},{"label":"128K","cells":[{"text":"47.955 s"},{"text":"2,684"},{"text":"128,717"}]},{"label":"~242K","cells":[{"text":"146.654 s"},{"text":"1,693"},{"text":"248,225"}]}],"note":"站点 12-03 一轮 prompt 仅 70–80 tokens 且关闭前缀缓存，不构成冷 prefill 场景。吞吐随长度下降与站点「prefill 速率随长度下降」趋势一致。"},{"type":"insights","title":"从这组对比能得出什么","items":[{"text":"**硬件不是变量**：两边同 GB10 + 128GB LPDDR5X，站点称各厂商机型差距不超过跑测波动。"},{"text":"**慢在配置**：draft 2 vs 3、上下文 262K vs 32K、槽位 16 vs 64、vLLM 0.24 vs 0.34，四项同时不同。"},{"text":"**接受长度差 20–28%**：我 2.29 tok/step（MTP-2）对站点 2.84–3.18（MTP-3），是单路 73.0 vs 120.0 的主要解释。"},{"text":"**8 路合计与能效我更好，但别当优势读**：稳态窗口 vs 全程 wall 两种口径所致。"},{"text":"**我补上了站点的空白**：128K 单路 57.0、~242K 单路 50.1 tok/s，以及 4K–242K 冷 Prefill TTFT。"},{"text":"**要对齐需重跑**：同权重 + 同槽位 64 + MTP 2/3 A/B + 多轮中位数 + 同口径统计。"}]}],"sources":["我的实测：logging/gb10-qwen3.6-35b-a3b-vllm-tp1-pp1/REPORT.md（2026-11-18，NIM 1.7.0 → vLLM 0.24.0，Unsloth NVFP4-Fast @04147e3a，MTP-2，262,144 上下文，max_num_seqs 16，单轮）。","站点数据：gpuwerk.com/docs/benchmarks/ 与 /blog/dgx-spark-load-test-qwen-gpt-oss/（2026-12-03，vLLM 0.34.1rc1 nightly，nvidia NVFP4 @1355db6a0524，MTP 3，32,768 上下文，--max-num-seqs 64，每档 2 轮）。","能效为本次整理的二次计算：我按 vllm_running_reqs 分组遥测均值，站点按每档 wall_s 切分其公开 nvidia-smi 采样；均只含 GPU power.draw。","~242K 档目标输入 252,928、实测 248,180（-1.88%），超出 summarize.py 的 ±0.5% 容差，原始 summary.md 标 INVALID；4 格均 0 错误、有效并发完整。"]}</script>
+<script>
+(function () {
+  const data = JSON.parse(document.getElementById('data').textContent);
+  const esc = (value) => String(value ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const rich = (value) => esc(value).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<span class="hl">$1</span>');
+  const tone = (value) => (/^(strong|blue|green|amber|ink)$/.test(value || '') ? value : 'ink');
+  const widthStyle = (value) => (typeof value === 'string' && /^\d+(\.\d+)?(px|%|em|rem)$/.test(value.trim()) ? ' style="width:' + value.trim() + '"' : '');
+  let poster = document.getElementById('poster');
+  const cardWidth = Number(data.width);
+  if (Number.isFinite(cardWidth) && cardWidth >= 240 && cardWidth <= 2400) {
+    poster.style.width = cardWidth + 'px';
+    poster.style.zoom = String(cardWidth / 372);
+  }
+  poster.dataset.theme = /^(navy|slate|paper)$/.test(data.theme || '') ? data.theme : 'navy';
+  const parts = [];
+
+  if (data.hero) {
+    const hero = data.hero;
+    parts.push(
+      '<header class="hero">' +
+      (hero.eyebrow ? '<p class="eyebrow">' + esc(hero.eyebrow) + '</p>' : '') +
+      (hero.title ? '<h1>' + esc(hero.title) + '</h1>' : '') +
+      (hero.subtitle ? '<p class="subtitle">' + rich(hero.subtitle) + '</p>' : '') +
+      '</header>'
+    );
+  }
+
+  for (const section of data.sections || []) {
+    if (section.type === 'lead') {
+      parts.push(
+        '<section class="card">' +
+        (section.title ? '<h2>' + esc(section.title) + '</h2>' : '') +
+        '<p class="lead">' + rich(section.text || '') + '</p>' +
+        '</section>'
+      );
+    } else if (section.type === 'table') {
+      const columns = section.columns || [];
+      const head = columns.map((column, index) => '<th' + (index === 0 ? '' : ' class="c-' + tone(column.tone) + '"') + widthStyle(column.width) + '>' + esc(column.title || '') + '</th>').join('');
+      const body = (section.rows || []).map((row) => {
+        const cells = row.cells || [];
+        const first = '<th scope="row"' + widthStyle(columns[0] && columns[0].width) + '>' + esc(row.label || '') + '</th>';
+        const rest = columns.slice(1).map((column, index) => {
+          const cell = cells[index] || {};
+          const cls = cell.tone ? ' class="c-' + tone(cell.tone) + (cell.muted ? ' muted' : '') + '"' : (cell.muted ? ' class="muted"' : '');
+          return '<td' + cls + widthStyle(column.width) + '>' + esc(cell.text ?? '') + (cell.sub ? '<small>' + esc(cell.sub) + '</small>' : '') + '</td>';
+        }).join('');
+        return '<tr>' + first + rest + '</tr>';
+      }).join('');
+      parts.push(
+        '<section class="card">' +
+        (section.title ? '<h2>' + esc(section.title) + (section.unit ? '<span class="unit">' + esc(section.unit) + '</span>' : '') + '</h2>' : '') +
+        '<table class="table"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table>' +
+        (section.callout ? '<p class="callout ' + (section.callout.tone === 'warn' ? 'warn' : 'info') + '">' + rich(section.callout.text) + '</p>' : '') +
+        (section.note ? '<p class="card-note">' + rich(section.note) + '</p>' : '') +
+        '</section>'
+      );
+    } else if (section.type === 'bars') {
+      const rows = section.rows || [];
+      const values = rows.map((row) => Number(row.value)).filter((value) => Number.isFinite(value));
+      const scale = Number(section.scale) > 0 ? Number(section.scale) : Math.max(...values, 1);
+      const body = rows.map((row) => {
+        const width = Math.max(0, Math.min(100, Number(row.value) / scale * 100));
+        return (
+          '<div class="bar-row tone-' + tone(row.tone || 'blue') + '">' +
+          '<div class="bar-head"><span class="bar-label">' + esc(row.label || '') + (row.sub ? '<span> · ' + esc(row.sub) + '</span>' : '') + '</span>' +
+          '<span class="bar-value">' + esc(row.display ?? row.value) + '</span></div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + width.toFixed(2) + '%"></div></div>' +
+          '</div>'
+        );
+      }).join('');
+      parts.push(
+        '<section class="card">' +
+        (section.title ? '<h2>' + esc(section.title) + (section.unit ? '<span class="unit">' + esc(section.unit) + '</span>' : '') + '</h2>' : '') +
+        '<div class="bars">' + body + '</div>' +
+        (section.callout ? '<p class="callout ' + (section.callout.tone === 'warn' ? 'warn' : 'info') + '">' + rich(section.callout.text) + '</p>' : '') +
+        (section.note ? '<p class="card-note">' + rich(section.note) + '</p>' : '') +
+        '</section>'
+      );
+    } else if (section.type === 'metrics') {
+      const items = (section.items || []).map((item) => (
+        '<div class="metric-card tone-' + tone(item.tone || 'blue') + '">' +
+        (item.label ? '<p class="k">' + esc(item.label) + '</p>' : '') +
+        '<p class="v">' + esc(item.value ?? '') + '</p>' +
+        (item.note ? '<p class="d">' + esc(item.note) + '</p>' : '') +
+        '</div>'
+      )).join('');
+      parts.push('<section class="metrics" style="grid-template-columns:repeat(' + Math.max(1, Number(section.columns) || 2) + ',1fr)">' + items + '</section>');
+    } else if (section.type === 'groupbars') {
+      const series = section.series || [];
+      const legend = section.legend === false ? '' : (
+        '<div class="gb-legend">' + series.map((item) => (
+          '<span><i style="--color:var(--' + (item.tone === 'green' ? 'green' : item.tone === 'strong' ? 'blue-strong' : item.tone === 'amber' ? 'amber' : item.tone === 'ink' ? 'ink' : 'blue') + ')"></i>' + esc(item.name || '') + '</span>'
+        )).join('') + '</div>'
+      );
+      const numeric = [];
+      for (const row of section.rows || []) {
+        for (const item of series) {
+          const value = row.values && row.values[item.name];
+          if (typeof value === 'number' && Number.isFinite(value)) numeric.push(value);
+        }
+      }
+      const scale = Number(section.scale) > 0 ? Number(section.scale) : Math.max(...numeric, 1);
+      const body = (section.rows || []).map((row) => {
+        const lines = series.map((item) => {
+          const raw = row.values ? row.values[item.name] : undefined;
+          const isNumber = typeof raw === 'number' && Number.isFinite(raw);
+          const width = isNumber ? Math.max(0, Math.min(100, raw / scale * 100)) : 0;
+          const display = isNumber ? (row.display && row.display[item.name] !== undefined ? row.display[item.name] : String(raw)) : (raw == null ? '—' : String(raw));
+          return (
+            '<div class="gb-line tone-' + tone(item.tone || 'blue') + (isNumber ? '' : ' is-na') + '">' +
+            '<div class="gb-track">' + (isNumber ? '<div class="gb-fill" style="width:' + width.toFixed(2) + '%"></div>' : '') + '</div>' +
+            '<span class="gb-value">' + esc(display) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+        return '<div class="gb-row"><div class="gb-label">' + esc(row.label || '') + '</div>' + lines + '</div>';
+      }).join('');
+      parts.push(
+        '<section class="card">' +
+        (section.title ? '<h2>' + esc(section.title) + (section.unit ? '<span class="unit">' + esc(section.unit) + '</span>' : '') + '</h2>' : '') +
+        legend +
+        '<div class="gb-rows">' + body + '</div>' +
+        (section.callout ? '<p class="callout ' + (section.callout.tone === 'warn' ? 'warn' : 'info') + '">' + rich(section.callout.text) + '</p>' : '') +
+        (section.note ? '<p class="card-note">' + rich(section.note) + '</p>' : '') +
+        '</section>'
+      );
+    } else if (section.type === 'insights') {
+      const items = (section.items || []).map((item, index) => {
+        const number = item.number || String(index + 1).padStart(2, '0');
+        return '<li><span class="n">' + esc(number) + '</span><span>' + rich(item.text || '') + '</span></li>';
+      }).join('');
+      parts.push(
+        '<section class="insights">' +
+        (section.title ? '<h2>' + esc(section.title) + '</h2>' : '') +
+        '<ol>' + items + '</ol>' +
+        '</section>'
+      );
+    }
+  }
+
+  if (data.sources && data.sources.length) {
+    parts.push('<footer class="sources">' + data.sources.map((line) => '<div>' + rich(line) + '</div>').join('') + '</footer>');
+  }
+  poster.innerHTML = parts.join('');
+})();
+</script>
+</body>
+</html>

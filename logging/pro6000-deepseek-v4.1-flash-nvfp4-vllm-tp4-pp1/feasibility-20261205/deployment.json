@@ -1,0 +1,91 @@
+{
+  "record": "pro6000-deepseek-v4.1-flash-nvfp4-vllm-tp4-pp1",
+  "round": "feasibility-20261205",
+  "purpose": "NVFP4 权重在 4 卡（同 NUMA）上的可行性验证，不做完整 benchmark",
+  "test_start": "2026-12-05T12:21:18+00:00",
+  "test_end": "2026-12-05T12:28:49+00:00",
+  "exit": {
+    "work_exit": 4,
+    "restore_exit": 0
+  },
+  "deployment": {
+    "method": "docker run",
+    "container": "ds41-nvfp4-tp4-feas-1205",
+    "image": "sha256:bf2c8f5da6f1de82b345367102b528692231a23eadc1b49c180c82c397c77522",
+    "port": "127.0.0.1:48165:8000",
+    "gpu_devices": "2,3,4,5",
+    "overlay": "quant_config.py -> vllm/models/deepseek_v4_1/quant_config.py (NVFP4 专家层)",
+    "shim": "shim/sitecustomize.py via PYTHONPATH=/shim (triton_kernels.matmul_ogs 兼容层)",
+    "shim_reason": "镜像系统级 triton_kernels 1.0.0+git4c7e62b7.nv26.8 已把 matmul_ogs.py 改名为 matmul.py，vLLM fused_moe 仍按旧名 import，导致 MXFP4/NVFP4 启动失败"
+  },
+  "host": {
+    "hostname": "aiserver03",
+    "ip": "10.10.80.30",
+    "gpu_model": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "gpu_count": 4,
+    "gpu_memory": "96GB",
+    "driver": "580.178.04",
+    "nvlink": "无（PCIe）",
+    "numa": "GPU 2,3,4,5 同属 NUMA node 1（CPU 16-31,48-63）"
+  },
+  "weights": {
+    "path": "/data2/DeepSeek-V4.1-Flash-NVFP4",
+    "mount": "只读挂载到 /models/DeepSeek-V4.1-Flash-NVFP4",
+    "disk_size_gib": 399.52,
+    "engram_files_gib": 97.57,
+    "non_engram_gib": 301.95,
+    "quantization": "NVFP4（group_size 16，expert_dtype fp4），Engram embed 为 mxfp4",
+    "hf_hub_offline": "HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1"
+  },
+  "launch_params": {
+    "TP": 4,
+    "PP": 1,
+    "max_model_len": 131072,
+    "max_num_seqs": 128,
+    "max_num_batched_tokens": 4096,
+    "gpu_memory_utilization": 0.95,
+    "kv_cache_dtype": "fp8",
+    "speculative": "dspark --draft-tokens 7 --adaptive-verification=true --adaptive-verification-cost-scale 0.5",
+    "engram": "--engram-table-memory ram",
+    "b12x_autotune": 0,
+    "oneshot": "VLLM_PCIE_ONESHOT_ALLREDUCE_MAX_SIZE=0, ..._FUSED_ADD_RMS_NORM_MAX_SIZE=0",
+    "allreduce_logged": "algorithm=oneshot, one-shot max=0, fused max=0, two-shot bf16 max=off, DMA min=6291456"
+  },
+  "readiness": {
+    "startup_to_ready_seconds": null,
+    "models_check": false,
+    "smoke_check": false,
+    "kv_cache_tokens": null,
+    "max_concurrency_131072": null
+  },
+  "memory_per_gpu_gib": {
+    "weights_model_loading": null,
+    "weights_plus_nontorch": null,
+    "peak_activation": null,
+    "cudagraph": null,
+    "free_memory_on_device": null,
+    "desired_utilization": null,
+    "kv_cache_gib": null
+  },
+  "engram_host_ram": {
+    "mapped_total_gib": 188.83,
+    "tp": 4,
+    "per_rank_per_layer_gib": 23.6
+  },
+  "gpu_memory_samples": "gpu-memory.log（四个时点）",
+  "reclaim": {
+    "disabled_singlenodedeployments": [
+      "d-705400127-v1",
+      "d-769001443-v1",
+      "d-705400127-v2",
+      "d-769001443-v2"
+    ],
+    "scaled_deployments": [],
+    "untouched": "cg-tenant/d-20（固定 GPU0）",
+    "restore_result": "cg-local                  d-705400127                                             1/1     1            1           2m19s\ncg-local                  d-769001443                                             1/1     1            1           2m19s\ncg-tenant                 d-20                                                    1/1     1            1           18d"
+  },
+  "notes": [
+    "本轮只做可行性验证：确认服务能否起、实际显存占用与 KV 容量",
+    "显存与时间均由脚本现场采集，证据见 server.log / gpu-memory.log / maintenance.log"
+  ]
+}

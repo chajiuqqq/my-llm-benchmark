@@ -73,8 +73,8 @@ python3 benchmark/run.py benchmark/results/other-new-run \
 原入口通过公共流程运行，参数是新的本地结果目录。
 
 ```bash
-bash logging/deepseek-v4.1-flash-vllm-tp8-pp1/bench.sh benchmark/results/legacy-new-run
-bash logging/deepseek-v4.1-flash-vllm-tp8-pp1/bench-tuned-k7.sh benchmark/results/tuned-new-run 5722954
+bash logging/pro5000-deepseek-v4.1-flash-vllm-tp8-pp1/bench.sh benchmark/results/legacy-new-run
+bash logging/pro5000-deepseek-v4.1-flash-vllm-tp8-pp1/bench-tuned-k7.sh benchmark/results/tuned-new-run 5722954
 ```
 
 `legacy` 是一组 context=0 梯度及 prefill；`tuned` 额外保留 C1/C4/C8 复测和
@@ -104,7 +104,7 @@ C2/C16/C32 复测。新入口默认 `full`，每轮包含全部上下文与 pref
 可单独汇总已有目录（无 manifest 时直接读取 `decode*.json`，无法验证计划缺失项）：
 
 ```bash
-python3 benchmark/summarize.py logging/deepseek-v4.1-flash-vllm-tp8-pp1
+python3 benchmark/summarize.py logging/pro5000-deepseek-v4.1-flash-vllm-tp8-pp1
 python3 -m unittest discover -s benchmark -p 'test_*.py'
 ```
 
