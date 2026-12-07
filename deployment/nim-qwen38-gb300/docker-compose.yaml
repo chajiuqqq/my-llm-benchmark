@@ -15,19 +15,21 @@ services:
       - seccomp=unconfined
     volumes:
       - ./inject.sh:/opt/nim-fix/inject.sh:ro
+      - ${NIM_MODEL_HOST_DIR:-/data/Qwen3.8-27B}:${NIM_MODEL_PATH:-/mnt/models/Qwen3.8-27B}
       - nim-cache:/opt/nim/.cache
     environment:
       NGC_API_KEY: "${NGC_API_KEY:-}"
-      NIM_MODEL_PATH: "${NIM_MODEL_PATH:-}"
-      NIM_SERVED_MODEL_NAME: "${NIM_SERVED_MODEL_NAME:-}"
+      NIM_MODEL_PATH: "${NIM_MODEL_PATH:-/mnt/models/Qwen3.8-27B}"
+      NIM_SERVED_MODEL_NAME: "${NIM_SERVED_MODEL_NAME:-Qwen3.8-27B}"
       NIM_MAX_MODEL_LEN: "${NIM_MAX_MODEL_LEN:-}"
       # NIM 2.1.0 has no NIM_PROXY_CLIENT_MAX_BODY_SIZE, so inject.sh writes these
       # two directives into the generated nginx.conf and reloads nginx.
       NIM_INJECT_MAX_BODY_SIZE: "512M"
       NIM_INJECT_BODY_BUFFER_SIZE: "50M"
     # inject.sh starts a background watcher that waits for nginx.conf, patches it and
-    # reloads nginx, then execs the image's real entrypoint. Verified from the image
-    # config blob: Entrypoint=["/opt/nim/start_server.sh"], Cmd=null, WorkDir=/opt/nim.
+    # reloads nginx, then execs the command below. Replace the placeholder with the real
+    # entrypoint of this image:
+    #   docker inspect <image> --format 'ENTRYPOINT={{json .Config.Entrypoint}} CMD={{json .Config.Cmd}}'
     entrypoint: ["/bin/sh", "/opt/nim-fix/inject.sh"]
     command: ["/opt/nim/start_server.sh"]
     healthcheck:

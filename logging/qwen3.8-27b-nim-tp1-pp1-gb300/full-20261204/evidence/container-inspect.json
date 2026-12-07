@@ -1,0 +1,370 @@
+[
+    {
+        "Id": "a82989605442fec1313fae7c90f1cfee8263873b9b4af39fd8f066c79735c46e",
+        "Created": "2026-12-04T09:58:52.076573588Z",
+        "Path": "/bin/sh",
+        "Args": [
+            "/opt/nim-fix/inject.sh",
+            "/opt/nim/start_server.sh"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 1682555,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-04T09:58:52.189749846Z",
+            "FinishedAt": "0001-01-01T00:00:00Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-12-05T11:17:43.026699339+08:00",
+                        "End": "2026-12-05T11:17:43.063673459+08:00",
+                        "ExitCode": 0,
+                        "Output": "{\"object\":\"health.response\",\"message\":\"live\",\"status\":\"live\"}"
+                    },
+                    {
+                        "Start": "2026-12-05T11:18:13.064566959+08:00",
+                        "End": "2026-12-05T11:18:13.098599862+08:00",
+                        "ExitCode": 0,
+                        "Output": "{\"object\":\"health.response\",\"message\":\"live\",\"status\":\"live\"}"
+                    },
+                    {
+                        "Start": "2026-12-05T11:18:43.09964125+08:00",
+                        "End": "2026-12-05T11:18:43.137636881+08:00",
+                        "ExitCode": 0,
+                        "Output": "{\"object\":\"health.response\",\"message\":\"live\",\"status\":\"live\"}"
+                    },
+                    {
+                        "Start": "2026-12-05T11:19:13.138416895+08:00",
+                        "End": "2026-12-05T11:19:13.171183434+08:00",
+                        "ExitCode": 0,
+                        "Output": "{\"object\":\"health.response\",\"message\":\"live\",\"status\":\"live\"}"
+                    },
+                    {
+                        "Start": "2026-12-05T11:19:43.172097341+08:00",
+                        "End": "2026-12-05T11:19:43.204253386+08:00",
+                        "ExitCode": 0,
+                        "Output": "{\"object\":\"health.response\",\"message\":\"live\",\"status\":\"live\"}"
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:19f6eb588cbcf98ff65cad91fe5bf7ec9795c0764fbf7fe91a26517b8155b1cb",
+        "ResolvConfPath": "/var/lib/docker/containers/a82989605442fec1313fae7c90f1cfee8263873b9b4af39fd8f066c79735c46e/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/a82989605442fec1313fae7c90f1cfee8263873b9b4af39fd8f066c79735c46e/hostname",
+        "HostsPath": "/var/lib/docker/containers/a82989605442fec1313fae7c90f1cfee8263873b9b4af39fd8f066c79735c46e/hosts",
+        "LogPath": "/var/lib/docker/containers/a82989605442fec1313fae7c90f1cfee8263873b9b4af39fd8f066c79735c46e/a82989605442fec1313fae7c90f1cfee8263873b9b4af39fd8f066c79735c46e-json.log",
+        "Name": "/nim-qwen38",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/home/gb3admin/nim-qwen38-gb300/inject.sh:/opt/nim-fix/inject.sh:ro",
+                "/data/Qwen3.8-27B:/mnt/models/Qwen3.8-27B:rw",
+                "nim-qwen38-cache:/opt/nim/.cache:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "host",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "seccomp=unconfined",
+                "label=disable"
+            ],
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 17179869184,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": [
+                {
+                    "Driver": "nvidia",
+                    "Count": 0,
+                    "DeviceIDs": [
+                        "0"
+                    ],
+                    "Capabilities": [
+                        [
+                            "gpu"
+                        ]
+                    ],
+                    "Options": null
+                }
+            ],
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": [
+                {
+                    "Name": "stack",
+                    "Hard": 67108864,
+                    "Soft": 67108864
+                },
+                {
+                    "Name": "memlock",
+                    "Hard": -1,
+                    "Soft": -1
+                }
+            ],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ],
+            "Init": true
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/home/gb3admin/nim-qwen38-gb300/inject.sh",
+                "Destination": "/opt/nim-fix/inject.sh",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/data/Qwen3.8-27B",
+                "Destination": "/mnt/models/Qwen3.8-27B",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "volume",
+                "Name": "nim-qwen38-cache",
+                "Source": "/var/lib/docker/volumes/nim-qwen38-cache/_data",
+                "Destination": "/opt/nim/.cache",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "gb3admin",
+            "Domainname": "",
+            "User": "nvs:1000",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "NIM_MODEL_PATH=/mnt/models/Qwen3.8-27B",
+                "NIM_SERVED_MODEL_NAME=Qwen3.8-27B",
+                "NIM_MAX_MODEL_LEN=",
+                "NIM_INJECT_MAX_BODY_SIZE=512M",
+                "NIM_INJECT_BODY_BUFFER_SIZE=50M",
+                "NGC_API_KEY=",
+                "PATH=/usr/local/cuda/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NVARCH=sbsa",
+                "NVIDIA_REQUIRE_CUDA=cuda>=13.0 brand=unknown,driver>=535,driver<536 brand=grid,driver>=535,driver<536 brand=tesla,driver>=535,driver<536 brand=nvidia,driver>=535,driver<536 brand=quadro,driver>=535,driver<536 brand=quadrortx,driver>=535,driver<536 brand=nvidiartx,driver>=535,driver<536 brand=vapps,driver>=535,driver<536 brand=vpc,driver>=535,driver<536 brand=vcs,driver>=535,driver<536 brand=vws,driver>=535,driver<536 brand=cloudgaming,driver>=535,driver<536 brand=unknown,driver>=550,driver<551 brand=grid,driver>=550,driver<551 brand=tesla,driver>=550,driver<551 brand=nvidia,driver>=550,driver<551 brand=quadro,driver>=550,driver<551 brand=quadrortx,driver>=550,driver<551 brand=nvidiartx,driver>=550,driver<551 brand=vapps,driver>=550,driver<551 brand=vpc,driver>=550,driver<551 brand=vcs,driver>=550,driver<551 brand=vws,driver>=550,driver<551 brand=cloudgaming,driver>=550,driver<551 brand=unknown,driver>=565,driver<566 brand=grid,driver>=565,driver<566 brand=tesla,driver>=565,driver<566 brand=nvidia,driver>=565,driver<566 brand=quadro,driver>=565,driver<566 brand=quadrortx,driver>=565,driver<566 brand=nvidiartx,driver>=565,driver<566 brand=vapps,driver>=565,driver<566 brand=vpc,driver>=565,driver<566 brand=vcs,driver>=565,driver<566 brand=vws,driver>=565,driver<566 brand=cloudgaming,driver>=565,driver<566 brand=unknown,driver>=570,driver<571 brand=grid,driver>=570,driver<571 brand=tesla,driver>=570,driver<571 brand=nvidia,driver>=570,driver<571 brand=quadro,driver>=570,driver<571 brand=quadrortx,driver>=570,driver<571 brand=nvidiartx,driver>=570,driver<571 brand=vapps,driver>=570,driver<571 brand=vpc,driver>=570,driver<571 brand=vcs,driver>=570,driver<571 brand=vws,driver>=570,driver<571 brand=cloudgaming,driver>=570,driver<571 brand=unknown,driver>=575,driver<576 brand=grid,driver>=575,driver<576 brand=tesla,driver>=575,driver<576 brand=nvidia,driver>=575,driver<576 brand=quadro,driver>=575,driver<576 brand=quadrortx,driver>=575,driver<576 brand=nvidiartx,driver>=575,driver<576 brand=vapps,driver>=575,driver<576 brand=vpc,driver>=575,driver<576 brand=vcs,driver>=575,driver<576 brand=vws,driver>=575,driver<576 brand=cloudgaming,driver>=575,driver<576",
+                "NV_CUDA_CUDART_VERSION=13.0.96-1",
+                "CUDA_VERSION=13.0.2",
+                "LD_LIBRARY_PATH=/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64",
+                "NVIDIA_VISIBLE_DEVICES=all",
+                "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+                "DEBIAN_FRONTEND=noninteractive",
+                "CUDA_HOME=/usr/local/cuda",
+                "CRIU_CUDA_PLUGIN_DIR=/usr/local/lib/criu",
+                "UV_HTTP_TIMEOUT=500",
+                "UV_INDEX_STRATEGY=unsafe-best-match",
+                "UV_LINK_MODE=copy",
+                "UV_PYTHON_INSTALL_DIR=/opt/uv/python",
+                "UV_CACHE_DIR=/opt/uv/cache",
+                "UV_OVERRIDE=/etc/uv-overrides.txt",
+                "VLLM_ENABLE_CUDA_COMPATIBILITY=0",
+                "TORCH_CUDA_ARCH_LIST=8.0 8.7 8.9 9.0 10.0 11.0 12.0",
+                "VLLM_USAGE_SOURCE=production-docker-image",
+                "VLLM_BUILD_COMMIT=db9527a46873454610df6dbedf79a36d6bf1a7f6",
+                "VLLM_BUILD_PIPELINE=019d130e-464e-4ff7-b84b-492992c0c06b",
+                "VLLM_BUILD_URL=https://buildkite.com/vllm/release-v2/builds/7746",
+                "VLLM_IMAGE_TAG=vllm/vllm-openai:v0.31.0",
+                "TIKTOKEN_ENCODINGS_BASE=/opt/vllm/tiktoken_encodings",
+                "NIM_TELEMETRY_MODE=0",
+                "NIM_TELEMETRY_ENDPOINT=0",
+                "PIP_INDEX_URL=https://pypi.org/simple",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "NIM_CACHE_PATH=/opt/nim/.cache",
+                "TRITON_CACHE_DIR=/opt/nim/.cache/runtime-cache/triton",
+                "TORCHINDUCTOR_CACHE_DIR=/opt/nim/.cache/runtime-cache/deep_gemm",
+                "NIM_LIB_PATH=/opt/nim/nimlib",
+                "NIM_DIR_PATH=/opt/nim",
+                "BACKEND_TYPE=vllm",
+                "BASE_IMAGE=nvcr.io/nvstaging/nim/china-vllm-basecontainer-stage2@sha256:63cbf9c447ce02c0fa3c6d1144c650f88d39d9213b0b8acc3f670199de8095c7",
+                "NIM_STACK_COMMIT=c25375be2d324956090b674085a50bc66716f1d6",
+                "PRODUCT_NAME=NVIDIA Inference Microservice LLM / VLM NIM",
+                "SERVER_START_SCRIPT_PATH=/opt/nim/start_server.sh",
+                "NIM_SERVER_PORT=8000",
+                "NIM_BACKEND_PORT=8001"
+            ],
+            "Cmd": [
+                "/opt/nim/start_server.sh"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "curl -fsS http://localhost:8000/v1/health/live || exit 1"
+                ],
+                "Interval": 30000000000,
+                "Timeout": 5000000000,
+                "StartPeriod": 600000000000,
+                "Retries": 20
+            },
+            "Image": "tgcr-gz.turing-agi.com/public/nim-base-container/vllm-model-free-nim-spark:3.0.4",
+            "Volumes": null,
+            "WorkingDir": "/opt/nim",
+            "Entrypoint": [
+                "/bin/sh",
+                "/opt/nim-fix/inject.sh"
+            ],
+            "Labels": {
+                "ai.vllm.build.commit": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
+                "ai.vllm.build.pipeline": "019d130e-464e-4ff7-b84b-492992c0c06b",
+                "ai.vllm.build.url": "https://buildkite.com/vllm/release-v2/builds/7746",
+                "ai.vllm.image.tag": "vllm/vllm-openai:v0.31.0",
+                "com.docker.compose.config-hash": "22f67946883f3a3d2851ac4040393981ecba52260a26e9531115a2b85822b565",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:19f6eb588cbcf98ff65cad91fe5bf7ec9795c0764fbf7fe91a26517b8155b1cb",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "nim-qwen38",
+                "com.docker.compose.project.config_files": "/home/gb3admin/nim-qwen38-gb300/docker-compose.yaml",
+                "com.docker.compose.project.working_dir": "/home/gb3admin/nim-qwen38-gb300",
+                "com.docker.compose.service": "nim",
+                "com.docker.compose.version": "2.40.3",
+                "maintainer": "NVIDIA CORPORATION <cudatools@nvidia.com>",
+                "nim.build.backend": "vllm",
+                "org.opencontainers.image.ref.name": "ubuntu",
+                "org.opencontainers.image.revision": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
+                "org.opencontainers.image.source": "https://github.com/vllm-project/vllm",
+                "org.opencontainers.image.url": "https://buildkite.com/vllm/release-v2/builds/7746",
+                "org.opencontainers.image.version": "vllm/vllm-openai:v0.31.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "6123d860c326ef51f5fffaf31b2e6d765029f1f5973f52ac2e140ec2c9806899",
+            "SandboxKey": "/var/run/docker/netns/default",
+            "Ports": {},
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "c532ec3414aae19b708143fa9bdb98f4d47903d86c1f678e25ebea47a0133a9f",
+                    "EndpointID": "ec8b2a02427a8ae01eb6280a9cab3a58761633fa02bdd2e9f5b95117103d1aee",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "MacAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+            "digest": "sha256:19f6eb588cbcf98ff65cad91fe5bf7ec9795c0764fbf7fe91a26517b8155b1cb",
+            "size": 12651,
+            "platform": {
+                "architecture": "arm64",
+                "os": "linux"
+            }
+        }
+    }
+]

@@ -1,0 +1,1 @@
+nim-qwen38	tgcr-gz.turing-agi.com/public/nim-base-container/vllm-model-free-nim-spark:3.0.4	Up 17 hours (healthy)	

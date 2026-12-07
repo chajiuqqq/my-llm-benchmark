@@ -1,0 +1,14 @@
+源仓库执行命令（来自 /home/gb3admin/.bash_history，2026-12-04）：
+  cd gb300-benchmark/benchmark/
+  source .venv/bin/activate
+  python3 run.py $(pwd)/nim-qwen38 --kv-budget 2700000 \
+    --concurrency 1,4,8,16,32,48,64 --contexts 0,4k,32k,128k,255k \
+    --host http://localhost:8000 --model Qwen3.8-27B
+
+源仓库公共脚本 SHA-256（本轮实际使用）：
+  llm_decode_bench.py  e8c75b34e5ecbf1f0aca99cb1dfe9660f3838bbc79b81369321db80dbb5e5faa（与本仓库一致）
+  run.py               950aae911a642a73b20eda9dea439fb7fad1d9be8fa29f94dfa6cd7da7ab447f（与本仓库 95d93b6a… 不同）
+  summarize.py         0f92cae1a7a36782332fa7d2ec6ce36a766f345587676fda2a1749e6ae379d35（与本仓库 a03870a0… 不同）
+
+说明：本轮没有记录专属 bench.sh，测试由手工直接调用 run.py 完成，
+因此没有 trap 收尾，也没有时间戳/显存落盘。

@@ -1,0 +1,45 @@
+17a18
+>       - ${NIM_MODEL_HOST_DIR:-/data/Qwen3.8-27B}:${NIM_MODEL_PATH:-/mnt/models/Qwen3.8-27B}
+21,22c22,23
+<       NIM_MODEL_PATH: "${NIM_MODEL_PATH:-}"
+<       NIM_SERVED_MODEL_NAME: "${NIM_SERVED_MODEL_NAME:-}"
+---
+>       NIM_MODEL_PATH: "${NIM_MODEL_PATH:-/mnt/models/Qwen3.8-27B}"
+>       NIM_SERVED_MODEL_NAME: "${NIM_SERVED_MODEL_NAME:-Qwen3.8-27B}"
+29,30c30,32
+<     # reloads nginx, then execs the image's real entrypoint. Verified from the image
+<     # config blob: Entrypoint=["/opt/nim/start_server.sh"], Cmd=null, WorkDir=/opt/nim.
+---
+>     # reloads nginx, then execs the command below. Replace the placeholder with the real
+>     # entrypoint of this image:
+>     #   docker inspect <image> --format 'ENTRYPOINT={{json .Config.Entrypoint}} CMD={{json .Config.Cmd}}'
+--- inject.sh ---
+13c13
+< patch_and_reload() {
+---
+> patch_config() {
+43a44,47
+> }
+> 
+> patch_and_reload() {
+> 	patch_config || return 1
+45c49,63
+< 	if nginx -s reload; then
+---
+> 	# Reload only once nginx is actually serving; the entrypoint generates the
+> 	# config before it starts nginx, so reloading too early fails.
+> 	waited=0
+> 	while ! pgrep -x nginx >/dev/null 2>&1; do
+> 		if [ "$waited" -ge 120 ]; then
+> 			echo "[inject] timed out waiting for nginx to start" >&2
+> 			return 1
+> 		fi
+> 		waited=$((waited + 1))
+> 		sleep 1
+> 	done
+> 
+> 	# nginx -s reload defaults to /etc/nginx/nginx.conf, so pass the NIM config
+> 	# explicitly.
+> 	if nginx -c "$CONF" -s reload; then
+56a75
+> 			# Let envsubst finish writing before reading the file.

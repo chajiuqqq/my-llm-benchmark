@@ -1,0 +1,24 @@
+### 2026-12-07T15:26:35+08:00 启动 DSpark num_speculative_tokens=2
+### 2026-12-07T16:17:37+08:00 DSpark=2 测试完成：5 轮 × C1/C8/C24，全部 ok
+  C1 93.43 / C8 192.74 / C24 307.38 tok/s；accepted length 2.09/1.97/1.91
+### 2026-12-07T16:17:37+08:00 停止 DSpark=2 服务
+ds41-flash-nvfp4-gb300-tp1-dspark
+stop_exit=0
+ds41-flash-nvfp4-gb300-tp1-dspark
+rm_exit=0
+### 2026-12-07T16:18:02+08:00 启动 DSpark num_speculative_tokens=4
+### 2026-12-07T16:56:21+08:00 DSpark=4 测试完成：5 轮 × C1/C8/C24，全部 ok
+  C1 81.71 / C8 168.05 / C24 267.71 tok/s；accepted length 2.28/2.21/2.19
+### 2026-12-07T16:56:21+08:00 停止 DSpark=4 服务
+ds41-flash-nvfp4-gb300-tp1-dspark
+stop_exit=0
+ds41-flash-nvfp4-gb300-tp1-dspark
+rm_exit=0
+### 2026-12-07T16:56:39+08:00 启动 DSpark num_speculative_tokens=6
+### 2026-12-07T17:39:53+08:00 DSpark=6 测试完成：5 轮 × C1/C8/C24，全部 ok
+  C1 69.98 / C8 140.73 / C24 224.96 tok/s；accepted length 2.33/2.26/2.26
+### 2026-12-07T17:39:53+08:00 停止并清理 DSpark=6 服务
+ds41-flash-nvfp4-gb300-tp1-dspark
+stop_exit=0
+ds41-flash-nvfp4-gb300-tp1-dspark
+rm_exit=0

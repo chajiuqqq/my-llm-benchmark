@@ -1,0 +1,245 @@
+{
+  "record": "qwen3.8-27b-nim-tp1-pp1-gb300",
+  "round_dir": "full-20261204",
+  "status": "executed_incomplete",
+  "migrated_from": "/home/gb3admin/gb300-benchmark/benchmark/nim-qwen38",
+  "migrated_at": "2026-12-05T11:20+08:00",
+  "note": "测试已执行且数据齐全，但时间窗口与显存采样为事后补采，缺 maintenance.log 与专属 bench.sh；按 AGENTS.md 本轮不完整，不得出报告或做跨记录对比。",
+  "test_window": {
+    "script_start": {
+      "value": "2026-12-04T10:12:39Z",
+      "status": "approximated",
+      "reason": "无脚本现场采集；取 results/manifest.json created_utc=20261204T101239Z",
+      "evidence": "results/manifest.json"
+    },
+    "test_end": {
+      "value": "2026-12-04T20:02:14+08:00",
+      "status": "approximated",
+      "reason": "无脚本现场采集；取 results/manifest.json 与 summary.md 的 mtime",
+      "evidence": "results/manifest.json"
+    },
+    "service_started": {
+      "value": "2026-12-04T09:58:52Z",
+      "status": "observed",
+      "evidence": "evidence/container-inspect.json"
+    },
+    "service_ready": {
+      "value": "2026-12-04T10:02:52Z",
+      "status": "observed",
+      "evidence": "evidence/server.log:255"
+    },
+    "manifest_created_utc": {
+      "value": "20261204T101239.301835Z",
+      "status": "observed",
+      "evidence": "results/manifest.json"
+    }
+  },
+  "deployment": {
+    "method": "docker compose",
+    "compose_project": "nim-qwen38",
+    "compose_file_actually_used": "/home/gb3admin/nim-qwen38-gb300/docker-compose.yaml",
+    "compose_file_in_repo": "deployment/nim-qwen38-gb300/docker-compose.yaml",
+    "repo_compose_matches_runtime": false,
+    "repo_compose_diff": "evidence/deployment-diff.txt",
+    "container_name": "nim-qwen38",
+    "image": "tgcr-gz.turing-agi.com/public/nim-base-container/vllm-model-free-nim-spark:3.0.4",
+    "image_digest": "sha256:19f6eb588cbcf98ff65cad91fe5bf7ec9795c0764fbf7fe91a26517b8155b1cb",
+    "network_mode": "host",
+    "host_port": "8000 (NIM frontend)",
+    "backend_port": "8001 (vLLM)",
+    "evidence": "evidence/container-inspect.json"
+  },
+  "host_hardware": {
+    "hostname": "gb3admin",
+    "ip": "172.200.9.163",
+    "arch": "aarch64",
+    "kernel": "6.17.0-1018-nvidia-64k",
+    "gpu_model": "NVIDIA GB300",
+    "gpu_count": 1,
+    "gpu_memory_total_mib": 256703,
+    "driver_version": "595.58.03",
+    "nvlink": false,
+    "nvlink_note": "单卡，无跨卡互联；nvidia-smi topo -m 无 NV# 条目",
+    "p2p_override": "未配置（modprobe 文件不存在，运行时参数为空）",
+    "evidence": [
+      "evidence/hostname.txt",
+      "evidence/nvidia-smi-now.csv",
+      "evidence/nvidia-smi-topo.txt"
+    ]
+  },
+  "weights": {
+    "host_path": "/data/Qwen3.8-27B",
+    "container_path": "/mnt/models/Qwen3.8-27B",
+    "mount_mode": "rw bind mount",
+    "dtype": "bfloat16",
+    "quantization": null,
+    "hf_hub_offline": {
+      "value": null,
+      "status": "not_set",
+      "reason": "容器 env 无 HF_HUB_OFFLINE；模型经 NIM_MODEL_PATH 本地提供，未触发 HF 下载"
+    },
+    "evidence": "evidence/container-inspect.json"
+  },
+  "startup_args": {
+    "tensor_parallel_size": 1,
+    "pipeline_parallel_size": 1,
+    "data_parallel_size": 1,
+    "decode_context_parallel_size": 1,
+    "max_model_len": 262144,
+    "max_num_seqs": {
+      "value": null,
+      "status": "missing",
+      "reason": "vLLM 0.31 engine config 行未打印该项，未显式传参"
+    },
+    "max_num_batched_tokens": 16384,
+    "gpu_memory_utilization": 0.92,
+    "kv_cache_dtype": "auto (实际 torch.bfloat16)",
+    "enable_prefix_caching": true,
+    "enable_chunked_prefill": true,
+    "speculative_decoding": null,
+    "engram": null,
+    "cudagraph_max_capture_size": 1024,
+    "served_model_name": "Qwen3.8-27B",
+    "nim_version": "2.1.0",
+    "vllm_version": "0.31.1.dev20+g879b71e69",
+    "cuda_version": "13.0.2",
+    "nginx_inject": {
+      "client_max_body_size": "512M",
+      "client_body_buffer_size": "50M"
+    },
+    "evidence": "evidence/server.log"
+  },
+  "readiness": {
+    "startup_to_ready_seconds": 240,
+    "init_engine_seconds": 109.81,
+    "init_engine_compilation_seconds": 26.8,
+    "models_endpoint_verified": {
+      "value": true,
+      "status": "recollected_after_test",
+      "evidence": "evidence/models.json"
+    },
+    "smoke_passed": {
+      "value": true,
+      "status": "recollected_after_test",
+      "detail": "temperature=0, max_tokens=64, completion_tokens=64, prompt_tokens=59",
+      "evidence": "evidence/smoke.json"
+    },
+    "kv_cache_tokens": 2775958,
+    "kv_cache_memory_gib": 172.79,
+    "max_concurrency_at_262144_tokens": 10.59,
+    "evidence": "evidence/server.log:190,192,214,255"
+  },
+  "gpu_memory_samples": {
+    "before_test": {
+      "value": null,
+      "status": "missing"
+    },
+    "after_ready": {
+      "value": null,
+      "status": "missing"
+    },
+    "during_test": {
+      "value": null,
+      "status": "missing"
+    },
+    "after_cleanup": {
+      "value": null,
+      "status": "missing",
+      "reason": "容器未清理，测试后仍 Up 17 hours (healthy)"
+    },
+    "recollected_now": {
+      "value": "GPU0 GB300 240807/256703 MiB, util 0%, 34C, 206.5W",
+      "status": "recollected_after_test",
+      "timestamp": "2026-12-05T11:20:22+08:00",
+      "evidence": "gpu-memory.log"
+    },
+    "reason": "测试期间未做任何采样；服务未重启，无法事后补齐历史时点",
+    "action_required": "下次执行前在脚本 trap 中按 AGENTS.md 写入四时点采样"
+  },
+  "teardown_restore": {
+    "deployments_disabled": [],
+    "deployments_scaled_to_zero": [],
+    "note": "本机单卡 GB300，本轮未腾退任何 deployment 或版本",
+    "maintenance_log": {
+      "value": null,
+      "status": "missing",
+      "reason": "源仓库未留脚本全流程输出"
+    },
+    "restore_result": {
+      "value": null,
+      "status": "not_applicable",
+      "reason": "未腾退"
+    },
+    "container_still_running": true,
+    "evidence": "evidence/docker-ps-now.txt"
+  },
+  "benchmark": {
+    "client": "llm_decode_bench.py v0.7.9",
+    "client_sha256": "e8c75b34e5ecbf1f0aca99cb1dfe9660f3838bbc79b81369321db80dbb5e5faa",
+    "client_matches_repo": true,
+    "runner_sha256": "950aae911a642a73b20eda9dea439fb7fad1d9be8fa29f94dfa6cd7da7ab447f",
+    "runner_matches_repo": false,
+    "summarize_sha256": "0f92cae1a7a36782332fa7d2ec6ce36a766f345587676fda2a1749e6ae379d35",
+    "summarize_matches_repo": false,
+    "suite": "full",
+    "rounds": 5,
+    "concurrency": [
+      1,
+      4,
+      8,
+      16,
+      32,
+      48,
+      64
+    ],
+    "contexts": {
+      "0": 0,
+      "4k": 4096,
+      "32k": 32768,
+      "128k": 121856,
+      "255k": 121856
+    },
+    "prefill_contexts": [
+      8192,
+      32768
+    ],
+    "kv_budget": 2700000,
+    "model_context_limit": 131072,
+    "model_context_limit_matches_service": false,
+    "duration": 30,
+    "warmup": 15,
+    "max_tokens": 8192,
+    "temperature": 1,
+    "jobs": 30,
+    "all_jobs_exit_zero": true,
+    "source_command": "evidence/source-command.txt"
+  },
+  "data_validity": {
+    "samples_total": 175,
+    "samples_ok": 69,
+    "valid_decode_labels": [
+      "0",
+      "4k"
+    ],
+    "invalid_labels": [
+      "32k",
+      "128k",
+      "255k"
+    ],
+    "invalid_reason": "NIM 前端未暴露 /tokenize（8000 端口 404），exact 校准失败回退单点估算 6.17 chars/token，长上下文输入偏离目标超 0.5% 容差",
+    "skipped_cells": "128k/255k 的 C32/C48/C64 因 kv_budget 2700000 < 实际 2775958 被判 kv_budget_exceeded 跳过",
+    "invalid_cell": "decode-4.json ctx=0 C48：num_errors=40, loop_detected=True",
+    "prefill_32k": "5 轮全部 observed input outside exact-target tolerance，不可用",
+    "action_required": "长上下文需先让 NIM 暴露 /tokenize 或改用非 exact 校准并放宽容差，重跑 32k/128k"
+  },
+  "missing": [
+    "测试开始/结束时刻无脚本现场采集（仅 mtime/manifest 近似）",
+    "四个时点 nvidia-smi 显存采样缺失 3 个",
+    "maintenance.log 缺失",
+    "本轮专属 bench.sh 缺失（手敲 run.py，无 trap 收尾）",
+    "max_num_seqs 实际取值无日志证据",
+    "results/manifest.json 内路径仍指向源仓库，未修正",
+    "32k/128k/255k decode 与 32k prefill 样本无效",
+    "deployment/nim-qwen38-gb300/ 的 compose/inject 与现场实际版本不一致"
+  ]
+}
