@@ -1,0 +1,6 @@
+### 2026-12-05T11:20:22+08:00 事后补采（当前时点，非测试期间）——服务仍在运行，容器 nim-qwen38 healthy
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 240807 MiB, 0 %, 34, 206.52 W
+### 2026-12-05T11:21:15+08:00 事后补采（当前时点，非测试期间）——服务仍在运行，容器 nim-qwen38 healthy
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 240807 MiB, 0 %, 34, 206.45 W

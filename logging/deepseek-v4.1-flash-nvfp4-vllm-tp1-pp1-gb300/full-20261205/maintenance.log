@@ -1,0 +1,41 @@
+### 2026-12-05T11:38:06+08:00 腾退开始：停止 nim-qwen38（释放 GB300 GPU0）
+$ docker inspect -f '{{.State.Status}} {{.State.StartedAt}}' nim-qwen38
+running 2026-12-04T09:58:52.189749846Z
+$ docker stop nim-qwen38
+nim-qwen38
+exit=0
+### 2026-12-05T11:38:08+08:00 腾退后 nvidia-smi
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 2205 MiB, 0 %, 35, 184.62 W
+$ docker ps -a --filter name=nim-qwen38
+CONTAINER ID   IMAGE                                                                              COMMAND                  CREATED        STATUS                                PORTS     NAMES
+a82989605442   tgcr-gz.turing-agi.com/public/nim-base-container/vllm-model-free-nim-spark:3.0.4   "/bin/sh /opt/nim-fi…"   18 hours ago   Exited (143) Less than a second ago             nim-qwen38
+### 2026-12-05T12:02:36+08:00 测试开始（脚本起跑时刻）
+host=gb3admin arch=aarch64
+image=docker.1ms.run/vllm/vllm-openai:latest digest=sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1
+weights=/data/DeepSeek-V4.1-Flash-NVFP4
+### 2026-12-05T12:05:02+08:00 首次启动失败：镜像 ENTRYPOINT 已是 vllm，多传了 serve 子命令（exit=2）；已修正部署脚本并重启
+### 2026-12-05T12:11:01+08:00 第二次启动失败：OOM（load_model 时 GPU 已用 161.78 GiB / 249.50 GiB）。根因：NVFP4 专家权重 292 GiB，recipe 的 --cpu-offload-gb 60 不足；已提升 offload 预算并加 expandable_segments
+### 2026-12-05T12:55:36+08:00 第三次启动失败：AssertionError engram shard (384006168,128) does not fit param (384006168,256)。根因：本地 checkpoint 为 10/14 更新版，Engram 表存为 MXFP4（engram_embed_quant=mxfp4），需 vllm-project/vllm#61530（2026-11-11 合入 main），vllm/vllm-openai:latest(0.34.0) 不含；nightly arm64 镜像国内源不可用。已按该 PR 制作补丁镜像 ds41-flash-nvfp4-gb300-tp1:vllm034-mxfp4engram
+### 2026-12-05T14:01:01+08:00 第四次启动失败：Rust 前端 'engine input registration timed out after 3600s'（引擎仍在 FlashInfer autotune，未崩溃）。已加 --disable-flashinfer-autotune 并延长前端注册超时
+### 2026-12-05T14:17:53+08:00 冒烟结果
+text: 17*19 -> 323 (PASS, prompt_tokens=16, completion_tokens=2)
+image: 64x64 PNG -> 描述正确 (PASS, prompt_tokens=196, completion_tokens=35)
+tokenize: /tokenize 200, count=9 (PASS)
+metrics: num_requests_running/waiting 可用 (PASS)
+max_model_len=1048576, GPU KV cache size=34064260 tokens
+### 2026-12-05T16:22:49+08:00 收尾开始：停止 ds41-flash-nvfp4-gb300-tp1 并恢复 nim-qwen38
+$ docker stop ds41-flash-nvfp4-gb300-tp1
+ds41-flash-nvfp4-gb300-tp1
+exit=0
+$ docker rm ds41-flash-nvfp4-gb300-tp1
+ds41-flash-nvfp4-gb300-tp1
+exit=0
+### 2026-12-05T16:23:17+08:00 恢复 nim-qwen38
+$ docker start nim-qwen38
+nim-qwen38
+exit=0
+### 2026-12-05T16:24:18+08:00 恢复后状态
+nim-qwen38 Up About a minute (healthy)
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 17867 MiB, 0 %, 33, 204.47 W

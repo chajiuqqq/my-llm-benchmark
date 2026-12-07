@@ -1,0 +1,22 @@
+### 2026-12-07T15:26:29+08:00 推测解码补充测试开始（DSpark num_speculative_tokens = 2 / 4 / 6）
+### 2026-12-07T15:26:29+08:00 起始现场：nim-qwen38 未运行，GPU0 空闲
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 8428 MiB, 0 %, 33, 148.63 W
+### 2026-12-07T15:45:07+08:00 DSpark=2 服务就绪后
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 250151 MiB, 0 %, 35, 206.32 W
+### 2026-12-07T16:17:55+08:00 DSpark=2 容器清理后
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 13135 MiB, 0 %, 34, 148.63 W
+### 2026-12-07T16:36:51+08:00 DSpark=4 服务就绪后
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 249926 MiB, 0 %, 36, 206.44 W
+### 2026-12-07T16:56:39+08:00 DSpark=4 容器清理后
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 14267 MiB, 0 %, 33, 148.63 W
+### 2026-12-07T17:16:25+08:00 DSpark=6 服务就绪后
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 249839 MiB, 0 %, 35, 206.32 W
+### 2026-12-07T17:40:11+08:00 DSpark=6 容器清理后（全部测试结束）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 18239 MiB, 0 %, 33, 148.63 W

@@ -10,7 +10,7 @@ CONF="$NGINX_DIR/nginx.conf"
 MAX_BODY_SIZE="${NIM_INJECT_MAX_BODY_SIZE:-512M}"
 BODY_BUFFER_SIZE="${NIM_INJECT_BODY_BUFFER_SIZE:-50M}"
 
-patch_and_reload() {
+patch_config() {
 	if grep -q "client_max_body_size" "$CONF"; then
 		echo "[inject] client_max_body_size already present in $CONF, nothing to do"
 		return 0
@@ -41,8 +41,26 @@ patch_and_reload() {
 
 	mv "$CONF.inject.tmp" "$CONF"
 	echo "[inject] patched $CONF with client_max_body_size $MAX_BODY_SIZE"
+}
 
-	if nginx -s reload; then
+patch_and_reload() {
+	patch_config || return 1
+
+	# Reload only once nginx is actually serving; the entrypoint generates the
+	# config before it starts nginx, so reloading too early fails.
+	waited=0
+	while ! pgrep -x nginx >/dev/null 2>&1; do
+		if [ "$waited" -ge 120 ]; then
+			echo "[inject] timed out waiting for nginx to start" >&2
+			return 1
+		fi
+		waited=$((waited + 1))
+		sleep 1
+	done
+
+	# nginx -s reload defaults to /etc/nginx/nginx.conf, so pass the NIM config
+	# explicitly.
+	if nginx -c "$CONF" -s reload; then
 		echo "[inject] nginx reloaded"
 	else
 		echo "[inject] nginx reload failed" >&2
@@ -54,6 +72,7 @@ patch_and_reload() {
 	attempt=0
 	while [ "$attempt" -lt 600 ]; do
 		if [ -f "$CONF" ] && grep -q '^http[[:space:]]*{' "$CONF"; then
+			# Let envsubst finish writing before reading the file.
 			sleep 2
 			patch_and_reload && exit 0
 			exit 1

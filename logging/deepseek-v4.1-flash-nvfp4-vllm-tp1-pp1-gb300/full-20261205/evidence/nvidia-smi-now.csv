@@ -1,0 +1,2 @@
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 252719 MiB, 0 %, 37, 208.33 W
