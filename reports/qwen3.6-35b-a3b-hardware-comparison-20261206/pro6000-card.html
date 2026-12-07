@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report card</title>
+<style>
+  :root {
+    --page: #f5f6fa;
+    --card: #ffffff;
+    --ink: #10182a;
+    --ink-soft: #3c4756;
+    --muted: #6b7280;
+    --faint: #8b929c;
+    --line: #e7e9ee;
+    --hero: #0b2540;
+    --hero-accent: #1379b9;
+    --hero-mark: #6ea851;
+    --blue: #1681c5;
+    --blue-strong: #0b5c91;
+    --blue-ink: #0b5c91;
+    --green: #77b550;
+    --green-ink: #4a7a2a;
+    --amber: #c77d12;
+    --amber-bg: #fff5e1;
+    --info-bg: #e8f4fc;
+    --info-ink: #0b5c91;
+    --track: #eef1f4;
+    --radius: 9px;
+    --pad: 16px;
+    --gap: 16px;
+    --font: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --num: "Noto Sans", "Noto Sans CJK SC", "DejaVu Sans", sans-serif;
+  }
+  #poster[data-theme="slate"] {
+    --page: #f3f4f6;
+    --hero: #1e293b;
+    --hero-accent: #475569;
+    --hero-mark: #f59e0b;
+    --blue: #4f6f8f;
+    --blue-strong: #33475c;
+    --blue-ink: #33475c;
+    --green: #d97706;
+    --green-ink: #b45309;
+    --amber: #b91c1c;
+    --amber-bg: #fef2f2;
+    --info-bg: #eef2f6;
+    --info-ink: #33475c;
+    --hl: #b45309;
+  }
+  #poster[data-theme="paper"] {
+    --page: #faf9f5;
+    --card: #ffffff;
+    --ink: #1f1e1d;
+    --ink-soft: #4a4845;
+    --muted: #6b6a67;
+    --faint: #8a8884;
+    --line: #e5e4de;
+    --hero: #f1efe9;
+    --hero-accent: #e4dfd4;
+    --hero-mark: #d97757;
+    --blue: #6a8ea4;
+    --blue-strong: #4f7186;
+    --blue-ink: #4f7186;
+    --green: #8a9a5b;
+    --green-ink: #6f7d45;
+    --amber: #b45309;
+    --amber-bg: #fdf3e7;
+    --info-bg: #f1efe9;
+    --info-ink: #4f7186;
+    --track: #f1efe9;
+    --hl: #c2603f;
+  }
+  #poster[data-theme="paper"] .hero { color: var(--ink); }
+  #poster[data-theme="paper"] .eyebrow { color: var(--muted); }
+  #poster[data-theme="paper"] .hero .subtitle { color: var(--ink-soft); }
+  #poster[data-theme="paper"] .hero .subtitle b { color: var(--ink); }
+  #poster[data-theme="paper"] .insights { background: var(--hero); color: var(--ink); }
+  #poster[data-theme="paper"] .insights h2 { color: var(--ink); }
+  #poster[data-theme="paper"] .insights li { color: var(--ink-soft); }
+  #poster[data-theme="paper"] .insights li b { color: var(--ink); }
+  #poster[data-theme="paper"] .insights .n { color: var(--hl); }
+  #poster[data-theme="paper"] .insights li:nth-child(n+4) .n { color: var(--blue-ink); }
+  #poster[data-theme="slate"] .insights .n { color: #fbbf24; }
+  #poster[data-theme="slate"] .insights li:nth-child(n+4) .n { color: #93c5fd; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #dfe2e8; color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  .stage { display: flex; justify-content: center; }
+  #poster {
+    width: 372px;
+    background: var(--page);
+    padding-bottom: 20px;
+    overflow: hidden;
+  }
+  #poster > * + * { margin-top: var(--gap); }
+  strong, b { font-weight: 700; }
+
+  /* hero */
+  .hero { position: relative; padding: 22px 20px 20px; background: var(--hero); color: #fff; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; top: 0; right: 0; width: 76px; height: 91px; background: var(--hero-accent);
+  }
+  .hero::after {
+    content: ""; position: absolute; top: 66px; left: 264px; width: 50px; height: 50px;
+    border-radius: 9px; background: linear-gradient(135deg, #7bb85f, var(--hero-mark) 62%);
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .eyebrow { margin: 0; font-size: 8px; letter-spacing: 1.6px; color: #9fc3dd; }
+  .hero h1 { margin: 11px 0 0; font: 800 25.5px/1.24 var(--num); letter-spacing: -.2px; white-space: pre-line; }
+  .hero .subtitle { margin: 9px 0 0; font-size: 9.5px; line-height: 1.6; color: #c5d8e8; }
+  .hero .subtitle b { color: #fff; }
+
+  /* cards */
+  .card { margin: 0 var(--pad); padding: 16px 16px 17px; background: var(--card); border-radius: var(--radius); }
+  .card h2 { margin: 0 0 12px; font-size: 14px; line-height: 1.3; font-weight: 700; letter-spacing: -.2px; }
+  .card h2 .unit { margin-left: 6px; font: 700 10px/1 var(--num); color: var(--faint); letter-spacing: 0; }
+  .lead { margin: 0; font-size: 9.5px; line-height: 1.78; color: var(--ink-soft); white-space: pre-line; }
+  .lead b, .lead strong { color: var(--ink); }
+  .hl { color: var(--hl, var(--blue-ink)); font-weight: 700; }
+
+  /* table */
+  .table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.5px; line-height: 1.5; }
+  .table th, .table td { padding: 5px 5px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  .table thead th { border-top: 0; padding-top: 0; font-weight: 700; }
+  .table th:first-child, .table td:first-child { width: 17%; padding-left: 0; color: var(--faint); font-weight: 400; }
+  .table th[style], .table td[style] { width: auto; }
+  .table tbody th:first-child { padding-top: 6px; color: var(--muted); font-weight: 700; }
+  .table .c-blue { color: var(--blue-ink); }
+  .table .c-green { color: var(--green-ink); }
+  .table .c-amber { color: var(--amber); }
+  .table .c-ink { color: var(--ink); }
+  .table .muted { color: var(--faint); font-weight: 400; }
+  .table small { display: block; margin-top: 1px; font-size: 7.5px; color: var(--faint); }
+
+  /* bars */
+  .bars { display: grid; gap: 10px; }
+  .bar-row { display: grid; gap: 4px; }
+  .bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 9.5px; line-height: 1.25; }
+  .bar-label { color: var(--ink); font-weight: 700; white-space: nowrap; }
+  .bar-label span { color: var(--faint); font-weight: 400; }
+  .bar-value { font: 700 10px/1.25 var(--num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track { height: 9px; border-radius: 2px; background: var(--track); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 2px; }
+  .tone-strong .bar-fill { background: var(--blue-strong); }
+  .tone-strong .bar-value { color: var(--blue-strong); }
+  .tone-blue .bar-fill { background: var(--blue); }
+  .tone-blue .bar-value { color: var(--blue); }
+  .tone-green .bar-fill { background: var(--green); }
+  .tone-green .bar-value { color: var(--green-ink); }
+
+  /* callouts */
+  .callout { margin-top: 14px; padding: 9px 11px; border-radius: 6px; font-size: 9.5px; line-height: 1.75; }
+  .callout.info { background: var(--info-bg); color: var(--ink-soft); }
+  .callout.info .hl { color: var(--info-ink); }
+  .callout.warn { background: var(--amber-bg); color: var(--amber); font-weight: 700; }
+  .callout.warn b { color: #8a4b00; }
+  .card-note { margin: 11px 0 0; font-size: 8px; line-height: 1.6; color: var(--faint); }
+
+  /* metric cards */
+  .metrics { display: grid; gap: 9px; margin: 0 var(--pad); }
+  .metric-card { padding: 9px 12px 10px; background: var(--card); border-radius: var(--radius); }
+  .metric-card .k { margin: 0; font-size: 8.5px; color: var(--muted); }
+  .metric-card .v { margin: 3px 0 0; font: 800 19px/1.15 var(--num); letter-spacing: -.3px; font-variant-numeric: tabular-nums; }
+  .metric-card .d { margin: 4px 0 0; font-size: 8px; line-height: 1.5; color: var(--faint); }
+  .metric-card.tone-blue .v { color: var(--blue); }
+  .metric-card.tone-strong .v { color: var(--blue-strong); }
+  .metric-card.tone-green .v { color: var(--green-ink); }
+  .metric-card.tone-amber .v { color: var(--amber); }
+  .metric-card.tone-ink .v { color: var(--ink); }
+
+  /* grouped bars */
+  .gb-legend { display: flex; gap: 14px; margin: 0 0 12px; font-size: 9px; color: var(--muted); }
+  .gb-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .gb-legend i { width: 8px; height: 8px; border-radius: 2px; background: var(--color); }
+  .gb-rows { display: grid; gap: 9px; }
+  .gb-row { display: grid; gap: 4px; }
+  .gb-label { font-size: 10px; font-weight: 700; }
+  .gb-line { display: grid; grid-template-columns: 1fr 62px; gap: 10px; align-items: center; }
+  .gb-track { height: 9px; border-radius: 2px; background: var(--track); overflow: hidden; }
+  .gb-fill { height: 100%; border-radius: 2px; }
+  .gb-value { font: 700 10px/1.2 var(--num); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .gb-line.tone-blue .gb-fill { background: var(--blue); }
+  .gb-line.tone-blue .gb-value { color: var(--blue); }
+  .gb-line.tone-strong .gb-fill { background: var(--blue-strong); }
+  .gb-line.tone-strong .gb-value { color: var(--blue-strong); }
+  .gb-line.tone-green .gb-fill { background: var(--green); }
+  .gb-line.tone-green .gb-value { color: var(--green-ink); }
+  .gb-line.tone-amber .gb-fill { background: var(--amber); }
+  .gb-line.tone-amber .gb-value { color: var(--amber); }
+  .gb-line.tone-ink .gb-fill { background: var(--ink); }
+  .gb-line.tone-ink .gb-value { color: var(--ink); }
+  .gb-line.is-na .gb-value { color: var(--faint); font-weight: 400; }
+
+  /* insights */
+  .insights { margin: 0 var(--pad); padding: 18px 16px 6px; background: var(--hero); border-radius: var(--radius); color: #fff; }
+  .insights h2 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #dbe8f3; }
+  .insights ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .insights li { display: grid; grid-template-columns: 22px 1fr; gap: 5px; font-size: 9.5px; line-height: 1.78; color: #e4edf5; }
+  .insights li b { color: #fff; }
+  .insights .n { font: 800 11px/1.78 var(--num); color: #5cb4ee; }
+  .insights li:nth-child(n+4) .n { color: #f0a52c; }
+
+  /* footer */
+  .sources { margin: 0 var(--pad); font-size: 7.5px; line-height: 1.7; color: var(--faint); }
+  .sources b { color: var(--muted); }
+
+  @media (min-width: 760px) {
+    .stage { padding: 24px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <main id="poster"></main>
+</div>
+<script id="data" type="application/json">{"theme":"navy","width":372,"hero":{"eyebrow":"Qwen3.6-35B-A3B-NVFP4 · 1×RTX PRO 6000 · 2026-12-07","title":"Pro 6000\n实测 vs 公开","subtitle":"我方 vLLM 0.29.0 + MTP-2 实测，对比 onprem.ai 与 NVIDIA 论坛两份公开数据"},"sections":[{"type":"lead","title":"一句话结论","text":"==我方与 onprem.ai 在低并发几乎一致==：C1 单路 292.2 对 300，**-2.6%**；C4–C16 我方反而 **+7.8% 至 +10.7%**。\n\n==峰值差 60.4% 不是硬件差距==：我方峰值轮把 `max_num_seqs` 提到 **128**，onprem.ai 256K profile 是 **64**，属槽位配置差异。\n\n==两份公开数据都不能直接相减==：onprem.ai 是 SGLang + **EAGLE**（非 MTP），论坛是 16 请求挤 4 槽。"},{"type":"metrics","columns":2,"items":[{"label":"C1 单路 vs onprem","value":"-2.6%","note":"我方 292.2 vs 公开 300 · 基本一致","tone":"ink"},{"label":"C8 合计 vs onprem","value":"+10.7%","note":"我方 1595 vs 公开 1441","tone":"blue"},{"label":"C1 非 MTP vs 论坛","value":"+8.5%","note":"我方 131.6 vs 论坛推算 121.3","tone":"ink"},{"label":"峰值差","value":"+60.4%","note":"槽位 128 vs 64 · 非硬件","tone":"amber"}]},{"type":"groupbars","title":"合计吞吐 · 并发阶梯","unit":"tok/s","scale":3847,"series":[{"name":"我方实测","tone":"blue"},{"name":"onprem.ai","tone":"strong"}],"rows":[{"label":"C1","values":{"我方实测":292.15,"onprem.ai":300},"display":{"我方实测":"292","onprem.ai":"300"}},{"label":"C4","values":{"我方实测":990.71,"onprem.ai":904},"display":{"我方实测":"991","onprem.ai":"904"}},{"label":"C8","values":{"我方实测":1595.08,"onprem.ai":1441},"display":{"我方实测":"1595","onprem.ai":"1441"}},{"label":"C16","values":{"我方实测":2446.56,"onprem.ai":2270},"display":{"我方实测":"2447","onprem.ai":"2270"}},{"label":"C32","values":{"我方实测":3392.43,"onprem.ai":3346},"display":{"我方实测":"3392","onprem.ai":"3346"}},{"label":"C48","values":{"我方实测":"未测","onprem.ai":3847},"display":{"onprem.ai":"3847"}}],"callout":{"tone":"info","text":"我方 0K 档（77 tok 输入）对比 onprem.ai **max-decode** workload（约 285 tok 输入 / 1024 输出）。两侧槽位都是 64，这一段是本图**唯一可比**的区间。"},"note":"我方 C1–C32 取自 full-20261206（5 轮中位数）；onprem.ai 256K profile 12 档跑到收敛，`plateau_concurrency=40`。"},{"type":"table","title":"每用户吞吐 · 口径不同","unit":"tok/s","columns":[{"title":"并发","width":"20%"},{"title":"我方","tone":"blue","width":"26%"},{"title":"onprem.ai","tone":"strong","width":"26%"},{"title":"差","width":"28%"}],"rows":[{"label":"C1","cells":[{"text":"294.0"},{"text":"303"},{"text":"-3.0%"}]},{"label":"C4","cells":[{"text":"251.0"},{"text":"230"},{"text":"+9.1%"}]},{"label":"C8","cells":[{"text":"201.5"},{"text":"185"},{"text":"+8.9%"}]},{"label":"C16","cells":[{"text":"155.5"},{"text":"145"},{"text":"+7.2%"}]},{"label":"C32","cells":[{"text":"108.3"},{"text":"106"},{"text":"+2.1%"}]}],"callout":{"tone":"warn","text":"这列的百分比**只能当趋势看**：我方是 `output_tps_per_user_avg`（均值），onprem.ai 是 `1 ÷ ITL_p50`（中位数）。onprem.ai 自己的数据显示两者在 8 并发可差 2.1 倍。"}},{"type":"table","title":"非 MTP 口径 · C1 单路","unit":"tok/s","columns":[{"title":"来源","width":"36%"},{"title":"MTP","tone":"blue","width":"22%"},{"title":"接受长度","width":"22%"},{"title":"非 MTP","tone":"strong","width":"20%"}],"rows":[{"label":"我方 MTP-2","cells":[{"text":"294.0"},{"text":"2.23"},{"text":"131.6","sub":"换算"}]},{"label":"论坛 MTP-3","cells":[{"text":"未公布","muted":true},{"text":"2.77"},{"text":"121.3","sub":"峰值推算"}]}],"callout":{"tone":"warn","text":"两侧非 MTP **都是推算值**，没有一条真正关掉 MTP 复测。论坛的 121.3 是「Balanced 峰值 336.0 ÷ 接受长度 2.77」，峰值是瞬时采样，不等于稳态。"},"note":"我方接受长度来自 vLLM 独立 draft/accepted 计数器（5 轮 2.23–2.33）。"},{"type":"table","title":"峰值吞吐","unit":"tok/s","columns":[{"title":"场景","width":"28%"},{"title":"我方","tone":"blue","width":"36%"},{"title":"onprem.ai","tone":"strong","width":"36%"}],"rows":[{"label":"峰值档","cells":[{"text":"C128 · 6171","sub":"仍 +13.9%，未达拐点"},{"text":"C48 · 3847","sub":"C64 回落 3846"}]},{"label":"槽位上限","cells":[{"text":"128","sub":"peak 轮专门调高"},{"text":"64","sub":"--max-running-requests"}]},{"label":"KV 预算","cells":[{"text":"4,747,504 tok","sub":"54.99 GiB · 0.85"},{"text":"未公布","muted":true,"sub":"256K profile 标 N/A"}]}],"callout":{"tone":"warn","text":"**+60.4% 主要来自槽位数翻倍**，不是硬件或内核优势。我方 peak 轮为跑到 C128 把 `max_num_seqs` 从 64 提到 128，并同步把 `--max-cudagraph-capture-size` 提到 384（MTP-2 下 128 并发需 384 token 的 graph，否则静默退回 eager）。"}},{"type":"table","title":"口径对照","columns":[{"title":"维度","width":"28%"},{"title":"我方","tone":"blue","width":"36%"},{"title":"onprem.ai","tone":"strong","width":"36%"}],"rows":[{"label":"引擎","cells":[{"text":"vLLM 0.29.0"},{"text":"SGLang v0.5.17"}]},{"label":"推测解码","cells":[{"text":"MTP-2"},{"text":"EAGLE","sub":"页面标 MTP，compose 实为 EAGLE"}]},{"label":"权重精度","cells":[{"text":"NVFP4 modelopt"},{"text":"NVFP4 compressed-tensors"}]},{"label":"KV dtype","cells":[{"text":"fp8"},{"text":"默认（未指定）"}]},{"label":"上下文上限","cells":[{"text":"262,144"},{"text":"262,144"}]},{"label":"输入 / 输出","cells":[{"text":"77 / 至 8192","sub":"EOS 放行"},{"text":"≈285 / 1024","sub":"max-decode"}]},{"label":"统计方式","cells":[{"text":"30 s 稳态窗口","sub":"5 轮中位数"},{"text":"跑到平台","sub":"plateau 判定"}]}],"note":"两边上下文上限与槽位一致，这是 C1–C32 可比的基础；引擎与推测解码机制不同，是剩余差异的来源。"},{"type":"insights","title":"怎么读这张图","items":[{"text":"**低并发已对齐**：C1 单路 -2.6%、每用户 -3.0%，说明同硬件同模型下两套栈的绝对性能接近。"},{"text":"**中并发我方略高**：C4–C16 合计 +7.8% 至 +10.7%。差异可能来自 vLLM MTP-2 与 SGLang EAGLE 的批处理开销，未隔离。"},{"text":"**峰值不可比**：我方槽位 128 且未达拐点，onprem.ai 槽位 64 且已回落。要真比需双方都用 64 槽跑到拐点。"},{"text":"**论坛数据只作量级参照**：16 请求挤 4 槽，TTFT 中位 7.1 s 含 12 个请求排队，合计吞吐不是并发数的函数。"}]}],"sources":["我方实测：`logging/pro6000-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1`（full-20261206 五轮中位数 + peak-20261206 三轮中位数）。RTX PRO 6000 Blackwell Server Edition 96GB，aiserver03 GPU5，PCIe 无 NVLink，NVFP4 modelopt MIXED_PRECISION + FP8 KV，MTP-2，vLLM 0.29.0。","公开来源：onprem.ai https://www.onprem.ai/en/ai-llm-models/qwen36-35b-a3b/ （2026-11-14，256K profile，SGLang v0.5.17 + EAGLE steps 3 / draft 4）；NVIDIA 论坛主题 371810 https://forums.developer.nvidia.com/t/371810 （2026-05-31，vLLM nightly，MTP-3，槽位 4）。","**非 MTP 换算**：`非 MTP = TPS ÷ 接受长度`。该式不是独立校验：`steps_per_s` 本身即定义为 `aggregate_tps ÷ accept_len_effective`，两者相除恒等。**两侧均未真正关掉 MTP 复测。**","**峰值口径**：判定为合计增幅 \u003c 5% 或单用户 \u003c 20 tok/s 任一触发。我方 0K 到 C128 仍 +13.9%，属槽位上限而非拐点。"]}</script>
+<script>
+(function () {
+  const data = JSON.parse(document.getElementById('data').textContent);
+  const esc = (value) => String(value ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const rich = (value) => esc(value).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<span class="hl">$1</span>');
+  const tone = (value) => (/^(strong|blue|green|amber|ink)$/.test(value || '') ? value : 'ink');
+  const widthStyle = (value) => (typeof value === 'string' && /^\d+(\.\d+)?(px|%|em|rem)$/.test(value.trim()) ? ' style="width:' + value.trim() + '"' : '');
+  let poster = document.getElementById('poster');
+  const cardWidth = Number(data.width);
+  if (Number.isFinite(cardWidth) && cardWidth >= 240 && cardWidth <= 2400) {
+    poster.style.width = cardWidth + 'px';
+    poster.style.zoom = String(cardWidth / 372);
+  }
+  poster.dataset.theme = /^(navy|slate|paper)$/.test(data.theme || '') ? data.theme : 'navy';
+  const parts = [];
+
+  if (data.hero) {
+    const hero = data.hero;
+    parts.push(
+      '<header class="hero">' +
+      (hero.eyebrow ? '<p class="eyebrow">' + esc(hero.eyebrow) + '</p>' : '') +
+      (hero.title ? '<h1>' + esc(hero.title) + '</h1>' : '') +
+      (hero.subtitle ? '<p class="subtitle">' + rich(hero.subtitle) + '</p>' : '') +
+      '</header>'
+    );
+  }
+
+  for (const section of data.sections || []) {
+    if (section.type === 'lead') {
+      parts.push(
+        '<section class="card">' +
+        (section.title ? '<h2>' + esc(section.title) + '</h2>' : '') +
+        '<p class="lead">' + rich(section.text || '') + '</p>' +
+        '</section>'
+      );
+    } else if (section.type === 'table') {
+      const columns = section.columns || [];
+      const head = columns.map((column, index) => '<th' + (index === 0 ? '' : ' class="c-' + tone(column.tone) + '"') + widthStyle(column.width) + '>' + esc(column.title || '') + '</th>').join('');
+      const body = (section.rows || []).map((row) => {
+        const cells = row.cells || [];
+        const first = '<th scope="row"' + widthStyle(columns[0] && columns[0].width) + '>' + esc(row.label || '') + '</th>';
+        const rest = columns.slice(1).map((column, index) => {
+          const cell = cells[index] || {};
+          const cls = cell.tone ? ' class="c-' + tone(cell.tone) + (cell.muted ? ' muted' : '') + '"' : (cell.muted ? ' class="muted"' : '');
+          return '<td' + cls + widthStyle(column.width) + '>' + esc(cell.text ?? '') + (cell.sub ? '<small>' + esc(cell.sub) + '</small>' : '') + '</td>';
+        }).join('');
+        return '<tr>' + first + rest + '</tr>';
+      }).join('');
+      parts.push(
+        '<section class="card">' +
+        (section.title ? '<h2>' + esc(section.title) + (section.unit ? '<span class="unit">' + esc(section.unit) + '</span>' : '') + '</h2>' : '') +
+        '<table class="table"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table>' +
+        (section.callout ? '<p class="callout ' + (section.callout.tone === 'warn' ? 'warn' : 'info') + '">' + rich(section.callout.text) + '</p>' : '') +
+        (section.note ? '<p class="card-note">' + rich(section.note) + '</p>' : '') +
+        '</section>'
+      );
+    } else if (section.type === 'bars') {
+      const rows = section.rows || [];
+      const values = rows.map((row) => Number(row.value)).filter((value) => Number.isFinite(value));
+      const scale = Number(section.scale) > 0 ? Number(section.scale) : Math.max(...values, 1);
+      const body = rows.map((row) => {
+        const width = Math.max(0, Math.min(100, Number(row.value) / scale * 100));
+        return (
+          '<div class="bar-row tone-' + tone(row.tone || 'blue') + '">' +
+          '<div class="bar-head"><span class="bar-label">' + esc(row.label || '') + (row.sub ? '<span> · ' + esc(row.sub) + '</span>' : '') + '</span>' +
+          '<span class="bar-value">' + esc(row.display ?? row.value) + '</span></div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + width.toFixed(2) + '%"></div></div>' +
+          '</div>'
+        );
+      }).join('');
+      parts.push(
+        '<section class="card">' +
+        (section.title ? '<h2>' + esc(section.title) + (section.unit ? '<span class="unit">' + esc(section.unit) + '</span>' : '') + '</h2>' : '') +
+        '<div class="bars">' + body + '</div>' +
+        (section.callout ? '<p class="callout ' + (section.callout.tone === 'warn' ? 'warn' : 'info') + '">' + rich(section.callout.text) + '</p>' : '') +
+        (section.note ? '<p class="card-note">' + rich(section.note) + '</p>' : '') +
+        '</section>'
+      );
+    } else if (section.type === 'metrics') {
+      const items = (section.items || []).map((item) => (
+        '<div class="metric-card tone-' + tone(item.tone || 'blue') + '">' +
+        (item.label ? '<p class="k">' + esc(item.label) + '</p>' : '') +
+        '<p class="v">' + esc(item.value ?? '') + '</p>' +
+        (item.note ? '<p class="d">' + esc(item.note) + '</p>' : '') +
+        '</div>'
+      )).join('');
+      parts.push('<section class="metrics" style="grid-template-columns:repeat(' + Math.max(1, Number(section.columns) || 2) + ',1fr)">' + items + '</section>');
+    } else if (section.type === 'groupbars') {
+      const series = section.series || [];
+      const legend = section.legend === false ? '' : (
+        '<div class="gb-legend">' + series.map((item) => (
+          '<span><i style="--color:var(--' + (item.tone === 'green' ? 'green' : item.tone === 'strong' ? 'blue-strong' : item.tone === 'amber' ? 'amber' : item.tone === 'ink' ? 'ink' : 'blue') + ')"></i>' + esc(item.name || '') + '</span>'
+        )).join('') + '</div>'
+      );
+      const numeric = [];
+      for (const row of section.rows || []) {
+        for (const item of series) {
+          const value = row.values && row.values[item.name];
+          if (typeof value === 'number' && Number.isFinite(value)) numeric.push(value);
+        }
+      }
+      const scale = Number(section.scale) > 0 ? Number(section.scale) : Math.max(...numeric, 1);
+      const body = (section.rows || []).map((row) => {
+        const lines = series.map((item) => {
+          const raw = row.values ? row.values[item.name] : undefined;
+          const isNumber = typeof raw === 'number' && Number.isFinite(raw);
+          const width = isNumber ? Math.max(0, Math.min(100, raw / scale * 100)) : 0;
+          const display = isNumber ? (row.display && row.display[item.name] !== undefined ? row.display[item.name] : String(raw)) : (raw == null ? '—' : String(raw));
+          return (
+            '<div class="gb-line tone-' + tone(item.tone || 'blue') + (isNumber ? '' : ' is-na') + '">' +
+            '<div class="gb-track">' + (isNumber ? '<div class="gb-fill" style="width:' + width.toFixed(2) + '%"></div>' : '') + '</div>' +
+            '<span class="gb-value">' + esc(display) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+        return '<div class="gb-row"><div class="gb-label">' + esc(row.label || '') + '</div>' + lines + '</div>';
+      }).join('');
+      parts.push(
+        '<section class="card">' +
+        (section.title ? '<h2>' + esc(section.title) + (section.unit ? '<span class="unit">' + esc(section.unit) + '</span>' : '') + '</h2>' : '') +
+        legend +
+        '<div class="gb-rows">' + body + '</div>' +
+        (section.callout ? '<p class="callout ' + (section.callout.tone === 'warn' ? 'warn' : 'info') + '">' + rich(section.callout.text) + '</p>' : '') +
+        (section.note ? '<p class="card-note">' + rich(section.note) + '</p>' : '') +
+        '</section>'
+      );
+    } else if (section.type === 'insights') {
+      const items = (section.items || []).map((item, index) => {
+        const number = item.number || String(index + 1).padStart(2, '0');
+        return '<li><span class="n">' + esc(number) + '</span><span>' + rich(item.text || '') + '</span></li>';
+      }).join('');
+      parts.push(
+        '<section class="insights">' +
+        (section.title ? '<h2>' + esc(section.title) + '</h2>' : '') +
+        '<ol>' + items + '</ol>' +
+        '</section>'
+      );
+    }
+  }
+
+  if (data.sources && data.sources.length) {
+    parts.push('<footer class="sources">' + data.sources.map((line) => '<div>' + rich(line) + '</div>').join('') + '</footer>');
+  }
+  poster.innerHTML = parts.join('');
+})();
+</script>
+</body>
+</html>

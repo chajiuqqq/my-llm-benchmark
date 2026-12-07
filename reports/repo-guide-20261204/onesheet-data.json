@@ -1,10 +1,10 @@
 {
   "theme": "minimal",
   "eyebrow": "my-llm-benchmark · 接手指南",
-  "meta": "2026-12-04",
+  "meta": "2026-12-06",
   "title": "一张图看懂这个仓库",
-  "subtitle": "目录结构<span class=\"sep\">·</span>怎么跑一条记录<span class=\"sep\">·</span>文档怎么写",
-  "header_note": "摘自 README.md / AGENTS.md / benchmark/README.md；完整口径以 benchmark/README.md 为准",
+  "subtitle": "目录结构<span class=\"sep\">·</span>记录怎么命名<span class=\"sep\">·</span>每轮必须落盘什么",
+  "header_note": "摘自 AGENTS.md（2026-12-06 命名规则与落盘要求）与 README.md；benchmark 口径以 benchmark/README.md 为准",
   "sections": [
     {
       "type": "tree",
@@ -14,58 +14,70 @@
         {
           "title": "仓库根目录",
           "rows": [
-            { "root": true, "name": "my-llm-benchmark/", "note": "LLM 推理性能基准：部署脚本、测试脚本、日志与报告" },
+            { "root": true, "name": "my-llm-benchmark/", "note": "LLM 推理性能基准：部署脚本、测试脚本、记录与报告" },
             { "glyph": "├──", "name": "benchmark/", "note": "公共测试脚本：run.py · summarize.py · llm_decode_bench.py · test_workflow.py" },
             { "glyph": "├──", "name": "deployment/", "note": "部署脚本：compose · deploy.sh · 镜像补丁 · Bento 迁移材料" },
-            { "glyph": "├──", "name": "logging/", "note": "测试记录，按 模型-引擎-TP-PP 命名；记录专属脚本也放这里" },
-            { "glyph": "├──", "name": "reports/", "note": "额外整理的跨记录对比报告" },
+            { "glyph": "├──", "name": "logging/", "note": "测试记录，按 显卡-模型-引擎-TP-PP 命名；记录专属脚本也放这里" },
+            { "glyph": "├──", "name": "reports/", "note": "跨记录对比、知识库实测摘录、历史日志汇总" },
+            { "glyph": "├──", "name": "tools/site/", "note": "站点构建脚本、发布清单和页面素材" },
             { "glyph": "├──", "name": "site/", "note": "子仓库：AI 推理性能实测站点（git submodule）" },
-            { "glyph": "├──", "name": "AGENTS.md", "note": "规则：目录约定 · 命名规则 · 改动原则" },
-            { "glyph": "└──", "name": "README.md", "note": "流程：benchmark 步骤 · 记录表 · 服务器连接 · site 更新" }
+            { "glyph": "├──", "name": "AGENTS.md", "note": "规则：目录约定 · 命名规则 · 落盘要求 · 改动原则" },
+            { "glyph": "└──", "name": "README.md", "note": "流程：benchmark 步骤 · 记录表 · 服务器连接" }
           ]
         },
         {
-          "title": "logging/ 下一条记录里有什么",
+          "title": "logging/ 下一条记录、一轮测试里有什么",
           "rows": [
-            { "root": true, "name": "logging/<模型-引擎-TP-PP>/", "note": "例：pro5000-deepseek-v4.1-flash-vllm-tp8-pp1" },
+            { "root": true, "name": "logging/<显卡-模型-引擎-TP-PP>/", "note": "例：pro5000-deepseek-v4.1-flash-vllm-tp8-pp1（现有 15 条记录）" },
             { "glyph": "├──", "name": "README.md", "note": "结论 · 配置 · Benchmark · 测试口径 · 运维 · 目录索引" },
             { "glyph": "├──", "name": "bench.sh", "note": "调 $script_dir/../../benchmark/run.py 跑公共流程" },
-            { "glyph": "└──", "name": "results/", "note": "decode*.json · samples.csv · manifest.json · summary.md · 完整日志" }
+            { "glyph": "└──", "name": "<本轮目录>/", "note": "例：full-20261206 / peak-20261207" },
+            { "glyph": "    ├──", "name": "deployment.md", "note": "人类可读的部署说明（必须）" },
+            { "glyph": "    ├──", "name": "deployment.json", "note": "机器可读，供后续汇总（必须）" },
+            { "glyph": "    ├──", "name": "gpu-memory.log", "note": "四个时点的 nvidia-smi 原始输出，各带时间戳" },
+            { "glyph": "    ├──", "name": "server.log", "note": "启动参数与镜像 digest 的证据" },
+            { "glyph": "    ├──", "name": "maintenance.log", "note": "腾退与恢复的证据" },
+            { "glyph": "    └──", "name": "decode*.json", "note": "samples.csv · manifest.json · summary.md · 完整日志" }
           ]
         }
       ]
     },
     {
-      "type": "steps",
-      "title": "怎么跑一条记录：4 步",
-      "note": "命令从仓库根目录执行；结果目录必须尚不存在",
+      "type": "list",
+      "title": "记录怎么命名：显卡-模型-引擎-TP-PP",
+      "note": "三者都以证据为准，不凭报告标题推断",
       "columns": 2,
       "items": [
-        { "label": "01 部署并记参数", "text": "用 deployment/ 起服务；从当次启动日志取 KV cache size → --kv-budget，/v1/models 的 max_model_len → --model-context-limit" },
-        { "label": "02 冒烟", "text": "/health 返回 200 → 一条真实生成确认输出非空 → smoke.py；视觉模型另跑 vision_input_test.py" },
-        { "label": "03 跑基准", "text": "先 --dry-run 预览计划，再跑完整矩阵（默认 5 轮取中位数）；任一轮无效则整格 INVALID" },
-        { "label": "04 归档", "text": "结果目录归入 logging/<模型-引擎-TP-PP>/，清掉 __pycache__；跨记录对比写进 reports/" }
+        { "label": "显卡前缀", "text": "实测卡型简写，全小写无空格：pro6000 · pro5000 · gb10；须与本轮 deployment.md / gpu-memory.log 里的卡型一致" },
+        { "label": "TP/PP", "text": "取启动日志的 tensor_parallel_size / pipeline_parallel_size；现有 15 条记录 PP 均为 1" },
+        { "label": "末尾限定词", "text": "同模型同并行度但不同 checkpoint 或硬件时追加：-nvfp4 · -uncensored-fp8 · -v1-gpu45 · -bento-debug-20261125-26" },
+        { "label": "同卡型不同版本", "text": "容量或功耗版本不同（如 Max-Q）时同样追加限定词" }
       ]
     },
     {
       "type": "list",
-      "title": "文档怎么写：四个文件，四种用途",
-      "note": "写之前先想清楚是给谁看的",
+      "title": "每轮必须落盘：缺了就不算完整记录",
+      "note": "缺失即不得据其出报告或做跨记录对比",
       "columns": 2,
       "items": [
-        { "label": "AGENTS.md", "text": "只写规则：每个目录放什么 / 不放什么、命名格式、只增不改、改完 benchmark/ 跑 unittest 自检" },
-        { "label": "根 README.md", "text": "写给人看：目录结构、logging 记录表、benchmark 步骤、服务器连接信息" },
-        { "label": "benchmark/README.md", "text": "写完整口径：测试矩阵、命令、产物解读、指标定义（TPOT / 合计 TPS / 单用户 TPS）" },
-        { "label": "记录 README.md", "text": "写证据：结论 → 配置 → Benchmark → 测试口径与证据边界 → 运维 → 目录索引" }
+        { "label": "起止时间", "text": "ISO 8601 带时区；开始取脚本起跑时刻（不是服务启动时刻），异常退出也必须写结束时间" },
+        { "label": "部署方式", "text": "docker run / compose / k8s：容器名、镜像 digest、端口" },
+        { "label": "主机与硬件", "text": "主机名/IP、卡型、卡数、驱动版本、有无 NVLink" },
+        { "label": "权重与离线", "text": "权重路径、挂载方式、是否 HF_HUB_OFFLINE=1" },
+        { "label": "关键启动参数", "text": "TP/PP、上下文上限、槽位、batched tokens、显存利用率、KV dtype、推测解码与 Engram 的本轮实际取值" },
+        { "label": "服务就绪情况", "text": "启动到就绪耗时、/v1/models 校验结果、冒烟结果、KV cache tokens" },
+        { "label": "显存四个时点", "text": "测试前（腾退后）、服务就绪后、测试进行中、测试结束并清理容器后；完整字段 nvidia-smi，各带时间戳" },
+        { "label": "腾退与恢复", "text": "停用或缩容了哪些 deployment / 版本，恢复结果与退出码" }
       ]
     }
   ],
   "footer": {
-    "label": "三条底线",
+    "label": "三条底线与当前差距",
     "items": [
       "记录目录是历史证据，<b>只增不改</b>：修脚本不改数据，补说明不改原始日志。",
-      "目录名里的 TP/PP 必须与启动日志的 tensor_parallel_size / pipeline_parallel_size 一致，不凭报告标题推断。",
-      "峰值判定、256K 必测、INVALID 规则等完整标准见根 README.md §5–§7。"
+      "时间与显存由脚本现场采集，写进 <b>trap</b> 收尾流程，中断和失败也能落盘；不要事后手填或从别的记录复制。",
+      "现状（2026-12-06）：15 条记录中 14 条有 deployment.md / deployment.json，但 gpu-memory.log 只有 7 份；README 记录表漏了 gb10-qwen4-35b-a3b-vllm-tp1-pp1。",
+      "根 README 的 benchmark 流程（§1–§8）尚未写入 deployment.md / deployment.json 落盘步骤，接手时需补。"
     ]
   }
 }

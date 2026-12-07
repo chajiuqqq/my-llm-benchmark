@@ -1,0 +1,164 @@
+{
+  "theme": "slate",
+  "meta": {
+    "model": "Qwen3.6-35B-A3B",
+    "hardware": "1× RTX PRO 6000 Blackwell",
+    "date": "2026-12-07",
+    "unit": "tok/s"
+  },
+  "series": [
+    {
+      "id": "mine_mtp",
+      "name": "我方实测 · MTP-2",
+      "short": "我方 MTP-2",
+      "color": "#f59e0b",
+      "width": 3,
+      "dash": null,
+      "marker": "square",
+      "label_all": true,
+      "points": [
+        { "c": 1,   "agg": 292.15,  "per": 293.99 },
+        { "c": 2,   "agg": 570.37,  "per": 286.45 },
+        { "c": 4,   "agg": 990.71,  "per": 250.97 },
+        { "c": 8,   "agg": 1595.08, "per": 201.54 },
+        { "c": 16,  "agg": 2446.56, "per": 155.46 },
+        { "c": 32,  "agg": 3392.43, "per": 108.26 },
+        { "c": 48,  "agg": 4250.94, "per": 90.55 },
+        { "c": 64,  "agg": 4880.87, "per": 77.88 },
+        { "c": 96,  "agg": 5416.62, "per": 57.75 },
+        { "c": 128, "agg": 6171.47, "per": 49.37 }
+      ]
+    },
+    {
+      "id": "mine_nomtp",
+      "name": "我方 · 非 MTP（换算）",
+      "short": "我方 非MTP",
+      "color": "#fbbf24",
+      "width": 2,
+      "dash": "6 4",
+      "marker": "diamond",
+      "label_all": false,
+      "derived": true,
+      "points": [
+        { "c": 1,   "agg": 130.80,  "per": 131.62 },
+        { "c": 2,   "agg": 250.87,  "per": 125.99 },
+        { "c": 4,   "agg": 434.36,  "per": 110.03 },
+        { "c": 8,   "agg": 699.00,  "per": 88.32 },
+        { "c": 16,  "agg": 1082.85, "per": 68.80 },
+        { "c": 32,  "agg": 1506.92, "per": 48.09 },
+        { "c": 48,  "agg": 1887.29, "per": 40.20 },
+        { "c": 64,  "agg": 2170.77, "per": 34.64 },
+        { "c": 96,  "agg": 2410.90, "per": 25.70 },
+        { "c": 128, "agg": 2745.76, "per": 21.97 }
+      ]
+    },
+    {
+      "id": "onprem",
+      "name": "onprem.ai · EAGLE",
+      "short": "onprem.ai",
+      "color": "#38bdf8",
+      "width": 2.4,
+      "dash": null,
+      "marker": "circle",
+      "label_all": false,
+      "points": [
+        { "c": 1,  "agg": 300,  "per": 303 },
+        { "c": 2,  "agg": 522,  "per": 265 },
+        { "c": 4,  "agg": 904,  "per": 230 },
+        { "c": 8,  "agg": 1441, "per": 185 },
+        { "c": 16, "agg": 2270, "per": 145 },
+        { "c": 32, "agg": 3346, "per": 106 },
+        { "c": 48, "agg": 3847, "per": 90 },
+        { "c": 64, "agg": 3846, "per": 91 }
+      ]
+    },
+    {
+      "id": "millstone_nomtp",
+      "name": "Millstone · FP8 非 MTP",
+      "short": "Millstone FP8",
+      "color": "#a78bfa",
+      "width": 2,
+      "dash": "2 4",
+      "marker": "triangle",
+      "label_all": false,
+      "sparse": true,
+      "points": [
+        { "c": 1, "agg": 196.4, "per": 196.4, "ctx": "1K" },
+        { "c": 5, "agg": 449.0, "per": null,  "ctx": "1K" }
+      ]
+    },
+    {
+      "id": "millstone_mtp",
+      "name": "Millstone · FP8 MTP",
+      "short": "Millstone FP8+MTP",
+      "color": "#c4b5fd",
+      "width": 2,
+      "dash": "2 4",
+      "marker": "triangle",
+      "label_all": false,
+      "sparse": true,
+      "points": [
+        { "c": 1, "agg": 219.2, "per": 219.2, "ctx": "1K" },
+        { "c": 5, "agg": 620.7, "per": null,  "ctx": "1K" }
+      ]
+    }
+  ],
+  "peaks": [
+    {
+      "chart": "agg",
+      "series": "mine_mtp",
+      "c": 128,
+      "value": 6171.47,
+      "note": "未达拐点，仍 +13.9%"
+    },
+    {
+      "chart": "agg",
+      "series": "onprem",
+      "c": 48,
+      "value": 3847,
+      "note": "C64 回落 3846"
+    },
+    {
+      "chart": "agg",
+      "series": "millstone_mtp",
+      "c": 5,
+      "value": 620.7,
+      "note": "报告峰值 @1K"
+    }
+  ],
+  "caveats": [
+    {
+      "k": "引擎与推测解码不同",
+      "v": "我方 vLLM 0.29.0 + MTP-2；onprem.ai SGLang v0.5.17 + EAGLE（页面标 MTP，compose 实为 EAGLE）。"
+    },
+    {
+      "k": "Millstone 是 FP8 不是 NVFP4",
+      "v": "精度不同，权重体积与带宽占用都不同；且并发只测 1/2/3/5，系统吞吐仅公布 3 个点，只能画稀疏点。"
+    },
+    {
+      "k": "每用户吞吐口径不同",
+      "v": "我方是 output_tps_per_user_avg（均值）；onprem.ai 是 1 ÷ ITL_p50（中位数），其自身数据显示 8 并发可差 2.1 倍。"
+    },
+    {
+      "k": "非 MTP 系列是换算值",
+      "v": "非 MTP = TPS ÷ 接受长度。steps_per_s 本身即定义为 aggregate_tps ÷ accept_len_effective，两者相除恒等，不构成独立校验。我方未真正关掉 MTP 复测。"
+    },
+    {
+      "k": "峰值不可直接比",
+      "v": "我方 peak 轮把 max_num_seqs 从 64 提到 128；onprem.ai 256K profile 为 --max-running-requests 64。+60.4% 主要来自槽位翻倍。"
+    }
+  ],
+  "spec_table": [
+    { "k": "硬件", "mine": "RTX PRO 6000 Blackwell Server Edition 96GB", "onprem": "RTX PRO 6000 Blackwell", "millstone": "RTX PRO 6000 Blackwell 96GB" },
+    { "k": "权重精度", "mine": "NVFP4（modelopt MIXED_PRECISION）", "onprem": "NVFP4（compressed-tensors）", "millstone": "FP8" },
+    { "k": "KV dtype", "mine": "fp8", "onprem": "默认（未指定）", "millstone": "全精度" },
+    { "k": "引擎", "mine": "vLLM 0.29.0", "onprem": "SGLang v0.5.17", "millstone": "vLLM（版本未公布）" },
+    { "k": "推测解码", "mine": "MTP-2", "onprem": "EAGLE steps 3 / draft 4", "millstone": "无 / MTP" },
+    { "k": "上下文上限", "mine": "262,144", "onprem": "262,144", "millstone": "未公布" },
+    { "k": "并发槽位", "mine": "64（peak 轮 128）", "onprem": "64", "millstone": "未公布" },
+    { "k": "前缀缓存", "mine": "开启", "onprem": "未说明", "millstone": "关闭" },
+    { "k": "输入 / 输出", "mine": "77 / 至 8192（EOS 放行）", "onprem": "≈285 / 1024（max-decode）", "millstone": "精确 1K / 1024（关闭 EOS）" },
+    { "k": "统计方式", "mine": "30 s 稳态窗口 · 5 轮中位数", "onprem": "跑到平台（plateau）", "millstone": "跑到吞吐收敛" },
+    { "k": "单路定义", "mine": "output_tps_per_user_avg", "onprem": "1 ÷ ITL_p50", "millstone": "报告值" }
+  ]
+}

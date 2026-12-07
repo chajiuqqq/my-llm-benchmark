@@ -1,0 +1,475 @@
+{
+  "title": "Qwen3.6-35B-A3B-NVFP4 on GB10 (DGX Spark)",
+  "subtitle": "并发 × 吞吐 · 仅上下文 ≤ 4K 的公开数据",
+  "series": [
+    {
+      "id": "mine",
+      "name": "我方实测 (spark-189a, MTP-3, vLLM 0.34.0)",
+      "highlight": true,
+      "note": "NVFP4 nv-community · 前缀缓存关闭 · 槽位 64 · 输入 77 tok / 输出至 8192 上限 · 30 s 稳态窗口 · 5 轮中位数",
+      "points": [
+        {
+          "c": 1,
+          "agg": 105.49,
+          "per": 106.94,
+          "ctx": "0K (77 tok)"
+        },
+        {
+          "c": 2,
+          "agg": 164.44,
+          "per": 84.29,
+          "ctx": "0K (77 tok)"
+        },
+        {
+          "c": 4,
+          "agg": 243.77,
+          "per": 62.38,
+          "ctx": "0K (77 tok)"
+        },
+        {
+          "c": 8,
+          "agg": 351.23,
+          "per": 45.23,
+          "ctx": "0K (77 tok)"
+        },
+        {
+          "c": 16,
+          "agg": 490.51,
+          "per": 32.06,
+          "ctx": "0K (77 tok)"
+        },
+        {
+          "c": 32,
+          "agg": 658.9,
+          "per": 21.93,
+          "ctx": "0K (77 tok)"
+        },
+        {
+          "c": 48,
+          "agg": 763.47,
+          "per": 17.1,
+          "ctx": "0K (77 tok)"
+        },
+        {
+          "c": 64,
+          "agg": 833.09,
+          "per": 14.06,
+          "ctx": "0K (77 tok)"
+        }
+      ]
+    },
+    {
+      "id": "gpuwerk",
+      "name": "GPUwerk (MTP-3, vLLM 0.34.1rc1)",
+      "note": "12 条 prompt 约 70–80 tok · 输出 512 · 前缀缓存关闭 · 槽位 64 · 每档 2 轮",
+      "points": [
+        {
+          "c": 1,
+          "agg": 117.4,
+          "per": 120.0,
+          "ctx": "≈70–80 tok"
+        },
+        {
+          "c": 2,
+          "agg": 177.0,
+          "per": 91.9,
+          "ctx": "≈70–80 tok"
+        },
+        {
+          "c": 4,
+          "agg": 257.1,
+          "per": 66.5,
+          "ctx": "≈70–80 tok"
+        },
+        {
+          "c": 8,
+          "agg": 315.4,
+          "per": 52.0,
+          "ctx": "≈70–80 tok"
+        },
+        {
+          "c": 16,
+          "agg": 460.4,
+          "per": 31.0,
+          "ctx": "≈70–80 tok"
+        },
+        {
+          "c": 32,
+          "agg": 641.8,
+          "per": 21.6,
+          "ctx": "≈70–80 tok"
+        },
+        {
+          "c": 64,
+          "agg": 776.9,
+          "per": 16.2,
+          "ctx": "≈70–80 tok"
+        }
+      ]
+    },
+    {
+      "id": "gpuwerk_nomtp",
+      "name": "GPUwerk (无 MTP, vLLM 0.34.1rc1)",
+      "note": "同上配置，真正关掉 MTP 的实测基线",
+      "points": [
+        {
+          "c": 1,
+          "agg": 81.4,
+          "per": 82.0,
+          "ctx": "≈70–80 tok"
+        },
+        {
+          "c": 2,
+          "agg": 124.7,
+          "per": 62.9,
+          "ctx": "≈70–80 tok"
+        },
+        {
+          "c": 4,
+          "agg": 192.4,
+          "per": 48.8,
+          "ctx": "≈70–80 tok"
+        },
+        {
+          "c": 8,
+          "agg": 235.5,
+          "per": 38.5,
+          "ctx": "≈70–80 tok"
+        },
+        {
+          "c": 16,
+          "agg": 361.1,
+          "per": 22.8,
+          "ctx": "≈70–80 tok"
+        },
+        {
+          "c": 32,
+          "agg": 488.6,
+          "per": 15.4,
+          "ctx": "≈70–80 tok"
+        },
+        {
+          "c": 64,
+          "agg": 585.0,
+          "per": 12.0,
+          "ctx": "≈70–80 tok"
+        }
+      ]
+    },
+    {
+      "id": "liviuyuki_mtp",
+      "name": "liviuyuki #13 (MTP-3, vLLM 0.26.1rc1)",
+      "note": "Lenovo ThinkStation PGX · 槽位 32 · 输入输出长度未公布 · 4 次运行交替 MTP 开/关",
+      "points": [
+        {
+          "c": 1,
+          "agg": 100.8,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 2,
+          "agg": 146.4,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 4,
+          "agg": 252.2,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 8,
+          "agg": 381.1,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 16,
+          "agg": 547.1,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 32,
+          "agg": 732.5,
+          "per": null,
+          "ctx": "未公布"
+        }
+      ]
+    },
+    {
+      "id": "liviuyuki_nomtp",
+      "name": "liviuyuki #13 (无 MTP, 同机交替基线)",
+      "note": "同机交替 5 次无 MTP 运行 · 跨两天复现 569.1 vs 569.0",
+      "points": [
+        {
+          "c": 1,
+          "agg": 69.3,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 2,
+          "agg": 109.2,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 4,
+          "agg": 179.0,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 8,
+          "agg": 280.1,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 16,
+          "agg": 408.8,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 32,
+          "agg": 569.0,
+          "per": null,
+          "ctx": "未公布"
+        }
+      ]
+    },
+    {
+      "id": "miaai",
+      "name": "MiaAI-Lab (MTP-2, unsloth NVFP4, vLLM ~0.26)",
+      "note": "FlashInfer B12X 线性层 · 输出 500 · 输入长度未公布 · 约 1 分钟墙钟",
+      "points": [
+        {
+          "c": 1,
+          "agg": 95.1,
+          "per": 95.1,
+          "ctx": "未公布"
+        },
+        {
+          "c": 2,
+          "agg": 132.0,
+          "per": 67.3,
+          "ctx": "未公布"
+        },
+        {
+          "c": 3,
+          "agg": 149.4,
+          "per": 50.3,
+          "ctx": "未公布"
+        },
+        {
+          "c": 4,
+          "agg": 171.6,
+          "per": 49.7,
+          "ctx": "未公布"
+        },
+        {
+          "c": 6,
+          "agg": 235.3,
+          "per": 40.5,
+          "ctx": "未公布"
+        },
+        {
+          "c": 8,
+          "agg": 317.0,
+          "per": 41.1,
+          "ctx": "未公布"
+        }
+      ]
+    },
+    {
+      "id": "wantez",
+      "name": "wantez #11 (MTP-3, vLLM 0.22.1rc1, llama-benchy)",
+      "note": "pp2048 + tg128 = 2048 输入 / 128 输出 · 合计生成吞吐",
+      "points": [
+        {
+          "c": 1,
+          "agg": 114.8,
+          "per": null,
+          "ctx": "2048 in / 128 out"
+        },
+        {
+          "c": 2,
+          "agg": 170.7,
+          "per": null,
+          "ctx": "2048 in / 128 out"
+        },
+        {
+          "c": 4,
+          "agg": 198.4,
+          "per": null,
+          "ctx": "2048 in / 128 out"
+        }
+      ]
+    },
+    {
+      "id": "r0b0tlab",
+      "name": "r0b0tlab (SGLang 原生 MTP-2, RedHatAI NVFP4)",
+      "note": "flashinfer_cutlass · 单条长解码 512 tok / 8.91 s",
+      "points": [
+        {
+          "c": 1,
+          "agg": 61.49,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 2,
+          "agg": 97.87,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 4,
+          "agg": 174.69,
+          "per": null,
+          "ctx": "未公布"
+        }
+      ]
+    },
+    {
+      "id": "anubhav_dflash",
+      "name": "anubhavgupta (SGLang + DFlash2 block 8)",
+      "note": "unsloth NVFP4 · max_tokens 1024 · 含 prefill 的墙钟速度 · 4 类 prompt ｜ ⚠ c=1 为 4 类 prompt 均值，与 c=2/c=10 的轮询口径不完全相同，连线仅供参考",
+      "points": [
+        {
+          "c": 1,
+          "agg": 120.1,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 2,
+          "agg": 149.8,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 10,
+          "agg": 308.1,
+          "per": 44.5,
+          "ctx": "未公布"
+        }
+      ],
+      "mixed": true
+    },
+    {
+      "id": "anubhav_mtp",
+      "name": "anubhavgupta (SGLang + MTP-3)",
+      "note": "同上；c=1 为 4 类 prompt 均值 86.3（code 104.0 / chat 74.2） ｜ ⚠ c=1 为 4 类 prompt 均值，与 c=2/c=10 的轮询口径不完全相同，连线仅供参考",
+      "points": [
+        {
+          "c": 1,
+          "agg": 86.3,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 2,
+          "agg": 131.8,
+          "per": null,
+          "ctx": "未公布"
+        }
+      ],
+      "mixed": true
+    },
+    {
+      "id": "anubhav_nospec",
+      "name": "anubhavgupta (SGLang 无推测)",
+      "note": "同上；c=1 均值 66.7 ｜ ⚠ c=1 为 4 类 prompt 均值，与 c=2/c=10 的轮询口径不完全相同，连线仅供参考",
+      "points": [
+        {
+          "c": 1,
+          "agg": 66.7,
+          "per": null,
+          "ctx": "未公布"
+        },
+        {
+          "c": 2,
+          "agg": 94.0,
+          "per": null,
+          "ctx": "未公布"
+        }
+      ],
+      "mixed": true
+    },
+    {
+      "id": "plague_mtp3_1k",
+      "name": "THe-Plague (MTP-3, 1K ctx)",
+      "note": "seqs=1 · 输出 256 · --max-num-seqs 1 · 单点，无并发阶梯",
+      "points": [
+        {
+          "c": 1,
+          "agg": 92.2,
+          "per": 92.2,
+          "ctx": "1K"
+        }
+      ]
+    },
+    {
+      "id": "shahizat_376703",
+      "name": "shahizat #376703 (无 MTP, vLLM 0.25.0)",
+      "note": "100 请求 / 1K in / 1K out · --request-rate 100 · --ignore-eos · 100 并发全部同时在跑",
+      "points": [
+        {
+          "c": 100,
+          "agg": 435.84,
+          "per": null,
+          "ctx": "1K in / 1K out",
+          "variant": "unsloth-Fast + flashinfer_b12x"
+        },
+        {
+          "c": 100,
+          "agg": 404.24,
+          "per": null,
+          "ctx": "1K in / 1K out",
+          "variant": "nvidia + Marlin"
+        }
+      ],
+      "mixed": true
+    },
+    {
+      "id": "plague_mtp3_4k",
+      "name": "THe-Plague (MTP-3, 4K ctx)",
+      "note": "seqs=1 · 输出 256 · --max-num-seqs 1 · 单点，无并发阶梯",
+      "points": [
+        {
+          "c": 1,
+          "agg": 95.2,
+          "per": 95.2,
+          "ctx": "4K"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "src": "shahizat #371810 主帖",
+      "why": "--max-num-seqs 4 却打 16 请求，实际只有 4 路在飞；TTFT 25–168 s 含 12 个请求排队。合计吞吐不是并发数的函数。"
+    },
+    {
+      "src": "THe-Plague MTP=2 seqs=4 行",
+      "why": "该行是 seqs=4 下的单流速度（87.2 / 75.5），不是 4 并发合计；不可当作并发点。"
+    },
+    {
+      "src": "anubhavgupta 高并发点 (8K–262K)",
+      "why": "1,059 / 1,434 tok/s 等均为 MEM_FRACTION_STATIC=0.95 阈值吞吐，每点跑在各自最大安全并发上（457 只是 4K 档上限）；且 8K 以上超出 4K 筛选。"
+    },
+    {
+      "src": "Reddit TechnigmaAI tg512 22.12",
+      "why": "作者自述为未启用 MTP 与优化核函数的早期反面基线，不代表当前配置水平。"
+    },
+    {
+      "src": "jbourny (#376484)",
+      "why": "使用 -tp 2 双卡，非单颗 GB10。"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "theme": "slate",
+  "meta": {
+    "model": "Qwen3.6-35B-A3B",
+    "hardware": "1× RTX PRO 6000 Blackwell",
+    "date": "2026-12-07",
+    "unit": "tok/s"
+  },
+  "series": [
+    {
+      "id": "mine_mtp",
+      "name": "我方实测 · MTP-2",
+      "color": "#f59e0b",
+      "width": 3,
+      "dash": null,
+      "marker": "square",
+      "label_all": true,
+      "points": [
+        { "c": 1,   "agg": 292.15,  "per": 293.99 },
+        { "c": 2,   "agg": 570.37,  "per": 286.45 },
+        { "c": 4,   "agg": 990.71,  "per": 250.97 },
+        { "c": 8,   "agg": 1595.08, "per": 201.54 },
+        { "c": 16,  "agg": 2446.56, "per": 155.46 },
+        { "c": 32,  "agg": 3392.43, "per": 108.26 },
+        { "c": 48,  "agg": 4250.94, "per": 90.55 },
+        { "c": 64,  "agg": 4880.87, "per": 77.88 },
+        { "c": 96,  "agg": 5416.62, "per": 57.75 },
+        { "c": 128, "agg": 6171.47, "per": 49.37 }
+      ]
+    },
+    {
+      "id": "mine_nomtp",
+      "name": "我方 · 非 MTP（换算）",
+      "color": "#fbbf24",
+      "width": 2,
+      "dash": "6 4",
+      "marker": "diamond",
+      "label_all": false,
+      "derived": true,
+      "points": [
+        { "c": 1,   "agg": 130.80,  "per": 131.62 },
+        { "c": 2,   "agg": 250.87,  "per": 125.99 },
+        { "c": 4,   "agg": 434.36,  "per": 110.03 },
+        { "c": 8,   "agg": 699.00,  "per": 88.32 },
+        { "c": 16,  "agg": 1082.85, "per": 68.80 },
+        { "c": 32,  "agg": 1506.92, "per": 48.09 },
+        { "c": 48,  "agg": 1887.29, "per": 40.20 },
+        { "c": 64,  "agg": 2170.77, "per": 34.64 },
+        { "c": 96,  "agg": 2410.90, "per": 25.70 },
+        { "c": 128, "agg": 2745.76, "per": 21.97 }
+      ]
+    },
+    {
+      "id": "koopah_mtp",
+      "name": "Koopah · MTP k=4（vLLM 0.26）",
+      "color": "#38bdf8",
+      "width": 2.4,
+      "dash": null,
+      "marker": "circle",
+      "label_all": false,
+      "points": [
+        { "c": 1,  "agg": 341,  "per": 341 },
+        { "c": 16, "agg": 2976, "per": 186 },
+        { "c": 96, "agg": 5818, "per": 61 }
+      ]
+    },
+    {
+      "id": "koopah_nospec",
+      "name": "Koopah · 无推测（vLLM 0.26）",
+      "color": "#0ea5e9",
+      "width": 2,
+      "dash": "2 4",
+      "marker": "circle",
+      "label_all": false,
+      "points": [
+        { "c": 1,  "agg": 185,  "per": 185 },
+        { "c": 16, "agg": 1838, "per": 115 },
+        { "c": 96, "agg": 4790, "per": 50 }
+      ]
+    },
+    {
+      "id": "koopah_dspark",
+      "name": "Koopah · DSpark k=8（vLLM 0.26）",
+      "color": "#34d399",
+      "width": 2.4,
+      "dash": null,
+      "marker": "triangle",
+      "label_all": false,
+      "points": [
+        { "c": 1,  "agg": 568,  "per": 568 },
+        { "c": 16, "agg": 4144, "per": 259 },
+        { "c": 96, "agg": 6835, "per": 71 }
+      ]
+    },
+    {
+      "id": "kyaky_nvidia",
+      "name": "kyaky · nvidia 权重（vLLM 0.23）",
+      "color": "#a78bfa",
+      "width": 2,
+      "dash": "2 4",
+      "marker": "triangle",
+      "label_all": false,
+      "points": [
+        { "c": 1,  "agg": 223.6, "per": 223.6 },
+        { "c": 16, "agg": 1646,  "per": null }
+      ]
+    },
+    {
+      "id": "shahizat_376703",
+      "name": "shahizat #376703 · 100 请求 1K/1K",
+      "color": "#94a3b8",
+      "width": 2,
+      "dash": "2 4",
+      "marker": "triangle",
+      "label_all": false,
+      "sparse": true,
+      "points": [
+        { "c": 100, "agg": 3218.35, "per": null, "variant": "unsloth-Fast + b12x" },
+        { "c": 100, "agg": 2186.98, "per": null, "variant": "nvidia + Marlin" }
+      ]
+    }
+  ],
+  "peaks": [
+    {
+      "chart": "agg",
+      "series": "mine_mtp",
+      "c": 128,
+      "value": 6171.47,
+      "note": "未达拐点，仍 +13.9%"
+    },
+    {
+      "chart": "agg",
+      "series": "koopah_dspark",
+      "c": 96,
+      "value": 6835,
+      "note": "bs96 最高点"
+    }
+  ],
+  "caveats": [
+    {
+      "k": "Koopah 硬件是 Max-Q 版本",
+      "v": "Koopah 明确写 RTX PRO 6000 Blackwell 96 GB（Max-Q）；我方是 Server Edition。Max-Q 功耗上限更低，同芯片不同功耗墙。"
+    },
+    {
+      "k": "压测协议不同",
+      "v": "Koopah：16 拼接 GSM8K、强制 1024 输出、temperature 0.7、关闭 prompt caching、每点 3 轮平均。我方：77 tok 输入、输出至 8192（EOS 放行）、temperature 1.0、30 s 稳态窗口、5 轮中位数。"
+    },
+    {
+      "k": "权重与推测解码档位都不同",
+      "v": "Koopah 用 unsloth NVFP4 + MTP k=4 或 DSpark k=8；我方用 modelopt MIXED_PRECISION + MTP-2。DSpark 是外挂草稿模型，不是 MTP。"
+    },
+    {
+      "k": "我方在中并发落后、高并发追平",
+      "v": "对 Koopah MTP k=4：C16 我方低 17.8%（2446.6 vs 2976），但 C96 只低 6.9%（5416.6 vs 5818）。差距随并发收窄。"
+    },
+    {
+      "k": "非 MTP 换算与 Koopah 实测不可混同",
+      "v": "我方非 MTP 是 TPS ÷ 接受长度的换算值；Koopah 的无推测是真正关掉推测的实测。C16 上我方换算 1082.9 对 Koopah 实测 1838，低 41.1%——这包含接受长度估算误差。"
+    },
+    {
+      "k": "NOSIBLE 数据未纳入",
+      "v": "文档称稳态 6064.6 tok/s、$0.126/M，但原链接返回 404，无法核实，故不画入图中。"
+    }
+  ],
+  "spec_table": [
+    { "k": "硬件", "mine": "RTX PRO 6000 Blackwell Server Edition 96GB", "koopah": "RTX PRO 6000 Blackwell 96GB（Max-Q）", "kyaky": "RTX PRO 6000 Blackwell" },
+    { "k": "权重", "mine": "NVFP4（modelopt MIXED_PRECISION）", "koopah": "unsloth NVFP4（冻结版 612d523c58）", "kyaky": "四款 NVFP4 同测" },
+    { "k": "引擎", "mine": "vLLM 0.29.0", "koopah": "vLLM 0.26 / SGLang fork", "kyaky": "vLLM 0.23（Marlin）" },
+    { "k": "推测解码", "mine": "MTP-2", "koopah": "MTP k=4 / DSpark k=8 / 无", "kyaky": "默认（无外挂）" },
+    { "k": "并发档", "mine": "1/2/4/8/16/32/48/64/96/128", "koopah": "bs1 / bs16 / bs96", "kyaky": "1 / N=16" },
+    { "k": "输入 / 输出", "mine": "77 / 至 8192（EOS 放行）", "koopah": "16 拼接 GSM8K / 强制 1024", "kyaky": "未公布" },
+    { "k": "温度", "mine": "1.0", "koopah": "0.7", "kyaky": "未公布" },
+    { "k": "前缀缓存", "mine": "开启", "koopah": "关闭", "kyaky": "未公布" },
+    { "k": "统计方式", "mine": "30 s 稳态窗口 · 5 轮中位数", "koopah": "每点 3 轮平均", "kyaky": "引擎 /metrics 读取" },
+    { "k": "每用户定义", "mine": "output_tps_per_user_avg", "koopah": "首 token 到完成的中位速率", "kyaky": "未公布" }
+  ]
+}

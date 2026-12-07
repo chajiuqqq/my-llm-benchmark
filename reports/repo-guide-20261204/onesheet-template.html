@@ -189,9 +189,9 @@
     /* tree */
     .tree-group + .tree-group { margin-top: 20px; }
     .tree-title { font-size: 17px; font-weight: 700; color: var(--muted); margin: 16px 0 6px; }
-    .tree-row { display: grid; grid-template-columns: 40px 292px 1fr; align-items: baseline; column-gap: 10px; padding: 7px 0; }
+    .tree-row { display: grid; grid-template-columns: 44px 336px 1fr; align-items: baseline; column-gap: 10px; padding: 7px 0; }
     .tree-row .tk { font: 600 18px/1.4 "DejaVu Sans Mono", "Noto Sans Mono", ui-monospace, monospace; color: var(--muted); white-space: pre; }
-    .tree-row .tn { font: 700 19px/1.4 "DejaVu Sans Mono", "Noto Sans Mono", ui-monospace, monospace; color: var(--ink); white-space: nowrap; }
+    .tree-row .tn { font: 700 18px/1.4 "DejaVu Sans Mono", "Noto Sans Mono", ui-monospace, monospace; color: var(--ink); white-space: nowrap; }
     .tree-row .td { font-size: 17px; line-height: 1.45; color: color-mix(in srgb, var(--ink) 78%, var(--muted)); }
     .tree-row.root .tn { color: var(--accent); }
 
@@ -299,7 +299,12 @@
       } else if (section.type === "tree") {
         const groups = (section.groups || []).map(group => {
           const title = group.title ? `<div class="tree-title">${escaped(group.title)}</div>` : "";
-          const rows = (group.rows || []).map(row => `<div class="tree-row${row.root ? " root" : ""}"><span class="tk">${escaped(row.glyph || "")}</span><span class="tn">${escaped(row.name)}</span><span class="td">${escaped(row.note || "")}</span></div>`).join("");
+          const rows = (group.rows || []).map(row => {
+            const raw = String(row.glyph || "");
+            const lead = (raw.match(/^ */) || [""])[0].length;
+            const pad = lead ? ` style="padding-left:${lead * 9}px"` : "";
+            return `<div class="tree-row${row.root ? " root" : ""}"><span class="tk">${escaped(raw.trim())}</span><span class="tn"${pad}>${escaped(row.name)}</span><span class="td">${escaped(row.note || "")}</span></div>`;
+          }).join("");
           return `<div class="tree-group">${title}${rows}</div>`;
         }).join("");
         body = `<div class="tree">${groups}</div>`;

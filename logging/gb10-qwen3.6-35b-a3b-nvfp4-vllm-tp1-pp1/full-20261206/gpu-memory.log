@@ -1,0 +1,12 @@
+### 2026-12-07T00:09:02+08:00 测试前（服务启动前，GPU 空闲）before_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 38, 9.91 W
+### 2026-12-07T00:09:02+08:00 服务就绪后（after_ready）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 38, 9.91 W
+### 2026-12-07T00:24:02+08:00 测试进行中（during_test）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 72, 67.05 W
+### 2026-12-07T05:11:31+08:00 测试结束且容器清理后（after_cleanup）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 63, 14.74 W

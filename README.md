@@ -32,6 +32,8 @@ LLM 推理性能基准仓库：部署脚本、测试脚本、测试日志与汇�
 | `pro5000-deepseek-v4.1-flash-uncensored-fp8-vllm-tp8-pp1` | DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8 | vLLM | TP8/PP1 | aiserver-test02 `100.110.78.23` | 2026-11-11，性能数据来自 131072 上下文旧配置 |
 | `pro6000-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1` | Qwen3.6-35B-A3B-NVFP4 | vLLM | TP1/PP1（GPU5） | aiserver03 `10.10.80.30` | 2026-12-06 full 矩阵 |
 | `gb10-qwen3.6-35b-a3b-vllm-tp1-pp1` | Qwen3.6-35B-A3B（NVFP4-Fast + MTP2） | vLLM（NIM） | TP1/PP1 | aitopatom-ae7f `192.168.39.82` | 2026-11-18，见 `REPORT.md` |
+| `gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1` | Qwen3.6-35B-A3B-NVFP4（nv-community） | vLLM 0.34.0 | TP1/PP1（MTP3，关闭前缀缓存） | spark-189a `10.10.20.79` | 2026-12-07，full 5 轮 + peak 3 轮 |
+| `pro6000-qwen4-35b-a3b-vllm-tp1-pp1` | Qwen4-35B-A3B（BF16 + NVFP4 KV） | vLLM（`vllm-openai:qwen4`） | TP1/PP1（GPU5，MTP-7，前缀缓存） | aiserver03 `10.10.80.30` | 2026-12-06 full 矩阵，有效并发受 KV 容量限制 |
 
 所有记录的 PP 均为 1（启动日志 `pipeline_parallel_size=1`），DCP 均为 1。
 
@@ -218,6 +220,7 @@ LLM 推理用权重（`config.json` 存在，可直接起服务）：
 | `/data2/lukealonso-MiMo-V2.5-NVFP4` | 171G | `lukealonso/MiMo-V2.5-NVFP4` |
 | `/data2/mimo-dflash` | 2.8G | `XiaomiMiMo/MiMo-V2.5-DFlash` |
 | `/data/Qwen4-35B-A3B` | 106G | `Qwen/Qwen4-35B-A3B` |
+| `/data/Qwen4-35B-A3B-FP8` | 56G | `Qwen/Qwen4-35B-A3B-FP8` |
 | `/data/Qwen3.6-35B-A3B` | 67G | `Qwen/Qwen3.6-35B-A3B` |
 | `/data/DeepSeek-V4-Flash` | 149G | `deepseek-ai/DeepSeek-V4-Flash` |
 | `/data/MiniMax-M2.7` | 215G | `MiniMaxAI/MiniMax-M2.7` |
@@ -255,6 +258,8 @@ LLM 推理用权重（`config.json` 存在，可直接起服务）：
 - 机器上共 4 块 NVMe，全部已分配给 LVM，**没有空闲盘也没有未分配 extent**；
   `sda`–`sdd` 是 0 字节的 AMI Virtual HDisk 占位。如需扩容要 sudo 查 RAID/BMC。
 - `/data2` 已用 98%，再放模型前先确认容量；新的大模型建议放 `/data`。
+- `Qwen4-35B-A3B` / `Qwen4-35B-A3B-FP8` 均从 ModelScope `Qwen/` 命名空间下载
+  （2026-12-06/07），目录无 `.hfd`，已逐文件比对 ModelScope 清单的文件数与大小。
 
 ### aiserver-test — 8 × RTX PRO 5000 72GB
 
@@ -294,6 +299,7 @@ LLM 推理用权重（`config.json` 存在，可直接起服务）：
 |---|---|---|
 | aiserver02 | `ssh pindev@10.10.80.29` | 评测结果同步来源；rsync 需 `-i ~/.ssh/test_server` |
 | GB10 测试机 | `ssh pindev@192.168.39.82`（`aitopatom-ae7f`） | GIGABYTE AI TOP ATOM，1 × GB10，128GB 统一内存，驱动 580.178.04 |
+| spark189a | `ssh spark189a`（`devv@10.10.20.79`） | NVIDIA DGX Spark（GB10），权重在 `/home/devv/models/`；**必须走 VPN**，mihomo 将 `10.0.0.0/8` 判 DIRECT 会掐断连接 |
 | 16 卡 Turin 平台 | `ssh root@10.229.14.14` | 16 × RTX PRO 6000 Blackwell；DS4-Pro TP16、Kimi K2.6 辅助机 |
 
 ### 本机 SSH 配置
@@ -307,6 +313,16 @@ rsync -avz -e "ssh -i ~/.ssh/test_server" \
   pindev@10.10.80.29:/home/pindev/Work/genai-perf/results/* \
   <本地目标目录>
 ```
+
+#### spark189a 权重
+
+权重统一放 `/home/devv/models/`，来源均为 ModelScope：
+
+| 路径 | 大小 | 来源仓库 |
+|---|---|---|
+| `/home/devv/models/Qwen3.6-35B-A3B-NVFP4` | 22G | `nv-community/Qwen3.6-35B-A3B-NVFP4` |
+| `/home/devv/models/Qwen4-35B-A3B` | 106G | `Qwen/Qwen4-35B-A3B` |
+| `/home/devv/models/Qwen4-35B-A3B-FP8` | 56G | `Qwen/Qwen4-35B-A3B-FP8` |
 
 ## site 子仓库
 

@@ -19,7 +19,8 @@ set -euo pipefail
 #                             C1..C32 and the peak ladder goes higher, so the
 #                             slot count must exceed the highest concurrency or
 #                             cells fail as "insufficient concurrency" and the
-#                             whole run exits non-zero.)
+#                             whole run exits non-zero. Override with
+#                             MAX_NUM_SEQS for the peak ladder.)
 #   * gpu_memory_utilization 0.85 (raised from GB10's 0.6: a dedicated 96 GB
 #                             card has no desktop GUI sharing unified memory)
 #   * kv_cache_dtype fp8     (hf_quant_config.json declares kv_cache_quant_algo
@@ -32,6 +33,12 @@ max_num_seqs="${MAX_NUM_SEQS:-64}"
 max_num_batched_tokens="${MAX_NUM_BATCHED_TOKENS:-8192}"
 max_model_len="${MAX_MODEL_LEN:-262144}"
 mtp_tokens="${MTP_TOKENS:-2}"
+# With MTP the runtime's decode_query_len is num_speculative_tokens + 1, and
+# vLLM derives num_reqs = num_tokens // decode_query_len for its uniform-decode
+# CUDA graphs. The default capture list tops out at 96 tokens, which only
+# covers 32 concurrent sequences at decode_query_len=3, so higher concurrency
+# silently falls back to eager. Keep the capture ceiling at slots x query_len.
+max_cudagraph_capture_size="${MAX_CUDAGRAPH_CAPTURE_SIZE:-$((max_num_seqs * (mtp_tokens + 1)))}"
 name="${NAME:-qwen36-35b-a3b-nvfp4-tp1-20261206}"
 volume="${VOLUME:-qwen36-35b-a3b-nvfp4-tp1-runtime}"
 model_src="${MODEL_SRC:-/data2/Qwen3.6-35B-A3B-NVFP4}"
@@ -58,9 +65,10 @@ docker run -d --name "$name" --label "qwen36.run=${RUN_LABEL:-$name}" --init --i
   --max-num-batched-tokens "$max_num_batched_tokens" \
   --gpu-memory-utilization "$util" \
   --kv-cache-dtype fp8 \
+  --max-cudagraph-capture-size "$max_cudagraph_capture_size" \
   --speculative-config "{\"method\":\"mtp\",\"num_speculative_tokens\":${mtp_tokens}}" \
   --trust-remote-code
 
-printf 'Started %s (tp=1 gpus=%s util=%s seqs=%s batched=%s len=%s mtp=%s port=%s)\n' \
+printf 'Started %s (tp=1 gpus=%s util=%s seqs=%s batched=%s len=%s mtp=%s cgbs=%s port=%s)\n' \
   "$name" "$gpus" "$util" "$max_num_seqs" "$max_num_batched_tokens" \
-  "$max_model_len" "$mtp_tokens" "$port"
+  "$max_model_len" "$mtp_tokens" "$max_cudagraph_capture_size" "$port"

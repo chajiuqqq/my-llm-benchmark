@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Qwen3.6-35B-A3B × RTX PRO 6000 · 并发吞吐折线</title>
+<style>
+  :root {
+    --bg: #14161c;
+    --panel: #1c1f27;
+    --panel-2: #232732;
+    --line: #333846;
+    --ink: #eceff4;
+    --ink-2: #b4bccb;
+    --ink-3: #7d8799;
+    --grid: #2a2f3b;
+    --axis: #454c5d;
+    --peak: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body {
+    width: 1180px;
+    font-family: "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC",
+                 "DejaVu Sans", sans-serif;
+    color: var(--ink);
+    padding: 38px 42px 46px;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  header { margin-bottom: 24px; }
+  .eyebrow {
+    font-size: 12.5px; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 9px;
+  }
+  h1 { font-size: 31px; line-height: 1.25; margin: 0 0 9px; font-weight: 700; }
+  h1 .x { color: var(--ink-3); font-weight: 400; margin: 0 .28em; }
+  .sub { font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
+  .sub b { color: var(--ink); }
+
+  .panel {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 13px; padding: 22px 24px 18px; margin-bottom: 22px;
+  }
+  .panel h2 { font-size: 19px; margin: 0 0 4px; font-weight: 700; }
+  .panel .desc { font-size: 13px; color: var(--ink-2); margin: 0 0 14px; line-height: 1.55; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 8px 20px;
+    margin: 0 0 12px; font-size: 12.5px; color: var(--ink-2);
+  }
+  .lg { display: flex; align-items: center; gap: 7px; }
+  .lg svg { display: block; flex: 0 0 auto; }
+  .lg .derived { color: var(--ink-3); }
+
+  svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
+  .tick { fill: var(--ink-3); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .axis-label { fill: var(--ink-3); font-size: 12px; }
+  .gridline { stroke: var(--grid); stroke-width: 1; }
+  .axisline { stroke: var(--axis); stroke-width: 1.2; }
+  .pt-label { font-size: 10.5px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .pt-label.mine { fill: #f59e0b; font-weight: 700; font-size: 11px; }
+  .peak-label { font-size: 11.5px; fill: var(--peak); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .peak-note { font-size: 10.5px; fill: var(--ink-3); }
+
+  .foot {
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--ink-3); line-height: 1.65;
+  }
+  .foot b { color: var(--ink-2); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th {
+    color: var(--ink-3); font-weight: 600; font-size: 11.5px;
+    letter-spacing: .05em; text-transform: uppercase;
+  }
+  td.k { color: var(--ink); white-space: nowrap; font-weight: 600; }
+  td.v { color: var(--ink-2); line-height: 1.5; }
+  td.v.mine { color: #fbbf24; }
+
+  .caveats { margin: 0; padding: 0; list-style: none; }
+  .caveats li {
+    padding: 9px 0; border-bottom: 1px solid var(--line);
+    font-size: 12.8px; line-height: 1.6; color: var(--ink-2);
+  }
+  .caveats li:last-child { border-bottom: none; }
+  .caveats b { color: var(--ink); }
+
+  .sources { font-size: 11.8px; color: var(--ink-3); line-height: 1.7; }
+  .sources b { color: var(--ink-2); }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: .95em; color: var(--ink-2); }
+</style>
+</head>
+<body id="poster">
+
+<header>
+  <div class="eyebrow">并发 × 吞吐折线 · 1× RTX PRO 6000 Blackwell 96GB · 2026-12-07</div>
+  <h1>Qwen3.6-35B-A3B<span class="x">×</span>RTX PRO 6000</h1>
+  <div class="sub">
+    我方 <b>vLLM 0.29.0 + MTP-2</b> 实测（5 轮中位数）对比 <b>onprem.ai</b>（SGLang + EAGLE）
+    与 <b>Millstone AI</b>（FP8）。我方非 MTP 系列为 <b>TPS ÷ 接受长度</b> 的换算值。
+  </div>
+</header>
+
+<section class="panel">
+  <h2>图 1 · 并发 × 总计吞吐</h2>
+  <p class="desc">纵轴为全部并发请求的生成吞吐合计（tok/s）。我方每点标注数值；公开来源仅标注峰值。</p>
+  <div class="legend" id="legend1"></div>
+  <svg class="chart" id="chart1" viewBox="0 0 1096 470" role="img"
+       aria-label="并发数与总计吞吐折线图"></svg>
+  <div class="foot">
+    <b>可比区间 C1–C32：</b>我方与 onprem.ai 的上下文上限同为 262,144、槽位同为 64。
+    C1 我方 292 对 300（<b>-2.6%</b>），C8 我方 1595 对 1441（<b>+10.7%</b>），C32 我方 3392 对 3346（<b>+1.4%</b>）。<br>
+    <b>C48 以上不可比：</b>我方 peak 轮把 <code>max_num_seqs</code> 从 64 提到 128，onprem.ai 固定 64。
+  </div>
+</section>
+
+<section class="panel">
+  <h2>图 2 · 并发 × 单用户吞吐</h2>
+  <p class="desc">纵轴为单个用户看到的生成速度（tok/s）。Millstone 在 5 并发处未公布每用户值，该点缺失。</p>
+  <div class="legend" id="legend2"></div>
+  <svg class="chart" id="chart2" viewBox="0 0 1096 470" role="img"
+       aria-label="并发数与单用户吞吐折线图"></svg>
+  <div class="foot">
+    <b>口径不同，百分比只当趋势：</b>我方是 <code>output_tps_per_user_avg</code>（均值），
+    onprem.ai 是 <code>1 ÷ ITL_p50</code>（中位数）——其自身数据显示两者在 8 并发可差 2.1 倍。<br>
+    <b>Millstone 的两点</b>均为 1K 上下文（196.4 非 MTP / 219.2 MTP），与 5 并发的系统吞吐不在同一指标上。
+  </div>
+</section>
+
+<section class="panel">
+  <h2>口径对照</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:15%">维度</th>
+        <th style="width:28%">我方实测</th>
+        <th style="width:28%">onprem.ai</th>
+        <th style="width:29%">Millstone AI</th>
+      </tr>
+    </thead>
+    <tbody id="spec"></tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>读图前必须知道的五件事</h2>
+  <ul class="caveats" id="caveats"></ul>
+</section>
+
+<section class="panel">
+  <div class="sources">
+    <b>我方实测：</b><code>logging/pro6000-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1</code>（full-20261206 五轮中位数 +
+    peak-20261206 三轮中位数）。aiserver03 GPU5，PCIe 无 NVLink，NVFP4 modelopt MIXED_PRECISION + FP8 KV，MTP-2。<br>
+    <b>公开来源：</b>onprem.ai <code>https://www.onprem.ai/en/ai-llm-models/qwen36-35b-a3b/</code>
+    （2026-11-14，256K profile，max-decode workload）；Millstone AI
+    <code>https://www.millstoneai.com/inference-benchmark/qwen3-6-35b-a3b-fp8-1x-rtx-pro-6000-blackwell</code>
+    （2026-05-25，FP8，1K 上下文）。<br>
+    <b>Millstone 报告内部一处不自洽：</b>自称 1→5 并发扩展 2.9×，但峰值 449.0 ÷ 单请求 196.4 仅 2.29×。
+    因此未采用该倍数反推并发阶梯，只画报告明确给出的两个点。
+  </div>
+</section>
+
+<script id="data" type="application/json">{"theme": "slate", "meta": {"model": "Qwen3.6-35B-A3B", "hardware": "1× RTX PRO 6000 Blackwell", "date": "2026-12-07", "unit": "tok/s"}, "series": [{"id": "mine_mtp", "name": "我方实测 · MTP-2", "short": "我方 MTP-2", "color": "#f59e0b", "width": 3, "dash": null, "marker": "square", "label_all": true, "points": [{"c": 1, "agg": 292.15, "per": 293.99}, {"c": 2, "agg": 570.37, "per": 286.45}, {"c": 4, "agg": 990.71, "per": 250.97}, {"c": 8, "agg": 1595.08, "per": 201.54}, {"c": 16, "agg": 2446.56, "per": 155.46}, {"c": 32, "agg": 3392.43, "per": 108.26}, {"c": 48, "agg": 4250.94, "per": 90.55}, {"c": 64, "agg": 4880.87, "per": 77.88}, {"c": 96, "agg": 5416.62, "per": 57.75}, {"c": 128, "agg": 6171.47, "per": 49.37}]}, {"id": "mine_nomtp", "name": "我方 · 非 MTP（换算）", "short": "我方 非MTP", "color": "#fbbf24", "width": 2, "dash": "6 4", "marker": "diamond", "label_all": false, "derived": true, "points": [{"c": 1, "agg": 130.8, "per": 131.62}, {"c": 2, "agg": 250.87, "per": 125.99}, {"c": 4, "agg": 434.36, "per": 110.03}, {"c": 8, "agg": 699.0, "per": 88.32}, {"c": 16, "agg": 1082.85, "per": 68.8}, {"c": 32, "agg": 1506.92, "per": 48.09}, {"c": 48, "agg": 1887.29, "per": 40.2}, {"c": 64, "agg": 2170.77, "per": 34.64}, {"c": 96, "agg": 2410.9, "per": 25.7}, {"c": 128, "agg": 2745.76, "per": 21.97}]}, {"id": "onprem", "name": "onprem.ai · EAGLE", "short": "onprem.ai", "color": "#38bdf8", "width": 2.4, "dash": null, "marker": "circle", "label_all": false, "points": [{"c": 1, "agg": 300, "per": 303}, {"c": 2, "agg": 522, "per": 265}, {"c": 4, "agg": 904, "per": 230}, {"c": 8, "agg": 1441, "per": 185}, {"c": 16, "agg": 2270, "per": 145}, {"c": 32, "agg": 3346, "per": 106}, {"c": 48, "agg": 3847, "per": 90}, {"c": 64, "agg": 3846, "per": 91}]}, {"id": "millstone_nomtp", "name": "Millstone · FP8 非 MTP", "short": "Millstone FP8", "color": "#a78bfa", "width": 2, "dash": "2 4", "marker": "triangle", "label_all": false, "sparse": true, "points": [{"c": 1, "agg": 196.4, "per": 196.4, "ctx": "1K"}, {"c": 5, "agg": 449.0, "per": null, "ctx": "1K"}]}, {"id": "millstone_mtp", "name": "Millstone · FP8 MTP", "short": "Millstone FP8+MTP", "color": "#c4b5fd", "width": 2, "dash": "2 4", "marker": "triangle", "label_all": false, "sparse": true, "points": [{"c": 1, "agg": 219.2, "per": 219.2, "ctx": "1K"}, {"c": 5, "agg": 620.7, "per": null, "ctx": "1K"}]}], "peaks": [{"chart": "agg", "series": "mine_mtp", "c": 128, "value": 6171.47, "note": "未达拐点，仍 +13.9%"}, {"chart": "agg", "series": "onprem", "c": 48, "value": 3847, "note": "C64 回落 3846"}, {"chart": "agg", "series": "millstone_mtp", "c": 5, "value": 620.7, "note": "报告峰值 @1K"}], "caveats": [{"k": "引擎与推测解码不同", "v": "我方 vLLM 0.29.0 + MTP-2；onprem.ai SGLang v0.5.17 + EAGLE（页面标 MTP，compose 实为 EAGLE）。"}, {"k": "Millstone 是 FP8 不是 NVFP4", "v": "精度不同，权重体积与带宽占用都不同；且并发只测 1/2/3/5，系统吞吐仅公布 3 个点，只能画稀疏点。"}, {"k": "每用户吞吐口径不同", "v": "我方是 output_tps_per_user_avg（均值）；onprem.ai 是 1 ÷ ITL_p50（中位数），其自身数据显示 8 并发可差 2.1 倍。"}, {"k": "非 MTP 系列是换算值", "v": "非 MTP = TPS ÷ 接受长度。steps_per_s 本身即定义为 aggregate_tps ÷ accept_len_effective，两者相除恒等，不构成独立校验。我方未真正关掉 MTP 复测。"}, {"k": "峰值不可直接比", "v": "我方 peak 轮把 max_num_seqs 从 64 提到 128；onprem.ai 256K profile 为 --max-running-requests 64。+60.4% 主要来自槽位翻倍。"}], "spec_table": [{"k": "硬件", "mine": "RTX PRO 6000 Blackwell Server Edition 96GB", "onprem": "RTX PRO 6000 Blackwell", "millstone": "RTX PRO 6000 Blackwell 96GB"}, {"k": "权重精度", "mine": "NVFP4（modelopt MIXED_PRECISION）", "onprem": "NVFP4（compressed-tensors）", "millstone": "FP8"}, {"k": "KV dtype", "mine": "fp8", "onprem": "默认（未指定）", "millstone": "全精度"}, {"k": "引擎", "mine": "vLLM 0.29.0", "onprem": "SGLang v0.5.17", "millstone": "vLLM（版本未公布）"}, {"k": "推测解码", "mine": "MTP-2", "onprem": "EAGLE steps 3 / draft 4", "millstone": "无 / MTP"}, {"k": "上下文上限", "mine": "262,144", "onprem": "262,144", "millstone": "未公布"}, {"k": "并发槽位", "mine": "64（peak 轮 128）", "onprem": "64", "millstone": "未公布"}, {"k": "前缀缓存", "mine": "开启", "onprem": "未说明", "millstone": "关闭"}, {"k": "输入 / 输出", "mine": "77 / 至 8192（EOS 放行）", "onprem": "≈285 / 1024（max-decode）", "millstone": "精确 1K / 1024（关闭 EOS）"}, {"k": "统计方式", "mine": "30 s 稳态窗口 · 5 轮中位数", "onprem": "跑到平台（plateau）", "millstone": "跑到吞吐收敛"}, {"k": "单路定义", "mine": "output_tps_per_user_avg", "onprem": "1 ÷ ITL_p50", "millstone": "报告值"}]}</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("data").textContent);
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  var CONC = [1, 2, 4, 8, 16, 32, 48, 64, 96, 128];
+  var W = 1096, H = 470;
+  var M = { top: 26, right: 30, bottom: 52, left: 66 };
+  var PW = W - M.left - M.right;
+  var PH = H - M.top - M.bottom;
+
+  function markerPath(kind, cx, cy, r) {
+    if (kind === "square") {
+      return '<rect x="' + (cx - r).toFixed(1) + '" y="' + (cy - r).toFixed(1) +
+             '" width="' + (r * 2) + '" height="' + (r * 2) + '" rx="1.5"';
+    }
+    if (kind === "diamond") {
+      var d = r * 1.25;
+      return '<path d="M' + cx.toFixed(1) + ' ' + (cy - d).toFixed(1) +
+             ' L' + (cx + d).toFixed(1) + ' ' + cy.toFixed(1) +
+             ' L' + cx.toFixed(1) + ' ' + (cy + d).toFixed(1) +
+             ' L' + (cx - d).toFixed(1) + ' ' + cy.toFixed(1) + ' Z"';
+    }
+    if (kind === "triangle") {
+      var t = r * 1.3;
+      return '<path d="M' + cx.toFixed(1) + ' ' + (cy - t).toFixed(1) +
+             ' L' + (cx + t).toFixed(1) + ' ' + (cy + t * 0.85).toFixed(1) +
+             ' L' + (cx - t).toFixed(1) + ' ' + (cy + t * 0.85).toFixed(1) + ' Z"';
+    }
+    return '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r + '"';
+  }
+
+  function buildChart(svgId, legendId, key, yMax, yTicks, yLabel) {
+    var svg = document.getElementById(svgId);
+    var lx0 = Math.log(CONC[0]), lx1 = Math.log(CONC[CONC.length - 1]);
+    function sx(c) { return M.left + (Math.log(c) - lx0) / (lx1 - lx0) * PW; }
+    function sy(v) { return M.top + PH - (v / yMax) * PH; }
+
+    var out = [];
+
+    yTicks.forEach(function (t) {
+      var y = sy(t);
+      out.push('<line class="gridline" x1="' + M.left + '" y1="' + y.toFixed(1) +
+               '" x2="' + (M.left + PW) + '" y2="' + y.toFixed(1) + '"/>');
+      out.push('<text class="tick" x="' + (M.left - 10) + '" y="' + (y + 4).toFixed(1) +
+               '" text-anchor="end">' + t.toLocaleString("en-US") + '</text>');
+    });
+
+    CONC.forEach(function (c) {
+      var x = sx(c);
+      out.push('<line class="gridline" x1="' + x.toFixed(1) + '" y1="' + M.top +
+               '" x2="' + x.toFixed(1) + '" y2="' + (M.top + PH) + '"/>');
+      out.push('<text class="tick" x="' + x.toFixed(1) + '" y="' + (M.top + PH + 20) +
+               '" text-anchor="middle">' + c + '</text>');
+    });
+
+    out.push('<line class="axisline" x1="' + M.left + '" y1="' + (M.top + PH) +
+             '" x2="' + (M.left + PW) + '" y2="' + (M.top + PH) + '"/>');
+    out.push('<line class="axisline" x1="' + M.left + '" y1="' + M.top +
+             '" x2="' + M.left + '" y2="' + (M.top + PH) + '"/>');
+    out.push('<text class="axis-label" x="' + (M.left + PW / 2) + '" y="' + (H - 12) +
+             '" text-anchor="middle">并发数（对数轴）</text>');
+    out.push('<text class="axis-label" transform="translate(17,' + (M.top + PH / 2) +
+             ') rotate(-90)" text-anchor="middle">' + esc(yLabel) + '</text>');
+
+    // 稀疏系列（Millstone）先画，在底层
+    var ordered = DATA.series.slice().sort(function (a, b) {
+      var rank = function (s) { return s.sparse ? 0 : (s.derived ? 1 : 2); };
+      return rank(a) - rank(b);
+    });
+
+    ordered.forEach(function (s) {
+      var pts = s.points.filter(function (p) { return p[key] !== null && p[key] !== undefined; });
+      if (!pts.length) return;
+      pts.sort(function (a, b) { return a.c - b.c; });
+
+      if (pts.length > 1) {
+        var d = pts.map(function (p, i) {
+          return (i ? "L" : "M") + sx(p.c).toFixed(1) + " " + sy(p[key]).toFixed(1);
+        }).join(" ");
+        out.push('<path d="' + d + '" fill="none" stroke="' + s.color +
+                 '" stroke-width="' + s.width + '" stroke-linejoin="round" stroke-linecap="round"' +
+                 (s.dash ? ' stroke-dasharray="' + s.dash + '"' : '') +
+                 (s.sparse ? ' opacity="0.75"' : '') + '/>');
+      }
+
+      pts.forEach(function (p) {
+        out.push(markerPath(s.marker, sx(p.c), sy(p[key]), 4.2) +
+                 ' fill="' + s.color + '" stroke="#14161c" stroke-width="1.2"/>');
+      });
+
+      // 我方 MTP 系列每点标注；C1 单独下移，避开 Millstone 的 219/196 点
+      if (s.label_all) {
+        var LBL_DY = { 1: 20, 2: -11, 4: -11, 8: -11, 16: -11, 32: -11,
+                       48: -11, 64: -11, 96: -11, 128: 18 };
+        var LBL_ANCHOR = { 1: "start", 128: "end" };
+        pts.forEach(function (p) {
+          var v = p[key];
+          var dy = LBL_DY[p.c] !== undefined ? LBL_DY[p.c] : -11;
+          var anchor = LBL_ANCHOR[p.c] || "middle";
+          var dx = p.c === 1 ? 9 : (p.c === 128 ? -9 : 0);
+          out.push('<text class="pt-label mine" x="' + sx(p.c).toFixed(1) + '" y="' +
+                   (sy(v) + dy).toFixed(1) + '" text-anchor="' + anchor + '"' +
+                   (dx ? ' dx="' + dx + '"' : '') + '>' +
+                   v.toFixed(0) + '</text>');
+        });
+      }
+    });
+
+    // 峰值标注：按系列给独立偏移，避免互相压住
+    var PEAK_OFFSET = {
+      mine_mtp:        { dx: -14, dy: -14, anchor: "end",    noteDy: 0 },
+      onprem:          { dx: 14,  dy: 20,  anchor: "start",  noteDy: 14 },
+      millstone_mtp:   { dx: 14,  dy: -22, anchor: "start",  noteDy: 34 }
+    };
+    DATA.peaks.forEach(function (pk) {
+      if (pk.chart !== (key === "agg" ? "agg" : "per")) return;
+      var x = sx(pk.c), y = sy(pk.value);
+      var off = PEAK_OFFSET[pk.series] || { dx: 13, dy: -12, anchor: "start", noteDy: 0 };
+      out.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) +
+               '" r="8.5" fill="none" stroke="#f43f5e" stroke-width="2"/>');
+      out.push('<text class="peak-label" x="' + (x + off.dx).toFixed(1) + '" y="' + (y + off.dy).toFixed(1) +
+               '" text-anchor="' + off.anchor + '">峰值 ' + pk.value.toFixed(0) + '</text>');
+      out.push('<text class="peak-note" x="' + (x + off.dx).toFixed(1) + '" y="' + (y + off.dy + off.noteDy + 13).toFixed(1) +
+               '" text-anchor="' + off.anchor + '">' + esc(pk.note) + '</text>');
+    });
+
+    svg.innerHTML = out.join("");
+
+    // 图例
+    var lg = document.getElementById(legendId);
+    var html = "";
+    DATA.series.forEach(function (s) {
+      var n = s.points.filter(function (p) { return p[key] !== null && p[key] !== undefined; }).length;
+      if (!n) return;
+      html += '<span class="lg"><svg width="34" height="14" viewBox="0 0 34 14">' +
+              '<line x1="0" y1="7" x2="34" y2="7" stroke="' + s.color + '" stroke-width="' + s.width + '"' +
+              (s.dash ? ' stroke-dasharray="' + s.dash + '"' : '') + '/>' +
+              markerPath(s.marker, 17, 7, 4.2) + ' fill="' + s.color + '"/></svg>' +
+              '<span' + (s.derived ? ' class="derived"' : '') + '>' + esc(s.name) + '</span></span>';
+    });
+    lg.innerHTML = html;
+  }
+
+  buildChart("chart1", "legend1", "agg", 6500,
+             [0, 1000, 2000, 3000, 4000, 5000, 6000], "总计吞吐 tok/s");
+  buildChart("chart2", "legend2", "per", 320,
+             [0, 50, 100, 150, 200, 250, 300], "单用户吞吐 tok/s");
+
+  document.getElementById("spec").innerHTML = DATA.spec_table.map(function (r) {
+    return '<tr><td class="k">' + esc(r.k) + '</td>' +
+           '<td class="v mine">' + esc(r.mine) + '</td>' +
+           '<td class="v">' + esc(r.onprem) + '</td>' +
+           '<td class="v">' + esc(r.millstone) + '</td></tr>';
+  }).join("");
+
+  document.getElementById("caveats").innerHTML = DATA.caveats.map(function (c) {
+    return '<li><b>' + esc(c.k) + '：</b>' + esc(c.v) + '</li>';
+  }).join("");
+})();
+</script>
+</body>
+</html>

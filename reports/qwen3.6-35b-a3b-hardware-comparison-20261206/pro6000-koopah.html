@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Qwen3.6-35B-A3B × RTX PRO 6000 · 公开横评折线</title>
+<style>
+  :root {
+    --bg: #14161c;
+    --panel: #1c1f27;
+    --panel-2: #232732;
+    --line: #333846;
+    --ink: #eceff4;
+    --ink-2: #b4bccb;
+    --ink-3: #7d8799;
+    --grid: #2a2f3b;
+    --axis: #454c5d;
+    --peak: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body {
+    width: 1180px;
+    font-family: "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC",
+                 "DejaVu Sans", sans-serif;
+    color: var(--ink);
+    padding: 38px 42px 46px;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  header { margin-bottom: 24px; }
+  .eyebrow {
+    font-size: 12.5px; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--ink-3); margin-bottom: 9px;
+  }
+  h1 { font-size: 31px; line-height: 1.25; margin: 0 0 9px; font-weight: 700; }
+  h1 .x { color: var(--ink-3); font-weight: 400; margin: 0 .28em; }
+  .sub { font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
+  .sub b { color: var(--ink); }
+
+  .panel {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 13px; padding: 22px 24px 18px; margin-bottom: 22px;
+  }
+  .panel h2 { font-size: 19px; margin: 0 0 4px; font-weight: 700; }
+  .panel .desc { font-size: 13px; color: var(--ink-2); margin: 0 0 14px; line-height: 1.55; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 8px 20px;
+    margin: 0 0 12px; font-size: 12.5px; color: var(--ink-2);
+  }
+  .lg { display: flex; align-items: center; gap: 7px; }
+  .lg svg { display: block; flex: 0 0 auto; }
+  .lg .derived { color: var(--ink-3); }
+
+  svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
+  .tick { fill: var(--ink-3); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .axis-label { fill: var(--ink-3); font-size: 12px; }
+  .gridline { stroke: var(--grid); stroke-width: 1; }
+  .axisline { stroke: var(--axis); stroke-width: 1.2; }
+  .pt-label { font-size: 10.5px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .pt-label.mine { fill: #f59e0b; font-weight: 700; font-size: 11px; }
+  .peak-label { font-size: 11.5px; fill: var(--peak); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .peak-note { font-size: 10.5px; fill: var(--ink-3); }
+
+  .foot {
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--ink-3); line-height: 1.65;
+  }
+  .foot b { color: var(--ink-2); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th {
+    color: var(--ink-3); font-weight: 600; font-size: 11.5px;
+    letter-spacing: .05em; text-transform: uppercase;
+  }
+  td.k { color: var(--ink); white-space: nowrap; font-weight: 600; }
+  td.v { color: var(--ink-2); line-height: 1.5; }
+  td.v.mine { color: #fbbf24; }
+
+  .caveats { margin: 0; padding: 0; list-style: none; }
+  .caveats li {
+    padding: 9px 0; border-bottom: 1px solid var(--line);
+    font-size: 12.8px; line-height: 1.6; color: var(--ink-2);
+  }
+  .caveats li:last-child { border-bottom: none; }
+  .caveats b { color: var(--ink); }
+
+  .sources { font-size: 11.8px; color: var(--ink-3); line-height: 1.7; }
+  .sources b { color: var(--ink-2); }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: .95em; color: var(--ink-2); }
+</style>
+</head>
+<body id="poster">
+
+<header>
+  <div class="eyebrow">公开横评 · 并发 × 吞吐折线 · 1× RTX PRO 6000 Blackwell · 2026-12-07</div>
+  <h1>Qwen3.6-35B-A3B<span class="x">×</span>RTX PRO 6000</h1>
+  <div class="sub">
+    我方 <b>vLLM 0.29.0 + MTP-2</b> 实测（5 轮中位数）对比 <b>Koopah</b>（vLLM 0.26，MTP k=4 / DSpark k=8 / 无推测）、
+    <b>kyaky</b>（四款 NVFP4 权重）与 <b>shahizat #376703</b>（100 请求 1K/1K）。我方非 MTP 系列为 <b>TPS ÷ 接受长度</b> 的换算值。
+  </div>
+</header>
+
+<section class="panel">
+  <h2>图 1 · 并发 × 总计吞吐</h2>
+  <p class="desc">纵轴为全部并发请求的生成吞吐合计（tok/s）。我方每点标注数值；公开来源多为 1/16/96 三档稀疏点。</p>
+  <div class="legend" id="legend1"></div>
+  <svg class="chart" id="chart1" viewBox="0 0 1096 470" role="img"
+       aria-label="并发数与总计吞吐折线图"></svg>
+  <div class="foot">
+    <b>对 Koopah MTP k=4：</b>C16 我方 2447 对 2976（<b>-17.8%</b>），C96 我方 5417 对 5818（<b>-6.9%</b>）——差距随并发收窄。<br>
+    <b>Koopah DSpark k=8 全程最高</b>（bs96 达 6835），但它是外挂草稿模型，不是 MTP，且硬件为 Max-Q 版本。<br>
+    <b>峰值标注：</b>我方 C128 = 6171（未达拐点，仍 +13.9%）；Koopah DSpark bs96 = 6835（其最高档）。<br>
+    <b>shahizat #376703 的两点</b>都在 100 请求、1K/1K 口径下，与 Koopah 的 1/16/96 档不可直接比。
+  </div>
+</section>
+
+<section class="panel">
+  <h2>图 2 · 并发 × 单用户吞吐</h2>
+  <p class="desc">纵轴为单个用户看到的生成速度（tok/s）。kyaky 与 #376703 未公布每用户值，图中无点。</p>
+  <div class="legend" id="legend2"></div>
+  <svg class="chart" id="chart2" viewBox="0 0 1096 470" role="img"
+       aria-label="并发数与单用户吞吐折线图"></svg>
+  <div class="foot">
+    <b>每用户定义不同：</b>我方是 <code>output_tps_per_user_avg</code>（均值）；Koopah 是「首 token 到完成的中位速率」，且注明 aggregate = per-user × B。<br>
+    <b>C1 处 Koopah 三档相差 3.1 倍</b>（185 / 341 / 568），全部来自推测解码方式，不是硬件差异。<br>
+    <b>我方非 MTP 换算值</b>在 C16 合计为 1082.9，对 Koopah 实测无推测 1838 低 41.1%，其中含接受长度估算误差。
+  </div>
+</section>
+
+<section class="panel">
+  <h2>口径对照</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:15%">维度</th>
+        <th style="width:28%">我方实测</th>
+        <th style="width:28%">Koopah</th>
+        <th style="width:29%">kyaky</th>
+      </tr>
+    </thead>
+    <tbody id="spec"></tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>读图前必须知道的五件事</h2>
+  <ul class="caveats" id="caveats"></ul>
+</section>
+
+<section class="panel">
+  <div class="sources">
+    <b>我方实测：</b><code>logging/pro6000-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1</code>（full-20261206 五轮中位数 +
+    peak-20261206 三轮中位数）。aiserver03 GPU5，PCIe 无 NVLink，NVFP4 modelopt MIXED_PRECISION + FP8 KV，MTP-2。<br>
+    <b>公开来源：</b>Koopah <code>https://huggingface.co/Koopah/Qwen3.6-35B-A3B-NVFP4-DSPARK</code>
+    （vLLM 0.26，Max-Q，16 拼接 GSM8K / 强制 1024 输出 / temp 0.7 / 关 prompt caching / 3 轮平均）；
+    kyaky <code>https://huggingface.co/kyaky/Qwen3.6-35B-A3B-NVFP4</code>（vLLM 0.23 Marlin）；
+    shahizat <code>https://forums.developer.nvidia.com/t/376703</code>（vLLM 0.25.0，100 请求 1K/1K）。<br>
+    <b>未纳入：</b>NOSIBLE 的稳态 6064.6 tok/s 与 $0.126/M——文档给的链接返回 404，无法核实。
+  </div>
+</section>
+
+<script id="data" type="application/json">{"theme": "slate", "meta": {"model": "Qwen3.6-35B-A3B", "hardware": "1× RTX PRO 6000 Blackwell", "date": "2026-12-07", "unit": "tok/s"}, "series": [{"id": "mine_mtp", "name": "我方实测 · MTP-2", "color": "#f59e0b", "width": 3, "dash": null, "marker": "square", "label_all": true, "points": [{"c": 1, "agg": 292.15, "per": 293.99}, {"c": 2, "agg": 570.37, "per": 286.45}, {"c": 4, "agg": 990.71, "per": 250.97}, {"c": 8, "agg": 1595.08, "per": 201.54}, {"c": 16, "agg": 2446.56, "per": 155.46}, {"c": 32, "agg": 3392.43, "per": 108.26}, {"c": 48, "agg": 4250.94, "per": 90.55}, {"c": 64, "agg": 4880.87, "per": 77.88}, {"c": 96, "agg": 5416.62, "per": 57.75}, {"c": 128, "agg": 6171.47, "per": 49.37}]}, {"id": "mine_nomtp", "name": "我方 · 非 MTP（换算）", "color": "#fbbf24", "width": 2, "dash": "6 4", "marker": "diamond", "label_all": false, "derived": true, "points": [{"c": 1, "agg": 130.8, "per": 131.62}, {"c": 2, "agg": 250.87, "per": 125.99}, {"c": 4, "agg": 434.36, "per": 110.03}, {"c": 8, "agg": 699.0, "per": 88.32}, {"c": 16, "agg": 1082.85, "per": 68.8}, {"c": 32, "agg": 1506.92, "per": 48.09}, {"c": 48, "agg": 1887.29, "per": 40.2}, {"c": 64, "agg": 2170.77, "per": 34.64}, {"c": 96, "agg": 2410.9, "per": 25.7}, {"c": 128, "agg": 2745.76, "per": 21.97}]}, {"id": "koopah_mtp", "name": "Koopah · MTP k=4（vLLM 0.26）", "color": "#38bdf8", "width": 2.4, "dash": null, "marker": "circle", "label_all": false, "points": [{"c": 1, "agg": 341, "per": 341}, {"c": 16, "agg": 2976, "per": 186}, {"c": 96, "agg": 5818, "per": 61}]}, {"id": "koopah_nospec", "name": "Koopah · 无推测（vLLM 0.26）", "color": "#0ea5e9", "width": 2, "dash": "2 4", "marker": "circle", "label_all": false, "points": [{"c": 1, "agg": 185, "per": 185}, {"c": 16, "agg": 1838, "per": 115}, {"c": 96, "agg": 4790, "per": 50}]}, {"id": "koopah_dspark", "name": "Koopah · DSpark k=8（vLLM 0.26）", "color": "#34d399", "width": 2.4, "dash": null, "marker": "triangle", "label_all": false, "points": [{"c": 1, "agg": 568, "per": 568}, {"c": 16, "agg": 4144, "per": 259}, {"c": 96, "agg": 6835, "per": 71}]}, {"id": "kyaky_nvidia", "name": "kyaky · nvidia 权重（vLLM 0.23）", "color": "#a78bfa", "width": 2, "dash": "2 4", "marker": "triangle", "label_all": false, "points": [{"c": 1, "agg": 223.6, "per": 223.6}, {"c": 16, "agg": 1646, "per": null}]}, {"id": "shahizat_376703", "name": "shahizat #376703 · 100 请求 1K/1K", "color": "#94a3b8", "width": 2, "dash": "2 4", "marker": "triangle", "label_all": false, "sparse": true, "points": [{"c": 100, "agg": 3218.35, "per": null, "variant": "unsloth-Fast + b12x"}, {"c": 100, "agg": 2186.98, "per": null, "variant": "nvidia + Marlin"}]}], "peaks": [{"chart": "agg", "series": "mine_mtp", "c": 128, "value": 6171.47, "note": "未达拐点，仍 +13.9%"}, {"chart": "agg", "series": "koopah_dspark", "c": 96, "value": 6835, "note": "bs96 最高点"}], "caveats": [{"k": "Koopah 硬件是 Max-Q 版本", "v": "Koopah 明确写 RTX PRO 6000 Blackwell 96 GB（Max-Q）；我方是 Server Edition。Max-Q 功耗上限更低，同芯片不同功耗墙。"}, {"k": "压测协议不同", "v": "Koopah：16 拼接 GSM8K、强制 1024 输出、temperature 0.7、关闭 prompt caching、每点 3 轮平均。我方：77 tok 输入、输出至 8192（EOS 放行）、temperature 1.0、30 s 稳态窗口、5 轮中位数。"}, {"k": "权重与推测解码档位都不同", "v": "Koopah 用 unsloth NVFP4 + MTP k=4 或 DSpark k=8；我方用 modelopt MIXED_PRECISION + MTP-2。DSpark 是外挂草稿模型，不是 MTP。"}, {"k": "我方在中并发落后、高并发追平", "v": "对 Koopah MTP k=4：C16 我方低 17.8%（2446.6 vs 2976），但 C96 只低 6.9%（5416.6 vs 5818）。差距随并发收窄。"}, {"k": "非 MTP 换算与 Koopah 实测不可混同", "v": "我方非 MTP 是 TPS ÷ 接受长度的换算值；Koopah 的无推测是真正关掉推测的实测。C16 上我方换算 1082.9 对 Koopah 实测 1838，低 41.1%——这包含接受长度估算误差。"}, {"k": "NOSIBLE 数据未纳入", "v": "文档称稳态 6064.6 tok/s、$0.126/M，但原链接返回 404，无法核实，故不画入图中。"}], "spec_table": [{"k": "硬件", "mine": "RTX PRO 6000 Blackwell Server Edition 96GB", "koopah": "RTX PRO 6000 Blackwell 96GB（Max-Q）", "kyaky": "RTX PRO 6000 Blackwell"}, {"k": "权重", "mine": "NVFP4（modelopt MIXED_PRECISION）", "koopah": "unsloth NVFP4（冻结版 612d523c58）", "kyaky": "四款 NVFP4 同测"}, {"k": "引擎", "mine": "vLLM 0.29.0", "koopah": "vLLM 0.26 / SGLang fork", "kyaky": "vLLM 0.23（Marlin）"}, {"k": "推测解码", "mine": "MTP-2", "koopah": "MTP k=4 / DSpark k=8 / 无", "kyaky": "默认（无外挂）"}, {"k": "并发档", "mine": "1/2/4/8/16/32/48/64/96/128", "koopah": "bs1 / bs16 / bs96", "kyaky": "1 / N=16"}, {"k": "输入 / 输出", "mine": "77 / 至 8192（EOS 放行）", "koopah": "16 拼接 GSM8K / 强制 1024", "kyaky": "未公布"}, {"k": "温度", "mine": "1.0", "koopah": "0.7", "kyaky": "未公布"}, {"k": "前缀缓存", "mine": "开启", "koopah": "关闭", "kyaky": "未公布"}, {"k": "统计方式", "mine": "30 s 稳态窗口 · 5 轮中位数", "koopah": "每点 3 轮平均", "kyaky": "引擎 /metrics 读取"}, {"k": "每用户定义", "mine": "output_tps_per_user_avg", "koopah": "首 token 到完成的中位速率", "kyaky": "未公布"}]}</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("data").textContent);
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  var CONC = [1, 2, 4, 8, 16, 32, 48, 64, 96, 128];
+  var W = 1096, H = 470;
+  var M = { top: 26, right: 30, bottom: 52, left: 66 };
+  var PW = W - M.left - M.right;
+  var PH = H - M.top - M.bottom;
+
+  function markerPath(kind, cx, cy, r) {
+    if (kind === "square") {
+      return '<rect x="' + (cx - r).toFixed(1) + '" y="' + (cy - r).toFixed(1) +
+             '" width="' + (r * 2) + '" height="' + (r * 2) + '" rx="1.5"';
+    }
+    if (kind === "diamond") {
+      var d = r * 1.25;
+      return '<path d="M' + cx.toFixed(1) + ' ' + (cy - d).toFixed(1) +
+             ' L' + (cx + d).toFixed(1) + ' ' + cy.toFixed(1) +
+             ' L' + cx.toFixed(1) + ' ' + (cy + d).toFixed(1) +
+             ' L' + (cx - d).toFixed(1) + ' ' + cy.toFixed(1) + ' Z"';
+    }
+    if (kind === "triangle") {
+      var t = r * 1.3;
+      return '<path d="M' + cx.toFixed(1) + ' ' + (cy - t).toFixed(1) +
+             ' L' + (cx + t).toFixed(1) + ' ' + (cy + t * 0.85).toFixed(1) +
+             ' L' + (cx - t).toFixed(1) + ' ' + (cy + t * 0.85).toFixed(1) + ' Z"';
+    }
+    return '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r + '"';
+  }
+
+  function buildChart(svgId, legendId, key, yMax, yTicks, yLabel) {
+    var svg = document.getElementById(svgId);
+    var lx0 = Math.log(CONC[0]), lx1 = Math.log(CONC[CONC.length - 1]);
+    function sx(c) { return M.left + (Math.log(c) - lx0) / (lx1 - lx0) * PW; }
+    function sy(v) { return M.top + PH - (v / yMax) * PH; }
+
+    var out = [];
+
+    yTicks.forEach(function (t) {
+      var y = sy(t);
+      out.push('<line class="gridline" x1="' + M.left + '" y1="' + y.toFixed(1) +
+               '" x2="' + (M.left + PW) + '" y2="' + y.toFixed(1) + '"/>');
+      out.push('<text class="tick" x="' + (M.left - 10) + '" y="' + (y + 4).toFixed(1) +
+               '" text-anchor="end">' + t.toLocaleString("en-US") + '</text>');
+    });
+
+    CONC.forEach(function (c) {
+      var x = sx(c);
+      out.push('<line class="gridline" x1="' + x.toFixed(1) + '" y1="' + M.top +
+               '" x2="' + x.toFixed(1) + '" y2="' + (M.top + PH) + '"/>');
+      out.push('<text class="tick" x="' + x.toFixed(1) + '" y="' + (M.top + PH + 20) +
+               '" text-anchor="middle">' + c + '</text>');
+    });
+
+    out.push('<line class="axisline" x1="' + M.left + '" y1="' + (M.top + PH) +
+             '" x2="' + (M.left + PW) + '" y2="' + (M.top + PH) + '"/>');
+    out.push('<line class="axisline" x1="' + M.left + '" y1="' + M.top +
+             '" x2="' + M.left + '" y2="' + (M.top + PH) + '"/>');
+    out.push('<text class="axis-label" x="' + (M.left + PW / 2) + '" y="' + (H - 12) +
+             '" text-anchor="middle">并发数（对数轴）</text>');
+    out.push('<text class="axis-label" transform="translate(17,' + (M.top + PH / 2) +
+             ') rotate(-90)" text-anchor="middle">' + esc(yLabel) + '</text>');
+
+    // 稀疏系列（Millstone）先画，在底层
+    var ordered = DATA.series.slice().sort(function (a, b) {
+      var rank = function (s) { return s.sparse ? 0 : (s.derived ? 1 : 2); };
+      return rank(a) - rank(b);
+    });
+
+    ordered.forEach(function (s) {
+      var pts = s.points.filter(function (p) { return p[key] !== null && p[key] !== undefined; });
+      if (!pts.length) return;
+      pts.sort(function (a, b) { return a.c - b.c; });
+
+      if (pts.length > 1) {
+        var d = pts.map(function (p, i) {
+          return (i ? "L" : "M") + sx(p.c).toFixed(1) + " " + sy(p[key]).toFixed(1);
+        }).join(" ");
+        out.push('<path d="' + d + '" fill="none" stroke="' + s.color +
+                 '" stroke-width="' + s.width + '" stroke-linejoin="round" stroke-linecap="round"' +
+                 (s.dash ? ' stroke-dasharray="' + s.dash + '"' : '') +
+                 (s.sparse ? ' opacity="0.75"' : '') + '/>');
+      }
+
+      pts.forEach(function (p) {
+        out.push(markerPath(s.marker, sx(p.c), sy(p[key]), 4.2) +
+                 ' fill="' + s.color + '" stroke="#14161c" stroke-width="1.2"/>');
+      });
+
+      // 我方 MTP 系列每点标注；C1 单独下移，避开 Millstone 的 219/196 点
+      if (s.label_all) {
+        var LBL_DY = { 1: 20, 2: -11, 4: -11, 8: -11, 16: -11, 32: -11,
+                       48: -11, 64: -11, 96: -11, 128: 18 };
+        var LBL_ANCHOR = { 1: "start", 128: "end" };
+        pts.forEach(function (p) {
+          var v = p[key];
+          var dy = LBL_DY[p.c] !== undefined ? LBL_DY[p.c] : -11;
+          var anchor = LBL_ANCHOR[p.c] || "middle";
+          var dx = p.c === 1 ? 9 : (p.c === 128 ? -9 : 0);
+          out.push('<text class="pt-label mine" x="' + sx(p.c).toFixed(1) + '" y="' +
+                   (sy(v) + dy).toFixed(1) + '" text-anchor="' + anchor + '"' +
+                   (dx ? ' dx="' + dx + '"' : '') + '>' +
+                   v.toFixed(0) + '</text>');
+        });
+      }
+    });
+
+    // 峰值标注：按系列给独立偏移，避免互相压住
+    var PEAK_OFFSET = {
+      mine_mtp:        { dx: -4,  dy: 34,  anchor: "end",    noteDy: 14 },
+      koopah_dspark:   { dx: -14, dy: -16, anchor: "end",    noteDy: 0 }
+    };
+    DATA.peaks.forEach(function (pk) {
+      if (pk.chart !== (key === "agg" ? "agg" : "per")) return;
+      var x = sx(pk.c), y = sy(pk.value);
+      var off = PEAK_OFFSET[pk.series] || { dx: 13, dy: -12, anchor: "start", noteDy: 0 };
+      out.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) +
+               '" r="8.5" fill="none" stroke="#f43f5e" stroke-width="2"/>');
+      out.push('<text class="peak-label" x="' + (x + off.dx).toFixed(1) + '" y="' + (y + off.dy).toFixed(1) +
+               '" text-anchor="' + off.anchor + '">峰值 ' + pk.value.toFixed(0) + '</text>');
+      // 说明文字较长，统一放到图例下方脚注，图上只留峰值数字
+    });
+
+    svg.innerHTML = out.join("");
+
+    // 图例
+    var lg = document.getElementById(legendId);
+    var html = "";
+    DATA.series.forEach(function (s) {
+      var n = s.points.filter(function (p) { return p[key] !== null && p[key] !== undefined; }).length;
+      if (!n) return;
+      html += '<span class="lg"><svg width="34" height="14" viewBox="0 0 34 14">' +
+              '<line x1="0" y1="7" x2="34" y2="7" stroke="' + s.color + '" stroke-width="' + s.width + '"' +
+              (s.dash ? ' stroke-dasharray="' + s.dash + '"' : '') + '/>' +
+              markerPath(s.marker, 17, 7, 4.2) + ' fill="' + s.color + '"/></svg>' +
+              '<span' + (s.derived ? ' class="derived"' : '') + '>' + esc(s.name) + '</span></span>';
+    });
+    lg.innerHTML = html;
+  }
+
+  buildChart("chart1", "legend1", "agg", 7000,
+             [0, 1000, 2000, 3000, 4000, 5000, 6000, 7000], "总计吞吐 tok/s");
+  buildChart("chart2", "legend2", "per", 600,
+             [0, 100, 200, 300, 400, 500, 600], "单用户吞吐 tok/s");
+
+  document.getElementById("spec").innerHTML = DATA.spec_table.map(function (r) {
+    return '<tr><td class="k">' + esc(r.k) + '</td>' +
+           '<td class="v mine">' + esc(r.mine) + '</td>' +
+           '<td class="v">' + esc(r.koopah) + '</td>' +
+           '<td class="v">' + esc(r.kyaky) + '</td></tr>';
+  }).join("");
+
+  document.getElementById("caveats").innerHTML = DATA.caveats.map(function (c) {
+    return '<li><b>' + esc(c.k) + '：</b>' + esc(c.v) + '</li>';
+  }).join("");
+})();
+</script>
+</body>
+</html>

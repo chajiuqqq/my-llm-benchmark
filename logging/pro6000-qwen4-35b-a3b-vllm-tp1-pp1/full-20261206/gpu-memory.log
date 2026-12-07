@@ -1,0 +1,40 @@
+### 2026-12-06T18:16:30+00:00 测试前（服务启动前，GPU 空闲）before_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 86799 MiB, 0 %, 34, 91.50 W
+1, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 0 MiB, 0 %, 27, 35.44 W
+2, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 24397 MiB, 0 %, 34, 84.67 W
+3, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 24397 MiB, 0 %, 35, 86.21 W
+4, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 0 MiB, 0 %, 26, 34.53 W
+5, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 88297 MiB, 0 %, 34, 88.86 W
+### 2026-12-06T18:16:30+00:00 服务就绪后（after_ready）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 86799 MiB, 0 %, 34, 92.49 W
+1, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 0 MiB, 0 %, 27, 35.68 W
+2, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 24397 MiB, 0 %, 34, 84.67 W
+3, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 24397 MiB, 0 %, 35, 86.21 W
+4, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 0 MiB, 0 %, 26, 34.53 W
+5, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 88297 MiB, 0 %, 34, 89.58 W
+### 2026-12-06T18:31:31+00:00 测试进行中（during_test）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 86799 MiB, 0 %, 33, 91.50 W
+1, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 0 MiB, 0 %, 26, 35.20 W
+2, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 24397 MiB, 0 %, 33, 84.61 W
+3, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 24397 MiB, 0 %, 34, 86.39 W
+4, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 0 MiB, 0 %, 26, 34.53 W
+5, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 89803 MiB, 100 %, 66, 351.24 W
+### 2026-12-07T02:14:57+00:00 测试结束且容器清理后（after_cleanup）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 86799 MiB, 0 %, 31, 90.03 W
+1, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 0 MiB, 0 %, 25, 35.18 W
+2, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 24397 MiB, 0 %, 31, 83.11 W
+3, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 24397 MiB, 0 %, 32, 85.19 W
+4, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 0 MiB, 0 %, 24, 34.51 W
+5, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 90325 MiB, 0 %, 58, 146.79 W
+### 2026-12-07T02:21:42+00:00 测试结束且容器清理后（after_cleanup，容器已移除，GPU 归零）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 86799 MiB, 0 %, 32, 91.02 W
+1, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 0 MiB, 0 %, 25, 35.20 W
+2, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 24397 MiB, 0 %, 32, 83.70 W
+3, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 24397 MiB, 0 %, 33, 85.72 W
+4, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 0 MiB, 0 %, 25, 34.53 W
+5, NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 0 MiB, 0 %, 29, 36.55 W

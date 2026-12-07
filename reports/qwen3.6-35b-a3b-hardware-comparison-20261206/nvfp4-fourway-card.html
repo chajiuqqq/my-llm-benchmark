@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report card</title>
+<style>
+  :root {
+    --page: #f5f6fa;
+    --card: #ffffff;
+    --ink: #10182a;
+    --ink-soft: #3c4756;
+    --muted: #6b7280;
+    --faint: #8b929c;
+    --line: #e7e9ee;
+    --hero: #0b2540;
+    --hero-accent: #1379b9;
+    --hero-mark: #6ea851;
+    --blue: #1681c5;
+    --blue-strong: #0b5c91;
+    --blue-ink: #0b5c91;
+    --green: #77b550;
+    --green-ink: #4a7a2a;
+    --amber: #c77d12;
+    --amber-bg: #fff5e1;
+    --info-bg: #e8f4fc;
+    --info-ink: #0b5c91;
+    --track: #eef1f4;
+    --radius: 9px;
+    --pad: 16px;
+    --gap: 16px;
+    --font: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --num: "Noto Sans", "Noto Sans CJK SC", "DejaVu Sans", sans-serif;
+  }
+  #poster[data-theme="slate"] {
+    --page: #f3f4f6;
+    --hero: #1e293b;
+    --hero-accent: #475569;
+    --hero-mark: #f59e0b;
+    --blue: #4f6f8f;
+    --blue-strong: #33475c;
+    --blue-ink: #33475c;
+    --green: #d97706;
+    --green-ink: #b45309;
+    --amber: #b91c1c;
+    --amber-bg: #fef2f2;
+    --info-bg: #eef2f6;
+    --info-ink: #33475c;
+    --hl: #b45309;
+  }
+  #poster[data-theme="paper"] {
+    --page: #faf9f5;
+    --card: #ffffff;
+    --ink: #1f1e1d;
+    --ink-soft: #4a4845;
+    --muted: #6b6a67;
+    --faint: #8a8884;
+    --line: #e5e4de;
+    --hero: #f1efe9;
+    --hero-accent: #e4dfd4;
+    --hero-mark: #d97757;
+    --blue: #6a8ea4;
+    --blue-strong: #4f7186;
+    --blue-ink: #4f7186;
+    --green: #8a9a5b;
+    --green-ink: #6f7d45;
+    --amber: #b45309;
+    --amber-bg: #fdf3e7;
+    --info-bg: #f1efe9;
+    --info-ink: #4f7186;
+    --track: #f1efe9;
+    --hl: #c2603f;
+  }
+  #poster[data-theme="paper"] .hero { color: var(--ink); }
+  #poster[data-theme="paper"] .eyebrow { color: var(--muted); }
+  #poster[data-theme="paper"] .hero .subtitle { color: var(--ink-soft); }
+  #poster[data-theme="paper"] .hero .subtitle b { color: var(--ink); }
+  #poster[data-theme="paper"] .insights { background: var(--hero); color: var(--ink); }
+  #poster[data-theme="paper"] .insights h2 { color: var(--ink); }
+  #poster[data-theme="paper"] .insights li { color: var(--ink-soft); }
+  #poster[data-theme="paper"] .insights li b { color: var(--ink); }
+  #poster[data-theme="paper"] .insights .n { color: var(--hl); }
+  #poster[data-theme="paper"] .insights li:nth-child(n+4) .n { color: var(--blue-ink); }
+  #poster[data-theme="slate"] .insights .n { color: #fbbf24; }
+  #poster[data-theme="slate"] .insights li:nth-child(n+4) .n { color: #93c5fd; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #dfe2e8; color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  .stage { display: flex; justify-content: center; }
+  #poster {
+    width: 372px;
+    background: var(--page);
+    padding-bottom: 20px;
+    overflow: hidden;
+  }
+  #poster > * + * { margin-top: var(--gap); }
+  strong, b { font-weight: 700; }
+
+  /* hero */
+  .hero { position: relative; padding: 22px 20px 20px; background: var(--hero); color: #fff; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; top: 0; right: 0; width: 76px; height: 91px; background: var(--hero-accent);
+  }
+  .hero::after {
+    content: ""; position: absolute; top: 66px; left: 264px; width: 50px; height: 50px;
+    border-radius: 9px; background: linear-gradient(135deg, #7bb85f, var(--hero-mark) 62%);
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .eyebrow { margin: 0; font-size: 8px; letter-spacing: 1.6px; color: #9fc3dd; }
+  .hero h1 { margin: 11px 0 0; font: 800 25.5px/1.24 var(--num); letter-spacing: -.2px; white-space: pre-line; }
+  .hero .subtitle { margin: 9px 0 0; font-size: 9.5px; line-height: 1.6; color: #c5d8e8; }
+  .hero .subtitle b { color: #fff; }
+
+  /* cards */
+  .card { margin: 0 var(--pad); padding: 16px 16px 17px; background: var(--card); border-radius: var(--radius); }
+  .card h2 { margin: 0 0 12px; font-size: 14px; line-height: 1.3; font-weight: 700; letter-spacing: -.2px; }
+  .card h2 .unit { margin-left: 6px; font: 700 10px/1 var(--num); color: var(--faint); letter-spacing: 0; }
+  .lead { margin: 0; font-size: 9.5px; line-height: 1.78; color: var(--ink-soft); white-space: pre-line; }
+  .lead b, .lead strong { color: var(--ink); }
+  .hl { color: var(--hl, var(--blue-ink)); font-weight: 700; }
+
+  /* table */
+  .table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.5px; line-height: 1.5; }
+  .table th, .table td { padding: 5px 5px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  .table thead th { border-top: 0; padding-top: 0; font-weight: 700; }
+  .table th:first-child, .table td:first-child { width: 17%; padding-left: 0; color: var(--faint); font-weight: 400; }
+  .table th[style], .table td[style] { width: auto; }
+  .table tbody th:first-child { padding-top: 6px; color: var(--muted); font-weight: 700; }
+  .table .c-blue { color: var(--blue-ink); }
+  .table .c-green { color: var(--green-ink); }
+  .table .c-amber { color: var(--amber); }
+  .table .c-ink { color: var(--ink); }
+  .table .muted { color: var(--faint); font-weight: 400; }
+  .table small { display: block; margin-top: 1px; font-size: 7.5px; color: var(--faint); }
+
+  /* bars */
+  .bars { display: grid; gap: 10px; }
+  .bar-row { display: grid; gap: 4px; }
+  .bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 9.5px; line-height: 1.25; }
+  .bar-label { color: var(--ink); font-weight: 700; white-space: nowrap; }
+  .bar-label span { color: var(--faint); font-weight: 400; }
+  .bar-value { font: 700 10px/1.25 var(--num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track { height: 9px; border-radius: 2px; background: var(--track); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 2px; }
+  .tone-strong .bar-fill { background: var(--blue-strong); }
+  .tone-strong .bar-value { color: var(--blue-strong); }
+  .tone-blue .bar-fill { background: var(--blue); }
+  .tone-blue .bar-value { color: var(--blue); }
+  .tone-green .bar-fill { background: var(--green); }
+  .tone-green .bar-value { color: var(--green-ink); }
+
+  /* callouts */
+  .callout { margin-top: 14px; padding: 9px 11px; border-radius: 6px; font-size: 9.5px; line-height: 1.75; }
+  .callout.info { background: var(--info-bg); color: var(--ink-soft); }
+  .callout.info .hl { color: var(--info-ink); }
+  .callout.warn { background: var(--amber-bg); color: var(--amber); font-weight: 700; }
+  .callout.warn b { color: #8a4b00; }
+  .card-note { margin: 11px 0 0; font-size: 8px; line-height: 1.6; color: var(--faint); }
+
+  /* metric cards */
+  .metrics { display: grid; gap: 9px; margin: 0 var(--pad); }
+  .metric-card { padding: 9px 12px 10px; background: var(--card); border-radius: var(--radius); }
+  .metric-card .k { margin: 0; font-size: 8.5px; color: var(--muted); }
+  .metric-card .v { margin: 3px 0 0; font: 800 19px/1.15 var(--num); letter-spacing: -.3px; font-variant-numeric: tabular-nums; }
+  .metric-card .d { margin: 4px 0 0; font-size: 8px; line-height: 1.5; color: var(--faint); }
+  .metric-card.tone-blue .v { color: var(--blue); }
+  .metric-card.tone-strong .v { color: var(--blue-strong); }
+  .metric-card.tone-green .v { color: var(--green-ink); }
+  .metric-card.tone-amber .v { color: var(--amber); }
+  .metric-card.tone-ink .v { color: var(--ink); }
+
+  /* grouped bars */
+  .gb-legend { display: flex; gap: 14px; margin: 0 0 12px; font-size: 9px; color: var(--muted); }
+  .gb-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .gb-legend i { width: 8px; height: 8px; border-radius: 2px; background: var(--color); }
+  .gb-rows { display: grid; gap: 9px; }
+  .gb-row { display: grid; gap: 4px; }
+  .gb-label { font-size: 10px; font-weight: 700; }
+  .gb-line { display: grid; grid-template-columns: 1fr 62px; gap: 10px; align-items: center; }
+  .gb-track { height: 9px; border-radius: 2px; background: var(--track); overflow: hidden; }
+  .gb-fill { height: 100%; border-radius: 2px; }
+  .gb-value { font: 700 10px/1.2 var(--num); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .gb-line.tone-blue .gb-fill { background: var(--blue); }
+  .gb-line.tone-blue .gb-value { color: var(--blue); }
+  .gb-line.tone-strong .gb-fill { background: var(--blue-strong); }
+  .gb-line.tone-strong .gb-value { color: var(--blue-strong); }
+  .gb-line.tone-green .gb-fill { background: var(--green); }
+  .gb-line.tone-green .gb-value { color: var(--green-ink); }
+  .gb-line.tone-amber .gb-fill { background: var(--amber); }
+  .gb-line.tone-amber .gb-value { color: var(--amber); }
+  .gb-line.tone-ink .gb-fill { background: var(--ink); }
+  .gb-line.tone-ink .gb-value { color: var(--ink); }
+  .gb-line.is-na .gb-value { color: var(--faint); font-weight: 400; }
+
+  /* insights */
+  .insights { margin: 0 var(--pad); padding: 18px 16px 6px; background: var(--hero); border-radius: var(--radius); color: #fff; }
+  .insights h2 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #dbe8f3; }
+  .insights ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .insights li { display: grid; grid-template-columns: 22px 1fr; gap: 5px; font-size: 9.5px; line-height: 1.78; color: #e4edf5; }
+  .insights li b { color: #fff; }
+  .insights .n { font: 800 11px/1.78 var(--num); color: #5cb4ee; }
+  .insights li:nth-child(n+4) .n { color: #f0a52c; }
+
+  /* footer */
+  .sources { margin: 0 var(--pad); font-size: 7.5px; line-height: 1.7; color: var(--faint); }
+  .sources b { color: var(--muted); }
+
+  @media (min-width: 760px) {
+    .stage { padding: 24px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <main id="poster"></main>
+</div>
+<script id="data" type="application/json">{"theme":"navy","width":372,"hero":{"eyebrow":"Qwen3.6-35B-A3B · NVFP4 · 单路 C1","title":"Spark 与 Pro 6000\n实测 vs 公开","subtitle":"MTP 与非 MTP 分开展示；非 MTP 由 TPS ÷ accept length 换算"},"sections":[{"type":"lead","title":"一句话结论","text":"==Pro 6000 与公开数据几乎一致==：我方 MTP2 实测 294.0 tok/s，对比 onprem.ai 公开 303.0，仅 **-3.0%**。\n\n==Spark 与公开数据差距大==：我方 MTP2 实测 73.0，对比 GPUwerk 公开 MTP3 的 120.0，**-39.2%**；换算到非 MTP 口径是 32.2 对 82.0，**-60.7%**。"},{"type":"metrics","columns":2,"items":[{"label":"Pro 6000 vs 公开","value":"-3.0%","note":"我方 294.0 vs 公开 303.0 tok/s","tone":"ink"},{"label":"Spark vs 公开","value":"-39.2%","note":"我方 73.0 vs 公开 120.0 tok/s","tone":"amber"},{"label":"两卡实测比","value":"4.0×","note":"Pro 6000 294.0 ÷ Spark 73.0","tone":"blue"},{"label":"接受长度","value":"2.23","note":"我方两卡 2.17–2.37 · 公开 MTP3 为 2.84–3.18","tone":"ink"}]},{"type":"groupbars","title":"单路 decode · MTP 开启","unit":"tok/s","scale":303,"series":[{"name":"Spark 实测","tone":"green"},{"name":"Spark 公开","tone":"amber"},{"name":"Pro 6000 实测","tone":"blue"},{"name":"Pro 6000 公开","tone":"strong"}],"rows":[{"label":"C1 单路","values":{"Spark 实测":73.0,"Spark 公开":120.0,"Pro 6000 实测":293.99,"Pro 6000 公开":303.0},"display":{"Spark 实测":"73.0","Spark 公开":"120.0","Pro 6000 实测":"294.0","Pro 6000 公开":"303.0"}}],"note":"推测解码机制不同：我方两卡均为 MTP draft 2（接受长度 2.17–2.37）；GPUwerk Spark 公开为 MTP draft 3（2.84–3.18）；onprem.ai Pro 6000 公开为 EAGLE（steps 3 / draft 4）。三者不可当作同一项。"},{"type":"groupbars","title":"单路 decode · 非 MTP 口径","unit":"tok/s","scale":131.6,"series":[{"name":"Spark","tone":"green"},{"name":"Pro 6000","tone":"blue"}],"rows":[{"label":"我方换算","values":{"Spark":32.2,"Pro 6000":131.62},"display":{"Spark":"32.2","Pro 6000":"131.6"}},{"label":"公开实测","values":{"Spark":82.0,"Pro 6000":"无法换算"},"display":{"Spark":"82.0","Pro 6000":"无法换算"}}],"callout":{"tone":"warn","text":"换算方法：TPS ÷ accept length = 引擎每秒验证步数 steps/s。Spark 73.0÷2.267=32.2；Pro 6000 294.0÷2.234=131.6。已用 steps_per_s 独立校验：Pro 6000 偏差 ≤1.6%、Spark 0.00%。onprem.ai 未公布 accept length，无法换算。"}},{"type":"bars","title":"Spark：换算非 MTP 后差距更大","unit":"tok/s","scale":120,"rows":[{"label":"公开 MTP3","sub":"GPUwerk 12-03","value":120.0,"display":"120.0","tone":"strong"},{"label":"公开 无 MTP","sub":"GPUwerk 12-03","value":82.0,"display":"82.0","tone":"amber"},{"label":"我方 MTP2","sub":"实测","value":73.0,"display":"73.0","tone":"green"},{"label":"我方 换算非 MTP","sub":"73.0 ÷ 2.267","value":32.2,"display":"32.2","tone":"green"}],"note":"同非 MTP 口径下我方 32.2 vs 公开 82.0，差距 60.7%，大于 MTP 口径的 39.2%。说明我方 Spark 的 MTP 收益占比更高：73.0 ÷ 32.2 = 2.27×，而公开 120.0 ÷ 82.0 = 1.46×。"},{"type":"table","title":"四组数据口径逐项对照","columns":[{"title":"项目","width":"20%"},{"title":"Spark 实测","tone":"green","width":"27%"},{"title":"Spark 公开","tone":"amber","width":"26%"},{"title":"Pro 6000 实测","tone":"blue","width":"27%"}],"rows":[{"label":"精度","cells":[{"text":"NVFP4-Fast"},{"text":"NVFP4"},{"text":"NVFP4"}]},{"label":"checkpoint","cells":[{"text":"unsloth@04147e3a"},{"text":"nvidia@1355db6a"},{"text":"modelopt MIXED"}]},{"label":"引擎","cells":[{"text":"vLLM 0.24.0"},{"text":"vLLM 0.34.1rc1"},{"text":"vLLM 0.29.0"}]},{"label":"推测解码","cells":[{"text":"MTP draft 2"},{"text":"MTP draft 3"},{"text":"MTP draft 2"}]},{"label":"接受长度","cells":[{"text":"2.17–2.37"},{"text":"2.84–3.18"},{"text":"2.23–2.33"}]},{"label":"上下文上限","cells":[{"text":"262,144"},{"text":"32,768"},{"text":"262,144"}]},{"label":"并发槽位","cells":[{"text":"16"},{"text":"64"},{"text":"64"}]},{"label":"输入 tokens","cells":[{"text":"77"},{"text":"约 70–80"},{"text":"77"}]},{"label":"输出长度","cells":[{"text":"max 8192"},{"text":"512"},{"text":"max 8192"}]},{"label":"轮数","cells":[{"text":"单轮","tone":"amber"},{"text":"每档 2 轮"},{"text":"5 轮中位数"}]},{"label":"统计口径","cells":[{"text":"稳态 30 s"},{"text":"全程 wall"},{"text":"稳态 30 s"}]},{"label":"单路定义","cells":[{"text":"per_user_tps"},{"text":"decode_mean"},{"text":"per_user_tps"}]}],"callout":{"tone":"info","text":"Pro 6000 公开列（onprem.ai）未列入本表：其推测解码为 EAGLE、单路定义为 1÷ITL_p50、输入 271 / 输出 1024 tokens，与我方三项都不同，单独在下方说明。"}},{"type":"table","title":"Pro 6000：实测 vs 公开","unit":"C1 单路 · 口径不同","columns":[{"title":"项目","width":"22%"},{"title":"我方实测","tone":"blue","width":"26%"},{"title":"onprem.ai 公开","tone":"strong","width":"26%"},{"title":"差异","width":"26%"}],"rows":[{"label":"单路 tok/s","cells":[{"text":"294.0","sub":"MTP2 · 稳态窗口"},{"text":"303.0","sub":"EAGLE · 1÷ITL_p50"},{"text":"-3.0%","tone":"ink"}]},{"label":"推测解码","cells":[{"text":"MTP draft 2"},{"text":"EAGLE steps 3","sub":"draft 4"},{"text":"机制不同","tone":"amber"}]},{"label":"输入 / 输出","cells":[{"text":"77 / max 8192"},{"text":"271 / 1024"},{"text":"长度不同","tone":"amber"}]},{"label":"引擎","cells":[{"text":"vLLM 0.29.0"},{"text":"SGLang v0.5.17"},{"text":"引擎不同","tone":"amber"}]},{"label":"换算非 MTP","cells":[{"text":"131.6","sub":"÷2.234"},{"text":"无法换算","sub":"未公布 accept length","muted":true},{"text":"—","muted":true}]}],"note":"两列口径不同（引擎、推测解码算法、输入输出长度、单路定义），-3.0% 只能作量级参照，不能读成性能差异。"},{"type":"table","title":"并发扩展：合计吞吐（0K 档）","unit":"tok/s","columns":[{"title":"并发","width":"14%"},{"title":"Spark MTP","tone":"green","width":"22%"},{"title":"Spark 非MTP","tone":"green","width":"22%"},{"title":"Pro6000 MTP","tone":"blue","width":"21%"},{"title":"Pro6000 非MTP","tone":"blue","width":"21%"}],"rows":[{"label":"1","cells":[{"text":"72.4"},{"text":"32.0"},{"text":"292.2"},{"text":"130.8"}]},{"label":"2","cells":[{"text":"116.0"},{"text":"52.4"},{"text":"570.4"},{"text":"250.9"}]},{"label":"4","cells":[{"text":"181.8"},{"text":"80.6"},{"text":"990.7"},{"text":"434.4"}]},{"label":"8","cells":[{"text":"302.4"},{"text":"133.9"},{"text":"1595.1"},{"text":"699.0"}]},{"label":"16","cells":[{"text":"未测","muted":true},{"text":"未测","muted":true},{"text":"2446.6"},{"text":"1082.9"}]},{"label":"32","cells":[{"text":"未测","muted":true},{"text":"未测","muted":true},{"text":"3392.4"},{"text":"1506.9"}]}],"note":"Spark 记录受 max_num_seqs=16 限制，只测到 C8；Pro 6000 为 max_num_seqs=64，测到 C32。非 MTP 列为各档合计 ÷ 该档 accept length。"},{"type":"insights","title":"从这组对比能读出什么","items":[{"text":"**Pro 6000 复现了公开数据**：294.0 vs 303.0 tok/s，差 3.0%。虽然引擎与推测解码机制不同，但量级一致，说明这张卡的水平可信。"},{"text":"**Spark 与公开差距远大于 Pro 6000**：MTP 口径 -39.2%、非 MTP 口径 -60.7%。变量是 draft 2 vs 3、上下文 262K vs 32K、槽位 16 vs 64、vLLM 0.24 vs 0.34、checkpoint 不同。"},{"text":"**我方 Spark 的 MTP 收益占比更高**：73.0 ÷ 32.2 = 2.27×，公开 120.0 ÷ 82.0 = 1.46×。draft 数更少反而相对增益更大，值得单独核实。"},{"text":"**两卡实测比 4.0×**（294.0 ÷ 73.0）：这是本次唯一两边口径完全一致的比值——同 MTP2、同 77 tokens 输入、同稳态窗口、同 per_user_tps。"},{"text":"**换算方法已交叉验证**：TPS ÷ accept length 与引擎 steps_per_s 独立吻合（Pro 6000 ≤1.6%、Spark 0.00%），非 MTP 列不是估算。"},{"text":"**onprem.ai 的 EAGLE 数据无法换算**：未公布 accept length，其 303.0 只能与非 MTP 换算值分开看。"}]}],"sources":["我方 Pro 6000 实测：logging/pro6000-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/full-20261206（2026-12-06，5 轮中位数，vLLM 0.29.0，modelopt MIXED_PRECISION NVFP4 + FP8 KV，MTP-2，262,144 上下文，max_num_seqs 64）。","我方 Spark 实测：logging/gb10-qwen3.6-35b-a3b-vllm-tp1-pp1（2026-11-18，单轮，NIM NVFP4-Fast @04147e3a，vLLM 0.24.0，MTP-2，262,144 上下文，max_num_seqs 16）。","Spark 公开：gpuwerk.com/docs/benchmarks/（2026-12-03，vLLM 0.34.1rc1 nightly，nvidia NVFP4 @1355db6a0524，MTP 3，32,768 上下文，--max-num-seqs 64，每档 2 轮，全程 wall 口径）。","Pro 6000 公开：onprem.ai/en/ai-llm-models/qwen36-35b-a3b/（2026-11-14，SGLang v0.5.17，NVFP4 + EAGLE，256K profile max-decode workload，输入 271 / 输出 1024 tokens，单路 = 1÷ITL_p50）。","非 MTP 换算：各档 TPS ÷ 该档 accept length，用记录内的 steps_per_s 独立校验（Pro 6000 最大偏差 1.60%、均值 0.19%；Spark 0.00%）。这是推算值，不是关掉 MTP 的实测。","Pro 6000 256K×C32 因 KV 预算超限（32×(252928+8192)=8,355,840 > 4,747,504）被跳过，256K 最高实测并发为 16；Spark 256K 档实测输入 248,180（目标 252,928，-1.88%）。"]}</script>
+<script>
+(function () {
+  const data = JSON.parse(document.getElementById('data').textContent);
+  const esc = (value) => String(value ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const rich = (value) => esc(value).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<span class="hl">$1</span>');
+  const tone = (value) => (/^(strong|blue|green|amber|ink)$/.test(value || '') ? value : 'ink');
+  const widthStyle = (value) => (typeof value === 'string' && /^\d+(\.\d+)?(px|%|em|rem)$/.test(value.trim()) ? ' style="width:' + value.trim() + '"' : '');
+  let poster = document.getElementById('poster');
+  const cardWidth = Number(data.width);
+  if (Number.isFinite(cardWidth) && cardWidth >= 240 && cardWidth <= 2400) {
+    poster.style.width = cardWidth + 'px';
+    poster.style.zoom = String(cardWidth / 372);
+  }
+  poster.dataset.theme = /^(navy|slate|paper)$/.test(data.theme || '') ? data.theme : 'navy';
+  const parts = [];
+
+  if (data.hero) {
+    const hero = data.hero;
+    parts.push(
+      '<header class="hero">' +
+      (hero.eyebrow ? '<p class="eyebrow">' + esc(hero.eyebrow) + '</p>' : '') +
+      (hero.title ? '<h1>' + esc(hero.title) + '</h1>' : '') +
+      (hero.subtitle ? '<p class="subtitle">' + rich(hero.subtitle) + '</p>' : '') +
+      '</header>'
+    );
+  }
+
+  for (const section of data.sections || []) {
+    if (section.type === 'lead') {
+      parts.push(
+        '<section class="card">' +
+        (section.title ? '<h2>' + esc(section.title) + '</h2>' : '') +
+        '<p class="lead">' + rich(section.text || '') + '</p>' +
+        '</section>'
+      );
+    } else if (section.type === 'table') {
+      const columns = section.columns || [];
+      const head = columns.map((column, index) => '<th' + (index === 0 ? '' : ' class="c-' + tone(column.tone) + '"') + widthStyle(column.width) + '>' + esc(column.title || '') + '</th>').join('');
+      const body = (section.rows || []).map((row) => {
+        const cells = row.cells || [];
+        const first = '<th scope="row"' + widthStyle(columns[0] && columns[0].width) + '>' + esc(row.label || '') + '</th>';
+        const rest = columns.slice(1).map((column, index) => {
+          const cell = cells[index] || {};
+          const cls = cell.tone ? ' class="c-' + tone(cell.tone) + (cell.muted ? ' muted' : '') + '"' : (cell.muted ? ' class="muted"' : '');
+          return '<td' + cls + widthStyle(column.width) + '>' + esc(cell.text ?? '') + (cell.sub ? '<small>' + esc(cell.sub) + '</small>' : '') + '</td>';
+        }).join('');
+        return '<tr>' + first + rest + '</tr>';
+      }).join('');
+      parts.push(
+        '<section class="card">' +
+        (section.title ? '<h2>' + esc(section.title) + (section.unit ? '<span class="unit">' + esc(section.unit) + '</span>' : '') + '</h2>' : '') +
+        '<table class="table"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table>' +
+        (section.callout ? '<p class="callout ' + (section.callout.tone === 'warn' ? 'warn' : 'info') + '">' + rich(section.callout.text) + '</p>' : '') +
+        (section.note ? '<p class="card-note">' + rich(section.note) + '</p>' : '') +
+        '</section>'
+      );
+    } else if (section.type === 'bars') {
+      const rows = section.rows || [];
+      const values = rows.map((row) => Number(row.value)).filter((value) => Number.isFinite(value));
+      const scale = Number(section.scale) > 0 ? Number(section.scale) : Math.max(...values, 1);
+      const body = rows.map((row) => {
+        const width = Math.max(0, Math.min(100, Number(row.value) / scale * 100));
+        return (
+          '<div class="bar-row tone-' + tone(row.tone || 'blue') + '">' +
+          '<div class="bar-head"><span class="bar-label">' + esc(row.label || '') + (row.sub ? '<span> · ' + esc(row.sub) + '</span>' : '') + '</span>' +
+          '<span class="bar-value">' + esc(row.display ?? row.value) + '</span></div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + width.toFixed(2) + '%"></div></div>' +
+          '</div>'
+        );
+      }).join('');
+      parts.push(
+        '<section class="card">' +
+        (section.title ? '<h2>' + esc(section.title) + (section.unit ? '<span class="unit">' + esc(section.unit) + '</span>' : '') + '</h2>' : '') +
+        '<div class="bars">' + body + '</div>' +
+        (section.callout ? '<p class="callout ' + (section.callout.tone === 'warn' ? 'warn' : 'info') + '">' + rich(section.callout.text) + '</p>' : '') +
+        (section.note ? '<p class="card-note">' + rich(section.note) + '</p>' : '') +
+        '</section>'
+      );
+    } else if (section.type === 'metrics') {
+      const items = (section.items || []).map((item) => (
+        '<div class="metric-card tone-' + tone(item.tone || 'blue') + '">' +
+        (item.label ? '<p class="k">' + esc(item.label) + '</p>' : '') +
+        '<p class="v">' + esc(item.value ?? '') + '</p>' +
+        (item.note ? '<p class="d">' + esc(item.note) + '</p>' : '') +
+        '</div>'
+      )).join('');
+      parts.push('<section class="metrics" style="grid-template-columns:repeat(' + Math.max(1, Number(section.columns) || 2) + ',1fr)">' + items + '</section>');
+    } else if (section.type === 'groupbars') {
+      const series = section.series || [];
+      const legend = section.legend === false ? '' : (
+        '<div class="gb-legend">' + series.map((item) => (
+          '<span><i style="--color:var(--' + (item.tone === 'green' ? 'green' : item.tone === 'strong' ? 'blue-strong' : item.tone === 'amber' ? 'amber' : item.tone === 'ink' ? 'ink' : 'blue') + ')"></i>' + esc(item.name || '') + '</span>'
+        )).join('') + '</div>'
+      );
+      const numeric = [];
+      for (const row of section.rows || []) {
+        for (const item of series) {
+          const value = row.values && row.values[item.name];
+          if (typeof value === 'number' && Number.isFinite(value)) numeric.push(value);
+        }
+      }
+      const scale = Number(section.scale) > 0 ? Number(section.scale) : Math.max(...numeric, 1);
+      const body = (section.rows || []).map((row) => {
+        const lines = series.map((item) => {
+          const raw = row.values ? row.values[item.name] : undefined;
+          const isNumber = typeof raw === 'number' && Number.isFinite(raw);
+          const width = isNumber ? Math.max(0, Math.min(100, raw / scale * 100)) : 0;
+          const display = isNumber ? (row.display && row.display[item.name] !== undefined ? row.display[item.name] : String(raw)) : (raw == null ? '—' : String(raw));
+          return (
+            '<div class="gb-line tone-' + tone(item.tone || 'blue') + (isNumber ? '' : ' is-na') + '">' +
+            '<div class="gb-track">' + (isNumber ? '<div class="gb-fill" style="width:' + width.toFixed(2) + '%"></div>' : '') + '</div>' +
+            '<span class="gb-value">' + esc(display) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+        return '<div class="gb-row"><div class="gb-label">' + esc(row.label || '') + '</div>' + lines + '</div>';
+      }).join('');
+      parts.push(
+        '<section class="card">' +
+        (section.title ? '<h2>' + esc(section.title) + (section.unit ? '<span class="unit">' + esc(section.unit) + '</span>' : '') + '</h2>' : '') +
+        legend +
+        '<div class="gb-rows">' + body + '</div>' +
+        (section.callout ? '<p class="callout ' + (section.callout.tone === 'warn' ? 'warn' : 'info') + '">' + rich(section.callout.text) + '</p>' : '') +
+        (section.note ? '<p class="card-note">' + rich(section.note) + '</p>' : '') +
+        '</section>'
+      );
+    } else if (section.type === 'insights') {
+      const items = (section.items || []).map((item, index) => {
+        const number = item.number || String(index + 1).padStart(2, '0');
+        return '<li><span class="n">' + esc(number) + '</span><span>' + rich(item.text || '') + '</span></li>';
+      }).join('');
+      parts.push(
+        '<section class="insights">' +
+        (section.title ? '<h2>' + esc(section.title) + '</h2>' : '') +
+        '<ol>' + items + '</ol>' +
+        '</section>'
+      );
+    }
+  }
+
+  if (data.sources && data.sources.length) {
+    parts.push('<footer class="sources">' + data.sources.map((line) => '<div>' + rich(line) + '</div>').join('') + '</footer>');
+  }
+  poster.innerHTML = parts.join('');
+})();
+</script>
+</body>
+</html>
