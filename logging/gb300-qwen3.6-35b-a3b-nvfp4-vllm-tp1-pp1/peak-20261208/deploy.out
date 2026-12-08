@@ -1,0 +1,2 @@
+b27d2b80f94374160d48577e6ac309486568dad0ab766a96864cc0490705d8ca
+Started qwen36-35b-a3b-nvfp4-tp1-gb300 (tp=1 gpus=all util=0.9 seqs=128 batched=8192 len=262144 mtp=3 cgbs=512 port=48170)

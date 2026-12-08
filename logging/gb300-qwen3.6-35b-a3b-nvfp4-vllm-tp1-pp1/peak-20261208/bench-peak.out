@@ -1,0 +1,71 @@
+models ok: 262144
+smoke ok
+Benchmark ready. Logical KV token budget 17068925
+{
+  "contexts": {
+    "0": 0,
+    "32k": 32768
+  },
+  "local_dir": "/home/gb3admin/my-llm-benchmark/logging/gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/peak-20261208/results",
+  "rounds": 3
+}
+/home/gb3admin/.bench-venv/bin/python /home/gb3admin/my-llm-benchmark/benchmark/llm_decode_bench.py --host http://127.0.0.1:48170 --model Qwen3.6-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 17068925 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32,48,64,96,128 --contexts 0 --duration 30 --output /home/gb3admin/my-llm-benchmark/logging/gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/peak-20261208/results/decode-1.json
+/home/gb3admin/.bench-venv/bin/python /home/gb3admin/my-llm-benchmark/benchmark/llm_decode_bench.py --host http://127.0.0.1:48170 --model Qwen3.6-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 17068925 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32,48,64,96,128 --contexts 32768 --duration 30 --output /home/gb3admin/my-llm-benchmark/logging/gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/peak-20261208/results/decode-32k-1.json
+/home/gb3admin/.bench-venv/bin/python /home/gb3admin/my-llm-benchmark/benchmark/llm_decode_bench.py --host http://127.0.0.1:48170 --model Qwen3.6-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 17068925 --cell-warmup-timeout-seconds 600 --prefill-only --contexts 0 --prefill-contexts 8k --prefill-duration 30 --prefill-metric client --output /home/gb3admin/my-llm-benchmark/logging/gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/peak-20261208/results/prefill-1.json
+/home/gb3admin/.bench-venv/bin/python /home/gb3admin/my-llm-benchmark/benchmark/llm_decode_bench.py --host http://127.0.0.1:48170 --model Qwen3.6-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 17068925 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32,48,64,96,128 --contexts 0 --duration 30 --output /home/gb3admin/my-llm-benchmark/logging/gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/peak-20261208/results/decode-2.json
+/home/gb3admin/.bench-venv/bin/python /home/gb3admin/my-llm-benchmark/benchmark/llm_decode_bench.py --host http://127.0.0.1:48170 --model Qwen3.6-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 17068925 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32,48,64,96,128 --contexts 32768 --duration 30 --output /home/gb3admin/my-llm-benchmark/logging/gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/peak-20261208/results/decode-32k-2.json
+/home/gb3admin/.bench-venv/bin/python /home/gb3admin/my-llm-benchmark/benchmark/llm_decode_bench.py --host http://127.0.0.1:48170 --model Qwen3.6-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 17068925 --cell-warmup-timeout-seconds 600 --prefill-only --contexts 0 --prefill-contexts 8k --prefill-duration 30 --prefill-metric client --output /home/gb3admin/my-llm-benchmark/logging/gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/peak-20261208/results/prefill-2.json
+/home/gb3admin/.bench-venv/bin/python /home/gb3admin/my-llm-benchmark/benchmark/llm_decode_bench.py --host http://127.0.0.1:48170 --model Qwen3.6-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 17068925 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32,48,64,96,128 --contexts 0 --duration 30 --output /home/gb3admin/my-llm-benchmark/logging/gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/peak-20261208/results/decode-3.json
+/home/gb3admin/.bench-venv/bin/python /home/gb3admin/my-llm-benchmark/benchmark/llm_decode_bench.py --host http://127.0.0.1:48170 --model Qwen3.6-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 17068925 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32,48,64,96,128 --contexts 32768 --duration 30 --output /home/gb3admin/my-llm-benchmark/logging/gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/peak-20261208/results/decode-32k-3.json
+/home/gb3admin/.bench-venv/bin/python /home/gb3admin/my-llm-benchmark/benchmark/llm_decode_bench.py --host http://127.0.0.1:48170 --model Qwen3.6-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 8192 --decode-warmup-seconds 15 --kv-budget 17068925 --cell-warmup-timeout-seconds 600 --prefill-only --contexts 0 --prefill-contexts 8k --prefill-duration 30 --prefill-metric client --output /home/gb3admin/my-llm-benchmark/logging/gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/peak-20261208/results/prefill-3.json
+Running decode-1.json
+Running decode-32k-1.json
+Running prefill-1.json
+Running decode-2.json
+Running decode-32k-2.json
+Running prefill-2.json
+Running decode-3.json
+Running decode-32k-3.json
+Running prefill-3.json
+# Decode 上下文基准
+
+每格为各轮统计值的中位数；任一轮无效则整格标记 INVALID，原始值保留在 samples.csv。
+TPOT 来自 inter_token_latency（排除 TTFT），单请求 TPS 来自 output_tps_per_user；合计 TPS 使用稳态窗口。
+TPOT p50/p90 是请求平均 TPOT 的分位数，再跨轮取中位数；不是所有 token 间隔的分位数。
+
+| 场景 | 目标输入 | 并发 | 样本数 | 实际输入 | 合计 TPS | 单请求 TPS | TPOT avg ms | TPOT p50 ms | TPOT p90 ms | TPS vs 0 | TPOT vs 0 | 状态 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 0 | 0 | 1 | 3 | 77.00 | 621.53 | 624.72 | 1.60 | 1.61 | 1.63 | — | — | ok |
+| 0 | 0 | 2 | 3 | 77.00 | 1107.09 | 552.31 | 1.81 | 1.80 | 1.87 | — | — | ok |
+| 0 | 0 | 4 | 3 | 77.00 | 1899.74 | 483.69 | 2.07 | 2.09 | 2.19 | — | — | ok |
+| 0 | 0 | 8 | 3 | 77.00 | 3181.49 | 400.52 | 2.50 | 2.51 | 2.57 | — | — | ok |
+| 0 | 0 | 16 | 3 | 77.00 | 4907.05 | 309.67 | 3.23 | 3.22 | 3.38 | — | — | ok |
+| 0 | 0 | 32 | 3 | 77.00 | 7326.24 | 233.85 | 4.32 | 4.36 | 4.64 | — | — | ok |
+| 0 | 0 | 48 | 3 | 77.00 | 8768.44 | 185.05 | 5.41 | 5.41 | 5.59 | — | — | ok |
+| 0 | 0 | 64 | 3 | 77.00 | 10605.74 | 168.48 | 5.94 | 5.97 | 6.18 | — | — | ok |
+| 0 | 0 | 96 | 3 | 77.00 | 12260.78 | 129.93 | 7.70 | 7.69 | 7.97 | — | — | ok |
+| 0 | 0 | 128 | 3 | 77.00 | 13202.79 | 105.56 | 9.48 | 9.47 | 9.83 | — | — | ok |
+| 32k | 32768 | 1 | 3 | — | — | — | — | — | — | — | — | INVALID |
+| 32k | 32768 | 2 | 3 | 32768.00 | 1007.11 | 521.32 | 1.96 | 1.89 | 2.27 | -9.0% | +7.9% | ok |
+| 32k | 32768 | 4 | 3 | — | — | — | — | — | — | — | — | INVALID |
+| 32k | 32768 | 8 | 3 | — | — | — | — | — | — | — | — | INVALID |
+| 32k | 32768 | 16 | 3 | — | — | — | — | — | — | — | — | INVALID |
+| 32k | 32768 | 32 | 3 | 32768.00 | 6319.53 | 164.62 | 6.15 | 6.18 | 7.09 | -13.7% | +42.3% | ok |
+| 32k | 32768 | 48 | 3 | 32768.00 | 7324.26 | 117.68 | 8.71 | 8.64 | 10.36 | -16.5% | +61.0% | ok |
+| 32k | 32768 | 64 | 3 | 32768.00 | 8521.13 | 96.89 | 10.65 | 10.77 | 13.01 | -19.7% | +79.2% | ok |
+| 32k | 32768 | 96 | 3 | 32768.00 | 9272.25 | 64.53 | 16.15 | 16.27 | 20.11 | -24.4% | +109.7% | ok |
+| 32k | 32768 | 128 | 3 | 32768.00 | 9933.76 | 48.93 | 21.45 | 21.91 | 26.69 | -24.8% | +126.2% | ok |
+
+无效／缺失样本：
+
+- decode-32k-1.json / ctx=32768 / C1: effective concurrency <95% of target
+- decode-32k-1.json / ctx=32768 / C4: capacity_limited=True; underfilled=True
+- decode-32k-1.json / ctx=32768 / C8: capacity_limited=True
+- decode-32k-1.json / ctx=32768 / C16: capacity_limited=True
+- decode-32k-2.json / ctx=32768 / C8: capacity_limited=True
+- decode-32k-2.json / ctx=32768 / C16: capacity_limited=True
+- decode-32k-3.json / ctx=32768 / C8: capacity_limited=True; underfilled=True
+- decode-32k-3.json / ctx=32768 / C16: capacity_limited=True
+
+Artifacts: /home/gb3admin/my-llm-benchmark/logging/gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/peak-20261208/results
+Finished 2026-12-08T15:19:33+08:00 work_exit=1 teardown_exit=0

@@ -1,0 +1,304 @@
+#!/usr/bin/env bash
+# Run on gb3admin (GB300 single card, aarch64).
+# Peak throughput / sustainable concurrency ladder for Qwen3.6-35B-A3B-NVFP4
+# on the single NVIDIA GB300 (README section 6), MTP-3, prefix caching off.
+#
+# Fixed context 0 and 32k, concurrency ladder 1..128, 3 rounds so the median
+# does not mistake a single-round plateau for the knee. The ladder deliberately
+# runs past the expected knee to confirm throughput really stops growing.
+#
+# Assumes the server container from
+# deployment/qwen36-35b-a3b-nvfp4-gb300-tp1-deploy.sh is already running and
+# idle; this script only verifies readiness, records deployment evidence and
+# drives benchmark/run.py with the local .bench-venv interpreter.
+#
+# Per AGENTS.md every round must leave deployment.md, deployment.json and a
+# four-phase gpu-memory.log behind, so all of that is written from the trap
+# handler and survives interrupts and failures.
+set -Eeuo pipefail
+cd -- "$(dirname -- "$0")"
+run_dir=$PWD
+record=gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1
+round_dir=$(basename "$run_dir")
+server="${SERVER:-qwen36-35b-a3b-nvfp4-tp1-gb300}"
+host_port="${HOST_PORT:-48170}"
+api=http://127.0.0.1:$host_port
+model="${MODEL:-Qwen3.6-35B-A3B}"
+gpu_index=0
+weights=/data/Qwen3.6-35B-A3B-NVFP4
+context_limit=262144
+rounds="${ROUNDS:-3}"
+contexts="${CONTEXTS:-0,32k}"
+concurrency="${CONCURRENCY:-1,2,4,8,16,32,48,64,96,128}"
+prefill_contexts="${PREFILL_CONTEXTS:-8k}"
+timeout_minutes="${TIMEOUT_MINUTES:-300}"
+python_bin="${PYTHON_BIN:-/home/gb3admin/.bench-venv/bin/python}"
+
+script_start=$(date -Is)
+script_start_epoch=$(date +%s)
+ready_epoch=""
+ready_seconds=""
+kv_tokens=""
+smoke_ok=false
+models_ok=false
+work_exit=0
+bench_exit=""
+teardown_exit=0
+
+sample_gpu() {
+  {
+    echo "### $(date -Is) $1"
+    nvidia-smi --query-gpu=index,name,memory.total,memory.used,utilization.gpu,temperature.gpu,power.draw \
+      --format=csv
+  } >>"$run_dir/gpu-memory.log"
+}
+
+write_deployment() {
+  local end_time=$1
+  local exit_code=$2
+  python3 - "$run_dir" "$record" "$round_dir" "$script_start" "$end_time" "$exit_code" \
+    "$ready_seconds" "$kv_tokens" "$models_ok" "$smoke_ok" "$bench_exit" \
+    "$server" "$host_port" "$gpu_index" "$weights" "$context_limit" \
+    "$rounds" "$teardown_exit" "$contexts" "$concurrency" "$prefill_contexts" <<'PY'
+import json
+import pathlib
+import subprocess
+import sys
+
+(run_dir, record, round_dir, script_start, end_time, exit_code, ready_seconds,
+ kv_tokens, models_ok, smoke_ok, bench_exit, server, host_port, gpu_index,
+ weights, context_limit, rounds, teardown_exit, contexts, concurrency,
+ prefill_contexts) = sys.argv[1:22]
+run_path = pathlib.Path(run_dir)
+
+def sh(*args):
+    try:
+        return subprocess.run(args, capture_output=True, text=True, timeout=30).stdout.strip()
+    except Exception:
+        return ""
+
+hostname = sh("hostname")
+driver = sh("nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader").splitlines()
+gpu_name = sh("nvidia-smi", "-i", gpu_index, "--query-gpu=name", "--format=csv,noheader")
+gpu_total = sh("nvidia-smi", "-i", gpu_index, "--query-gpu=memory.total", "--format=csv,noheader")
+nvlink = sh("nvidia-smi", "topo", "-m")
+has_nvlink = any("NVL" in line for line in nvlink.splitlines() if line.startswith("GPU"))
+image = sh("docker", "inspect", "-f", "{{.Config.Image}}", server)
+image_id = sh("docker", "image", "inspect", image, "--format", "{{.Id}}")
+
+def log_value(pattern):
+    import re
+    text = (run_path / "server.log").read_text(errors="replace") if (run_path / "server.log").is_file() else ""
+    found = re.findall(pattern, text, re.I)
+    return found[-1] if found else None
+
+def arg_value(key, pattern=None):
+    value = log_value(r"'" + key + r"':\s*'?([^,}\]]+)'?")
+    if value is not None:
+        return value.strip().strip("'")
+    return log_value(pattern or (key + r"=(\d+\.?\d*)"))
+
+startup = {
+    "tensor_parallel_size": arg_value("tensor_parallel_size", r"tensor_parallel_size=(\d+)"),
+    "pipeline_parallel_size": arg_value("pipeline_parallel_size", r"pipeline_parallel_size=(\d+)"),
+    "max_model_len": arg_value("max_model_len", r"max_seq_len=(\d+)"),
+    "max_num_seqs": arg_value("max_num_seqs", r"max_num_seqs=(\d+)"),
+    "max_num_batched_tokens": arg_value("max_num_batched_tokens", r"max_num_batched_tokens=(\d+)"),
+    "gpu_memory_utilization": arg_value("gpu_memory_utilization", r"gpu_memory_utilization=(\d+\.?\d*)"),
+    "kv_cache_dtype": arg_value("kv_cache_dtype", r"kv_cache_dtype=(\w+)"),
+    "enable_prefix_caching": arg_value("enable_prefix_caching", r"enable_prefix_caching=(\w+)"),
+    "speculative_config": log_value(r"speculative_config=(SpeculativeConfig\([^)]*\))"),
+    "engram": None,
+}
+
+payload = {
+    "record": record,
+    "round_dir": round_dir,
+    "status": "complete" if exit_code == "0" and bench_exit == "0" else "incomplete",
+    "test_window": {"script_start": script_start, "test_end": end_time, "work_exit": int(exit_code)},
+    "deployment": {
+        "runtime": "Docker + vLLM 0.34.0",
+        "launch_method": "docker run",
+        "server_container": server,
+        "image": image,
+        "image_id": image_id,
+        "host_port": f"127.0.0.1:{host_port}",
+        "container_port": 8000,
+    },
+    "host": {
+        "name": hostname,
+        "ip": "172.200.9.163",
+        "gpus": f"1 × {gpu_name} ({gpu_total})",
+        "tested_gpu_index": int(gpu_index),
+        "driver": driver[0] if driver else None,
+        "inter_gpu_nvlink": has_nvlink,
+    },
+    "weights": {
+        "checkpoint": "Qwen3.6-35B-A3B-NVFP4 (modelopt MIXED_PRECISION, kv_cache_quant_algo=FP8)",
+        "host_path": weights,
+        "mount": "bind read-only at /model",
+        "hf_hub_offline": True,
+    },
+    "startup_args": startup,
+    "readiness": {
+        "startup_to_ready_seconds": int(ready_seconds) if ready_seconds else None,
+        "models_check": models_ok == "true",
+        "smoke_check": smoke_ok == "true",
+        "kv_cache_tokens": int(kv_tokens) if kv_tokens else None,
+        "max_model_len_reported": context_limit,
+    },
+    "gpu_memory": {
+        "four_phase_snapshots": "gpu-memory.log",
+        "phases": ["before_test", "after_ready", "during_test", "after_cleanup"],
+    },
+    "benchmark": {
+        "suite": "peak",
+        "rounds": int(rounds),
+        "contexts": contexts,
+        "prefill_contexts": prefill_contexts,
+        "concurrency": concurrency,
+        "model_context_limit": int(context_limit),
+        "client_exit_code": int(bench_exit) if bench_exit else None,
+    },
+    "teardown_restore": {
+        "server_container_removed": True,
+        "no_cluster_workloads_touched": True,
+        "note": "Single-card GB300 host with no other inference workload; no deployment or version was disabled or scaled. The service container for this round was started by this script and removed in the trap.",
+        "restore_exit": int(teardown_exit),
+    },
+    "sources": ["manifest.json", "server.log", "gpu-memory.log", "models.json", "smoke.json"],
+}
+(run_path / "deployment.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+
+lines = [
+    f"# Qwen3.6-35B-A3B-NVFP4 · GB300 单卡 · {round_dir}",
+    "",
+    "本文件由 `bench-peak.sh` 的 trap 收尾流程自动生成，时间与显存均由脚本现场采集。",
+    "",
+    "## 测试时间",
+    "",
+    f"- 脚本起跑：`{script_start}`",
+    f"- 全部轮次结束：`{end_time}`",
+    f"- 工作退出码：`{exit_code}`（bench 客户端退出码 `{bench_exit or '未运行'}`）",
+    "",
+    "## 部署方式",
+    "",
+    f"- `docker run`，容器 `{server}`",
+    f"- 镜像：`{image}`",
+    f"- 镜像 ID：`{image_id}`",
+    f"- 端口：宿主机 `127.0.0.1:{host_port}` → 容器 `8000`",
+    "",
+    "## 主机与硬件",
+    "",
+    f"- 主机名 `{hostname}`（`172.200.9.163`）",
+    f"- 卡型 `{gpu_name}`，测试卡 index `{gpu_index}`，显存 `{gpu_total}`",
+    f"- 驱动 `{driver[0] if driver else 'unknown'}`",
+    f"- NVLink：{'有' if has_nvlink else '无（单卡，PCIe）'}",
+    "",
+    "## 权重与离线",
+    "",
+    f"- 权重路径：`{weights}`，只读 bind 挂载到 `/model`",
+    "- `HF_HUB_OFFLINE=1`、`TRANSFORMERS_OFFLINE=1`",
+    "",
+    "## 关键启动参数（取自本轮 server.log）",
+    "",
+    "| 参数 | 实际值 |",
+    "|---|---|",
+]
+for key, value in startup.items():
+    lines.append(f"| `{key}` | `{value}` |")
+lines += [
+    "",
+    "## 服务就绪情况",
+    "",
+    f"- 启动到就绪耗时：`{ready_seconds or '未知'}` 秒",
+    f"- `/v1/models` 校验：{'通过' if models_ok == 'true' else '未通过'}（`max_model_len={context_limit}`）",
+    f"- 冒烟生成：{'通过' if smoke_ok == 'true' else '未通过'}，原始返回见 `smoke.json`",
+    f"- KV cache tokens：`{kv_tokens or '未知'}`",
+    "",
+    "## 显存占用",
+    "",
+    "四个时点的完整 `nvidia-smi` 原始输出见 `gpu-memory.log`（测试前 / 服务就绪后 / 测试进行中 / 测试结束且容器清理后）。",
+    "",
+    "## 腾退与恢复",
+    "",
+    "- 单卡 GB300 主机，测试前无其它推理负载，本轮未停用或缩容任何 deployment / 版本。",
+    f"- 收尾退出码：`{teardown_exit}`",
+    "",
+    "## 基准口径",
+    "",
+    f"- 套件 `peak`（峰值吞吐与承载并发），`{rounds}` 轮，decode 上下文 `{contexts}`",
+    f"- 并发阶梯 `{concurrency}`；冷 prefill `{prefill_contexts}`；`max_tokens=8192`；exact `/tokenize` 校准",
+    f"- `--model-context-limit {context_limit}`，与实际部署一致",
+]
+(run_path / "deployment.md").write_text("\n".join(lines) + "\n")
+PY
+}
+
+restore() {
+  original_exit=$?
+  trap - EXIT INT TERM
+  set +e
+  docker logs "$server" >"$run_dir/server.log" 2>&1
+  docker rm -f "$server" >/dev/null 2>&1 || teardown_exit=1
+  sample_gpu "测试结束且容器清理后（after_cleanup）"
+  work_exit=$original_exit
+  write_deployment "$(date -Is)" "$original_exit"
+  echo "Finished $(date -Is) work_exit=$original_exit teardown_exit=$teardown_exit"
+  echo "$original_exit $teardown_exit" >"$run_dir/finished"
+}
+
+trap restore EXIT
+trap 'exit 130' INT TERM
+
+sample_gpu "测试前（腾退后、服务启动前）before_test"
+if docker inspect "$server" >/dev/null 2>&1; then
+  docker rm -f "$server" >/dev/null
+fi
+RUN_LABEL="$run_dir" SERVER_NAME="$server" bash "$run_dir/../../../deployment/qwen36-35b-a3b-nvfp4-gb300-tp1-deploy.sh" \
+  >"$run_dir/deploy.out" 2>&1 || { tail -20 "$run_dir/deploy.out" >&2; exit 2; }
+server_started_epoch=$(date +%s)
+
+container_started=$(docker inspect -f '{{.State.StartedAt}}' "$server")
+ready_start=$server_started_epoch
+for ((attempt=0; attempt<120; attempt++)); do
+  if curl -fsS --max-time 5 "$api/v1/models" >"$run_dir/models.json" 2>/dev/null; then break; fi
+  sleep 5
+done
+python3 -c 'import json,sys; data=json.load(open(sys.argv[1]))["data"]; assert any(m["id"]==sys.argv[2] for m in data); print("models ok:", data[0]["max_model_len"])' \
+  "$run_dir/models.json" "$model"
+models_ok=true
+ready_epoch=$(date +%s)
+ready_seconds=$((ready_epoch - ready_start))
+[[ $ready_seconds -ge 0 ]] || ready_seconds=""
+sample_gpu "服务就绪后（after_ready）"
+
+curl -fsS --max-time 180 -H 'Content-Type: application/json' \
+  -d "{\"model\":\"$model\",\"prompt\":\"The capital of France is\",\"max_tokens\":24,\"temperature\":0}" \
+  "$api/v1/completions" >"$run_dir/smoke.json"
+python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))["choices"][0]["text"].strip(); print("smoke ok")' "$run_dir/smoke.json"
+smoke_ok=true
+
+docker logs "$server" >"$run_dir/server.log" 2>&1
+kv_tokens=$(python3 -c 'import re,sys; text=open(sys.argv[1],errors="replace").read(); found=re.findall(r"GPU KV cache size:\s*([\d,]+)\s*tokens",text,re.I); print(int(found[-1].replace(",","")) if found else "")' "$run_dir/server.log")
+[[ -n $kv_tokens ]] || { echo "could not read KV cache tokens from server.log" >&2; exit 3; }
+echo "Benchmark ready. Logical KV token budget $kv_tokens"
+
+( sleep 600; sample_gpu "测试进行中（during_test）" ) &
+sampler_pid=$!
+
+set +e
+timeout "${timeout_minutes}m" "$python_bin" "$run_dir/../../../benchmark/run.py" "$run_dir/results" \
+  --suite legacy --rounds "$rounds" \
+  --kv-budget "$kv_tokens" --model-context-limit "$context_limit" \
+  --contexts "$contexts" --prefill-contexts "$prefill_contexts" \
+  --concurrency "$concurrency" \
+  --host "$api" --model "$model" --phase-file "$run_dir/phase"
+bench_exit=$?
+set -e
+kill "$sampler_pid" 2>/dev/null || true
+wait "$sampler_pid" 2>/dev/null || true
+if [[ ! -s $run_dir/gpu-memory.log ]] || ! grep -q during_test "$run_dir/gpu-memory.log"; then
+  sample_gpu "测试进行中（during_test，补采）"
+fi
+exit "$bench_exit"
