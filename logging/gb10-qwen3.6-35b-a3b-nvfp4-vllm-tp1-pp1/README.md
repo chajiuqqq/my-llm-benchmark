@@ -82,6 +82,43 @@ MTP-3 有效接受长度（`accepted_length`）全程 2.37–2.92 tok/step。
 
 ## 口径与限制
 
+- **本记录 TPS 的口径是纯 decode 稳态速度，不是 e2e。** 合计 TPS 取
+  `openai_continuous_usage`：warmup 完成后的 30 秒测量窗内
+  `usage.completion_tokens` 增量 ÷ 窗口时长；单请求 TPS 为 `1/ITL`，
+  其中 `ITL = (末 token 时间 − 首 token 时间) / (output_tokens − 1)`，
+  **显式排除 TTFT**。含 TTFT 的 `e2e_output_tps_per_user` 本轮全为 0，
+  e2e burst 模式记录为 `burst_e2e_status: not_run_use_--run-burst`。
+- **prefill 未混入测量窗。** 全部 125 个有效格子均为
+  `aggregate_source=openai_continuous_usage`，且逐格满足
+  `client_output_tokens / measurement_seconds == aggregate_tps`（误差 <3%），
+  窗内 `completed_request_count=0`、`request_count == concurrency`，
+  即窗口内无请求完成或重发。长上下文的 TTFT（128K/C1 34.1 s、256K/C1 105.6 s）
+  全部落在 warmup 期（128K/C1 72.0 s、256K/C1 214.0 s），不计入测量窗。
+- **因此 TPS 随上下文下降是真实 decode 退化**（C1 单步耗时 0→24.0 ms、
+  128K→87.4 ms、256K→147.6 ms），且 MTP-3 有效接受长度全程 2.37–2.92
+  未随上下文劣化，可排除推测解码因素。
+- **退化原因未定位，不能简单归因于内存带宽。** 上下文相关成本是
+  attention 读 KV 的字节量随上下文线性增长（按 KV 池 46.34 GiB /
+  1,985,248 tokens ≈ 24.5 KiB/token 折算，128K/C1 ≈ 3.06 GiB、
+  256K/C1 ≈ 5.90 GiB），但**实测数据不支持「带宽打满」**：
+  - 单流隐含带宽远低于 GB10 的 273 GB/s：128K/C1 仅 ~37.6 GB/s（13.8%），
+    256K/C1 ~42.9 GB/s（15.7%）。
+  - 反向核算更严格：32K/C32 单步 24.8 ms，即使按 273 GB/s 全速，
+    每 token 最多只能读 6.31 KiB，远小于 24.5 KiB 的池均摊值；
+    128K/C8 同理只有 10.10 KiB 可行。也就是说「每步把所有 KV 读一遍」
+    的模型在这些格子上与 273 GB/s 上限不相容，说明实际的 per-token 读取量
+    远低于池均摊值（注意 `kv cache group sizes (262144, 262144, 262144, 1088)`
+    与 `Add 3 padding layers`，池均摊值只是上界，不等于每 token 真实 KV 字节数）。
+  - 按 `step_ms` 对上下文长度做线性拟合，各并发的斜率折算成边际带宽只有
+    39–101 GB/s（14–37% of 273 GB/s），没有一档接近带宽上限。
+  - 该模型是混合架构（`LBNHC KV cache layout`、含 mamba 页，
+    `Setting attention block size to 1088 tokens to ensure that attention page
+    size >= mamba page size`），长上下文可能同时涉及 attention 核效率、
+    混合层状态更新与调度开销，本轮未做 kernel 级 profiling。
+  - 因此只把「上下文越长单步越慢」作为实测现象记录；带宽、kernel 效率、
+    混合架构状态更新等各因素各占多少，本轮数据无法区分。
+- 测量窗内输入随生成增长，且 `max_tokens=8192`、长上下文格子实际输出更短
+  （256K/C1 仅 596 tok），TPOT 会受输出内容/EOS 影响；窗口内无重发，不改变量级解释。
 - GB10 为统一内存，`nvidia-smi` 的 `memory.total` / `memory.used` 返回 N/A；
   四个时点的原始输出仍完整保存在各轮 `gpu-memory.log`，实际占用以 `server.log`
   的 KV 池（1,985,248 tokens / 42.95 GiB）与 OS MemTotal 为准。

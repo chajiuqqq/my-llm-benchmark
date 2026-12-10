@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Qwen3.6-35B-A3B · 上下文劣化趋势</title>
+<style>
+  :root {
+    --paper: #faf8f4; --card: #ffffff; --ink: #1f2430; --muted: #6b7280;
+    --line: #e5e0d8; --grid: #ece7df;
+    --mine: #3d6ea5; --new: #5a8f6b; --gw: #b4533c; --sb: #a67c2e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 26px 30px; background: var(--paper); color: var(--ink);
+    font-family: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  #poster { width: 672px; margin: 0 auto; }
+  .eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+  h1 { font-size: 25px; line-height: 1.28; margin: 0 0 8px; font-weight: 700; }
+  .sub { font-size: 13px; line-height: 1.6; color: var(--muted); margin-bottom: 20px; }
+  .sub b { color: var(--ink); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 20px 22px 18px; margin-bottom: 18px;
+  }
+  .chart-title { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .chart-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: #b9b2a6; stroke-width: 1.2; }
+  .axis-y { font-size: 11px; fill: var(--muted); text-anchor: end; }
+  .axis-x { font-size: 11px; fill: var(--muted); text-anchor: middle; }
+  .axis-label { font-size: 11.5px; fill: var(--muted); text-anchor: middle; }
+  .line { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+  .dot { stroke: #fff; stroke-width: 1.6; }
+  .val { font-size: 11.5px; font-weight: 700; }
+  .c-mine { stroke: var(--mine); } .dot.c-mine { fill: var(--mine); }
+  .val.c-mine { fill: var(--mine); stroke: none; }
+  .c-new { stroke: var(--new); } .dot.c-new { fill: var(--new); }
+  .val.c-new { fill: var(--new); stroke: none; }
+  .c-gw { stroke: var(--gw); } .dot.c-gw { fill: var(--gw); }
+  .val.c-gw { fill: var(--gw); stroke: none; }
+  .c-sb { stroke: var(--sb); } .dot.c-sb { fill: var(--sb); }
+  .val.c-sb { fill: var(--sb); stroke: none; }
+  .legend { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+  .lg { font-size: 12.5px; display: flex; align-items: center; gap: 7px; }
+  .lg em { font-style: normal; color: var(--muted); font-size: 11.5px; }
+  .sw { width: 16px; height: 3px; border-radius: 2px; display: inline-block; flex: none; }
+  .sw.c-mine { background: var(--mine); } .sw.c-new { background: var(--new); }
+  .sw.c-gw { background: var(--gw); } .sw.c-sb { background: var(--sb); }
+  .base-note {
+    margin-top: 12px; font-size: 12.5px; line-height: 1.65; color: var(--ink);
+    background: #f5f1e9; border-radius: 6px; padding: 10px 12px;
+  }
+  .base-note b { font-weight: 700; }
+  .footnote { margin-top: 10px; font-size: 11.5px; line-height: 1.65; color: var(--muted); }
+  .footnote b { color: #8a5a2b; font-weight: 700; }
+  .src { font-size: 11px; line-height: 1.7; color: var(--muted); }
+  .src b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div id="poster">
+  <div class="eyebrow">Qwen3.6-35B-A3B-NVFP4 · 上下文劣化趋势 · 2026-12-08</div>
+  <h1>长上下文是否造成速度迅速劣化？<br>我方实测 vs 公开数据</h1>
+  <div class="sub">
+    prefill 与 decode 分开看：<b>prefill 掉 72.4%（算力 / O(N²) 瓶颈）</b>，
+    <b>decode 掉 68.2–81.8%（KV 访存瓶颈）</b>。
+    公开数据里只有 SparkBench 有多点 decode 阶梯，趋势方向与我方一致。
+  </div>
+
+  <div class="card"><div class="chart-title">图 1 · prefill 速度随上下文的劣化</div>
+<div class="chart-sub">纵轴 = 相对各自基准点的百分比 · 数据点标注真实 tok/s</div>
+<svg viewBox="0 0 620 400" width="100%" role="img">
+<line x1="62" y1="338.0" x2="594" y2="338.0" class="grid"/>
+<text x="54" y="342.0" class="axis-y">0%</text>
+<line x1="62" y1="267.5" x2="594" y2="267.5" class="grid"/>
+<text x="54" y="271.5" class="axis-y">25%</text>
+<line x1="62" y1="197.1" x2="594" y2="197.1" class="grid"/>
+<text x="54" y="201.1" class="axis-y">50%</text>
+<line x1="62" y1="126.6" x2="594" y2="126.6" class="grid"/>
+<text x="54" y="130.6" class="axis-y">75%</text>
+<line x1="62" y1="56.2" x2="594" y2="56.2" class="grid"/>
+<text x="54" y="60.2" class="axis-y">100%</text>
+<line x1="62" y1="338" x2="594" y2="338" class="axis"/>
+<line x1="138.0" y1="338" x2="138.0" y2="343" class="axis"/>
+<text x="138.0" y="358" class="axis-x">4K</text>
+<line x1="214.0" y1="338" x2="214.0" y2="343" class="axis"/>
+<text x="214.0" y="358" class="axis-x">8K</text>
+<line x1="290.0" y1="338" x2="290.0" y2="343" class="axis"/>
+<text x="290.0" y="358" class="axis-x">16K</text>
+<line x1="366.0" y1="338" x2="366.0" y2="343" class="axis"/>
+<text x="366.0" y="358" class="axis-x">32K</text>
+<line x1="442.0" y1="338" x2="442.0" y2="343" class="axis"/>
+<text x="442.0" y="358" class="axis-x">64K</text>
+<line x1="518.0" y1="338" x2="518.0" y2="343" class="axis"/>
+<text x="518.0" y="358" class="axis-x">128K</text>
+<line x1="590.1" y1="338" x2="590.1" y2="343" class="axis"/>
+<text x="590.1" y="358" class="axis-x">256K</text>
+<text x="328.0" y="386" class="axis-label">输入上下文长度</text>
+<text x="16" y="183.0" class="axis-label" transform="rotate(-90 16 183.0)">相对基准点速度</text>
+<path d="M138.0,56.2 L214.0,68.7 L366.0,113.9 L518.0,214.7 L590.1,260.2" class="line c-mine"/>
+<circle cx="138.0" cy="56.2" r="5" class="dot c-mine"/>
+<text x="138.0" y="43.2" class="val c-mine" text-anchor="middle">6,136</text>
+<circle cx="214.0" cy="68.7" r="5" class="dot c-mine"/>
+<text x="180.0" y="90.7" class="val c-mine" text-anchor="middle">5,863</text>
+<circle cx="366.0" cy="113.9" r="5" class="dot c-mine"/>
+<text x="336.0" y="135.9" class="val c-mine" text-anchor="middle">4,880</text>
+<circle cx="518.0" cy="214.7" r="5" class="dot c-mine"/>
+<text x="518.0" y="201.7" class="val c-mine" text-anchor="middle">2,684</text>
+<circle cx="590.1" cy="260.2" r="5" class="dot c-mine"/>
+<text x="582.1" y="247.2" class="val c-mine" text-anchor="end">1,693</text>
+<path d="M214.0,56.2 L366.0,103.4" class="line c-new"/>
+<circle cx="214.0" cy="56.2" r="5" class="dot c-new"/>
+<text x="244.0" y="43.2" class="val c-new" text-anchor="middle">8,124</text>
+<circle cx="366.0" cy="103.4" r="5" class="dot c-new"/>
+<text x="396.0" y="127.4" class="val c-new" text-anchor="middle">6,764</text>
+<circle cx="214.0" cy="56.2" r="5" class="dot c-gw"/>
+<text x="248.0" y="80.2" class="val c-gw" text-anchor="middle">2,444</text>
+</svg>
+<div class="legend">
+<span class="lg"><i class="sw c-mine"></i>我方旧 GB10<em>单轮 · C1 · 5 点阶梯</em></span>
+<span class="lg"><i class="sw c-new"></i>我方新 GB10<em>5 轮中位数 · 仅 8K/32K</em></span>
+<span class="lg"><i class="sw c-gw"></i>GPUwerk gpt-oss-120b<em>单点 · 8,192 prompt</em></span>
+</div>
+<div class="base-note">归一化基准：旧 GB10 以 <b>4K = 100%</b>；新 GB10 与 GPUwerk 以 <b>8K = 100%</b>。两条我方曲线在 8K→32K 区间的衰减率几乎相同（<b>83.2%</b> vs <b>83.3%</b>）。</div>
+<div class="footnote">GPUwerk 的 2,444 tok/s 是 <b>llama.cpp + MXFP4 + gpt-oss-120b</b> 的单点，模型与引擎都与我方不同，<b>不能连成趋势线</b>，仅作绝对值参照。旧 GB10 记录的 128K / 256K 档单次耗时超过 30 s 窗口，实采 1 样本。</div></div>
+  <div class="card"><div class="chart-title">图 2 · decode 速度随上下文的劣化</div>
+<div class="chart-sub">纵轴 = 相对各自 4K 档的百分比 · 数据点标注真实 tok/s</div>
+<svg viewBox="0 0 620 400" width="100%" role="img">
+<line x1="62" y1="338.0" x2="594" y2="338.0" class="grid"/>
+<text x="54" y="342.0" class="axis-y">0%</text>
+<line x1="62" y1="267.5" x2="594" y2="267.5" class="grid"/>
+<text x="54" y="271.5" class="axis-y">25%</text>
+<line x1="62" y1="197.1" x2="594" y2="197.1" class="grid"/>
+<text x="54" y="201.1" class="axis-y">50%</text>
+<line x1="62" y1="126.6" x2="594" y2="126.6" class="grid"/>
+<text x="54" y="130.6" class="axis-y">75%</text>
+<line x1="62" y1="56.2" x2="594" y2="56.2" class="grid"/>
+<text x="54" y="60.2" class="axis-y">100%</text>
+<line x1="62" y1="338" x2="594" y2="338" class="axis"/>
+<line x1="138.0" y1="338" x2="138.0" y2="343" class="axis"/>
+<text x="138.0" y="358" class="axis-x">4K</text>
+<line x1="214.0" y1="338" x2="214.0" y2="343" class="axis"/>
+<text x="214.0" y="358" class="axis-x">8K</text>
+<line x1="290.0" y1="338" x2="290.0" y2="343" class="axis"/>
+<text x="290.0" y="358" class="axis-x">16K</text>
+<line x1="366.0" y1="338" x2="366.0" y2="343" class="axis"/>
+<text x="366.0" y="358" class="axis-x">32K</text>
+<line x1="442.0" y1="338" x2="442.0" y2="343" class="axis"/>
+<text x="442.0" y="358" class="axis-x">64K</text>
+<line x1="518.0" y1="338" x2="518.0" y2="343" class="axis"/>
+<text x="518.0" y="358" class="axis-x">128K</text>
+<line x1="590.1" y1="338" x2="590.1" y2="343" class="axis"/>
+<text x="590.1" y="358" class="axis-x">256K</text>
+<text x="328.0" y="386" class="axis-label">输入上下文长度</text>
+<text x="16" y="183.0" class="axis-label" transform="rotate(-90 16 183.0)">相对基准点速度</text>
+<path d="M138.0,56.2 L366.0,151.9 L518.0,248.4 L590.1,286.7" class="line c-mine"/>
+<circle cx="138.0" cy="56.2" r="5" class="dot c-mine"/>
+<text x="112.0" y="78.2" class="val c-mine" text-anchor="middle">99</text>
+<circle cx="366.0" cy="151.9" r="5" class="dot c-mine"/>
+<text x="340.0" y="173.9" class="val c-mine" text-anchor="middle">66</text>
+<circle cx="518.0" cy="248.4" r="5" class="dot c-mine"/>
+<text x="518.0" y="235.4" class="val c-mine" text-anchor="middle">32</text>
+<circle cx="590.1" cy="286.7" r="5" class="dot c-mine"/>
+<text x="582.1" y="273.7" class="val c-mine" text-anchor="end">18</text>
+<path d="M138.0,56.2 L414.9,80.7 L490.9,235.1" class="line c-sb"/>
+<circle cx="138.0" cy="56.2" r="5" class="dot c-sb"/>
+<text x="164.0" y="43.2" class="val c-sb" text-anchor="middle">86</text>
+<circle cx="414.9" cy="80.7" r="5" class="dot c-sb"/>
+<text x="440.9" y="67.7" class="val c-sb" text-anchor="middle">79</text>
+<circle cx="490.9" cy="235.1" r="5" class="dot c-sb"/>
+<text x="490.9" y="261.1" class="val c-sb" text-anchor="middle">32</text>
+</svg>
+<div class="legend">
+<span class="lg"><i class="sw c-mine"></i>我方新 GB10（C1）<em>5 轮中位数 · 30 s 稳态</em></span>
+<span class="lg"><i class="sw c-sb"></i>SparkBench 2026-08-04<em>MTP n3 · eugr build</em></span>
+</div>
+<div class="base-note">归一化基准：两条曲线都以 <b>4K = 100%</b>。我方 4K→128K 掉 <b>68.2%</b>，SparkBench 4k→100k 掉 <b>63.5%</b> —— 量级接近。但 50k 前差异明显：我方 32K 已掉 <b>34.0%</b>，SparkBench 50k 只掉 <b>8.7%</b>。</div>
+<div class="footnote">SparkBench 未公布并发数、输出长度与统计窗口，<b>口径不完整</b>；我方为 30 s 稳态窗口、输出至 8,192（实测 3,593–3,986）。SparkBench 的 50k → 100k 出现断崖（91.3% → 36.5%），我方曲线更接近线性。</div></div>
+
+  <div class="src">
+    <b>我方旧 GB10</b>：<code>logging/gb10-qwen3.6-35b-a3b-vllm-tp1-pp1</code>（单轮，C1，冷 prefill，<code>max_tokens=1</code>，零前缀缓存命中）。
+    实采输入 4,170 / 8,192 / 32,300 / 128,717 / 248,225 tokens。<br>
+    <b>我方新 GB10</b>：<code>logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1</code>（full-20261206 五轮中位数，MTP-3，前缀缓存关闭，槽位 64）。
+    prefill 为 client 口径；decode 为 C1 合计 TPS，30 s 稳态窗口，输出至 8,192（实测 3,593–3,986）。<br>
+    <b>SparkBench 2026-08-04</b>：Qwen3.6-35B-A3B NVFP4 + MTP n3 + FP8 KV，vLLM eugr build 1ea84d74b；
+    经 GPUwerk 长上下文指南转引。<b>并发数、输出长度、统计窗口均未公布。</b><br>
+    <b>GPUwerk gpt-oss-120b</b>：llama.cpp build 7941 / MXFP4，8,192-token prompt，2,444 tok/s；
+    <b>模型与引擎均与我方不同，仅单点。</b><br>
+    <b>口径提示</b>：各系列按各自基准点归一化，百分比只表示<b>系列内部的衰减形状</b>，
+    跨系列的绝对速度不可直读。
+  </div>
+</div>
+</body>
+</html>

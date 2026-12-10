@@ -33,6 +33,12 @@ max_num_seqs="${MAX_NUM_SEQS:-64}"
 max_num_batched_tokens="${MAX_NUM_BATCHED_TOKENS:-8192}"
 max_model_len="${MAX_MODEL_LEN:-262144}"
 mtp_tokens="${MTP_TOKENS:-2}"
+# Prefix caching is on by default (vLLM default for this recipe). Set
+# ENABLE_PREFIX_CACHING=0 to pass --no-enable-prefix-caching, which is what the
+# 2026-12-07 GPU2 round asked for.
+prefix_caching="${ENABLE_PREFIX_CACHING:-1}"
+prefix_flag=()
+[[ $prefix_caching == 0 ]] && prefix_flag=(--no-enable-prefix-caching)
 # With MTP the runtime's decode_query_len is num_speculative_tokens + 1, and
 # vLLM derives num_reqs = num_tokens // decode_query_len for its uniform-decode
 # CUDA graphs. The default capture list tops out at 96 tokens, which only
@@ -67,8 +73,9 @@ docker run -d --name "$name" --label "qwen36.run=${RUN_LABEL:-$name}" --init --i
   --kv-cache-dtype fp8 \
   --max-cudagraph-capture-size "$max_cudagraph_capture_size" \
   --speculative-config "{\"method\":\"mtp\",\"num_speculative_tokens\":${mtp_tokens}}" \
+  $prefix_flag \
   --trust-remote-code
 
-printf 'Started %s (tp=1 gpus=%s util=%s seqs=%s batched=%s len=%s mtp=%s cgbs=%s port=%s)\n' \
+printf 'Started %s (tp=1 gpus=%s util=%s seqs=%s batched=%s len=%s mtp=%s cgbs=%s prefix_caching=%s port=%s)\n' \
   "$name" "$gpus" "$util" "$max_num_seqs" "$max_num_batched_tokens" \
-  "$max_model_len" "$mtp_tokens" "$max_cudagraph_capture_size" "$port"
+  "$max_model_len" "$mtp_tokens" "$max_cudagraph_capture_size" "$prefix_caching" "$port"

@@ -1,0 +1,168 @@
+{
+  "title": "DeepSeek-V4.1-Flash 解码吞吐",
+  "subtitle": "单卡 GB300（NVFP4）vs 4 × RTX PRO 6000（FP8）",
+  "date": "2026.12.05",
+  "hardware": "GB300 256 GB × 1  ·  RTX PRO 6000 96 GB × 4",
+  "hardware_details": "驱动 595.58.03 / 580.178.04 · 均无 NVLink · aarch64 / x86",
+  "unit": "tok/s",
+  "levels": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32
+  ],
+  "per_card_levels": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "window_note": "ctx=0（实际输入 91 tokens）· 15 s 预热 + 30 s 稳态 · 5 轮中位数",
+  "configs": [
+    {
+      "label": "GB300",
+      "devices": 1,
+      "color": "#36a6ff",
+      "device_label": "GPU 0 · TP1",
+      "backend": "vLLM 0.34.0 · NVFP4 权重",
+      "note": "无推测解码 · max_num_seqs=24",
+      "decode": [
+        {
+          "value": 82.82,
+          "state": "ok"
+        },
+        {
+          "value": 110.93,
+          "state": "ok"
+        },
+        {
+          "value": 145.2,
+          "state": "ok"
+        },
+        {
+          "value": 190.25,
+          "state": "ok"
+        },
+        {
+          "value": 243.31,
+          "state": "ok"
+        },
+        {
+          "value": 286.25,
+          "state": "ok"
+        },
+        {
+          "value": null,
+          "state": "untested"
+        }
+      ],
+      "per_card": [
+        82.82,
+        145.2,
+        190.25,
+        243.31
+      ],
+      "kv_tokens": 34064260,
+      "prefill": [
+        {
+          "tokens": 8192,
+          "tps": 8186,
+          "tps_min": 8183,
+          "tps_max": 8200,
+          "ttft": 1.001
+        },
+        {
+          "tokens": 32768,
+          "tps": 8708,
+          "tps_min": 8696,
+          "tps_max": 8711,
+          "ttft": 3.763
+        }
+      ],
+      "top": {
+        "concurrency": 24,
+        "value": 286.25
+      }
+    },
+    {
+      "label": "PRO 6000",
+      "devices": 4,
+      "color": "#ff943c",
+      "device_label": "GPU 2,3,4,5 · TP4",
+      "backend": "vLLM dev21691 · FP8 权重",
+      "note": "DSpark 7 草稿 · max_num_seqs=128",
+      "decode": [
+        {
+          "value": 209.04,
+          "state": "ok"
+        },
+        {
+          "value": null,
+          "state": "invalid"
+        },
+        {
+          "value": 445.38,
+          "state": "ok"
+        },
+        {
+          "value": 620.54,
+          "state": "ok"
+        },
+        {
+          "value": 929.16,
+          "state": "ok"
+        },
+        {
+          "value": null,
+          "state": "untested"
+        },
+        {
+          "value": 1298.04,
+          "state": "ok"
+        }
+      ],
+      "per_card": [
+        52.26,
+        111.34,
+        155.13,
+        232.29
+      ],
+      "kv_tokens": 4097591,
+      "prefill": [
+        {
+          "tokens": 8192,
+          "tps": 9029,
+          "tps_min": 8425,
+          "tps_max": 11702,
+          "ttft": 0.908
+        },
+        {
+          "tokens": 32768,
+          "tps": 9455,
+          "tps_min": 9327,
+          "tps_max": 12078,
+          "ttft": 3.466
+        }
+      ],
+      "top": {
+        "concurrency": 32,
+        "value": 1298.04
+      }
+    }
+  ],
+  "warning": "草稿：PRO 6000 TP4 记录缺 deployment.md / deployment.json / gpu-memory.log，按 AGENTS.md 属不完整记录，本图不得作为正式报告或跨记录对比结论。",
+  "insights": [
+    "同并发总吞吐：PRO 6000 高 2.52×（C1）– 3.82×（C16），4 卡对 1 卡",
+    "每卡吞吐：GB300 高 1.58×（C1）– 1.05×（C16），差距随并发收敛",
+    "KV 缓存：GB300 34.06M tokens，为 PRO 6000 的 8.31×（每卡 33.3×）"
+  ],
+  "notes": [
+    "非严格对照：量化（NVFP4 399.52 GiB vs FP8 475.25 GiB）、vLLM 版本、KV dtype（fp8_ds_mla vs fp8）、推测解码（无 vs DSpark 7）、max_num_seqs（24 vs 128）均不同。",
+    "并发覆盖不同：GB300 上限 C24（等于 max_num_seqs）；PRO 6000 full 到 C32，C24 未测。",
+    "PRO 6000 含推测解码，吞吐受接受长度影响（ctx=0 接受长度 2.20–2.60）。",
+    "来源：两份记录 full 目录的 samples.csv 与 prefill-*.json，5 轮中位数。"
+  ]
+}

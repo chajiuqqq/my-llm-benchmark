@@ -33,7 +33,7 @@ LLM 推理性能基准仓库：部署脚本、测试脚本、测试日志与汇�
 | `pro6000-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1` | Qwen3.6-35B-A3B-NVFP4 | vLLM | TP1/PP1（GPU5） | aiserver03 `10.10.80.30` | 2026-12-06 full 矩阵 |
 | `gb10-qwen3.6-35b-a3b-vllm-tp1-pp1` | Qwen3.6-35B-A3B（NVFP4-Fast + MTP2） | vLLM（NIM） | TP1/PP1 | aitopatom-ae7f `192.168.39.82` | 2026-11-18，见 `REPORT.md` |
 | `gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1` | Qwen3.6-35B-A3B-NVFP4（nv-community） | vLLM 0.34.0 | TP1/PP1（MTP3，关闭前缀缓存） | spark-189a `10.10.20.79` | 2026-12-07，full 5 轮 + peak 3 轮 |
-| `pro6000-qwen4-35b-a3b-vllm-tp1-pp1` | Qwen4-35B-A3B（BF16 + NVFP4 KV） | vLLM（`vllm-openai:qwen4`） | TP1/PP1（GPU5，MTP-7，前缀缓存） | aiserver03 `10.10.80.30` | 2026-12-06 full 矩阵，有效并发受 KV 容量限制 |
+| `pro6000-qwen4-35b-a3b-vllm-tp1-pp1` | Qwen4-35B-A3B（BF16 + NVFP4 KV） | vLLM（`vllm-openai:qwen4`） | TP1/PP1 | aiserver03 `10.10.80.30` | 2026-12-06 full（GPU5，MTP-7，前缀缓存开）；2026-12-08 full + peak（GPU1，MTP-3，前缀缓存关，`max_tokens=1024`） |
 
 所有记录的 PP 均为 1（启动日志 `pipeline_parallel_size=1`），DCP 均为 1。
 

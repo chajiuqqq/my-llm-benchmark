@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB300 单卡 DeepSeek-V4.1-Flash 性能报告</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --background: #06111d;
+    --white: #f4f8fd;
+    --muted: #a4b9ce;
+    --line: #243c50;
+    --body-font: "Noto Sans CJK SC", sans-serif;
+    --number-font: "Noto Sans Display, Noto Sans CJK SC";
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #030b12; color: var(--white); font-family: var(--body-font); }
+  .stage { position: relative; margin: 0 auto; overflow: hidden; }
+  #poster {
+    position: relative;
+    width: 1152px;
+    padding: 44px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transform-origin: top left;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 4% 0%, #12344a99, transparent 37%),
+      radial-gradient(ellipse at 100% 45%, #092c4380, transparent 50%),
+      radial-gradient(ellipse at 48% 100%, #083753aa, transparent 32%),
+      var(--background);
+  }
+  #poster::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .22;
+    background-image:
+      linear-gradient(#77b8e90a 1px, transparent 1px),
+      linear-gradient(90deg, #77b8e90a 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  #poster > * { position: relative; z-index: 1; flex: 0 0 auto; }
+  .topline { display: flex; justify-content: space-between; color: var(--muted);
+    font: 500 19px/26px var(--number-font); letter-spacing: 1.2px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; color: #c0d6e9; }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; background: #53dda4; }
+  h1 { margin: 12px 0 0; font: 800 52px/1.16 var(--number-font); letter-spacing: -1.6px;
+    text-align: center; white-space: nowrap; }
+  .subtitle { margin: 6px 0 0; text-align: center; font-size: 26px; font-weight: 700;
+    color: #b7d8f5; }
+  .hardware { margin-top: 10px; text-align: center; }
+  .hardware strong { font: 700 23px/1.3 var(--number-font); letter-spacing: .3px; }
+  .hardware small { display: block; margin-top: 2px; font-size: 18px; color: var(--muted);
+    letter-spacing: .5px; }
+  .overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .ov { border: 1px solid #2a6080; border-radius: 14px; padding: 12px 16px;
+    background: linear-gradient(145deg, #0c2032b0, #07121ed9); }
+  .ov-label { display: block; font-size: 17px; color: var(--muted); }
+  .ov-value { display: block; margin-top: 2px; font: 800 26px/1.25 var(--number-font);
+    color: #d6e9f8; }
+  .ov-note { display: block; margin-top: 2px; font-size: 15px; color: #8cabc4; }
+  .panel { border: 1px solid #2a6080; border-radius: 20px;
+    background: linear-gradient(125deg, #0c2032b0, #07121ed9); padding: 18px 26px;
+    overflow: hidden; }
+  .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  h2 { margin: 0; font-size: 27px; line-height: 36px; letter-spacing: -.3px; }
+  h2 em { font-style: normal; font-size: 21px; color: var(--muted); }
+  .section-number { color: #6287a5; font: 500 17px/1 var(--number-font); margin-right: 12px;
+    vertical-align: 3px; }
+  .badge { color: #53dda4; background: #123529; border: 1px solid #327255;
+    padding: 6px 11px; border-radius: 6px; white-space: nowrap; font-size: 18px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 22px;
+    margin: 8px 0 0; color: #d0deeb; font: 500 19px/26px var(--number-font); }
+  .legend span { display: flex; align-items: center; gap: 8px; }
+  .legend i { width: 14px; height: 14px; border-radius: 3px; }
+  .legend .window { margin-right: auto; font-size: 16px; color: #8cabc4; }
+  .caption { margin: 6px 0 0; color: var(--muted); font-size: 16px; line-height: 1.42; }
+  .caption b { color: var(--white); font-weight: 700; }
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 18px;
+    margin-top: 8px; }
+  .chip { display: flex; align-items: center; gap: 8px; font-size: 17px; }
+  .chip i { width: 12px; height: 12px; border-radius: 3px; flex: 0 0 auto; }
+  .chip-name { color: #c4d9e8; }
+  .chip-value { margin-left: auto; font: 700 18px/1 var(--number-font);
+    font-variant-numeric: tabular-nums; }
+  .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 12px; }
+  .kv-box { border: 1px solid #2f4a60; border-radius: 14px; padding: 10px 16px;
+    background: #08152399; }
+  .kv-box h3 { margin: 0 0 4px; font-size: 19px; color: var(--accent); font-weight: 700; }
+  .kv-line { margin: 3px 0 0; font-size: 16px; line-height: 1.4; color: var(--muted); }
+  .kv-line b { color: var(--white); font-weight: 700; }
+  .kv-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    margin-top: 10px; }
+  .kv-metric { border: 1px solid #2f4a60; border-radius: 12px; padding: 10px 14px;
+    background: #08152399; }
+  .kv-metric span { display: block; font-size: 16px; color: var(--muted); }
+  .kv-metric strong { display: block; margin-top: 3px; font: 800 28px/1.2 var(--number-font);
+    font-variant-numeric: tabular-nums; }
+  .kv-metric small { display: block; margin-top: 3px; font-size: 14px; color: #8cabc4;
+    line-height: 1.35; }
+  .kv-note { margin-top: 8px; }
+  .sub-heading { margin: 12px 0 4px; font-size: 18px; font-weight: 700; color: #c4d9e8; }
+  .table-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 6px; font-size: 16px; border-bottom: 1px solid #24384a; }
+  th { color: var(--muted); font-weight: 700; }
+  td { color: var(--white); font-family: var(--number-font); }
+  td.left, th.left { text-align: left; }
+  td.right, th.right { text-align: right; }
+  tbody tr:last-child td { border-bottom: none; }
+  .insights { padding: 2px 0; text-align: center; }
+  .insights p { margin: 0 0 4px; font-size: 23px; line-height: 1.4; font-weight: 700;
+    letter-spacing: -.4px; }
+  .insights p.secondary { font-size: 21px; color: #ccdeed; }
+  footer { border-top: 1px solid #356381; padding-top: 12px; }
+  .footer-label { color: #c4d9e8; font-size: 17px; font-weight: 700; margin-bottom: 4px;
+    letter-spacing: 2px; }
+  footer p { margin: 3px 0 0; color: #a4b9ce; font-size: 15px; line-height: 1.35; }
+  .footer-bottom { margin-top: 8px; display: flex; justify-content: space-between;
+    color: #66849b; font: 500 15px/1.4 var(--number-font); letter-spacing: .4px; }
+  @media print {
+    @page { margin: 0; }
+    body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    #poster { transform: none !important; }
+    .stage { width: 1152px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+<main id="poster" aria-label="GB300 性能报告">
+<header>
+  <div class="topline"><span class="eyebrow">LOCAL INFERENCE / BENCHMARK REPORT</span>
+    <span>2026.12.05 – 12.07</span></div>
+  <h1>GB300 单卡 DeepSeek-V4.1-Flash 性能报告</h1>
+  <p class="subtitle">NVFP4 权重 · vLLM 0.34.0 · TP1 PP1 · UVA offload + Engram 主机内存</p>
+  <div class="hardware"><strong>NVIDIA GB300 256703 MiB × 1 · 驱动 595.58.03 · 无 NVLink</strong>
+    <small>gb3admin（aarch64）· 端口 8000 · 上下文上限 1,048,576 tokens</small></div>
+</header>
+<section class="overview"><div class="ov"><span class="ov-label">显卡 / 显存</span><strong class="ov-value">1 × GB300</strong><span class="ov-note">256703 MiB · 无 NVLink</span></div><div class="ov"><span class="ov-label">权重</span><strong class="ov-value">NVFP4 399.52 GiB</strong><span class="ov-note">48 个 safetensors · MXFP4 Engram</span></div><div class="ov"><span class="ov-label">并行</span><strong class="ov-value">TP1 / PP1 / DP1</strong><span class="ov-note">vLLM 0.34.0 + PR #61530 补丁</span></div><div class="ov"><span class="ov-label">上下文 / 槽位</span><strong class="ov-value">1,048,576 / 24</strong><span class="ov-note">max_num_seqs=24 · batched 8192</span></div><div class="ov"><span class="ov-label">KV dtype</span><strong class="ov-value">fp8_ds_mla</strong><span class="ov-note">block size 128 · group (32,32,32,32,128,8)</span></div><div class="ov"><span class="ov-label">启动 → 就绪</span><strong class="ov-value">约 16 分钟</strong><span class="ov-note">init engine 157.15 s · 加载权重 674.42 s</span></div></section>
+<section class="panel">
+  <div class="panel-heading"><h2><span class="section-number">01</span>显存分解
+    <em>服务就绪后，日志口径</em></h2>
+    <span class="badge">合计 242.65 / 249.5 GiB（97.3%）</span></div>
+  <svg viewBox="0 0 1056 74" width="100%" height="74"><rect x="0.0" y="10" width="644.9" height="34" fill="#36a6ff"/><text x="322.5" y="34" fill="#06111d" text-anchor="middle" font-size="19" font-weight="800" font-family="Noto Sans Display, Noto Sans CJK SC">152.37</text><rect x="644.9" y="10" width="50.4" height="34" fill="#c084fc"/><rect x="695.3" y="10" width="11.0" height="34" fill="#ff943c"/><rect x="706.2" y="10" width="2.7" height="34" fill="#ff6b6b"/><rect x="708.9" y="10" width="318.1" height="34" fill="#53dda4"/><text x="868.0" y="34" fill="#06111d" text-anchor="middle" font-size="19" font-weight="800" font-family="Noto Sans Display, Noto Sans CJK SC">75.15</text><rect x="0" y="10" width="1056" height="34" rx="4" fill="none" stroke="#7896ad" stroke-width="1"/><text x="0" y="66" fill="#a4b9ce" font-size="17" font-family="Noto Sans Display, Noto Sans CJK SC">0</text><text x="1056" y="66" fill="#a4b9ce" text-anchor="end" font-size="17" font-family="Noto Sans Display, Noto Sans CJK SC">249.50 GiB</text></svg>
+  <div class="chips"><div class="chip"><i style="background:#36a6ff"></i><span class="chip-name">权重（Model loading）</span><span class="chip-value">152.37 GiB</span></div><div class="chip"><i style="background:#c084fc"></i><span class="chip-name">non-torch（推算）</span><span class="chip-value">11.90 GiB</span></div><div class="chip"><i style="background:#ff943c"></i><span class="chip-name">峰值激活</span><span class="chip-value">2.59 GiB</span></div><div class="chip"><i style="background:#ff6b6b"></i><span class="chip-name">CUDA Graph</span><span class="chip-value">0.64 GiB</span></div><div class="chip"><i style="background:#53dda4"></i><span class="chip-name">KV cache</span><span class="chip-value">75.15 GiB</span></div></div>
+  <p class="caption">日志原文：Free memory on device (238.59/249.5 GiB)；Actual usage is 164.27 GiB for
+    consumed memory (weights + non-torch)、2.59 GiB peak activation、0.64 GiB CUDAGraph；
+    Available KV cache memory: 75.15 GiB。nvidia-smi 就绪后实测 250219 MiB（244.35 GiB），
+    与日志合计的差额为预留与碎片。</p>
+</section>
+<section class="panel">
+  <div class="panel-heading"><h2><span class="section-number">02</span>四时点显存采样
+    <em>nvidia-smi 原始值</em></h2>
+    <span class="badge">峰值 252719 MiB</span></div>
+  <svg viewBox="0 0 1056 232" width="100%" height="232"><text x="316" y="36.0" fill="#f4f8fd" text-anchor="end" font-size="20" font-family="Noto Sans Display, Noto Sans CJK SC">测试前（腾退后 / 服务启动前）</text><rect x="330" y="18.0" width="556" height="22" rx="4" fill="#24384a"/><rect x="330" y="18.0" width="4.8" height="22" rx="4" fill="#5c7186"/><text x="900" y="37.0" fill="#f4f8fd" font-size="22" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">2.15 GiB</text><text x="330" y="59.0" fill="#a4b9ce" font-size="16" font-family="Noto Sans Display, Noto Sans CJK SC">2205 MiB · 2026-12-05T11:38:13+08:00</text><text x="316" y="94.0" fill="#f4f8fd" text-anchor="end" font-size="20" font-family="Noto Sans Display, Noto Sans CJK SC">服务就绪后</text><rect x="330" y="76.0" width="556" height="22" rx="4" fill="#24384a"/><rect x="330" y="76.0" width="541.9" height="22" rx="4" fill="#36a6ff"/><text x="900" y="95.0" fill="#f4f8fd" font-size="22" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">244.35 GiB</text><text x="330" y="117.0" fill="#a4b9ce" font-size="16" font-family="Noto Sans Display, Noto Sans CJK SC">250219 MiB · 2026-12-05T14:17:07+08:00</text><text x="316" y="152.0" fill="#f4f8fd" text-anchor="end" font-size="20" font-family="Noto Sans Display, Noto Sans CJK SC">测试进行中（基准结束后）</text><rect x="330" y="134.0" width="556" height="22" rx="4" fill="#24384a"/><rect x="330" y="134.0" width="547.4" height="22" rx="4" fill="#ff943c"/><text x="900" y="153.0" fill="#f4f8fd" font-size="22" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">246.80 GiB</text><text x="330" y="175.0" fill="#a4b9ce" font-size="16" font-family="Noto Sans Display, Noto Sans CJK SC">252719 MiB · 2026-12-05T16:17:28+08:00</text><text x="316" y="210.0" fill="#f4f8fd" text-anchor="end" font-size="20" font-family="Noto Sans Display, Noto Sans CJK SC">测试结束且容器清理后</text><rect x="330" y="192.0" width="556" height="22" rx="4" fill="#24384a"/><rect x="330" y="192.0" width="36.8" height="22" rx="4" fill="#5c7186"/><text x="900" y="211.0" fill="#f4f8fd" font-size="22" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">16.61 GiB</text><text x="330" y="233.0" fill="#a4b9ce" font-size="16" font-family="Noto Sans Display, Noto Sans CJK SC">17009 MiB · 2026-12-05T16:23:09+08:00</text></svg>
+  <p class="caption">刻度 0–256703 MiB（GB300 标称总量）。清理后残留 17009 MiB 是恢复的 nim-qwen38
+    容器占用，非本轮服务残留；完整字段见 gpu-memory.log。</p>
+</section>
+<section class="panel">
+  <div class="panel-heading"><h2><span class="section-number">03</span>权重去向与 UVA offload
+    <em>磁盘 399.52 GiB 如何落到单卡</em></h2>
+    <span class="badge">UVA offload 143.44 GiB</span></div>
+  <svg viewBox="0 0 1056 74" width="100%" height="74"><rect x="0.0" y="10" width="402.7" height="34" fill="#36a6ff"/><text x="201.4" y="34" fill="#06111d" text-anchor="middle" font-size="19" font-weight="800" font-family="Noto Sans Display, Noto Sans CJK SC">152.37</text><rect x="402.7" y="10" width="379.1" height="34" fill="#ff943c"/><text x="592.3" y="34" fill="#06111d" text-anchor="middle" font-size="19" font-weight="800" font-family="Noto Sans Display, Noto Sans CJK SC">143.44</text><rect x="781.9" y="10" width="257.1" height="34" fill="#53dda4"/><text x="910.4" y="34" fill="#06111d" text-anchor="middle" font-size="19" font-weight="800" font-family="Noto Sans Display, Noto Sans CJK SC">97.28</text><rect x="1039.0" y="10" width="17.0" height="34" fill="#5c7186"/><rect x="0" y="10" width="1056" height="34" rx="4" fill="none" stroke="#7896ad" stroke-width="1"/><text x="0" y="66" fill="#a4b9ce" font-size="17" font-family="Noto Sans Display, Noto Sans CJK SC">0</text><text x="1056" y="66" fill="#a4b9ce" text-anchor="end" font-size="17" font-family="Noto Sans Display, Noto Sans CJK SC">399.52 GiB</text></svg>
+  <div class="chips"><div class="chip"><i style="background:#36a6ff"></i><span class="chip-name">显存常驻权重</span><span class="chip-value">152.37 GiB</span></div><div class="chip"><i style="background:#ff943c"></i><span class="chip-name">UVA offload（主机）</span><span class="chip-value">143.44 GiB</span></div><div class="chip"><i style="background:#53dda4"></i><span class="chip-name">Engram pinned 主机内存</span><span class="chip-value">97.28 GiB</span></div><div class="chip"><i style="background:#5c7186"></i><span class="chip-name">差额（未逐项核对）</span><span class="chip-value">6.43 GiB</span></div></div>
+  <div class="kv-grid">
+    <div class="kv-box" style="--accent:#ff943c"><h3>UVA 权重 offload</h3>
+      <p class="kv-line">配置 <b>--cpu-offload-gb 140</b>，日志实际生效 <b>143.44 GiB</b>
+        （Total CPU offloaded parameters）。</p>
+      <p class="kv-line">offload 参数：<b>routed_experts.w13_weight</b>、
+        <b>routed_experts.w2_weight</b>；Offloader set to UVAOffloader。</p></div>
+    <div class="kv-box" style="--accent:#53dda4"><h3>Engram 主机内存</h3>
+      <p class="kv-line">两张表各 <b>48.64 GiB</b> pinned host memory，合计 <b>97.28 GiB</b>。</p>
+      <p class="kv-line">行数 384006168 / 384016682（每行 256 字节），走 CPU offload，不占显存。</p></div>
+  </div>
+  <p class="caption">日志术语为 UVA（Unified Virtual Addressing）offload，
+    <b>--offload-backend uva</b>，不是 UVM。磁盘权重按上述三项相加为 393.09 GiB，
+    与 399.52 GiB 的差额 6.43 GiB 未逐项核对。</p>
+</section>
+<section class="panel">
+  <div class="panel-heading"><h2><span class="section-number">04</span>KV cache 容量
+    <em>tokens / 显存 / 每 token 开销</em></h2>
+    <span class="badge">34,064,260 tokens</span></div>
+  <div class="kv-metrics">
+    <div class="kv-metric"><span>KV cache tokens</span><strong>34,064,260</strong></div>
+    <div class="kv-metric"><span>KV 显存</span><strong>75.15 GiB</strong></div>
+    <div class="kv-metric"><span>每 token（推算）</span><strong>2,369 B</strong></div>
+    <div class="kv-metric"><span>1M 上下文最大并发</span><strong>32.49×</strong></div>
+  </div>
+  <p class="caption kv-note">KV dtype <b>fp8_ds_mla</b>，block size 128，
+    kv cache group sizes (32, 32, 32, 32, 128, 8)，lcm block 128。
+    每 token 字节数由 75.15 GiB ÷ 34,064,260 tokens 推算。</p>
+  <div class="sub-heading">开启推测解码后的 KV 容量（dspark-20261207）</div>
+  <svg viewBox="0 0 1056 176" width="100%" height="176"><text x="316" y="29.0" fill="#f4f8fd" text-anchor="end" font-size="20" font-family="Noto Sans Display, Noto Sans CJK SC">baseline（无推测）</text><rect x="330" y="11.0" width="556" height="22" rx="4" fill="#24384a"/><rect x="330" y="11.0" width="555.9" height="22" rx="4" fill="#36a6ff"/><text x="900" y="30.0" fill="#f4f8fd" font-size="22" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">34.06 M tokens</text><text x="330" y="52.0" fill="#a4b9ce" font-size="16" font-family="Noto Sans Display, Noto Sans CJK SC">34,064,260 tokens · 75.15 GiB</text><text x="316" y="73.0" fill="#f4f8fd" text-anchor="end" font-size="20" font-family="Noto Sans Display, Noto Sans CJK SC">MTP 2</text><rect x="330" y="55.0" width="556" height="22" rx="4" fill="#24384a"/><rect x="330" y="55.0" width="508.4" height="22" rx="4" fill="#53dda4"/><text x="900" y="74.0" fill="#f4f8fd" font-size="22" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">31.15 M tokens</text><text x="330" y="96.0" fill="#a4b9ce" font-size="16" font-family="Noto Sans Display, Noto Sans CJK SC">31,146,007 tokens · 68.46 GiB</text><text x="316" y="117.0" fill="#f4f8fd" text-anchor="end" font-size="20" font-family="Noto Sans Display, Noto Sans CJK SC">MTP 4</text><rect x="330" y="99.0" width="556" height="22" rx="4" fill="#24384a"/><rect x="330" y="99.0" width="510.1" height="22" rx="4" fill="#ff943c"/><text x="900" y="118.0" fill="#f4f8fd" font-size="22" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">31.25 M tokens</text><text x="330" y="140.0" fill="#a4b9ce" font-size="16" font-family="Noto Sans Display, Noto Sans CJK SC">31,246,461 tokens · 73.65 GiB</text><text x="316" y="161.0" fill="#f4f8fd" text-anchor="end" font-size="20" font-family="Noto Sans Display, Noto Sans CJK SC">MTP 6</text><rect x="330" y="143.0" width="556" height="22" rx="4" fill="#24384a"/><rect x="330" y="143.0" width="480.7" height="22" rx="4" fill="#c084fc"/><text x="900" y="162.0" fill="#f4f8fd" font-size="22" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">29.45 M tokens</text><text x="330" y="184.0" fill="#a4b9ce" font-size="16" font-family="Noto Sans Display, Noto Sans CJK SC">29,449,238 tokens · 71.21 GiB</text></svg>
+  <p class="caption">推测解码占用草稿槽位，KV 容量相对 baseline 下降 MTP 2 8.6% / MTP 4 8.3% / MTP 6 13.5%。</p>
+</section>
+<section class="panel">
+  <div class="panel-heading"><h2><span class="section-number">05</span>并发吞吐
+    <em>ctx=0（实际输入 91 tokens）</em></h2>
+    <span class="badge">C24 合计 286.25 tok/s</span></div>
+  <div class="legend"><span class="window">5 轮中位数 · 15 s 预热 + 30 s 稳态</span><span><i style="background:#36a6ff"></i>合计 TPS</span><span><i style="background:#ff943c"></i>单请求 TPS</span></div>
+  <svg viewBox="0 0 1056 300" width="100%" height="300"><line x1="76" y1="256.0" x2="1056" y2="256.0" stroke="#7896ad" stroke-width="1.5"/><text x="64" y="263.0" fill="#a4b9ce" text-anchor="end" font-size="19" font-family="Noto Sans Display, Noto Sans CJK SC">0</text><line x1="76" y1="199.5" x2="1056" y2="199.5" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/><text x="64" y="206.5" fill="#a4b9ce" text-anchor="end" font-size="19" font-family="Noto Sans Display, Noto Sans CJK SC">100</text><line x1="76" y1="143.0" x2="1056" y2="143.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/><text x="64" y="150.0" fill="#a4b9ce" text-anchor="end" font-size="19" font-family="Noto Sans Display, Noto Sans CJK SC">200</text><line x1="76" y1="86.5" x2="1056" y2="86.5" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/><text x="64" y="93.5" fill="#a4b9ce" text-anchor="end" font-size="19" font-family="Noto Sans Display, Noto Sans CJK SC">300</text><line x1="76" y1="30.0" x2="1056" y2="30.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/><text x="64" y="37.0" fill="#a4b9ce" text-anchor="end" font-size="19" font-family="Noto Sans Display, Noto Sans CJK SC">400</text><rect x="97.2" y="209.2" width="56.4" height="46.8" rx="3" fill="#36a6ff"/><text x="125.5" y="199.2" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">82.82</text><rect x="161.7" y="209.1" width="56.4" height="46.9" rx="3" fill="#ff943c"/><text x="189.9" y="199.1" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">83.06</text><text x="157.7" y="288" fill="#c4d9e8" text-anchor="middle" font-size="22" font-weight="600" font-family="Noto Sans Display, Noto Sans CJK SC">C1</text><rect x="260.6" y="193.3" width="56.4" height="62.7" rx="3" fill="#36a6ff"/><text x="288.8" y="183.3" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">110.93</text><rect x="325.0" y="224.5" width="56.4" height="31.5" rx="3" fill="#ff943c"/><text x="353.2" y="214.5" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">55.74</text><text x="321.0" y="288" fill="#c4d9e8" text-anchor="middle" font-size="22" font-weight="600" font-family="Noto Sans Display, Noto Sans CJK SC">C2</text><rect x="423.9" y="174.0" width="56.4" height="82.0" rx="3" fill="#36a6ff"/><text x="452.1" y="164.0" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">145.20</text><rect x="488.3" y="235.3" width="56.4" height="20.7" rx="3" fill="#ff943c"/><text x="516.6" y="225.3" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">36.70</text><text x="484.3" y="288" fill="#c4d9e8" text-anchor="middle" font-size="22" font-weight="600" font-family="Noto Sans Display, Noto Sans CJK SC">C4</text><rect x="587.2" y="148.5" width="56.4" height="107.5" rx="3" fill="#36a6ff"/><text x="615.5" y="138.5" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">190.25</text><rect x="651.7" y="242.2" width="56.4" height="13.8" rx="3" fill="#ff943c"/><text x="679.9" y="232.2" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">24.41</text><text x="647.7" y="288" fill="#c4d9e8" text-anchor="middle" font-size="22" font-weight="600" font-family="Noto Sans Display, Noto Sans CJK SC">C8</text><rect x="750.6" y="118.5" width="56.4" height="137.5" rx="3" fill="#36a6ff"/><text x="778.8" y="108.5" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">243.31</text><rect x="815.0" y="247.0" width="56.4" height="9.0" rx="3" fill="#ff943c"/><text x="843.2" y="237.0" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">16.01</text><text x="811.0" y="288" fill="#c4d9e8" text-anchor="middle" font-size="22" font-weight="600" font-family="Noto Sans Display, Noto Sans CJK SC">C16</text><rect x="913.9" y="94.3" width="56.4" height="161.7" rx="3" fill="#36a6ff"/><text x="942.1" y="84.3" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">286.25</text><rect x="978.3" y="248.8" width="56.4" height="7.2" rx="3" fill="#ff943c"/><text x="1006.6" y="238.8" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">12.66</text><text x="974.3" y="288" fill="#c4d9e8" text-anchor="middle" font-size="22" font-weight="600" font-family="Noto Sans Display, Noto Sans CJK SC">C24</text></svg>
+  <p class="caption">合计 TPS 为稳态窗口总输出速率；单请求 TPS 为 output_tps_per_user。
+    C1 82.82 → C24 286.25 tok/s（3.46×），单请求在 C8 已降到 24.41 tok/s。</p>
+</section>
+<section class="panel">
+  <div class="panel-heading"><h2><span class="section-number">06</span>上下文长度影响
+    <em>合计 TPS 与 TTFT p50</em></h2>
+    <span class="badge">256K 最大 -2.71%</span></div>
+  <div class="table-grid">
+    <div><div class="sub-heading">合计 TPS（tok/s）</div><table><thead><tr><th class="left">输入</th><th class="right">C1</th><th class="right">C2</th><th class="right">C4</th><th class="right">C8</th><th class="right">C16</th><th class="right">C24</th></tr></thead><tbody><tr><td class="left">0</td><td class="right">82.82</td><td class="right">110.93</td><td class="right">145.20</td><td class="right">190.25</td><td class="right">243.31</td><td class="right">286.25</td></tr><tr><td class="left">4k</td><td class="right">82.70</td><td class="right">112.40</td><td class="right">145.52</td><td class="right">187.25</td><td class="right">243.15</td><td class="right">291.68</td></tr><tr><td class="left">32k</td><td class="right">82.38</td><td class="right">111.52</td><td class="right">144.05</td><td class="right">185.59</td><td class="right">243.37</td><td class="right">289.25</td></tr><tr><td class="left">128k</td><td class="right">82.11</td><td class="right">110.68</td><td class="right">144.91</td><td class="right">189.02</td><td class="right">247.25</td><td class="right">291.55</td></tr><tr><td class="left">256k</td><td class="right">81.84</td><td class="right">109.87</td><td class="right">145.28</td><td class="right">185.10</td><td class="right">245.04</td><td class="right">290.16</td></tr><tr><td class="left">256K vs 0</td><td class="right">-1.18%</td><td class="right">-0.96%</td><td class="right">+0.06%</td><td class="right">-2.71%</td><td class="right">+0.71%</td><td class="right">+1.37%</td></tr></tbody></table></div>
+    <div><div class="sub-heading">TTFT p50（秒）</div><table><thead><tr><th class="left">输入</th><th class="right">C1</th><th class="right">C2</th><th class="right">C4</th><th class="right">C8</th><th class="right">C16</th><th class="right">C24</th></tr></thead><tbody><tr><td class="left">0</td><td class="right">0.189</td><td class="right">0.282</td><td class="right">0.495</td><td class="right">0.759</td><td class="right">0.781</td><td class="right">1.170</td></tr><tr><td class="left">4k</td><td class="right">0.346</td><td class="right">0.548</td><td class="right">1.044</td><td class="right">1.195</td><td class="right">1.273</td><td class="right">1.139</td></tr><tr><td class="left">32k</td><td class="right">0.350</td><td class="right">0.558</td><td class="right">1.055</td><td class="right">1.209</td><td class="right">1.291</td><td class="right">1.162</td></tr><tr><td class="left">128k</td><td class="right">0.357</td><td class="right">0.564</td><td class="right">1.064</td><td class="right">1.221</td><td class="right">1.317</td><td class="right">1.200</td></tr><tr><td class="left">256k</td><td class="right">0.364</td><td class="right">0.574</td><td class="right">1.077</td><td class="right">1.243</td><td class="right">1.351</td><td class="right">1.280</td></tr></tbody></table></div>
+  </div>
+  <p class="caption">实际输入：0 → 91 tokens，4K → 4096，32K → 32768，128K → 131072，
+    256K → 262144，均为完整输入未被降档。稳态 decode 吞吐基本不随上下文衰减，
+    成本主要落在首 token 等待时间（TTFT）。</p>
+</section>
+<section class="panel">
+  <div class="panel-heading"><h2><span class="section-number">07</span>冷 prefill
+    <em>客户端口径，5 轮中位数</em></h2>
+    <span class="badge">8K 8186 tok/s</span></div>
+  <div class="kv-metrics">
+    <div class="kv-metric"><span>8K prefill</span><strong>8186 tok/s</strong>
+      <small>TTFT 1.001 s · 波动 8183–8200</small></div>
+    <div class="kv-metric"><span>32K prefill</span><strong>8708 tok/s</strong>
+      <small>TTFT 3.763 s · 波动 8696–8711</small></div>
+    <div class="kv-metric"><span>MTP 2 / 4 / 6（8K）</span>
+      <strong>8250 / 8199 / 8192</strong><small>推测解码对冷 prefill 基本无影响</small></div>
+  </div>
+  <p class="caption">prompt_tokens 分别为 8194 与 32770；样本数 8K 30 个、32K 8 个。</p>
+</section>
+<section class="panel">
+  <div class="panel-heading"><h2><span class="section-number">08</span>DSpark 推测解码
+    <em>ctx=0 · 5 轮中位数</em></h2>
+    <span class="badge">仅 MTP 2 有正收益</span></div>
+  <div class="legend"><span class="window">草稿权重内置于 checkpoint（mtp.0/1/2），无独立草稿模型</span><span><i style="background:#36a6ff"></i>baseline（无推测）</span><span><i style="background:#53dda4"></i>MTP 2</span><span><i style="background:#ff943c"></i>MTP 4</span><span><i style="background:#c084fc"></i>MTP 6</span></div>
+  <svg viewBox="0 0 1056 292" width="100%" height="292"><line x1="76" y1="248.0" x2="1056" y2="248.0" stroke="#7896ad" stroke-width="1.5"/><text x="64" y="255.0" fill="#a4b9ce" text-anchor="end" font-size="19" font-family="Noto Sans Display, Noto Sans CJK SC">0</text><line x1="76" y1="193.5" x2="1056" y2="193.5" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/><text x="64" y="200.5" fill="#a4b9ce" text-anchor="end" font-size="19" font-family="Noto Sans Display, Noto Sans CJK SC">100</text><line x1="76" y1="139.0" x2="1056" y2="139.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/><text x="64" y="146.0" fill="#a4b9ce" text-anchor="end" font-size="19" font-family="Noto Sans Display, Noto Sans CJK SC">200</text><line x1="76" y1="84.5" x2="1056" y2="84.5" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/><text x="64" y="91.5" fill="#a4b9ce" text-anchor="end" font-size="19" font-family="Noto Sans Display, Noto Sans CJK SC">300</text><line x1="76" y1="30.0" x2="1056" y2="30.0" stroke="#35516a" stroke-width="1" stroke-dasharray="5 6"/><text x="64" y="37.0" fill="#a4b9ce" text-anchor="end" font-size="19" font-family="Noto Sans Display, Noto Sans CJK SC">400</text><rect x="95.6" y="202.9" width="65.9" height="45.1" rx="3" fill="#36a6ff"/><text x="128.5" y="192.9" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">82.82</text><rect x="169.5" y="197.1" width="65.9" height="50.9" rx="3" fill="#53dda4"/><text x="202.4" y="187.1" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">93.43</text><rect x="243.3" y="203.5" width="65.9" height="44.5" rx="3" fill="#ff943c"/><text x="276.3" y="193.5" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">81.71</text><rect x="317.2" y="209.9" width="65.9" height="38.1" rx="3" fill="#c084fc"/><text x="350.1" y="199.9" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">69.98</text><text x="239.3" y="280" fill="#c4d9e8" text-anchor="middle" font-size="22" font-weight="600" font-family="Noto Sans Display, Noto Sans CJK SC">C1</text><rect x="422.3" y="144.3" width="65.9" height="103.7" rx="3" fill="#36a6ff"/><text x="455.2" y="134.3" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">190.25</text><rect x="496.1" y="143.0" width="65.9" height="105.0" rx="3" fill="#53dda4"/><text x="529.1" y="133.0" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">192.74</text><rect x="570.0" y="156.4" width="65.9" height="91.6" rx="3" fill="#ff943c"/><text x="602.9" y="146.4" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">168.05</text><rect x="643.9" y="171.3" width="65.9" height="76.7" rx="3" fill="#c084fc"/><text x="676.8" y="161.3" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">140.73</text><text x="566.0" y="280" fill="#c4d9e8" text-anchor="middle" font-size="22" font-weight="600" font-family="Noto Sans Display, Noto Sans CJK SC">C8</text><rect x="748.9" y="92.0" width="65.9" height="156.0" rx="3" fill="#36a6ff"/><text x="781.9" y="82.0" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">286.25</text><rect x="822.8" y="80.5" width="65.9" height="167.5" rx="3" fill="#53dda4"/><text x="855.7" y="70.5" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">307.38</text><rect x="896.7" y="102.1" width="65.9" height="145.9" rx="3" fill="#ff943c"/><text x="929.6" y="92.1" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">267.71</text><rect x="970.5" y="125.4" width="65.9" height="122.6" rx="3" fill="#c084fc"/><text x="1003.5" y="115.4" fill="#f4f8fd" text-anchor="middle" font-size="16" font-weight="700" font-family="Noto Sans Display, Noto Sans CJK SC">224.96</text><text x="892.7" y="280" fill="#c4d9e8" text-anchor="middle" font-size="22" font-weight="600" font-family="Noto Sans Display, Noto Sans CJK SC">C24</text></svg>
+  <div class="sub-heading">合计 TPS / steps/s / 接受长度（C1 / C8 / C24）</div>
+  <table><thead><tr><th class="left">配置</th><th class="right">合计 TPS</th><th class="right">steps/s</th><th class="right">接受长度</th><th class="right">相对 baseline</th></tr></thead><tbody><tr><td class="left">baseline（无推测）</td><td class="right">82.82 / 190.25 / 286.25</td><td class="right">—</td><td class="right">—</td><td class="right">—</td></tr><tr><td class="left">MTP 2</td><td class="right">93.43 / 192.74 / 307.38</td><td class="right">47.12 / 100.00 / 158.79</td><td class="right">1.983 / 1.934 / 1.931</td><td class="right">+12.8% / +1.3% / +7.4%</td></tr><tr><td class="left">MTP 4</td><td class="right">81.71 / 168.05 / 267.71</td><td class="right">35.78 / 75.37 / 120.94</td><td class="right">2.278 / 2.211 / 2.188</td><td class="right">-1.3% / -11.7% / -6.5%</td></tr><tr><td class="left">MTP 6</td><td class="right">69.98 / 140.73 / 224.96</td><td class="right">30.01 / 62.14 / 99.65</td><td class="right">2.330 / 2.263 / 2.261</td><td class="right">-15.5% / -26.0% / -21.4%</td></tr></tbody></table>
+  <p class="caption">该 checkpoint 默认 dspark_block_size=5，本次 2 / 4 / 6 为显式覆盖。
+    草稿变宽后接受长度仅从 1.983 升到 2.278 / 2.330，但 steps/s 从 47.12 掉到 35.78 / 30.01（C1），
+    验证开销吃掉收益。</p>
+</section>
+<section class="insights"><p>单卡靠 UVA offload 143.44 GiB + Engram 主机内存 97.28 GiB 跑起 399.52 GiB NVFP4 权重，剩 75.15 GiB 给 KV</p><p class="secondary">稳态 decode 几乎不随上下文衰减：256K 相对 ctx=0 最大 -2.71%（C8）</p><p class="secondary">合计 TPS C1 82.82 → C24 286.25 tok/s；单请求 C8 24.41、C24 12.66 tok/s</p><p class="secondary">只有 MTP 2 有正收益（C1 +12.8%、C24 +7.4%），MTP 4 / 6 全档更慢</p></section>
+<footer><div class="footer-label">测试口径 / 实测条件与统计说明</div><p>· 客户端 benchmark/llm_decode_bench.py v0.7.9；5 轮中位数，15 s 预热 + 30 s 稳态，max_tokens=8192、temperature=1、respect EOS、exact 校准。</p><p>· 并发上限 C24 等于服务 max_num_seqs，再高会被调度器排队。256K 实际输入 262144 tokens，128K 实际 131072 tokens，均为完整输入。</p><p>· full-20261205：30 个 job、150 行样本全部 ok；dspark-20261207：三组各 15 行样本全部 ok。</p><p>· non-torch 11.90 GiB 由日志「weights + non-torch 164.27 GiB」减「Model loading 152.37 GiB」推算；每 token 字节数由 KV 容量除以 tokens 推算。</p><p>· 镜像需 vllm-project/vllm#61530 补丁（MXFP4 Engram 表）；--cpu-offload-gb 低于约 140 会在 load_model 阶段 OOM。</p><p>· 来源：logging/deepseek-v4.1-flash-nvfp4-vllm-tp1-pp1-gb300 的 full-20261205 / dspark-20261207（samples.csv、prefill-*.json、evidence/server.log、gpu-memory.log、deployment.json）。</p><div class="footer-bottom"><span>GB300 · gb3admin:8000 · ds41-flash-nvfp4-gb300-tp1</span><span>C1 / C2 / C4 / C8 / C16 / C24 = 并发 1 / 2 / 4 / 8 / 16 / 24</span></div></footer>
+</main>
+</div>
+<script>
+function fitPoster() {
+  const poster = document.querySelector("#poster");
+  const scale = Math.min(1, innerWidth / 1152);
+  poster.style.transform = "scale(" + scale + ")";
+  const stage = document.querySelector(".stage");
+  stage.style.width = (1152 * scale) + "px";
+  stage.style.height = (poster.offsetHeight * scale) + "px";
+}
+fitPoster();
+addEventListener("resize", fitPoster);
+document.fonts.ready.then(() => {
+  const title = document.querySelector("h1");
+  let fontSize = 52;
+  while (title.scrollWidth > title.clientWidth && fontSize > 34) {
+    title.style.fontSize = (--fontSize) + "px";
+  }
+  fitPoster();
+  window.posterReady = true;
+});
+</script>
+</body>
+</html>

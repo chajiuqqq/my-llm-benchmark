@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>GB300 解码吞吐</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f3;color:#152d39;font:20px "Noto Sans CJK SC",sans-serif}main{width:960px;padding:42px 52px}h1{font-size:42px;margin:8px 0}p{margin:8px 0 24px}section{background:white;border-radius:12px;padding:16px 24px;margin:12px 0}h2{font-size:21px;margin:0 0 6px}.row{display:grid;grid-template-columns:92px 1fr 84px;align-items:center;height:30px;font-variant-numeric:tabular-nums}.track{background:#edf2f3;height:13px}.bar{height:100%}strong{text-align:right}footer{font-size:17px;line-height:1.6;margin-top:20px}
+</style><main><small>DeepSeek-V4.1-Flash NVFP4　 /　2026.12.07</small>
+<h1>单卡 GB300 解码吞吐</h1><p>DSpark 推测解码 · 实际输入 91 tokens · 稳态总输出 tokens/s</p>
+<div id="chart"></div><footer>每格取 5 轮中位数，所有横条共用 0–320 tokens/s 刻度。<br>4× RTX PRO 6000 的 full 与 peak 均缺少本轮 deployment.md 和 deployment.json，待补齐后对比。</footer></main>
+<script>
+const series = [
+  {name:"MTP 2", color:"#087c76", values:[93.43,192.74,307.38]},
+  {name:"MTP 4", color:"#547bac", values:[81.71,168.05,267.71]},
+  {name:"MTP 6", color:"#8193a1", values:[69.98,140.73,224.96]}
+];
+for (const [index, concurrency] of [1,8,24].entries()) {
+  const panel = document.createElement("section");
+  panel.innerHTML = `<h2>并发 ${concurrency}</h2>`;
+  for (const {name,color,values} of series) {
+    const value = values[index];
+    panel.insertAdjacentHTML("beforeend", `<div class="row"><span>${name}</span><div class="track"><div class="bar" style="width:${value/320*100}%;background:${color}"></div></div><strong>${value.toFixed(2)}</strong></div>`);
+  }
+  document.querySelector("#chart").append(panel);
+}
+</script></html>

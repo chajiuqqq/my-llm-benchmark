@@ -5,13 +5,36 @@
 
 模型：`Qwen3.6-35B-A3B`（35B 总参 / 约 3B 激活 MoE，原生上下文 262,144，Apache-2.0，2026-04-16 发布）。
 
-## 1. 我的实测（3 条记录）
+## 1. 我的实测（4 条记录）
 
 | 记录 | 硬件 | 精度 / 推测解码 | 引擎 | 上下文 / 槽位 | 轮次 | 覆盖 |
 |---|---|---|---|---|---|---|
-| [`pro6000-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1`](../../logging/pro6000-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/README.md) | 1× RTX PRO 6000 Blackwell 96GB（aiserver03 GPU5，PCIe 无 NVLink） | NVFP4（modelopt MIXED_PRECISION）+ FP8 KV / **MTP draft 2** | vLLM 0.29.0 | 262,144 / `max_num_seqs 64` | **5 轮中位数** | decode 0/4K/32K/128K/256K × C1–C32；冷 prefill 8K/32K |
+| [`pro6000-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1`](../../logging/pro6000-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/README.md) | 1× RTX PRO 6000 Blackwell 96GB（aiserver03，PCIe 无 NVLink） | NVFP4（modelopt MIXED_PRECISION）+ FP8 KV | vLLM 0.29.0 | 262,144 | **5 轮**（full）+ **3 轮**（peak） | 两轮：2026-12-06 基准轮（GPU5 · **MTP-2** · 前缀缓存开）；2026-12-07 重测轮（GPU2 · **MTP-3** · **前缀缓存关**）。decode 0/4K/32K/128K/256K × C1–C32；冷 prefill 8K/32K；峰值阶梯 0/32K × C1–C128 |
 | [`gb10-qwen3.6-35b-a3b-vllm-tp1-pp1`](../../logging/gb10-qwen3.6-35b-a3b-vllm-tp1-pp1/REPORT.md) | 1× NVIDIA GB10（GIGABYTE AI TOP ATOM，128GB 统一内存） | NVFP4-Fast（unsloth@04147e3a）/ **MTP draft 2** | vLLM 0.24.0（NIM 1.7.0） | 262,144 / `max_num_seqs 16` | **单轮** | decode 0/4K/32K/128K/~242K × C1–C8；冷 prefill 4K–242K |
 | [`gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1`](../../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/README.md) | 1× NVIDIA GB10（spark-189a，121.69 GiB 统一内存） | NVFP4（nv-community，NVIDIA recipe）/ **MTP draft 3** | vLLM 0.34.0 | 262,144 / `max_num_seqs 64` | **5 轮**（full）+ **3 轮**（peak） | decode 0/4K/32K/128K/256K × C1–C32；冷 prefill 8K/32K；**峰值阶梯 0/32K × C1–C128** |
+| [`gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1`](../../logging/gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/README.md) | 1× NVIDIA GB300 256,703 MiB（gb3admin，单卡无 NVLink） | NVFP4（modelopt MIXED_PRECISION）+ FP8 KV / **MTP draft 3** | vLLM 0.34.0 | 262,144 / `max_num_seqs 128` | **5 轮**（full）+ **3 轮**（peak） | decode 0/4K/32K/128K/256K × C1–C32；冷 prefill 8K/32K；峰值阶梯 0/32K × C1–C128；**前缀缓存关闭** |
+
+### 1.0a 三方对照（Spark / Pro 6000 / GB300）
+
+[`three-way-spark-pro6000-gb300.md`](three-way-spark-pro6000-gb300.md) 是最新的跨硬件对照，
+包含**主要指标横向对比（含峰值吞吐）**与 **step 耗时对比**；
+配图 [`three-way-card.png`](three-way-card.png)（数据 `three-way-card-data.json`）。
+
+Pro 6000 用的是 **2026-12-07 重测轮**（GPU2 · MTP-3 · 关闭前缀缓存）——
+该轮把 MTP 档位和前缀缓存都对齐到了 Spark / GB300，是三方唯一能近似同口径的一组。
+
+| 记录 | 峰值档位（0K） | 合计 TPS | 单请求 TPS | step 耗时 | 是否达拐点 |
+|---|---:|---:|---:|---:|---|
+| Spark GB10 | C64 | 833.09 | 14.06 | 3.102 ms | **是**（C48 单请求 17.10 < 20） |
+| RTX PRO 6000 | C128 | 5742.15 | 46.19 | 0.443 ms | 否（+10.0%，槽位上限） |
+| GB300 | C128 | 13202.79 | 105.56 | 0.194 ms | 否（+7.7%，槽位上限） |
+
+**接受长度三方几乎相同**（中位数 2.595 / 2.569 / 2.588，区间互相重叠），
+差异全部落在 step 耗时上；step 耗时 = `1000 / server_steps_per_s`，
+已与 `server_engine_steps / measurement_seconds` 独立比对，全部格子偏差 < 1%。
+
+**峰值倍数必须按同槽位读**：峰值口径 6.89×（Pro 6000 ÷ Spark）不能直读，
+同槽位 C64 口径是 **5.60×**；GB300 ÷ Pro 6000 同为 C128，可直接比 **2.30×**。
 
 ### 1.0 唯一测到峰值拐点的一条
 

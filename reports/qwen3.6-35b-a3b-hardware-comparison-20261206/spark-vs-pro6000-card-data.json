@@ -1,0 +1,577 @@
+{
+  "theme": "paper",
+  "width": 372,
+  "hero": {
+    "eyebrow": "Qwen3.6-35B-A3B-NVFP4 · 我方实测横向对比 · 2026-12-07",
+    "title": "Spark vs Pro 6000\n(Qwen3.6-35B-A3B-NVFP4)",
+    "subtitle": "两条记录均为本仓库实测：GB10（spark-189a）与 RTX PRO 6000（aiserver03 GPU5）"
+  },
+  "sections": [
+    {
+      "type": "lead",
+      "title": "一句话结论",
+      "text": "==短上下文差距小，长上下文差距急剧放大==：C1 单路 0K 档 Pro 6000 是 Spark 的 **2.75×**，到 128K 涨到 **8.29×**，256K 达 **12.73×**。\n\n==根因是长上下文衰减速度不同==：0K→128K Spark 单路掉 **69.9%**，Pro 6000 只掉 **9.3%**。\n\n==峰值差 8.08× 不能直读==：Spark 在 C48 测到拐点，Pro 6000 到 C128 仍 +13.9% 未达拐点。"
+    },
+    {
+      "type": "metrics",
+      "columns": 2,
+      "items": [
+        {
+          "label": "C1 单路 · 0K",
+          "value": "2.75×",
+          "note": "294.0 vs 106.9 tok/s",
+          "tone": "blue"
+        },
+        {
+          "label": "C1 单路 · 128K",
+          "value": "8.29×",
+          "note": "266.6 vs 32.2 tok/s",
+          "tone": "blue"
+        },
+        {
+          "label": "峰值吞吐 · 0K",
+          "value": "8.08×",
+          "note": "6171 vs 763 · 槽位不同",
+          "tone": "amber"
+        },
+        {
+          "label": "冷 prefill · 8K",
+          "value": "3.28×",
+          "note": "26,631 vs 8,124 tok/s",
+          "tone": "blue"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "单路 C1 · 按上下文",
+      "unit": "tok/s",
+      "columns": [
+        {
+          "title": "上下文",
+          "width": "22%"
+        },
+        {
+          "title": "Spark",
+          "tone": "green",
+          "width": "24%"
+        },
+        {
+          "title": "Pro 6000",
+          "tone": "blue",
+          "width": "26%"
+        },
+        {
+          "title": "倍数",
+          "width": "28%"
+        }
+      ],
+      "rows": [
+        {
+          "label": "0K（77 tok）",
+          "cells": [
+            {
+              "text": "106.9"
+            },
+            {
+              "text": "294.0"
+            },
+            {
+              "text": "2.75×"
+            }
+          ]
+        },
+        {
+          "label": "4K",
+          "cells": [
+            {
+              "text": "100.7"
+            },
+            {
+              "text": "298.4"
+            },
+            {
+              "text": "2.96×"
+            }
+          ]
+        },
+        {
+          "label": "32K",
+          "cells": [
+            {
+              "text": "66.0"
+            },
+            {
+              "text": "295.6"
+            },
+            {
+              "text": "4.48×"
+            }
+          ]
+        },
+        {
+          "label": "128K",
+          "cells": [
+            {
+              "text": "32.2"
+            },
+            {
+              "text": "266.6"
+            },
+            {
+              "text": "8.29×"
+            }
+          ]
+        },
+        {
+          "label": "256K",
+          "cells": [
+            {
+              "text": "18.5"
+            },
+            {
+              "text": "235.8"
+            },
+            {
+              "text": "12.73×"
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warn",
+        "text": "**倍数的增长全部来自 Spark 的衰减**：0K→128K Spark 掉 69.9%，Pro 6000 只掉 9.3%。Pro 6000 的长上下文几乎不掉速。"
+      },
+      "note": "两条记录 256K 档均精确命中 252,928 tokens 输入；Spark 256K×C8 以上因 KV 预算超限被跳过。"
+    },
+    {
+      "type": "groupbars",
+      "title": "C8 合计吞吐 · 按上下文",
+      "unit": "tok/s",
+      "scale": 1595.08,
+      "series": [
+        {
+          "name": "Spark",
+          "tone": "green"
+        },
+        {
+          "name": "Pro 6000",
+          "tone": "blue"
+        }
+      ],
+      "rows": [
+        {
+          "label": "0K",
+          "values": {
+            "Spark": 351.23,
+            "Pro 6000": 1595.08
+          },
+          "display": {
+            "Spark": "351",
+            "Pro 6000": "1595"
+          }
+        },
+        {
+          "label": "4K",
+          "values": {
+            "Spark": 319.07,
+            "Pro 6000": 1575.82
+          },
+          "display": {
+            "Spark": "319",
+            "Pro 6000": "1576"
+          }
+        },
+        {
+          "label": "32K",
+          "values": {
+            "Spark": 178.06,
+            "Pro 6000": 1502.46
+          },
+          "display": {
+            "Spark": "178",
+            "Pro 6000": "1502"
+          }
+        },
+        {
+          "label": "128K",
+          "values": {
+            "Spark": 67.18,
+            "Pro 6000": 1242.93
+          },
+          "display": {
+            "Spark": "67",
+            "Pro 6000": "1243"
+          }
+        },
+        {
+          "label": "256K",
+          "values": {
+            "Spark": "受 KV 限制",
+            "Pro 6000": 1019.48
+          },
+          "display": {
+            "Pro 6000": "1019"
+          }
+        }
+      ],
+      "note": "倍数从 0K 的 4.54× 涨到 128K 的 18.50×。Spark 256K×C8 需 2,088,960 tokens，超出其 1,985,248 预算。"
+    },
+    {
+      "type": "table",
+      "title": "峰值吞吐与承载并发",
+      "unit": "tok/s",
+      "columns": [
+        {
+          "title": "场景",
+          "width": "26%"
+        },
+        {
+          "title": "Spark",
+          "tone": "green",
+          "width": "37%"
+        },
+        {
+          "title": "Pro 6000",
+          "tone": "blue",
+          "width": "37%"
+        }
+      ],
+      "rows": [
+        {
+          "label": "0K 峰值档",
+          "cells": [
+            {
+              "text": "C48 · 763.5",
+              "sub": "单用户 17.1 < 20 触发"
+            },
+            {
+              "text": "C128 · 6171.5",
+              "sub": "仍 +13.9%，未达拐点"
+            }
+          ]
+        },
+        {
+          "label": "0K 承载并发",
+          "cells": [
+            {
+              "text": "C32 · 665.1",
+              "sub": "单用户 22.2"
+            },
+            {
+              "text": "C128 · 6171.5",
+              "sub": "槽位上限，非拐点"
+            }
+          ]
+        },
+        {
+          "label": "32K 峰值档",
+          "cells": [
+            {
+              "text": "C8 · 175.9",
+              "sub": "此后吞吐单调回落"
+            },
+            {
+              "text": "C96 · 3737.6",
+              "sub": "增幅 -1.2% 停滞"
+            }
+          ]
+        },
+        {
+          "label": "32K 承载并发",
+          "cells": [
+            {
+              "text": "C4 · 138.1",
+              "sub": "单用户 30.5"
+            },
+            {
+              "text": "C64 · 3784.3",
+              "sub": "单用户 53.5"
+            }
+          ]
+        },
+        {
+          "label": "同槽位 C64（0K）",
+          "cells": [
+            {
+              "text": "833.1"
+            },
+            {
+              "text": "4880.9",
+              "sub": "5.86×"
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warn",
+        "text": "**8.08× 的峰值比不能直读**：Spark 在 C48 就触发单用户 < 20 的拐点条件，Pro 6000 一直跑到槽位上限 128 仍在增长。**同槽位 C64 口径下是 5.86×**。"
+      },
+      "note": "峰值判定：合计增幅 < 5% 或单用户 < 20 tok/s 任一触发。Spark 是本仓库唯一真正测到拐点的记录。"
+    },
+    {
+      "type": "table",
+      "title": "冷 prefill 与非 MTP 换算",
+      "columns": [
+        {
+          "title": "指标",
+          "width": "28%"
+        },
+        {
+          "title": "Spark",
+          "tone": "green",
+          "width": "26%"
+        },
+        {
+          "title": "Pro 6000",
+          "tone": "blue",
+          "width": "26%"
+        },
+        {
+          "title": "倍数",
+          "width": "20%"
+        }
+      ],
+      "rows": [
+        {
+          "label": "prefill 8K",
+          "cells": [
+            {
+              "text": "8,124 tok/s",
+              "sub": "TTFT 1.009 s"
+            },
+            {
+              "text": "26,631 tok/s",
+              "sub": "TTFT 0.308 s"
+            },
+            {
+              "text": "3.28×"
+            }
+          ]
+        },
+        {
+          "label": "prefill 32K",
+          "cells": [
+            {
+              "text": "6,764 tok/s",
+              "sub": "TTFT 4.844 s"
+            },
+            {
+              "text": "23,276 tok/s",
+              "sub": "TTFT 1.408 s"
+            },
+            {
+              "text": "3.44×"
+            }
+          ]
+        },
+        {
+          "label": "C1 非 MTP",
+          "cells": [
+            {
+              "text": "42.2",
+              "sub": "接受长度 2.53"
+            },
+            {
+              "text": "131.6",
+              "sub": "接受长度 2.23"
+            },
+            {
+              "text": "3.12×"
+            }
+          ]
+        },
+        {
+          "label": "接受长度范围",
+          "cells": [
+            {
+              "text": "2.37–2.92"
+            },
+            {
+              "text": "2.22–2.36"
+            },
+            {
+              "text": "—",
+              "muted": true
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warn",
+        "text": "**非 MTP 是换算值**：`TPS ÷ 接受长度`。`steps_per_s` 本身即定义为 `aggregate_tps ÷ accept_len_effective`，两者相除恒等，**不构成独立校验**。两条记录都没有真正关掉 MTP 复测。"
+      }
+    },
+    {
+      "type": "table",
+      "title": "口径对照",
+      "columns": [
+        {
+          "title": "维度",
+          "width": "26%"
+        },
+        {
+          "title": "Spark",
+          "tone": "green",
+          "width": "37%"
+        },
+        {
+          "title": "Pro 6000",
+          "tone": "blue",
+          "width": "37%"
+        }
+      ],
+      "rows": [
+        {
+          "label": "卡型",
+          "cells": [
+            {
+              "text": "NVIDIA GB10",
+              "sub": "121.69 GiB 统一内存"
+            },
+            {
+              "text": "RTX PRO 6000 Blackwell",
+              "sub": "96GB GDDR7 · PCIe 无 NVLink"
+            }
+          ]
+        },
+        {
+          "label": "checkpoint",
+          "cells": [
+            {
+              "text": "nv-community NVFP4"
+            },
+            {
+              "text": "modelopt MIXED_PRECISION"
+            }
+          ]
+        },
+        {
+          "label": "引擎",
+          "cells": [
+            {
+              "text": "vLLM 0.34.0"
+            },
+            {
+              "text": "vLLM 0.29.0"
+            }
+          ]
+        },
+        {
+          "label": "推测解码",
+          "cells": [
+            {
+              "text": "MTP-3",
+              "sub": "draft 3"
+            },
+            {
+              "text": "MTP-2",
+              "sub": "draft 2"
+            }
+          ]
+        },
+        {
+          "label": "KV dtype",
+          "cells": [
+            {
+              "text": "auto"
+            },
+            {
+              "text": "fp8"
+            }
+          ]
+        },
+        {
+          "label": "前缀缓存",
+          "cells": [
+            {
+              "text": "关闭"
+            },
+            {
+              "text": "开启"
+            }
+          ]
+        },
+        {
+          "label": "KV 预算",
+          "cells": [
+            {
+              "text": "1,985,248 tok",
+              "sub": "46.34 GiB · 利用率 0.6"
+            },
+            {
+              "text": "4,747,504 tok",
+              "sub": "54.99 GiB · 利用率 0.85"
+            }
+          ]
+        },
+        {
+          "label": "上下文 / 槽位",
+          "cells": [
+            {
+              "text": "262,144 / 64"
+            },
+            {
+              "text": "262,144 / 64",
+              "sub": "peak 轮 128"
+            }
+          ]
+        },
+        {
+          "label": "输入 / 输出",
+          "cells": [
+            {
+              "text": "77 / 至 8192",
+              "sub": "实测 3,593–3,986"
+            },
+            {
+              "text": "77 / 至 8192",
+              "sub": "实测写满 8,192"
+            }
+          ]
+        },
+        {
+          "label": "轮次",
+          "cells": [
+            {
+              "text": "full 5 轮 + peak 3 轮",
+              "sub": "中位数"
+            },
+            {
+              "text": "full 5 轮 + peak 3 轮",
+              "sub": "中位数"
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warn",
+        "text": "**两条记录不是严格对照实验**：MTP 档位（3 vs 2）、KV dtype（auto vs fp8）、前缀缓存（关 vs 开）、checkpoint 仓库、引擎版本都不同。倍数应读作「这两套实际部署的差距」，不是硬件理论比。"
+      }
+    },
+    {
+      "type": "insights",
+      "title": "怎么读这张图",
+      "items": [
+        {
+          "text": "**短上下文差距 2.75×，长上下文 12.73×**：倍数不是常数，随上下文急剧放大。"
+        },
+        {
+          "text": "**Spark 的 KV 预算只有 Pro 6000 的 42%**（1.99M vs 4.75M tokens），且 `gpu_memory_utilization` 只给 0.6；128K×C16 以上、256K×C8 以上均因预算超限跳过。"
+        },
+        {
+          "text": "**峰值只有 Spark 测到拐点**：0K 在 C48 触发单用户 17.1 < 20，32K 在 C8 后吞吐单调回落。"
+        },
+        {
+          "text": "**prefill 差距最小（3.3–3.4×）**，decode 长上下文差距最大（12.7×）——说明瓶颈在 KV 访存而非算力。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "Spark：`logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1`（full-20261206 五轮中位数 + peak-20261207 三轮中位数）。spark-189a，NVFP4 nv-community，MTP-3，vLLM 0.34.0，前缀缓存关闭，槽位 64。",
+    "Pro 6000：`logging/pro6000-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1`（full-20261206 五轮中位数 + peak-20261206 三轮中位数）。aiserver03 GPU5，NVFP4 modelopt MIXED_PRECISION + FP8 KV，MTP-2，vLLM 0.29.0，前缀缓存开启。",
+    "**峰值判定**：合计增幅 < 5% 或单用户 < 20 tok/s 任一触发；承载并发 = 触发前最后一个同时满足「增幅 ≥ 5%」且「单用户 ≥ 20」的档位。",
+    "**非 MTP 换算**：`非 MTP = TPS ÷ 接受长度`，接受长度取自 vLLM 独立的 draft / accepted 计数器。两条记录均未真正关掉 MTP 复测。"
+  ]
+}

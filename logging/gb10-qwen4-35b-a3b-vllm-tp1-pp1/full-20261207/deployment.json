@@ -1,0 +1,91 @@
+{
+  "record": "gb10-qwen4-35b-a3b-vllm-tp1-pp1",
+  "round_dir": "full-20261207",
+  "status": "incomplete",
+  "test_window": {
+    "script_start": "2026-12-07T14:42:11+08:00",
+    "test_end": "2026-12-07T20:25:28+08:00",
+    "work_exit": 1
+  },
+  "deployment": {
+    "runtime": "Docker + vLLM 0.1.dev26393+gf247de72b",
+    "launch_method": "docker run",
+    "server_container": "qwen4-35b-a3b-tp1-spark189a",
+    "client_container": "qwen4-35b-a3b-tp1-bench-spark189a",
+    "image": "vllm/vllm-openai:qwen4",
+    "image_id": "sha256:b20a53a612d55298b1c4fe27af64c9e41216928120adce6166129fbd0cfb56a2",
+    "host_port": "127.0.0.1:48190",
+    "container_port": 8000
+  },
+  "host": {
+    "name": "spark-189a",
+    "ip": "10.10.20.79",
+    "gpus": "1 × NVIDIA GB10",
+    "tested_gpu_index": 0,
+    "driver": "580.196.07",
+    "unified_memory_total": "121.69 GiB",
+    "inter_gpu_nvlink": false
+  },
+  "weights": {
+    "checkpoint": "Qwen/Qwen4-35B-A3B-FP8 (FP8, 57G on disk, ModelScope)",
+    "host_path": "/home/devv/models/Qwen4-35B-A3B-FP8",
+    "mount": "bind read-only at /model",
+    "hf_hub_offline": true,
+    "note": "BF16 checkpoint at /home/devv/models/Qwen4-35B-A3B (106G) could not be served on this host: with gpu_memory_utilization=0.85 the weight load exhausted GB10 unified memory (NVRM NV_ERR_NO_MEMORY) and the host stopped answering SSH. FP8 checkpoint used instead; server.log records Checkpoint size 56.03 GiB and Model loading took 37.5 GiB."
+  },
+  "startup_args": {
+    "tensor_parallel_size": "1",
+    "pipeline_parallel_size": "1",
+    "max_model_len": "262144",
+    "max_num_seqs": "64",
+    "max_num_batched_tokens": "8192",
+    "block_size": "3360",
+    "gpu_memory_utilization": "0.8",
+    "kv_cache_dtype": "fp8",
+    "indexer_kv_dtype": "fp8",
+    "enable_prefix_caching": "True",
+    "speculative_config": "{'method': 'mtp', 'num_speculative_tokens': 7, 'index_share_for_mtp_iteration': True}",
+    "engram": "EngramConfig(cpu_offload=True, disk_offload=False, embedding_across_dp=False, dp_shared_memory=False, use_thp=False, peer_group_size=0, peer_group_transport='nvlink', peer_group_fetch='sync', peer_group_rdma_inflight=8, peer_group_thp_dir=None, peer_group_store=None)"
+  },
+  "readiness": {
+    "startup_to_ready_seconds": 264,
+    "models_check": true,
+    "smoke_check": true,
+    "kv_cache_tokens": 983849,
+    "max_model_len_reported": "262144"
+  },
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "after_ready",
+      "during_test",
+      "after_cleanup"
+    ],
+    "note": "GB10 reports N/A for nvidia-smi memory.total/used; each sample also records `free -g` for the unified memory pool."
+  },
+  "benchmark": {
+    "suite": "full",
+    "rounds": 5,
+    "contexts": "0,4k,32k,128k,256k",
+    "prefill_contexts": "8k,32k",
+    "concurrency": "1,2,4,8,16,32",
+    "model_context_limit": 262144,
+    "client_exit_code": 1
+  },
+  "teardown_restore": {
+    "server_container_removed": true,
+    "no_cluster_workloads_touched": true,
+    "maintenance_log": null,
+    "note": "No deployment or version was disabled or scaled for this round.",
+    "restore_exit": 0
+  },
+  "sources": [
+    "manifest.json",
+    "server.log",
+    "gpu-memory.log",
+    "models.json",
+    "smoke.json",
+    "maintenance.log"
+  ]
+}

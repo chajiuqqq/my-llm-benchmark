@@ -1,0 +1,432 @@
+{
+  "theme": "paper",
+  "width": 372,
+  "hero": {
+    "eyebrow": "硬件规格 vs 实测 · Qwen3.6-35B-A3B-NVFP4 · 2026-12-08",
+    "title": "三硬件规格对比\nGB10 / PRO 6000 / GB300",
+    "subtitle": "官方标称算力与带宽，对照本仓库同模型实测。==实测全部来自同一 checkpoint、同一 MTP-3、同一流程=="
+  },
+  "sections": [
+    {
+      "type": "lead",
+      "title": "一句话结论",
+      "text": "==带宽差 26 倍，实测只差 5.8 倍==：GB300 标称带宽是 Spark 的 26.0×，但 C1 单路 step 只快 5.77×——**规格差距远大于实测差距**。\n\n==Pro 6000 算力达成率约 89%==：FP4 稠密算力是 Spark 的 4.00×，实测 prefill 3.52–3.55×，几乎吃满标称算力。\n\n==GB300 桌面版单卡 FP4 算力官方未公布==：数据中心 B300 的数值不能套用到这张 252 GB 卡，本图不填。"
+    },
+    {
+      "type": "metrics",
+      "columns": 2,
+      "items": [
+        {
+          "label": "带宽 · GB300 ÷ Spark",
+          "value": "26.0×",
+          "note": "7,100 vs 273 GB/s",
+          "tone": "blue"
+        },
+        {
+          "label": "带宽 · Pro 6000 ÷ Spark",
+          "value": "5.85×",
+          "note": "1,597 vs 273 GB/s",
+          "tone": "blue"
+        },
+        {
+          "label": "实测 step · GB300 ÷ Spark",
+          "value": "5.77×",
+          "note": "4.16 vs 24.02 ms",
+          "tone": "amber"
+        },
+        {
+          "label": "实测 step · Pro 6000 ÷ Spark",
+          "value": "3.06×",
+          "note": "7.84 vs 24.02 ms",
+          "tone": "amber"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "官方规格对照",
+      "columns": [
+        {
+          "title": "规格",
+          "width": "24%"
+        },
+        {
+          "title": "GB10",
+          "tone": "green",
+          "width": "25%"
+        },
+        {
+          "title": "PRO 6000",
+          "tone": "blue",
+          "width": "26%"
+        },
+        {
+          "title": "GB300",
+          "tone": "amber",
+          "width": "25%"
+        }
+      ],
+      "rows": [
+        {
+          "label": "架构",
+          "cells": [
+            {
+              "text": "Blackwell",
+              "sub": "Grace Blackwell"
+            },
+            {
+              "text": "Blackwell",
+              "sub": "GB202"
+            },
+            {
+              "text": "Blackwell Ultra",
+              "sub": "B300 桌面超算版"
+            }
+          ]
+        },
+        {
+          "label": "显存",
+          "cells": [
+            {
+              "text": "128 GB",
+              "sub": "LPDDR5X 统一内存"
+            },
+            {
+              "text": "96 GB",
+              "sub": "GDDR7 ECC"
+            },
+            {
+              "text": "252 GB",
+              "sub": "HBM3E"
+            }
+          ]
+        },
+        {
+          "label": "显存带宽",
+          "cells": [
+            {
+              "text": "273 GB/s"
+            },
+            {
+              "text": "1,597 GB/s"
+            },
+            {
+              "text": "7,100 GB/s"
+            }
+          ]
+        },
+        {
+          "label": "FP4 稠密算力",
+          "cells": [
+            {
+              "text": "0.5 PFLOPS"
+            },
+            {
+              "text": "2.0 PFLOPS"
+            },
+            {
+              "text": "未公布",
+              "muted": true
+            }
+          ]
+        },
+        {
+          "label": "FP4 稀疏算力",
+          "cells": [
+            {
+              "text": "1.0 PFLOPS"
+            },
+            {
+              "text": "4.0 PFLOPS"
+            },
+            {
+              "text": "未公布",
+              "muted": true
+            }
+          ]
+        },
+        {
+          "label": "FP8 稠密算力",
+          "cells": [
+            {
+              "text": "0.5 PFLOPS"
+            },
+            {
+              "text": "1.0 PFLOPS"
+            },
+            {
+              "text": "未公布",
+              "muted": true
+            }
+          ]
+        },
+        {
+          "label": "功耗 / TDP",
+          "cells": [
+            {
+              "text": "140 W"
+            },
+            {
+              "text": "600 W"
+            },
+            {
+              "text": "未公布",
+              "muted": true
+            }
+          ]
+        },
+        {
+          "label": "实测功耗",
+          "cells": [
+            {
+              "text": "未记录",
+              "muted": true
+            },
+            {
+              "text": "未记录",
+              "muted": true
+            },
+            {
+              "text": "1,092 W",
+              "sub": "测试进行中峰值"
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warn",
+        "text": "**PRO 6000 必须用 Server Edition 的 1,597 GB/s**：Workstation 版是 1,792 GB/s。本仓库实测的是 aiserver03 的 Server Edition（96GB ECC），不能用 Workstation 数值。\n\n**GB300 用桌面超算版 252 GB / 7.1 TB/s**：数据中心 B300 是 279 GB / 8 TB/s，与实测卡的 256,703 MiB 不符，不能套用。"
+      },
+      "note": "稀疏算力含 2:4 结构化稀疏，稠密为不含稀疏的标称值。实测为 NVFP4 权重、MTP-3、vLLM 0.34.0/0.29.0。"
+    },
+    {
+      "type": "groupbars",
+      "title": "显存带宽 · 标称",
+      "unit": "GB/s",
+      "scale": 7100,
+      "series": [
+        {
+          "name": "GB10",
+          "tone": "green"
+        },
+        {
+          "name": "PRO 6000",
+          "tone": "blue"
+        },
+        {
+          "name": "GB300",
+          "tone": "amber"
+        }
+      ],
+      "rows": [
+        {
+          "label": "显存带宽",
+          "values": {
+            "GB10": 273,
+            "PRO 6000": 1597,
+            "GB300": 7100
+          },
+          "display": {
+            "GB10": "273 · 1.00×",
+            "PRO 6000": "1,597 · 5.85×",
+            "GB300": "7,100 · 26.0×"
+          }
+        }
+      ],
+      "note": "倍数以 GB10 = 1.00× 为基准。GB10 的 273 GB/s 是统一内存带宽，与独显 GDDR7 / HBM3E 不是同一类指标。"
+    },
+    {
+      "type": "groupbars",
+      "title": "FP4 稠密算力 · 标称",
+      "unit": "PFLOPS",
+      "scale": 2.0,
+      "series": [
+        {
+          "name": "GB10",
+          "tone": "green"
+        },
+        {
+          "name": "PRO 6000",
+          "tone": "blue"
+        },
+        {
+          "name": "GB300",
+          "tone": "amber"
+        }
+      ],
+      "rows": [
+        {
+          "label": "FP4 稠密",
+          "values": {
+            "GB10": 0.5,
+            "PRO 6000": 2.0,
+            "GB300": "未公布"
+          },
+          "display": {
+            "GB10": "0.5 · 1.00×",
+            "PRO 6000": "2.0 · 4.00×"
+          }
+        },
+        {
+          "label": "FP4 稀疏",
+          "values": {
+            "GB10": 1.0,
+            "PRO 6000": 4.0,
+            "GB300": "未公布"
+          },
+          "display": {
+            "GB10": "1.0 · 2.00×",
+            "PRO 6000": "4.0 · 8.00×"
+          }
+        }
+      ],
+      "note": "GB300 桌面超算版未查到官方单卡 FP4 值，不填、不估算。稀疏含 2:4 结构化稀疏。"
+    },
+    {
+      "type": "table",
+      "title": "规格差距 vs 实测差距",
+      "columns": [
+        {
+          "title": "指标",
+          "width": "30%"
+        },
+        {
+          "title": "PRO 6000 ÷ GB10",
+          "tone": "blue",
+          "width": "35%"
+        },
+        {
+          "title": "GB300 ÷ GB10",
+          "tone": "amber",
+          "width": "35%"
+        }
+      ],
+      "rows": [
+        {
+          "label": "标称带宽",
+          "cells": [
+            {
+              "text": "5.85×",
+              "sub": "1,597 vs 273 GB/s"
+            },
+            {
+              "text": "26.0×",
+              "sub": "7,100 vs 273 GB/s"
+            }
+          ]
+        },
+        {
+          "label": "标称 FP4 稠密算力",
+          "cells": [
+            {
+              "text": "4.00×",
+              "sub": "2.0 vs 0.5 PFLOPS"
+            },
+            {
+              "text": "未公布",
+              "muted": true
+            }
+          ]
+        },
+        {
+          "label": "实测 step 耗时",
+          "cells": [
+            {
+              "text": "3.06×",
+              "sub": "7.84 vs 24.02 ms"
+            },
+            {
+              "text": "5.77×",
+              "sub": "4.16 vs 24.02 ms"
+            }
+          ]
+        },
+        {
+          "label": "实测合计 TPS",
+          "cells": [
+            {
+              "text": "3.11×",
+              "sub": "328 vs 105 tok/s"
+            },
+            {
+              "text": "5.92×",
+              "sub": "625 vs 105 tok/s"
+            }
+          ]
+        },
+        {
+          "label": "实测 prefill 8K",
+          "cells": [
+            {
+              "text": "3.55×",
+              "sub": "28,814 vs 8,124"
+            },
+            {
+              "text": "6.02×",
+              "sub": "48,876 vs 8,124"
+            }
+          ]
+        },
+        {
+          "label": "实测 prefill 32K",
+          "cells": [
+            {
+              "text": "3.52×",
+              "sub": "23,798 vs 6,764"
+            },
+            {
+              "text": "8.49×",
+              "sub": "57,428 vs 6,764"
+            }
+          ]
+        },
+        {
+          "label": "实测 step · 128K",
+          "cells": [
+            {
+              "text": "9.75×",
+              "sub": "8.97 vs 87.42 ms"
+            },
+            {
+              "text": "未测",
+              "muted": true
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warn",
+        "text": "**规格差距远大于实测差距**：带宽 26.0× / 5.85×，实测 step 只 5.77× / 3.06×。C1 单路 0K 的 decode 是访存受限但并非纯带宽线性——权重带宽、KV 带宽、调度开销都参与，标称带宽只是上限。\n\n**算力达成率反而很高**：PRO 6000 标称 4.00×，实测 prefill 3.52–3.55×，达成率 **88–89%**。prefill 是算力瓶颈，几乎吃满标称。"
+      },
+      "note": "实测列均为 C1 单路、full 轮 5 轮中位数；step 耗时 = 1000 / server_steps_per_s。128K 档 GB300 为 INVALID。"
+    },
+    {
+      "type": "insights",
+      "title": "怎么读这张图",
+      "items": [
+        {
+          "text": "**带宽不是线性传导**：GB300 带宽 26.0×，实测 step 只 5.77×，差 4.5 倍。标称带宽是上限，不是实测。"
+        },
+        {
+          "text": "**算力几乎线性传导**：PRO 6000 标称 FP4 稠密 4.00×，实测 prefill 3.52–3.55×，达成率 88–89%。"
+        },
+        {
+          "text": "**长上下文把带宽差放大**：0K→128K step 倍数从 3.06× 涨到 9.75×，因为长上下文 KV 访存占比上升，更接近带宽比。"
+        },
+        {
+          "text": "**GB10 的 273 GB/s 是统一内存**：与独显 GDDR7 / HBM3E 不是同一类指标，倍数只能作数量级参考。"
+        },
+        {
+          "text": "**GB300 单卡 FP4 官方未公布**：桌面超算版与数据中心 B300 规格不同，本图不填、不估算。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "**GB10**：NVIDIA DGX Spark 官方规格页。GB10 Grace Blackwell Superchip，128 GB LPDDR5X 统一内存，273 GB/s 带宽，FP4 稠密 0.5 PFLOPS / 稀疏 1.0 PFLOPS，TDP 140 W。",
+    "**RTX PRO 6000 Blackwell**：NVIDIA 官方数据表。**Server Edition** 96 GB GDDR7 ECC，1,597 GB/s，FP4 稠密 2.0 PFLOPS / 稀疏 4.0 PFLOPS，TDP 600 W。Workstation 版带宽为 1,792 GB/s，本仓库实测的是 Server Edition，未使用该值。",
+    "**GB300**：实测卡 `nvidia-smi` 报 `NVIDIA GB300`、显存 256,703 MiB、测试中峰值功耗 1,092 W（见 `logging/gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/full-20261208/gpu-memory.log`）。按 252 GB HBM3E / 7.1 TB/s 的桌面超算版取带宽；数据中心 B300 为 279 GB / 8 TB/s，与实测显存不符，未采用。**该版本单卡 FP4 算力未查到官方值**。",
+    "**实测数据**：`three-way-data.json`（由 `build/extract_three.py` 从三条记录原始 JSON 提取）。C1 单路、full 轮 5 轮中位数；step 耗时 = `1000 / server_steps_per_s`，已与 `server_engine_steps / measurement_seconds` 独立比对，偏差 < 1%。",
+    "**口径**：三条记录同 NVFP4 量化、同 MTP-3、同前缀缓存关闭、同 262,144 上下文、同 77 token 输入。算力达成率 = 实测 prefill 倍数 ÷ 标称 FP4 稠密算力倍数。"
+  ]
+}

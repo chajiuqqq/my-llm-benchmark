@@ -1,0 +1,41 @@
+# 腾退与恢复记录 · gb10-qwen4-35b-a3b-vllm-tp1-pp1 / full-20261207
+#
+# 本文件为人工补充的说明记录，与脚本自动采集的 gpu-memory.log / server.log 配合使用。
+# 时间均为 spark-189a 本地时间（+08:00）。
+#
+# 2026-12-07T08:01:39+08:00 腾退
+#   停止并删除上一条记录遗留的服务容器，释放 GB10：
+#     docker stop -t 60 qwen36-35b-a3b-nvfp4-tp1-spark189a   -> exit 0
+#     docker rm    qwen36-35b-a3b-nvfp4-tp1-spark189a        -> exit 0
+#   该容器属 logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1 记录的 peak-20261207 轮，
+#   该轮 finished 已落盘（1 0），记录完整，不受本次腾退影响。
+#   腾退前 GPU 上仅有该容器一个推理进程（VLLM::EngineCore, 71015 MiB）；
+#   无 k8s deployment 或版本被停用/缩容。
+#
+# 2026-12-07T08:03 ~ 10:08 第一次尝试（BF16 + NVFP4 KV）失败
+#   recipe 原样的 --kv-cache-dtype nvfp4 在 KV cache 初始化阶段被 vLLM 拒绝：
+#     RuntimeError: QSA NVFP4 on SM12x requires cake_qsa_nvfp4 kernel sources
+#   根因：GB10 compute capability 为 (12,1)，镜像内 FlashInfer 0.7.6 的
+#   flashinfer.experimental.cake_qsa_nvfp4 只映射 (12,0)->sm_120a，
+#   arch_for_capability((12,1)) 返回 None，is_cake_qsa_available() 为 False。
+#   镜像内无 tools/install_cake_qsa_nvfp4.py；csrc/ 与 aot/ 虽在，但 12.1 不在支持表。
+#
+# 2026-12-07T08:05 ~ 10:08 第二次尝试（BF16 + fp8 KV, util 0.85）主机失去响应
+#   引擎越过 QSA 检查并开始加载 106G BF16 权重，随后主机内存耗尽：
+#     内核：NVRM: nvCheckOkFailedNoLog: Check failed: Out of memory [NV_ERR_NO_MEMORY]
+#     journald：Under memory pressure, flushing caches（08:10:25 起多次）
+#   48190 端口 connection refused（容器已退出，OOMKilled=false / ExitCode=255），
+#   SSH 在 banner 交换阶段超时，主机于 10:08 重启（用户手动操作）。
+#
+# 2026-12-07T14:35 第三次尝试（FP8 + fp8 KV, util 0.6）KV cache 不足
+#   ValueError: No available memory for the cache blocks
+#   Available KV cache memory: -1.55 GiB（权重 37.5 GiB 已占满 0.6 预算）。
+#
+# 2026-12-07T14:38 第四次尝试（FP8 + fp8 KV, util 0.8）成功
+#   Available KV cache memory: 25.8 GiB，GPU KV cache size: 983,849 tokens，
+#   Maximum concurrency for 262,144 tokens per request: 3.75x。
+#   启动到就绪 264 秒；本轮 full 矩阵自 14:42:11 起跑、20:25:28 结束。
+#
+# 2026-12-07T20:25 收尾
+#   bench-full.sh 的 trap 已保存 server.log、采样 after_cleanup、删除 client/server 容器，
+#   teardown_exit=0。未停用或缩容任何 k8s deployment / 版本。
