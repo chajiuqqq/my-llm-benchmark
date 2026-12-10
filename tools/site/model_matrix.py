@@ -74,7 +74,17 @@ TEST_ARCHIVE_MODELS = (
     },
 )
 REPORT_ROUNDS = {'pro5000-original': 5, 'pro5000-nvfp4': 5}
-SUPPLEMENTAL = (*KNOWLEDGE_MODELS, *TEST_ARCHIVE_MODELS)
+SUPPLEMENTAL = (*KNOWLEDGE_MODELS, *TEST_ARCHIVE_MODELS,
+    dict(model='Qwen4-35B-A3B', precision='FP8', family='gb10', tp=1,
+         source='qwen4-gb10/README.md', note='12 月 7 日 · MTP-7 · 基础测试五轮，短提示最高有效并发 C8',
+         values={1: 22.18, 8: 89.34}, rounds={1: 5, 8: 5}),
+    dict(model='Qwen4-35B-A3B', precision='BF16', tp=1,
+         source='qwen4-pro6000/README.md', note='12 月 8 日 · MTP-3 · C1 取峰值阶梯三轮，C8 取基础测试五轮',
+         values={1: 172.48, 8: 676.71}, rounds={1: 3, 8: 5}),
+    dict(model='Qwen3.6-35B-A3B', precision='NVFP4', tp=1,
+         source='qwen36-pro6000/README.md', note='12 月 7 日 · MTP-3 · C1 取基础测试五轮，C8 取峰值阶梯三轮；基础测试 C8 无效',
+         values={1: 327.97, 8: 1614.12}, rounds={1: 5, 8: 3}),
+)
 ARCHIVE_RUNS = (
     {
         'report': 'pro6000-tp4',
@@ -140,11 +150,15 @@ def matrix_rows(reports):
             'model': entry['model'], 'precision': entry['precision'], 'sources': [], 'cells': {},
         })
         row['note'] = entry['note']
-        row['supplemental_source'] = entry['source']
+        if not entry.get('values'):
+            row['supplemental_source'] = entry['source']
         for concurrency, tps in entry.get('values', {}).items():
-            row['cells']['pro6000', concurrency] = {
+            key = (entry.get('family', 'pro6000'), concurrency)
+            if key in row['cells'] and row['cells'][key]['tps'] >= tps:
+                continue
+            row['cells'][key] = {
                 'tps': tps, 'tp': entry.get('matrix_tp', entry.get('tp')),
-                'source': entry['source'], 'variant': entry['note'], 'date': '', 'rounds': 1,
+                'source': entry['source'], 'variant': entry['note'], 'date': '', 'rounds': entry.get('rounds', {}).get(concurrency, 1),
             }
         if entry['source'] not in row['sources']:
             row['sources'].append(entry['source'])

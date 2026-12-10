@@ -271,3 +271,11 @@ test-archive/gemma-4-31b.md
 test-archive/minimax-m2.5.md
 test-archive/minimax-m2.7.md
 test-archive/qwen3.6-35b.md
+qwen4-gb10/README.md
+qwen4-gb10/full-20261207/deployment.md
+qwen4-pro6000/README.md
+qwen4-pro6000/full-20261208/deployment.md
+qwen4-pro6000/peak-20261208/deployment.md
+qwen36-pro6000/README.md
+qwen36-pro6000/full-20261207-gpu2-mtp3-nopc/deployment.md
+qwen36-pro6000/peak-20261207-gpu2-mtp3-nopc/deployment.md

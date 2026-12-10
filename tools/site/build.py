@@ -91,8 +91,9 @@ def home_card(report):
         tp = report.get('tp', '')
         badge = f'<span class="badge">TP{tp}</span>' if tp else ''
         metrics = ' · '.join(f'C{concurrency} {value:.2f} tok/s' for concurrency, value in report.get('values', {}).items())
-        return f'''<article class="report-card" data-family="pro6000" data-tp="{tp}" data-model="{model}">
-<div class="card-meta">{badge}</div><div class="hardware">RTX PRO 6000</div><h3>{model}</h3><p class="variant">{e(report["precision"])} {metrics}</p>
+        family = report.get('family', 'pro6000')
+        return f'''<article class="report-card" data-family="{family}" data-tp="{tp}" data-model="{model}">
+<div class="card-meta">{badge}</div><div class="hardware">{e(FAMILIES[family])}</div><h3>{model}</h3><p class="variant">{e(report["precision"])} {metrics}</p>
 <p>{e(report["note"])}</p><a class="card-link" href="{archive_doc(report["source"])}"
 aria-label="查看 {model} {e(report["precision"])} 实测报告">查看实测报告 →</a></article>'''
     metrics = ''.join(f'<div><dt>C{c} 合计输出</dt><dd>{number(report["values"].get(c))}</dd></div>' for c in (1, 8))
@@ -106,7 +107,7 @@ aria-label="查看 {model} {e(report["precision"])} 实测报告">查看实测�
 
 
 def supplemental_hardware(family, count):
-    return [entry for entry in SUPPLEMENTAL if family == 'pro6000'
+    return [entry for entry in SUPPLEMENTAL if family == entry.get('family', 'pro6000')
             and count in entry.get('counts', (entry.get('tp'),))]
 
 

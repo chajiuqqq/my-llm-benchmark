@@ -7,6 +7,9 @@ from catalog import DEPLOYMENTS, PRO6000, ORIGINAL, NVFP4, UNCENSORED, VISION1, 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parents[1]
 RECORDS = {
+    'qwen4-gb10': 'gb10-qwen4-35b-a3b-vllm-tp1-pp1',
+    'qwen4-pro6000': 'pro6000-qwen4-35b-a3b-vllm-tp1-pp1',
+    'qwen36-pro6000': 'pro6000-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1',
     PRO6000: 'pro6000-deepseek-v4-flash-vllm-tp2-pp1',
     ORIGINAL: 'pro5000-deepseek-v4.1-flash-vllm-tp8-pp1',
     NVFP4: 'pro5000-deepseek-v4.1-flash-nvfp4-vllm-tp8-pp1',
