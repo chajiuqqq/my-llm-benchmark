@@ -17,9 +17,11 @@
 |---|---|---|
 | `full-20261205` | **完整** | full 套件 5 轮、并发 1–24、上下文 0/4k/32k/128k/256k + 8k/32k 冷 prefill。30 个 job、150 行样本全部 `ok`，无 INVALID、无跳过、无缺失。256K 实际输入 262144 tokens。 |
 | `dspark-20261207` | **完整** | DSpark 推测解码补充测试：`num_speculative_tokens` = 2 / 4 / 6，ctx=0、并发 1/8/24、各 5 轮。三组各 15 行样本全部 `ok`。 |
+| `dspark3-20261214` | **完整** | DSpark `num_speculative_tokens=3`、**前缀缓存关闭**、`max_tokens=512`、3 轮。含 perf（ctx=0 × C1/C8/C24）与 peak（并发 1–24）两个子轮，样本全部 `ok`。 |
 
 详情见 `full-20261205/deployment.md` 与 `full-20261205/deployment.json`。
 `dspark-20261207` 详情见其目录下的 `deployment.md` / `deployment.json`。
+`dspark3-20261214` 详情见其目录下的 `README.md` 与 `deployment-perf.*` / `deployment-peak.*`。
 
 ## 关键结论
 
@@ -47,11 +49,28 @@
 注意该 checkpoint 的 `dspark_block_size=5` 是默认草稿宽度，本次 2/4/6 是显式覆盖
 该默认值；DSpark 草稿权重内置在目标 checkpoint（`mtp.0/1/2`），无需独立草稿模型。
 
+## DSpark=3 + 关闭前缀缓存 + max_tokens=512（`dspark3-20261214`）
+
+`num_speculative_tokens=3`、`--no-enable-prefix-caching`、`max_tokens=512`、3 轮。
+**与上面的 `dspark-20261207` 不可同口径对比**：输出上限（8192 → 512）与前缀缓存
+（开 → 关）都变了，吞吐差异不能归因给单一开关。
+
+perf（ctx=0，3 轮中位数，合计 TPS / 单请求 TPS）：
+
+| 配置 | C1 | C8 | C24 |
+|---|---:|---:|---:|
+| MTP=3（512，缓存关） | 88.43 / 96.36 | 184.23 / 24.53 | 294.33 / 13.15 |
+
+peak（ctx=0，3 轮中位数）：**承载并发 12**（C12 合计 214.42、单请求 20.28），
+触发条件为 C16 单请求 TPS 17.18 < 20；C24 增幅仍有 +8.6%，**吞吐尚未见顶**。
+阶梯受 `max_num_seqs=24` 限制止于 24（更高并发会被客户端判为 `capacity_limited`
+并标 INVALID），因此本轮**未测出吞吐拐点**。
+
 ## 相关部署材料
 
 - `deployment/ds41-flash-nvfp4-gb300-tp1-start.sh`：启动脚本。
 - `deployment/ds41-flash-nvfp4-gb300-tp1-dspark-start.sh`：DSpark 推测解码启动脚本
-  （`SPEC_TOKENS` 传 2/4/6）。
+  （`SPEC_TOKENS` 传 2/4/6/3；`ENABLE_PREFIX_CACHING=0` 关闭前缀缓存）。
 - `deployment/ds41-flash-nvfp4-gb300-tp1-overlays/`：MXFP4 Engram 补丁镜像材料
   （`engram-mxfp4.patch`、`engram.py.orig`、`engram.py.patched`、`Dockerfile`）。
 - `bench.sh`：本记录专属测试脚本，含时间戳、四时点显存采样与 trap 收尾。

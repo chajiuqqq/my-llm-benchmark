@@ -1,0 +1,31 @@
+### 2026-12-14T10:23:30+08:00 起始现场
+docker ps -a:
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+GPU 进程:
+pid, used_gpu_memory [MiB]
+### 2026-12-14T10:24:14+08:00 启动 DSpark num_speculative_tokens=3，ENABLE_PREFIX_CACHING=0
+### 2026-12-14T10:43:23+08:00 DSpark=3 首次启动失败（KV cache 初始化 OOM），容器已退出
+exit_reason: ValueError: No available memory for the cache blocks (gpu_memory_utilization=0.97)
+### 2026-12-14T10:44:00+08:00 首次启动失败原因：启动时 GPU 被其他进程占用 19.7 GiB
+  日志证据：Free memory on device (229.8/249.5 GiB) on startup；0 KV cache blocks fit within requested 242.02 GiB
+  对比：full-20261205 起始残留 2205 MiB → KV 75.15 GiB；dspark-20261207 起始残留 8428 MiB → KV 68.46 GiB
+### 2026-12-14T10:44:00+08:00 失败容器清理
+ds41-flash-nvfp4-gb300-tp1-dspark
+rm_exit=0
+### 2026-12-14T10:44:01+08:00 重启前 GPU 现场
+memory.used [MiB]
+39 MiB
+### 2026-12-14T10:44:13+08:00 第二次启动 DSpark=3（GPU 已空闲，残留 39 MiB）
+### 2026-12-14T11:03:17+08:00 DSpark=3 服务就绪
+  KV cache: 30,042,453 tokens (62.27 GiB)
+  enable_prefix_caching=False；num_spec_tokens=3；max_model_len=1048576
+  冒烟：'The capital of France is' -> ' Paris.'（3 tok）通过
+### 2026-12-14T11:12:19+08:00 perf 子轮完成：3 轮 × C1/C8/C24，9 行样本全部 ok，6 job exit=0
+  合计 TPS 中位数：C1 88.43 / C8 184.23 / C24 294.33
+### 2026-12-14T11:12:19+08:00 启动 peak 子轮（并发阶梯 1,2,4,8,12,16,20,24，3 轮）
+### 2026-12-14T11:31:35+08:00 peak 子轮完成：3 轮 × 并发 1,2,4,8,12,16,20,24，全部 ok
+### 2026-12-14T11:31:35+08:00 停止并清理 DSpark=3 服务
+ds41-flash-nvfp4-gb300-tp1-dspark
+stop_exit=0
+ds41-flash-nvfp4-gb300-tp1-dspark
+rm_exit=0

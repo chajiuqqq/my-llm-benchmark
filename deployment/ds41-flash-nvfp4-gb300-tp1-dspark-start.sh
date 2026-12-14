@@ -14,6 +14,12 @@ CACHE_DIR="${CACHE_DIR:-/home/gb3admin/.cache/ds41-nvfp4-gb300-tp1}"
 OFFLOAD_GB="${OFFLOAD_GB:-140}"
 SPEC_TOKENS="${SPEC_TOKENS:?set SPEC_TOKENS (e.g. 2, 4 or 6)}"
 LOG="${LOG:-/tmp/ds41-nvfp4-gb300-tp1-dspark.log}"
+# Prefix caching is on by default in this vLLM build (CacheConfig.enable_prefix_caching
+# defaults to True and the CLI flag is a BooleanOptionalAction), so it has to be turned
+# off explicitly. Set ENABLE_PREFIX_CACHING=0 to pass --no-enable-prefix-caching.
+prefix_caching="${ENABLE_PREFIX_CACHING:-1}"
+prefix_flag=()
+[[ $prefix_caching == 0 ]] && prefix_flag=(--no-enable-prefix-caching)
 
 mkdir -p "$CACHE_DIR"
 
@@ -49,6 +55,7 @@ exec docker run -d --name "$CONTAINER" \
   --kv-cache-dtype fp8_ds_mla \
   --max-num-seqs 24 \
   --speculative-config "{\"method\":\"dspark\",\"num_speculative_tokens\":${SPEC_TOKENS}}" \
+  "${prefix_flag[@]}" \
   --disable-flashinfer-autotune \
   --port "$PORT" \
   --tool-call-parser deepseek_v41 \
