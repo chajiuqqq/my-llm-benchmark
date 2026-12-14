@@ -89,7 +89,7 @@ def collect(root):
                     problems.append("observed input plus output exceeds model limit")
                 if context and abs(row["input_tokens"] - context) > max(64, context * .005):
                     problems.append("observed input outside exact-target tolerance")
-            if (manifest and manifest.get("settings", {}).get("mode") in ("baseline", "full", "peak")
+            if (job["file"].startswith(("baseline", "peak"))
                     and number(row["cached_tokens"]) and row["cached_tokens"] > 0):
                 problems.append("unique-prefix baseline reused cached prompt tokens")
             row["status"] = "; ".join(problems) if problems else "ok"

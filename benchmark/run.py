@@ -257,7 +257,7 @@ def resolve_modes(args):
         selected = aliases[args.suite]
         print(f"warning: --suite {args.suite} is deprecated; use --mode {selected}", file=sys.stderr)
         return [selected]
-    if args.mode == "smoke":
+    if args.mode is None:
         return ["smoke", "quick", "baseline"] + (["peak"] if args.include_peak else [])
     return [aliases.get(args.mode, args.mode)]
 
@@ -312,8 +312,8 @@ def main():
     parser.add_argument("--warmup", type=float, default=15)
     parser.add_argument("--cell-warmup-timeout", type=float, default=600)
     parser.add_argument("--request-timeout", type=float, default=600)
-    parser.add_argument("--mode", choices=("smoke", "quick", "baseline", "full", "peak"), default="smoke",
-                        help="Default smoke runs smoke -> quick -> baseline; other values run only that mode")
+    parser.add_argument("--mode", choices=("smoke", "quick", "baseline", "full", "peak"),
+                        help="Run one mode; default runs smoke -> quick -> baseline")
     parser.add_argument("--include-peak", action="store_true", help="Append peak to the default workflow")
     parser.add_argument("--suite", choices=("full", "legacy", "tuned"), help="Deprecated alias")
     parser.add_argument("--local-dir", type=Path)

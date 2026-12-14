@@ -83,6 +83,13 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn('"peak"', result.stdout)
         self.assertIn("peak-8k.json", result.stdout)
 
+        result = self.plan("--mode", "smoke")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('"modes": [\n    "smoke"\n  ]', result.stdout)
+        self.assertIn("[smoke] smoke.json", result.stdout)
+        self.assertNotIn("[quick]", result.stdout)
+        self.assertNotIn("--output", result.stdout)
+
     def test_runner_prints_failed_benchmark_log(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

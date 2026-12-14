@@ -63,7 +63,8 @@ LLM 推理性能基准仓库：部署脚本、测试脚本、测试日志与汇�
 ### 3. 冒烟验证
 
 `/health` 返回 200，再跑一条真实生成请求确认输出非空，然后执行
-`smoke.py`（功能 + 边界样例）。视觉模型另跑 `vision_input_test.py`。
+`run.py --mode smoke`：检查精确文本、算术和工具调用；视觉输入由随后的 Quick
+Image 场景覆盖。冒烟失败会中止后续模式。
 
 ### 4. 跑基准
 
@@ -71,34 +72,54 @@ LLM 推理性能基准仓库：部署脚本、测试脚本、测试日志与汇�
 # 先预览计划，不发请求、不写文件
 python3 benchmark/run.py benchmark/results/<new-run> --kv-budget <KV> --dry-run
 
-# 完整矩阵（默认 5 轮）
+# 默认完整流程：smoke -> quick -> baseline（3 轮）
 python3 benchmark/run.py benchmark/results/<new-run> --kv-budget <KV>
 
-# 快测：1 轮、较少并发
+# 只跑 Quick：Prose / Code / Image + Agent，固定 C1
+python3 benchmark/run.py benchmark/results/<new-run> --kv-budget <KV> --mode quick
+
+# 只跑 baseline（原 full 矩阵）
+python3 benchmark/run.py benchmark/results/<new-run> --kv-budget <KV> --mode baseline
+
+# 只跑 peak（默认 8K 上下文）
+python3 benchmark/run.py benchmark/results/<new-run> --kv-budget <KV> --mode peak
+
+# 默认流程末尾追加 peak
+python3 benchmark/run.py benchmark/results/<new-run> --kv-budget <KV> --include-peak
+
+# 单轮、较少并发的 baseline
 python3 benchmark/run.py benchmark/results/<new-run> --kv-budget <KV> \
-  --rounds 1 --concurrency 1,4,8
+  --mode baseline --rounds 1 --concurrency 1,4,8
 ```
 
-测试矩阵（默认 5 轮；每个 decode 上下文单独启动工具，预热 15 秒，
-各并发全就绪后测量 30 秒）：
+| 模式 | 用途 | 上下文 | 并发 | 轮次 |
+|---|---|---|---|---|
+| `smoke` | 服务、文本、算术、工具调用门禁 | 短文本 | C1 | 固定 1 轮 |
+| `quick` | Prose / Code / Image 与 Agent 性能 | 短 prompt + 合成图片 | 固定 C1 | 默认 3 |
+| `baseline` | 原 full 上下文矩阵 | 0 / 4K / 32K / 128K | `--concurrency`，默认 1,2,4,8,16,32 | 默认 3 |
+| `peak` | 峰值并发扩展 | **默认 8K**，可显式覆盖 | `--concurrency` | 默认 3 |
 
-| 项目 | 输入目标 | 并发 |
-|---|---|---|
-| 短提示 decode 基线 | 0 额外填充（实际约 91 tokens） | 1,2,4,8,16,32 |
-| 长上下文 decode | 4K、32K、128K、**256K（模型支持时必测）** | 1,2,4,8,16,32 |
-| 冷 prefill | 8K、32K（ISL/TTFT） | 1 |
+**默认不执行 peak。** 只有显式指定 `--mode peak` 或在默认流程中加
+`--include-peak` 才运行 peak。`--mode full` 是 `baseline` 的别名。
 
-固定口径：temperature=1、respect EOS、`max_tokens=8192`、exact `/tokenize`
-校准、关闭硬件监控与 resume。
+Quick 每轮 10 个任务：Prose / Code / Image 各跑 greedy 与 sampled，4 个 Agent
+场景各做两轮工具调用对话。Agent 使用固定工具结果回填，不执行文件或 shell 操作；
+Code 不运行 pytest，Image 只测视觉路径吞吐。
 
-套件：`full`（默认，全部上下文 + prefill）、`legacy`（context=0 梯度 + prefill）、
-`tuned`（额外保留 C1/C4/C8 与 C2/C16/C32 复测）。
+Baseline/Peak 的每个 HTTP 请求都会在第一条 user 消息中加入随机 nonce，并跳过共享
+前缀 scout；汇总若观察到缓存命中会将 cell 标为无效。`--max-tokens` 默认 **512**，
+exact `/tokenize` 校准、关闭硬件监控与 resume。独立冷 prefill 已取消，prefill 指标
+从 Quick 和 baseline/peak 的实际请求中采集。
+
+旧 `--suite` 仍兼容但已废弃：`full → baseline`，`legacy / tuned → peak`；指定后只跑
+映射模式，不追加 smoke/quick。`--prefill-contexts` 与 `--prefill-duration` 会被忽略。
 
 ### 5. 上下文上限与 256K 要求
 
 服务总上下文为 131072 时，原工具会跳过 `context + max_tokens > max_model_len`
-的格子。流程默认用 `min(131072, limit - max_tokens - margin)`，128K 场景实际输入
-**121856 tokens（119K）**。要严格 131072 输入需 `--strict-contexts` 并配合
+的格子。流程默认用 `min(131072, limit - max_tokens - margin)`；默认
+`max_tokens=512`、`context_margin=1024` 时，128K 场景实际输入 **129536 tokens**。
+要严格 131072 输入需 `--strict-contexts` 并配合
 `--model-context-limit`（如 262144），且必须与实际部署一致。
 
 **基础测试的最高上下文要拉到 256K（模型支持时）。** 判定与执行规则：
@@ -111,32 +132,33 @@ python3 benchmark/run.py benchmark/results/<new-run> --kv-budget <KV> \
   ```bash
   python3 benchmark/run.py benchmark/results/<new-run> \
     --kv-budget <KV> --model-context-limit 262144 \
-    --contexts 0,4k,32k,128k,256k --prefill-contexts 8k,32k
+    --contexts 0,4k,32k,128k,256k
   ```
 
 - `--model-context-limit` 必须与实际部署一致，它只描述服务、不修改服务。传错会让
   工具生成超限请求或静默降档。
 - **未加 `--strict-contexts` 时超限会被静默压低**：`256k` 在 131072 服务上会被压成
-  121856，与 `128k` 场景完全相同，等于白测一轮。核对 `manifest.json` 的 `contexts`
-  确认实际输入目标，支持 256K 时应为 **252928 tokens**（262144 − 8192 输出 − 1024
+  129536，与 `128k` 场景完全相同，等于白测一轮。核对 `manifest.json` 的 `contexts`
+  确认实际输入目标，支持 256K 时应为 **260608 tokens**（262144 − 512 输出 − 1024
   校准余量）。
-- 256K 场景受 KV 预算约束，`--kv-budget` 不足的格子会出现在 manifest 的
-  `kv_budget_exceeded` 中并被跳过；不要为了跑通而降低并发或缩短输出。
+- 256K 场景受 KV 预算约束，超预算格子会由客户端标记为容量受限并按 INVALID 处理；
+  不要为了跑通而降低并发或缩短输出。
 
 ### 6. 峰值吞吐与承载并发测试
 
 除基础矩阵外，单独测一组**当前配置下的峰值吞吐量与可承载并发数**：找出吞吐不再
 增长的拐点，以及单用户体验仍可接受的并发上限。
 
-**做法**：固定上下文（默认 `0` 短提示；长上下文场景另测 32K），并发阶梯向上递增，
+**做法**：peak 默认固定 **8K** 上下文（短提示可用 `--contexts 0`；长上下文可用
+`--contexts 32k`），并发阶梯向上递增，
 直到触发下列任一终止条件：
 
 ```bash
 # 递增并发，定位拐点
 python3 benchmark/run.py benchmark/results/<peak-run> \
   --kv-budget <KV> --model-context-limit <LIMIT> \
-  --contexts 0 --concurrency 1,2,4,8,16,32,48,64,96,128 \
-  --rounds 3 --prefill-contexts 8k
+  --mode peak --contexts 0 --concurrency 1,2,4,8,16,32,48,64,96,128 \
+  --rounds 3
 ```
 
 **峰值判定**（满足任一条即认为已达到系统峰值）：
@@ -161,8 +183,9 @@ python3 benchmark/run.py benchmark/results/<peak-run> \
 
 ### 7. 产物与判定
 
-每项保留原始 JSON + 完整日志；`manifest.json` 记录计划、命令、退出状态与客户端
-SHA-256；`samples.csv` 存每轮指标；`summary.md` 按输入目标与并发汇总中位数。
+每项保留原始 JSON + 完整日志；`manifest.json` 记录模式、计划、命令、退出状态与客户端
+SHA-256；`samples.csv` 存 decode 与 Quick 逐格样本；`summary.md` 按输入目标与并发汇总
+decode 中位数，并单列 Quick C1 表。Quick 是有限请求，不能与 30 秒稳态合计 TPS 直接横比。
 
 - 任一轮无效则整格 **INVALID**，返回非零退出码，不会悄悄降低并发。
 - 容量跳过、循环、错误、预热超时、并发不足的格子不生成中位数。
@@ -181,7 +204,7 @@ SHA-256；`samples.csv` 存每轮指标；`summary.md` 按输入目标与并发�
 - 跨日期、跨驱动、跨显存预算的对照不能归因给单一通信开关。
 - 推测解码（DSpark/MTP）会影响输出吞吐，CSV 需同时保留 verifier steps/s、
   accepted length、有效并发与队列数据。
-- 五轮中位数无法消除与执行顺序相关的时钟或服务漂移。
+- 三轮中位数无法消除与执行顺序相关的时钟或服务漂移。
 - 完整默认矩阵仅 decode 计量约 60 分钟，加预热与长输入 prefill 更久。
 
 ## GPU 服务器连接信息
