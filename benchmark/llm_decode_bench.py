@@ -43,6 +43,7 @@ import threading
 import time
 import traceback
 import tty
+import uuid
 import zipfile
 import zlib
 from collections import deque
@@ -4623,6 +4624,8 @@ class RequestSample:
     output_tps_per_user: float = 0.0
     e2e_output_tps_per_user: float = 0.0
     completed: bool = False
+    cached_tokens: int = 0
+    request_nonce: str = ""
 
 
 @dataclass
@@ -4654,6 +4657,10 @@ class CellResult:
     ttft_p50: float = 0.0
     ttft_p90: float = 0.0
     ttft_p99: float = 0.0
+    cached_input_tokens_avg: float = 0.0
+    prefill_tok_s_avg: float = 0.0
+    prefill_tok_s_p50: float = 0.0
+    prefill_tok_s_p90: float = 0.0
     time_to_second_token_avg: float = 0.0
     time_to_second_token_p50: float = 0.0
     time_to_second_token_p90: float = 0.0
@@ -4686,6 +4693,7 @@ class CellResult:
     request_count: int = 0
     completed_request_count: int = 0
     request_samples: list = field(default_factory=list)
+    request_prefixes: list = field(default_factory=list)
     total_tokens: int = 0
     wall_time: float = 0.0
     num_completed: int = 0
@@ -7510,6 +7518,7 @@ def collect_startup_diagnostics(args, base_url: str) -> dict:
             "concurrency": args.concurrency,
             "contexts": args.contexts,
             "max_tokens": args.max_tokens,
+            "unique_request_prefix": getattr(args, "unique_request_prefix", False),
             "duration": args.duration,
             "request_count": getattr(args, "request_count", 0),
             "run_burst": getattr(args, "run_burst", False),
@@ -7610,6 +7619,24 @@ def build_user_prompt_messages(prompt: str, system_prompt: str = "") -> list:
         messages.append({"role": "system", "content": system_prompt})
     messages.append({"role": "user", "content": prompt})
     return messages
+
+
+def with_request_prefix(payload: dict, nonce: str) -> dict:
+    request_payload = dict(payload)
+    messages = []
+    prefixed = False
+    for message in payload.get("messages") or []:
+        if not prefixed and message.get("role") == "user":
+            content = message.get("content")
+            prefix = f"[request_nonce={nonce}]"
+            if isinstance(content, str):
+                message = {**message, "content": f"{prefix} {content}"}
+            elif isinstance(content, list):
+                message = {**message, "content": [{"type": "text", "text": prefix}, *content]}
+            prefixed = True
+        messages.append(message)
+    request_payload["messages"] = messages
+    return request_payload
 
 
 def extract_final_answer(text: str) -> str:
@@ -8616,6 +8643,14 @@ def summarize_request_samples(samples: list[RequestSample]) -> dict:
         "output_seq_len": summarize_numbers(
             request_metric_values(completed_or_generated, "output_tokens")
         ),
+        "cached_input_tokens": summarize_numbers(
+            request_metric_values(generated, "cached_tokens")
+        ),
+        "prefill_tok_s": summarize_numbers([
+            max(0, sample.input_tokens - sample.cached_tokens) / sample.ttft
+            for sample in generated
+            if sample.input_tokens > sample.cached_tokens and sample.ttft > 0
+        ]),
     }
 
 
@@ -9928,6 +9963,8 @@ async def stream_one_request(
     loop_check: Optional[LoopCheckState] = None,
     output_viewer: Optional[OutputViewer] = None,
     loop_phase: str = "measurement",
+    request_prefixes: list = None,
+    unique_request_prefix: bool = False,
 ) -> StreamResult:
     """Stream requests in a loop until cancel_event. When a request finishes
     (hits max_tokens or EOS), immediately start a new one to keep concurrency
@@ -9959,7 +9996,9 @@ async def stream_one_request(
         req_chunks = 0
         req_completed = False
         req_last_usage_tokens = 0
+        req_cached_tokens = 0
         request_id = ""
+        request_nonce = ""
         abort_sent = False
         detectors = {} if loop_check.enabled else None
 
@@ -9976,7 +10015,13 @@ async def stream_one_request(
             )
 
         try:
-            async with client.stream("POST", url, json=payload, timeout=httpx.Timeout(600.0, connect=30.0)) as resp:
+            request_payload = payload
+            if unique_request_prefix:
+                request_nonce = uuid.uuid4().hex
+                request_payload = with_request_prefix(payload, request_nonce)
+                if request_prefixes is not None:
+                    request_prefixes.append(request_nonce)
+            async with client.stream("POST", url, json=request_payload, timeout=httpx.Timeout(600.0, connect=30.0)) as resp:
                 if resp.status_code != 200:
                     body = await resp.aread()
                     result.error = f"HTTP {resp.status_code}: {body.decode()[:200]}"
@@ -10031,6 +10076,9 @@ async def stream_one_request(
                             req_last_usage_tokens = max(req_last_usage_tokens, usage_tokens)
                     if usage and "prompt_tokens" in usage:
                         prompt_tokens = usage["prompt_tokens"]
+                        details = usage.get("prompt_tokens_details")
+                        if isinstance(details, dict):
+                            req_cached_tokens = int(details.get("cached_tokens") or 0)
 
                     if "choices" not in data or len(data["choices"]) == 0:
                         continue
@@ -10138,6 +10186,8 @@ async def stream_one_request(
                 output_tps_per_user=req_output_tps,
                 e2e_output_tps_per_user=req_e2e_output_tps,
                 completed=req_completed,
+                cached_tokens=req_cached_tokens,
+                request_nonce=request_nonce,
             )
             result.request_samples.append(sample)
             if shared_request_samples is not None:
@@ -10441,8 +10491,10 @@ async def run_one_cell(
     temperature: Optional[float] = None,
     forced_token_id: Optional[int] = None,
     loop_detection: bool = True,
+    unique_request_prefix: bool = False,
 ) -> CellResult:
     messages = build_messages(context_tokens, context_text)
+    request_prefixes = []
     stream_options = {"include_usage": True}
     if request_count <= 0:
         # Duration-based Sustained Decode needs cumulative usage on every
@@ -10536,6 +10588,7 @@ async def run_one_cell(
             wall_time=time.monotonic() - state.cell_start,
             num_errors=max(1, sum(bool(r.error) for r in stream_results)),
             hardware_summary=summarize_hardware_history(state.hw_history[hw_cell_start_idx:]),
+            request_prefixes=request_prefixes,
         )
         apply_loop_diagnostics(cell, loop_check)
         state.cell_running = False
@@ -10579,6 +10632,7 @@ async def run_one_cell(
             ready_reason=f"stream_failure_during_{phase}",
             num_errors=max(1, len(errors)),
             wall_time=time.monotonic() - state.cell_start,
+            request_prefixes=request_prefixes,
         )
         apply_loop_diagnostics(cell, loop_check)
         state.cell_running = state.cell_warmup = False
@@ -10604,7 +10658,7 @@ async def run_one_cell(
     # Scout request: ensure prefix cache is warm before launching full concurrency.
     # Send one request with max_tokens=1 to populate/refresh prefix cache,
     # then all C requests will get cache hits instead of competing for prefill.
-    if context_tokens > 0:
+    if context_tokens > 0 and not unique_request_prefix:
         scout_payload = {
             "model": model,
             "messages": messages,
@@ -10856,6 +10910,8 @@ async def run_one_cell(
                         loop_check=loop_check,
                         output_viewer=state.output_viewer,
                         loop_phase="warmup",
+                        request_prefixes=request_prefixes,
+                        unique_request_prefix=unique_request_prefix,
                     )
                 )
                 for i in range(workers)
@@ -10968,6 +11024,8 @@ async def run_one_cell(
                     abort_url=abort_url,
                     loop_check=loop_check,
                     output_viewer=state.output_viewer,
+                    request_prefixes=request_prefixes,
+                    unique_request_prefix=unique_request_prefix,
                 )
             )
             for i in range(workers)
@@ -11133,6 +11191,8 @@ async def run_one_cell(
         e2e_user_tps_stats = request_summary["e2e_output_tps_per_user"]
         input_seq_stats = request_summary["input_seq_len"]
         output_seq_stats = request_summary["output_seq_len"]
+        cached_input_stats = request_summary["cached_input_tokens"]
+        prefill_stats = request_summary["prefill_tok_s"]
 
         avg_running = mean(running_reqs_samples) if running_reqs_samples else 0.0
         max_running = max(running_reqs_samples) if running_reqs_samples else 0
@@ -11185,12 +11245,17 @@ async def run_one_cell(
             chunk_inter_token_latency_p99=chunk_itl_stats["p99"],
             input_seq_len_avg=input_seq_stats["avg"],
             output_seq_len_avg=output_seq_stats["avg"],
+            cached_input_tokens_avg=cached_input_stats["avg"],
+            prefill_tok_s_avg=prefill_stats["avg"],
+            prefill_tok_s_p50=prefill_stats["p50"],
+            prefill_tok_s_p90=prefill_stats["p90"],
             output_seq_len_p50=output_seq_stats["p50"],
             output_seq_len_p90=output_seq_stats["p90"],
             output_seq_len_p99=output_seq_stats["p99"],
             request_count=request_summary["request_count"],
             completed_request_count=request_summary["completed_request_count"],
             request_samples=[asdict(s) for s in request_samples],
+            request_prefixes=request_prefixes,
             total_tokens=client_output_tokens,
             wall_time=measurement_seconds,
             num_completed=len(completed_samples),
@@ -11260,7 +11325,9 @@ async def run_one_cell(
                                abort_url=abort_url,
                                loop_check=loop_check,
                                output_viewer=state.output_viewer,
-                               loop_phase="sustained_decode")
+                               loop_phase="sustained_decode",
+                               request_prefixes=request_prefixes,
+                               unique_request_prefix=unique_request_prefix)
         )
         for i in range(concurrency)
     ]
@@ -11703,6 +11770,8 @@ async def run_one_cell(
     e2e_user_tps_stats = request_summary["e2e_output_tps_per_user"]
     input_seq_stats = request_summary["input_seq_len"]
     output_seq_stats = request_summary["output_seq_len"]
+    cached_input_stats = request_summary["cached_input_tokens"]
+    prefill_stats = request_summary["prefill_tok_s"]
 
     # Queue stats
     avg_running = mean(running_reqs_samples) if running_reqs_samples else 0.0
@@ -11770,12 +11839,17 @@ async def run_one_cell(
         chunk_inter_token_latency_p99=chunk_itl_stats["p99"],
         input_seq_len_avg=input_seq_stats["avg"],
         output_seq_len_avg=output_seq_stats["avg"],
+        cached_input_tokens_avg=cached_input_stats["avg"],
+        prefill_tok_s_avg=prefill_stats["avg"],
+        prefill_tok_s_p50=prefill_stats["p50"],
+        prefill_tok_s_p90=prefill_stats["p90"],
         output_seq_len_p50=output_seq_stats["p50"],
         output_seq_len_p90=output_seq_stats["p90"],
         output_seq_len_p99=output_seq_stats["p99"],
         request_count=request_summary["request_count"],
         completed_request_count=request_summary["completed_request_count"],
         request_samples=[asdict(s) for s in request_samples],
+        request_prefixes=request_prefixes,
         total_tokens=total_tokens,
         wall_time=wall_time,
         num_completed=len(successful),
@@ -16611,6 +16685,13 @@ async def run_benchmark(args):
                 else:
                     warmup_text = warmup_prefix + cached_warmup_text
                 warmup_msgs = build_messages(warmup_ctx, warmup_text)
+                if args.unique_request_prefix:
+                    warmup_nonce = uuid.uuid4().hex
+                    warmup_msgs = with_request_prefix(
+                        {"messages": warmup_msgs}, warmup_nonce
+                    )["messages"]
+                    args.decode_warmup_request_prefixes = [warmup_nonce]
+                    add_event(state, f"decode warmup request_nonce={warmup_nonce}")
                 warmup_task = asyncio.create_task(measure_ttft(client, warmup_msgs))
                 await wait_prefill_task_with_live(
                     warmup_task,
@@ -16682,6 +16763,7 @@ async def run_benchmark(args):
                         temperature=args.temperature,
                         forced_token_id=args.forced_token_id,
                         loop_detection=args.loop_detection,
+                        unique_request_prefix=args.unique_request_prefix,
                     )
                 finally:
                     state.prefill_contexts = saved_prefill_contexts
@@ -16760,6 +16842,7 @@ async def run_benchmark(args):
                             temperature=args.temperature,
                             forced_token_id=args.forced_token_id,
                             loop_detection=args.loop_detection,
+                            unique_request_prefix=args.unique_request_prefix,
                         )
                         if result.aggregate_tps == -2:
                             state.results[(ctx, conc)] = -2
@@ -16842,6 +16925,7 @@ async def run_benchmark(args):
                             temperature=args.temperature,
                             forced_token_id=args.forced_token_id,
                             loop_detection=args.loop_detection,
+                            unique_request_prefix=args.unique_request_prefix,
                         )
                         result.benchmark_mode = "burst-e2e"
                         if result.aggregate_tps == -2:
@@ -19921,6 +20005,12 @@ def parse_args():
     parser.add_argument(
         "--skip-prefill", action="store_true",
         help="Skip prefill reporting entirely and go straight to decode tests"
+    )
+    parser.add_argument(
+        "--unique-request-prefix", action="store_true",
+        help="Prepend a fresh nonce to every HTTP request's first user message. "
+             "Skips the shared-prefix decode scout so cache reuse is not seeded. "
+             "Default: off (historical payload reuse)."
     )
     parser.add_argument(
         "--standalone-prefill", action="store_true",

@@ -1,4 +1,5 @@
 """Exercise context bounds and validity handling without model requests."""
+import asyncio
 import json
 from pathlib import Path
 import shlex
@@ -20,24 +21,22 @@ class WorkflowTests(unittest.TestCase):
                               capture_output=True, text=True)
 
     def test_128k_limit_and_true_128k(self):
-        result = self.plan()
+        result = self.plan("--mode", "baseline")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('"128k": 121856', result.stdout)
+        self.assertIn('"128k": 129536', result.stdout)
         self.assertIn("--contexts 4096", result.stdout)
         self.assertIn("--contexts 32768", result.stdout)
-        self.assertEqual(result.stdout.count("--output"), 25)
-        self.assertNotEqual(self.plan("--strict-contexts").returncode, 0)
-        result = self.plan("--strict-contexts", "--model-context-limit", "262144")
+        self.assertEqual(result.stdout.count("--output"), 12)
+        self.assertNotIn("--prefill-only", result.stdout)
+        self.assertNotEqual(self.plan("--mode", "baseline", "--strict-contexts").returncode, 0)
+        result = self.plan("--mode", "baseline", "--strict-contexts", "--model-context-limit", "262144")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('"128k": 131072', result.stdout)
-        result = self.plan("--model-context-limit", "262144", "--contexts", "0,4k,32k,128k,256k",
-                           "--prefill-contexts", "4k,32k,128k", "--rounds", "1")
+        result = self.plan("--mode", "baseline", "--model-context-limit", "262144",
+                           "--contexts", "0,4k,32k,128k,256k", "--rounds", "1")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('"256k": 252928', result.stdout)
-        self.assertIn("--prefill-only --contexts 0 --prefill-contexts 4k,32k,128k", result.stdout)
-        result = self.plan("--model-context-limit", "262144", "--prefill-contexts", "32k,252928")
-        self.assertEqual(result.returncode, 2)
-        self.assertIn("prefill context exceeds", result.stderr)
+        self.assertIn('"256k": 260608', result.stdout)
+        self.assertIn("--unique-request-prefix", result.stdout)
 
     def test_local_client_and_output(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -45,26 +44,44 @@ class WorkflowTests(unittest.TestCase):
             output = root / "results with spaces"
             alternate = root / "other-client.py"
             alternate.touch()
-            result = self.plan("--suite", "legacy", "--rounds", "1", "--local-dir", str(output))
+            result = self.plan("--suite", "legacy", "--rounds", "1", "--local-dir", str(output), "--contexts", "0")
             self.assertEqual(result.returncode, 0, result.stderr)
-            commands = [shlex.split(line) for line in result.stdout.splitlines()[-2:]]
-            for command, filename in zip(commands, ("decode.json", "prefill.json")):
+            commands = [shlex.split(line) for line in result.stdout.splitlines()[-1:]]
+            for command, filename in zip(commands, ("peak.json",)):
                 self.assertEqual(command[:2], [sys.executable, str(ROOT / "llm_decode_bench.py")])
                 self.assertEqual(command[-2:], ["--output", str(output / filename)])
             self.assertFalse(output.exists())
 
-            result = self.plan("--suite", "legacy", "--rounds", "1", "--bench", str(alternate))
+            result = self.plan("--suite", "legacy", "--rounds", "1", "--bench", str(alternate), "--contexts", "0")
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(shlex.split(result.stdout.splitlines()[-1])[:2], [sys.executable, str(alternate)])
 
-    def test_legacy_and_tuned_jobs(self):
-        for suite, names in (("legacy", ["decode.json", "prefill.json"]),
-                             ("tuned", ["decode.json", "decode-repeat.json", "prefill.json", "decode-repeat-high.json"])):
-            result = self.plan("--suite", suite, "--rounds", "1")
-            self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(result.stdout.count("--output"), len(names))
-            for name in names:
-                self.assertIn(f"/cache/test-only/{name}", result.stdout)
+    def test_default_workflow_quick_and_peak(self):
+        result = self.plan()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('"modes": [\n    "smoke",\n    "quick",\n    "baseline"\n  ]', result.stdout)
+        self.assertIn('"rounds": 3', result.stdout)
+        self.assertIn("[smoke] smoke.json", result.stdout)
+        self.assertEqual(result.stdout.count("[quick] quick-"), 3)
+        self.assertNotIn("--prefill-only", result.stdout)
+        for line in result.stdout.splitlines():
+            if line.startswith("[quick]"):
+                self.assertIn("quick-", line)
+
+        result = self.plan("--mode", "peak", "--rounds", "1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('"8k": 8192', result.stdout)
+        self.assertIn("peak-8k.json", result.stdout)
+        self.assertNotIn("[quick]", result.stdout)
+
+        result = self.plan("--mode", "quick")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("[quick] quick-1.json", result.stdout)
+        self.assertNotIn("--output", result.stdout)
+
+        result = self.plan("--include-peak", "--rounds", "1")
+        self.assertIn('"peak"', result.stdout)
+        self.assertIn("peak-8k.json", result.stdout)
 
     def test_runner_prints_failed_benchmark_log(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -75,15 +92,132 @@ class WorkflowTests(unittest.TestCase):
                              'raise SystemExit("model startup error")\n')
             result = subprocess.run([sys.executable, str(ROOT / "run.py"), str(output),
                                      "--bench", str(bench), "--suite", "legacy", "--rounds", "1",
-                                     "--kv-budget", "2000000", "--concurrency", "1"],
+                                     "--kv-budget", "2000000", "--concurrency", "1", "--contexts", "0"],
                                     capture_output=True, text=True)
             self.assertEqual(result.returncode, 1)
             self.assertIn("model startup error", result.stderr)
-            self.assertIn(str(output / "decode.log"), result.stderr)
+            self.assertIn(str(output / "peak.log"), result.stderr)
             self.assertNotIn("early startup line", result.stderr)
-            self.assertIn("early startup line", (output / "decode.log").read_text())
+            self.assertIn("early startup line", (output / "peak.log").read_text())
             self.assertIn("benchmark exited with code 1", result.stdout.lower())
-            self.assertFalse((output / "prefill.log").exists())
+            self.assertFalse((output / "smoke.json").exists())
+
+    def test_request_prefix_is_unique_and_opt_in(self):
+        import llm_decode_bench as bench
+
+        payload = {"messages": [{"role": "system", "content": "system"},
+                                {"role": "user", "content": "hello"},
+                                {"role": "user", "content": "again"}]}
+        first = bench.with_request_prefix(payload, "one")
+        second = bench.with_request_prefix(payload, "two")
+        self.assertNotEqual(first["messages"][1], second["messages"][1])
+        self.assertIn("one", first["messages"][1]["content"])
+        self.assertEqual(first["messages"][2], payload["messages"][2])
+        self.assertEqual(payload["messages"][1]["content"], "hello")
+
+        class FakeResponse:
+            status_code = 200
+
+            async def aiter_lines(self):
+                yield 'data: {"id":"r1","choices":[{"delta":{"content":"ok"}}]}'
+                yield 'data: {"choices":[],"usage":{"prompt_tokens":3,"completion_tokens":1}}'
+                yield "data: [DONE]"
+
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *args):
+                return False
+
+        class FakeClient:
+            def __init__(self):
+                self.payloads = []
+
+            def stream(self, method, url, **kwargs):
+                self.payloads.append(kwargs["json"])
+                return FakeResponse()
+
+        async def exercise():
+            client = FakeClient()
+            shared_tokens = [0]
+            started = [0]
+            prefixes = []
+            cancel = asyncio.Event()
+            first_result = asyncio.create_task(bench.stream_one_request(
+                client, "http://test", payload, 0, cancel, shared_tokens,
+                shared_started_count=started, target_request_count=1,
+                request_prefixes=prefixes,
+                unique_request_prefix=True,
+            ))
+            await first_result
+            started = [0]
+            second_run = asyncio.create_task(bench.stream_one_request(
+                client, "http://test", payload, 0, cancel, shared_tokens,
+                shared_started_count=started, target_request_count=1,
+            ))
+            second_result = await second_run
+            self.assertIn("request_nonce=", client.payloads[0]["messages"][1]["content"])
+            self.assertEqual(client.payloads[1], payload)
+            self.assertEqual(len(prefixes), 1)
+            self.assertEqual(second_result.request_samples[0].request_nonce, "")
+
+        asyncio.run(exercise())
+
+    def test_quick_cells_cover_all_workloads(self):
+        import run
+
+        cells = run.quick_cells()
+        self.assertEqual(len(cells), 10)
+        self.assertEqual({cell["workload"] for cell in cells}, {"prose", "code", "image", "agent"})
+        self.assertEqual(sum(cell["agent"] for cell in cells), 4)
+
+    def test_quick_agent_flow_and_summary(self):
+        from types import SimpleNamespace
+        import run
+
+        args = SimpleNamespace(host="http://unused", model="test", max_tokens=512, request_timeout=1)
+        prompts = []
+
+        def fake_chat(host, model, messages, max_tokens, timeout, tools=None, greedy=False, seed=0):
+            prompts.append((messages, max_tokens))
+            first = not any(message["role"] == "assistant" for message in messages)
+            call = {"id": "call-1", "type": "function",
+                    "function": {"name": "read_file", "arguments": '{"path":"src/http_pool.py"}'}}
+            return {"content": "checking" if first else "fixed", "reasoning": "", "tool_calls": [call] if first else [],
+                    "prompt_tokens": 10, "completion_tokens": 4, "cached_tokens": 2,
+                    "uncached_prompt_tokens": 8, "prefill_tok_s": 80, "decode_s": .03,
+                    "decode_tok_s": 100, "ttft_s": .1, "wall_s": .13, "finish_reason": "stop",
+                    "degenerated": False}
+
+        original_chat = run.chat
+        run.chat = fake_chat
+        try:
+            cell = run.quick_cells()[-4]
+            row = run.run_quick_cell(args, cell, 1, 0)
+        finally:
+            run.chat = original_chat
+        self.assertEqual(row["status"], "ok")
+        self.assertTrue(row["tool_called"])
+        self.assertEqual(len(prompts), 2)
+        self.assertEqual([max_tokens for _, max_tokens in prompts], [512, 512])
+        self.assertEqual(prompts[1][0][2]["tool_calls"], [prompts[1][0][2]["tool_calls"][0]])
+        self.assertEqual(prompts[1][0][3]["role"], "tool")
+        self.assertAlmostEqual(row["aggregate_decode_tok_s"], 100)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "quick-1.json").write_text(json.dumps({"cells": [row]}))
+            (root / "manifest.json").write_text(json.dumps({"jobs": [
+                {"mode": "quick", "file": "quick-1.json", "round": 1}
+            ]}))
+            quick_rows = summarize.collect_quick(root)
+            self.assertEqual(quick_rows[0]["concurrency"], 1)
+            self.assertEqual(quick_rows[0]["uncached_input_tokens"], 16)
+            self.assertIn("| agent_retry_bug | 1 | 100.00 |", summarize.quick_report(quick_rows))
+            command = [sys.executable, str(ROOT / "summarize.py"), str(root)]
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("Quick（C1，有限请求）", result.stdout)
 
     def test_real_result_tpot_and_invalid_round(self):
         # First C1 cell from ds41-flash-pro5000-tp8/decode.json, reduced to the fields used here.
