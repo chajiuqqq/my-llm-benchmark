@@ -1,0 +1,66 @@
+{
+  "mode": "smoke",
+  "model": "Qwen3.6-35B-A3B",
+  "rounds": 1,
+  "max_tokens": 512,
+  "cases": [
+    {
+      "name": "text",
+      "status": "ok",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_ok": true
+      },
+      "sample": {
+        "prompt_tokens": 20,
+        "completion_tokens": 2,
+        "cached_tokens": 0,
+        "ttft_s": 1.9463818359945435,
+        "uncached_prompt_tokens": 20,
+        "prefill_tok_s": 10.275476080869092,
+        "decode_tok_s": 0,
+        "decode_s": 0,
+        "wall_s": 1.9684100829908857,
+        "finish_reason": "stop",
+        "tool_calls": [],
+        "content": "OK",
+        "reasoning": "",
+        "degenerated": false
+      }
+    },
+    {
+      "name": "arithmetic",
+      "status": "failed",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_391": false
+      },
+      "sample": {
+        "prompt_tokens": 23,
+        "completion_tokens": 32,
+        "cached_tokens": 0,
+        "ttft_s": 0.09639214900380466,
+        "uncached_prompt_tokens": 23,
+        "prefill_tok_s": 238.60864435227163,
+        "decode_tok_s": 45.98567862656743,
+        "decode_s": 0.674122921001981,
+        "wall_s": 0.7705750370078022,
+        "finish_reason": "length",
+        "tool_calls": [],
+        "content": "Thinking Process:\n\n1.  **Analyze the Request:** The user wants to calculate the product of 17 and 23. The output must",
+        "reasoning": "",
+        "degenerated": false
+      }
+    },
+    {
+      "name": "tool",
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    }
+  ],
+  "status": "failed"
+}

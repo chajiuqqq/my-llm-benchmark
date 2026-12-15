@@ -1,0 +1,6 @@
+time="2026-12-15T07:32:26Z" level=warning msg="open /etc/rancher/k3s/config.yaml: permission denied"
+time="2026-12-15T07:32:26Z" level=warning msg="open /etc/rancher/k3s/config.yaml: permission denied"
+time="2026-12-15T07:32:26Z" level=warning msg="open /etc/rancher/k3s/config.yaml: permission denied"
+NAME             READY   STATUS    RESTARTS   AGE   IP            NODE         NOMINATED NODE   READINESS GATES
+spark-vllm-0     1/1     Running   0          57m   10.10.20.56   spark-b4fd   <none>           <none>
+spark-vllm-0-1   1/1     Running   0          57m   10.100.32.2   spark-189a   <none>           <none>

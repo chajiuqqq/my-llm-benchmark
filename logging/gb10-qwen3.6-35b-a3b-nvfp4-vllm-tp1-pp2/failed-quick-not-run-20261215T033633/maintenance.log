@@ -1,0 +1,5 @@
+# 2026-12-15T03:31:21-05:00 腾退：删除 spark-inference/spark-vllm，准备按仓库内清单重新部署
+# 2026-12-15T03:31:49-05:00 腾退完成：teardown_exit=0
+# 2026-12-15T03:31:53-05:00 部署：apply /home/dev/my/my-llm-benchmark/deployment/spark-lws/vllm-lws.yaml
+# 2026-12-15T03:35:32-05:00 部署完成：两个 Pod 就绪，/health 200
+# 2026-12-15T03:36:28-05:00 恢复：LWS 组 spark-vllm 已重新部署并就绪，restore_exit=0

@@ -1,0 +1,50 @@
+{
+  "created_utc": "20261215T083611.153325Z",
+  "mode": "smoke",
+  "suite": null,
+  "modes": [
+    "smoke"
+  ],
+  "rounds": 3,
+  "settings": {
+    "result_dir": "results-smoke",
+    "model": "Qwen3.6-35B-A3B",
+    "host": "http://127.0.0.1:18000",
+    "python": "/usr/bin/python3",
+    "bench": "/home/devv/spark-bench/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-quick-20261215b/benchmark/llm_decode_bench.py",
+    "kv_budget": 3507665,
+    "model_context_limit": 8192,
+    "max_tokens": 512,
+    "context_margin": 1024,
+    "concurrency": "1,2,4,8,16,32",
+    "contexts": null,
+    "prefill_contexts": "8k,32k",
+    "prefill_duration": null,
+    "rounds": 3,
+    "duration": 30,
+    "warmup": 15,
+    "cell_warmup_timeout": 600,
+    "request_timeout": 600,
+    "mode": "smoke",
+    "include_peak": false,
+    "suite": null,
+    "local_dir": "/home/devv/spark-bench/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-quick-20261215b/results-smoke",
+    "phase_file": "/home/devv/spark-bench/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-quick-20261215b/phase-smoke",
+    "strict_contexts": false,
+    "dry_run": false
+  },
+  "contexts": {},
+  "jobs": [
+    {
+      "mode": "smoke",
+      "file": "smoke.json",
+      "round": 1,
+      "command": [],
+      "exit_code": 0
+    }
+  ],
+  "benchmark": {
+    "local_path": "/home/devv/spark-bench/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-quick-20261215b/benchmark/llm_decode_bench.py",
+    "sha256": "b6ceab48620fb8bcc99c224288632b4db465003aeb2b91012f8cf6577a05b9c9"
+  }
+}

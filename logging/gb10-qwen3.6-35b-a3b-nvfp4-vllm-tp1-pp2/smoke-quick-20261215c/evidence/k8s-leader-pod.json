@@ -1,0 +1,375 @@
+{
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+        "annotations": {
+            "leaderworkerset.sigs.k8s.io/size": "2",
+            "leaderworkerset.sigs.k8s.io/worker-uids": "d95f4f8c4|sha256:3b93924652aa84147c470097120bd4c922b9aee55ebfbc3b25f0e21fa6a83312:1"
+        },
+        "creationTimestamp": "2026-12-15T08:39:44Z",
+        "generateName": "spark-vllm-",
+        "generation": 2,
+        "labels": {
+            "app": "spark-vllm",
+            "apps.kubernetes.io/pod-index": "0",
+            "controller-revision-hash": "spark-vllm-869f9c768f",
+            "leaderworkerset.sigs.k8s.io/group-index": "0",
+            "leaderworkerset.sigs.k8s.io/group-key": "28919ddbc338df1e880414387a308c630bdeba6c",
+            "leaderworkerset.sigs.k8s.io/name": "spark-vllm",
+            "leaderworkerset.sigs.k8s.io/template-revision-hash": "d95f4f8c4",
+            "leaderworkerset.sigs.k8s.io/worker-index": "0",
+            "role": "leader",
+            "statefulset.kubernetes.io/pod-name": "spark-vllm-0"
+        },
+        "name": "spark-vllm-0",
+        "namespace": "spark-inference",
+        "ownerReferences": [
+            {
+                "apiVersion": "apps/v1",
+                "blockOwnerDeletion": true,
+                "controller": true,
+                "kind": "StatefulSet",
+                "name": "spark-vllm",
+                "uid": "5578a8c9-f2b4-4349-b788-5ceba6af4d01"
+            }
+        ],
+        "resourceVersion": "20080",
+        "uid": "e6635fe9-2e8f-4676-b409-a2dc286d1388"
+    },
+    "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+            {
+                "args": [
+                    "set -u\ncase \"$PARALLEL_MODE\" in\n  pp2) TP=1 PP=2 ;;\n  tp2) TP=2 PP=1 ;;\n  *) echo \"Invalid PARALLEL_MODE: $PARALLEL_MODE\" \u003e\u00262; exit 2 ;;\nesac\nextra=()\ncase \"$LWS_WORKER_INDEX\" in\n  0) export VLLM_HOST_IP=10.100.32.1\n     extra=(--host 127.0.0.1 --port 18000) ;;\n  1) export VLLM_HOST_IP=10.100.32.2\n     extra=(--headless) ;;\n  *) exit 2 ;;\nesac\ntest \"$LWS_GROUP_SIZE\" = 2\nexec vllm serve /model --served-model-name Qwen3.6-35B-A3B \\\n  --distributed-executor-backend mp \\\n  --nnodes \"$LWS_GROUP_SIZE\" --node-rank \"$LWS_WORKER_INDEX\" \\\n  --master-addr 10.100.32.1 --master-port 29501 \\\n  --tensor-parallel-size \"$TP\" --pipeline-parallel-size \"$PP\" \\\n  --gpu-memory-utilization 0.55 --max-model-len 8192 \\\n  --max-num-batched-tokens 8192 --no-enable-prefix-caching \\\n  --max-num-seqs 2 --enforce-eager \\\n  --enable-auto-tool-choice --tool-call-parser qwen3_xml \\\n  \"${extra[@]}\"\n"
+                ],
+                "command": [
+                    "/bin/bash",
+                    "-ec"
+                ],
+                "env": [
+                    {
+                        "name": "LWS_LEADER_ADDRESS",
+                        "value": "spark-vllm-0.spark-vllm.spark-inference"
+                    },
+                    {
+                        "name": "LWS_GROUP_SIZE",
+                        "value": "2"
+                    },
+                    {
+                        "name": "LWS_WORKER_INDEX",
+                        "value": "0"
+                    },
+                    {
+                        "name": "HF_HUB_OFFLINE",
+                        "value": "1"
+                    },
+                    {
+                        "name": "NCCL_NET",
+                        "value": "IB"
+                    },
+                    {
+                        "name": "NCCL_IB_DISABLE",
+                        "value": "0"
+                    },
+                    {
+                        "name": "NCCL_IB_HCA",
+                        "value": "=rocep1s0f0:1,roceP2p1s0f0:1"
+                    },
+                    {
+                        "name": "NCCL_IB_GID_INDEX",
+                        "value": "3"
+                    },
+                    {
+                        "name": "NCCL_CROSS_NIC",
+                        "value": "0"
+                    },
+                    {
+                        "name": "NCCL_IB_MERGE_NICS",
+                        "value": "1"
+                    },
+                    {
+                        "name": "NCCL_SOCKET_IFNAME",
+                        "value": "=enp1s0f0np0"
+                    },
+                    {
+                        "name": "GLOO_SOCKET_IFNAME",
+                        "value": "enp1s0f0np0"
+                    },
+                    {
+                        "name": "NCCL_DEBUG",
+                        "value": "INFO"
+                    },
+                    {
+                        "name": "PARALLEL_MODE",
+                        "value": "pp2"
+                    }
+                ],
+                "image": "vllm/vllm-openai:latest",
+                "imagePullPolicy": "Never",
+                "name": "vllm",
+                "readinessProbe": {
+                    "exec": {
+                        "command": [
+                            "python3",
+                            "-c",
+                            "import urllib.request; urllib.request.build_opener(urllib.request.ProxyHandler({})).open('http://127.0.0.1:18000/health', timeout=3).close()"
+                        ]
+                    },
+                    "failureThreshold": 3,
+                    "initialDelaySeconds": 30,
+                    "periodSeconds": 15,
+                    "successThreshold": 1,
+                    "timeoutSeconds": 5
+                },
+                "resources": {
+                    "limits": {
+                        "memory": "100Gi",
+                        "nvidia.com/gpu": "1",
+                        "rdma/roce_gdr": "1",
+                        "rdma/roce_rail1": "1"
+                    },
+                    "requests": {
+                        "cpu": "8",
+                        "memory": "80Gi",
+                        "nvidia.com/gpu": "1",
+                        "rdma/roce_gdr": "1",
+                        "rdma/roce_rail1": "1"
+                    }
+                },
+                "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                        "add": [
+                            "IPC_LOCK"
+                        ],
+                        "drop": [
+                            "ALL"
+                        ]
+                    }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                    {
+                        "mountPath": "/model",
+                        "name": "model",
+                        "readOnly": true
+                    },
+                    {
+                        "mountPath": "/dev/shm",
+                        "name": "shm"
+                    }
+                ]
+            }
+        ],
+        "dnsPolicy": "ClusterFirstWithHostNet",
+        "enableServiceLinks": true,
+        "hostNetwork": true,
+        "hostname": "spark-vllm-0",
+        "nodeName": "spark-b4fd",
+        "nodeSelector": {
+            "kubernetes.io/hostname": "spark-b4fd"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "runtimeClassName": "nvidia",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "subdomain": "spark-vllm",
+        "terminationGracePeriodSeconds": 90,
+        "tolerations": [
+            {
+                "effect": "NoExecute",
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "tolerationSeconds": 300
+            },
+            {
+                "effect": "NoExecute",
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "tolerationSeconds": 300
+            }
+        ],
+        "volumes": [
+            {
+                "hostPath": {
+                    "path": "/opt/models/Qwen3.6-35B-A3B-NVFP4",
+                    "type": "Directory"
+                },
+                "name": "model"
+            },
+            {
+                "emptyDir": {
+                    "medium": "Memory",
+                    "sizeLimit": "8Gi"
+                },
+                "name": "shm"
+            }
+        ]
+    },
+    "status": {
+        "allocatedResources": {
+            "cpu": "8",
+            "memory": "80Gi",
+            "nvidia.com/gpu": "1",
+            "rdma/roce_gdr": "1",
+            "rdma/roce_rail1": "1"
+        },
+        "conditions": [
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-15T08:39:45Z",
+                "observedGeneration": 2,
+                "status": "True",
+                "type": "PodReadyToStartContainers"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-15T08:39:44Z",
+                "observedGeneration": 2,
+                "status": "True",
+                "type": "Initialized"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-15T08:43:10Z",
+                "observedGeneration": 2,
+                "status": "True",
+                "type": "Ready"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-15T08:43:10Z",
+                "observedGeneration": 2,
+                "status": "True",
+                "type": "ContainersReady"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-15T08:39:44Z",
+                "observedGeneration": 2,
+                "status": "True",
+                "type": "PodScheduled"
+            }
+        ],
+        "containerStatuses": [
+            {
+                "allocatedResources": {
+                    "cpu": "8",
+                    "memory": "80Gi",
+                    "nvidia.com/gpu": "1",
+                    "rdma/roce_gdr": "1",
+                    "rdma/roce_rail1": "1"
+                },
+                "allocatedResourcesStatus": [
+                    {
+                        "name": "rdma/roce_gdr",
+                        "resources": [
+                            {
+                                "health": "Healthy",
+                                "resourceID": "0"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "rdma/roce_rail1",
+                        "resources": [
+                            {
+                                "health": "Healthy",
+                                "resourceID": "0"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "nvidia.com/gpu",
+                        "resources": [
+                            {
+                                "health": "Healthy",
+                                "resourceID": "GPU-f587439a-13cb-22e6-547d-9da8b8f3c7c6"
+                            }
+                        ]
+                    }
+                ],
+                "containerID": "containerd://c92943770fc09573abe47bfc26cf8dcbddb401cda1a948ed326c263b284aa793",
+                "image": "docker.io/vllm/vllm-openai:latest",
+                "imageID": "sha256:32e2f3115d88f8ffb6500dfa5f0cf3d1e6b8ee1d8495edd3f7137c32b680042e",
+                "lastState": {},
+                "name": "vllm",
+                "ready": true,
+                "resources": {
+                    "limits": {
+                        "memory": "100Gi",
+                        "nvidia.com/gpu": "1",
+                        "rdma/roce_gdr": "1",
+                        "rdma/roce_rail1": "1"
+                    },
+                    "requests": {
+                        "cpu": "8",
+                        "memory": "80Gi",
+                        "nvidia.com/gpu": "1",
+                        "rdma/roce_gdr": "1",
+                        "rdma/roce_rail1": "1"
+                    }
+                },
+                "restartCount": 0,
+                "started": true,
+                "state": {
+                    "running": {
+                        "startedAt": "2026-12-15T08:39:45Z"
+                    }
+                },
+                "user": {
+                    "linux": {
+                        "gid": 0,
+                        "supplementalGroups": [
+                            0
+                        ],
+                        "uid": 0
+                    }
+                },
+                "volumeMounts": [
+                    {
+                        "mountPath": "/model",
+                        "name": "model",
+                        "readOnly": true,
+                        "recursiveReadOnly": "Disabled"
+                    },
+                    {
+                        "mountPath": "/dev/shm",
+                        "name": "shm"
+                    }
+                ]
+            }
+        ],
+        "hostIP": "10.10.20.56",
+        "hostIPs": [
+            {
+                "ip": "10.10.20.56"
+            }
+        ],
+        "observedGeneration": 2,
+        "phase": "Running",
+        "podIP": "10.10.20.56",
+        "podIPs": [
+            {
+                "ip": "10.10.20.56"
+            }
+        ],
+        "qosClass": "Burstable",
+        "resources": {
+            "limits": {
+                "memory": "100Gi"
+            },
+            "requests": {
+                "cpu": "7990m",
+                "memory": "80Gi"
+            }
+        },
+        "startTime": "2026-12-15T08:39:44Z"
+    }
+}

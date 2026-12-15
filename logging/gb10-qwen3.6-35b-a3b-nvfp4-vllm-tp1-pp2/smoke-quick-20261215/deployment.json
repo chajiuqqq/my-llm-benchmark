@@ -1,0 +1,140 @@
+{
+  "record": "gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2",
+  "round_dir": "smoke-quick-20261215",
+  "status": "incomplete",
+  "test_window": {
+    "script_start": "2026-12-15T02:37:05-05:00",
+    "test_end": "2026-12-15T02:37:44-05:00",
+    "work_exit": 1
+  },
+  "deployment": {
+    "runtime": "k3s + LeaderWorkerSet + vLLM 0.34.0",
+    "launch_method": "k8s (kubectl apply of docs/inference/vllm-lws.yaml, LWS size 2)",
+    "namespace": "spark-inference",
+    "lws": "spark-vllm",
+    "leader_pod": "spark-vllm-0",
+    "worker_pod": "spark-vllm-0-1",
+    "image": "vllm/vllm-openai:latest",
+    "image_id_leader": "sha256:32e2f3115d88f8ffb6500dfa5f0cf3d1e6b8ee1d8495edd3f7137c32b680042e",
+    "image_id_worker": "sha256:32e2f3115d88f8ffb6500dfa5f0cf3d1e6b8ee1d8495edd3f7137c32b680042e",
+    "api_endpoint": "http://127.0.0.1:18000 (leader loopback only; hostNetwork, --host 127.0.0.1 --port 18000)",
+    "manifest": "/home/dev/my/spark-compose/docs/inference/vllm-lws.yaml"
+  },
+  "hosts": {
+    "leader": {
+      "hostname": "spark-b4fd",
+      "ip": "10.10.20.56",
+      "data_plane_ip": "10.100.32.1",
+      "gpu_name": "NVIDIA GB10",
+      "driver": "580.178.04",
+      "gpu_count": 1,
+      "mem_total": "121.69 GiB"
+    },
+    "worker": {
+      "hostname": "spark-189a",
+      "ip": "10.10.20.79",
+      "data_plane_ip": "10.100.32.2",
+      "gpu_name": "NVIDIA GB10",
+      "driver": "580.196.07",
+      "gpu_count": 1,
+      "mem_total": "121.69 GiB"
+    },
+    "inter_node_link": "2 × RoCE v2 (rdma/roce_gdr + rdma/roce_rail1), no NVLink"
+  },
+  "weights": {
+    "checkpoint": "nv-community/Qwen3.6-35B-A3B-NVFP4 (ModelScope)",
+    "leader_host_path": "/opt/models/Qwen3.6-35B-A3B-NVFP4",
+    "worker_host_path": "/home/devv/models/Qwen3.6-35B-A3B-NVFP4",
+    "mount": "hostPath read-only at /model on both pods",
+    "hf_hub_offline": true
+  },
+  "startup_args": {
+    "tensor_parallel_size": "1",
+    "pipeline_parallel_size": "2",
+    "nnodes": "2",
+    "distributed_executor_backend": "mp",
+    "max_model_len": "8192",
+    "max_num_seqs": "2",
+    "max_num_batched_tokens": "8192",
+    "gpu_memory_utilization": "0.55",
+    "kv_cache_dtype": "auto",
+    "enable_prefix_caching": "False",
+    "enforce_eager": "True",
+    "speculative_config": null,
+    "engram": null,
+    "parallel_mode_env": "pp2",
+    "vllm_version": "0.34.0"
+  },
+  "nccl_env": {
+    "NCCL_NET": "IB",
+    "NCCL_IB_DISABLE": "0",
+    "NCCL_IB_HCA": "=rocep1s0f0:1,roceP2p1s0f0:1",
+    "NCCL_IB_GID_INDEX": "3",
+    "NCCL_CROSS_NIC": "0",
+    "NCCL_IB_MERGE_NICS": "1",
+    "NCCL_SOCKET_IFNAME": "=enp1s0f0np0",
+    "GLOO_SOCKET_IFNAME": "enp1s0f0np0",
+    "NCCL_DEBUG": "INFO"
+  },
+  "readiness": {
+    "pod_start_time": "2026-12-15T06:35:13Z",
+    "leader_ready_time": "2026-12-15T06:38:45Z",
+    "worker_ready_time": "2026-12-15T06:35:13Z",
+    "startup_to_ready_seconds": 212,
+    "models_check": true,
+    "max_model_len_reported": 8192,
+    "smoke_check": false,
+    "kv_cache_tokens": 3515112,
+    "kv_cache_note": "Shared logical KV tokens reported once by the leader EngineCore for the PP2 group."
+  },
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "after_ready",
+      "during_test",
+      "after_test"
+    ],
+    "nodes_sampled": [
+      "spark-b4fd",
+      "spark-189a"
+    ],
+    "note": "GB10 reports N/A for nvidia-smi memory.total/used; free -g is recorded with every sample. The service was deployed before this round, so before_test is taken with the pods already running and after_test leaves them running (no teardown was requested)."
+  },
+  "benchmark": {
+    "modes": [
+      "smoke",
+      "quick"
+    ],
+    "client_host": "spark-b4fd",
+    "client_path": "/home/devv/spark-bench/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-quick-20261215",
+    "rounds": 3,
+    "max_tokens": 512,
+    "kv_budget": 3515112,
+    "model_context_limit": 8192,
+    "smoke_exit_code": null,
+    "quick_exit_code": null,
+    "results": [
+      "results-smoke/",
+      "results-quick/"
+    ]
+  },
+  "teardown_restore": {
+    "workloads_disabled_or_scaled": [],
+    "server_removed": false,
+    "note": "No deployment or version was stopped or scaled; the LWS group was left running for further rounds.",
+    "restore_exit": 0
+  },
+  "sources": [
+    "server.log",
+    "server-worker.log",
+    "gpu-memory.log",
+    "models.json",
+    "maintenance.log",
+    "evidence/k8s-leader-pod.json",
+    "evidence/k8s-worker-pod.json",
+    "evidence/hardware.json",
+    "results-smoke/smoke.json",
+    "results-quick/summary.md"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "modes": [
+    "smoke"
+  ],
+  "contexts": {},
+  "local_dir": "/home/devv/spark-bench/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-quick-20261215b/results-smoke",
+  "rounds": 3
+}
+[smoke] smoke.json
+Running smoke.json
+smoke text: ok
+smoke arithmetic: ok
+smoke tool: ok
+Artifacts: /home/devv/spark-bench/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-quick-20261215b/results-smoke
+usage: summarize.py [-h] directory
+summarize.py: error: no decode results found

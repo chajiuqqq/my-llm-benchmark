@@ -1,0 +1,95 @@
+{
+  "mode": "smoke",
+  "model": "Qwen3.6-35B-A3B",
+  "rounds": 1,
+  "max_tokens": 512,
+  "cases": [
+    {
+      "name": "text",
+      "status": "ok",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_ok": true
+      },
+      "sample": {
+        "prompt_tokens": 20,
+        "completion_tokens": 2,
+        "cached_tokens": 0,
+        "ttft_s": 1.9929294299945468,
+        "uncached_prompt_tokens": 20,
+        "prefill_tok_s": 10.03547827584378,
+        "decode_tok_s": 0,
+        "decode_s": 0,
+        "wall_s": 2.0169003429909935,
+        "finish_reason": "stop",
+        "tool_calls": [],
+        "content": "OK",
+        "reasoning": "",
+        "degenerated": false
+      }
+    },
+    {
+      "name": "arithmetic",
+      "status": "ok",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_391": true
+      },
+      "sample": {
+        "prompt_tokens": 23,
+        "completion_tokens": 256,
+        "cached_tokens": 0,
+        "ttft_s": 0.07384117400215473,
+        "uncached_prompt_tokens": 23,
+        "prefill_tok_s": 311.47933806319014,
+        "decode_tok_s": 46.74109178985103,
+        "decode_s": 5.455585015995894,
+        "wall_s": 5.529540525996708,
+        "finish_reason": "length",
+        "tool_calls": [],
+        "content": "Thinking Process:\n\n1.  **Analyze the Request:** The user wants to calculate the product of 17 and 23. The output must be *only* the integer result.\n\n2.  **Perform the Calculation:**\n    *   Method 1: Direct multiplication\n        $$17 \\times 23$$\n    *   Method 2: Break down\n        $$17 \\times (20 + 3)$$\n        $$= (17 \\times 20) + (17 \\times 3)$$\n        $$= 340 + 51$$\n        $$= 391$$\n    *   Method 3: Vertical multiplication\n          17\n        x 23\n        ----\n          51  (3 * 17)\n         340  (20 * 17)\n        ----\n         391\n\n3.  **Verify the Result:**\n    *   $20 \\times 20 = 400$\n    *   $17 \\times 23$ is slightly less than 400.\n    *   $(2",
+        "reasoning": "",
+        "degenerated": false
+      }
+    },
+    {
+      "name": "tool",
+      "status": "ok",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_tool": true
+      },
+      "sample": {
+        "prompt_tokens": 282,
+        "completion_tokens": 121,
+        "cached_tokens": 0,
+        "ttft_s": 0.49092738299805205,
+        "uncached_prompt_tokens": 282,
+        "prefill_tok_s": 574.4230404868636,
+        "decode_tok_s": 51.21779868475885,
+        "decode_s": 2.342935524007771,
+        "wall_s": 2.894203354997444,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-be3097773af38bbd",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Atlanta\", \"unit\": \"fahrenheit\"}"
+            }
+          }
+        ],
+        "content": "The user wants to get the weather for \"Atlanta\" in \"fahrenheit\" units.\nI need to call the `get_weather` function.\nThe required parameter is `city` (string), which is \"Atlanta\".\nThe optional parameter is `unit` (string), which is \"fahrenheit\".\nBoth parameters are provided.\nI will call the function with these arguments.\n</think>\n\n",
+        "reasoning": "",
+        "degenerated": false
+      }
+    }
+  ],
+  "status": "ok"
+}

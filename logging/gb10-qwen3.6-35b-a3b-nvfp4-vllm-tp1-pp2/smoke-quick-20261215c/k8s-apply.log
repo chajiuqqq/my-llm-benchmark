@@ -1,0 +1,4 @@
+time="2026-12-15T08:50:01Z" level=warning msg="open /etc/rancher/k3s/config.yaml: permission denied"
+time="2026-12-15T08:50:01Z" level=warning msg="open /etc/rancher/k3s/config.yaml: permission denied"
+time="2026-12-15T08:50:01Z" level=warning msg="open /etc/rancher/k3s/config.yaml: permission denied"
+leaderworkerset.leaderworkerset.x-k8s.io/spark-vllm created

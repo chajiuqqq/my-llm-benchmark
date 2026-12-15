@@ -1,0 +1,20 @@
+{
+  "leader": {
+    "hostname": "spark-b4fd",
+    "ip": "10.10.20.56",
+    "data_plane_ip": "10.100.32.1",
+    "gpu_name": "NVIDIA GB10",
+    "driver": "580.178.04",
+    "gpu_count": 1,
+    "mem_total": "121.69 GiB"
+  },
+  "worker": {
+    "hostname": "spark-189a",
+    "ip": "10.10.20.79",
+    "data_plane_ip": "10.100.32.2",
+    "gpu_name": "NVIDIA GB10",
+    "driver": "580.196.07",
+    "gpu_count": 1,
+    "mem_total": "121.69 GiB"
+  }
+}

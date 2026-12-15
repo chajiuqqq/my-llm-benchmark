@@ -1,0 +1,263 @@
+time="2026-12-15T07:32:21Z" level=warning msg="open /etc/rancher/k3s/config.yaml: permission denied"
+time="2026-12-15T07:32:21Z" level=warning msg="open /etc/rancher/k3s/config.yaml: permission denied"
+time="2026-12-15T07:32:21Z" level=warning msg="open /etc/rancher/k3s/config.yaml: permission denied"
+apiVersion: leaderworkerset.x-k8s.io/v1
+kind: LeaderWorkerSet
+metadata:
+  creationTimestamp: "2026-12-15T06:35:12Z"
+  generation: 1
+  name: spark-vllm
+  namespace: spark-inference
+  resourceVersion: "12227"
+  uid: ef05791b-3b01-4212-8737-c7a07b2641b1
+spec:
+  groupIdentity: Ordinal
+  groupReplacementPolicy: PostTermination
+  leaderWorkerTemplate:
+    leaderTemplate:
+      metadata:
+        labels:
+          app: spark-vllm
+          role: leader
+      spec:
+        automountServiceAccountToken: false
+        containers:
+        - args:
+          - |
+            set -u
+            case "$PARALLEL_MODE" in
+              pp2) TP=1 PP=2 ;;
+              tp2) TP=2 PP=1 ;;
+              *) echo "Invalid PARALLEL_MODE: $PARALLEL_MODE" >&2; exit 2 ;;
+            esac
+            extra=()
+            case "$LWS_WORKER_INDEX" in
+              0) export VLLM_HOST_IP=10.100.32.1
+                 extra=(--host 127.0.0.1 --port 18000) ;;
+              1) export VLLM_HOST_IP=10.100.32.2
+                 extra=(--headless) ;;
+              *) exit 2 ;;
+            esac
+            test "$LWS_GROUP_SIZE" = 2
+            exec vllm serve /model --served-model-name Qwen3.6-35B-A3B \
+              --distributed-executor-backend mp \
+              --nnodes "$LWS_GROUP_SIZE" --node-rank "$LWS_WORKER_INDEX" \
+              --master-addr 10.100.32.1 --master-port 29501 \
+              --tensor-parallel-size "$TP" --pipeline-parallel-size "$PP" \
+              --gpu-memory-utilization 0.55 --max-model-len 8192 \
+              --max-num-batched-tokens 8192 --no-enable-prefix-caching \
+              --max-num-seqs 2 --enforce-eager "${extra[@]}"
+          command:
+          - /bin/bash
+          - -ec
+          env:
+          - name: HF_HUB_OFFLINE
+            value: "1"
+          - name: NCCL_NET
+            value: IB
+          - name: NCCL_IB_DISABLE
+            value: "0"
+          - name: NCCL_IB_HCA
+            value: =rocep1s0f0:1,roceP2p1s0f0:1
+          - name: NCCL_IB_GID_INDEX
+            value: "3"
+          - name: NCCL_CROSS_NIC
+            value: "0"
+          - name: NCCL_IB_MERGE_NICS
+            value: "1"
+          - name: NCCL_SOCKET_IFNAME
+            value: =enp1s0f0np0
+          - name: GLOO_SOCKET_IFNAME
+            value: enp1s0f0np0
+          - name: NCCL_DEBUG
+            value: INFO
+          - name: PARALLEL_MODE
+            value: pp2
+          image: vllm/vllm-openai:latest
+          imagePullPolicy: Never
+          name: vllm
+          readinessProbe:
+            exec:
+              command:
+              - python3
+              - -c
+              - import urllib.request; urllib.request.build_opener(urllib.request.ProxyHandler({})).open('http://127.0.0.1:18000/health',
+                timeout=3).close()
+            failureThreshold: 3
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            timeoutSeconds: 5
+          resources:
+            limits:
+              memory: 100Gi
+              nvidia.com/gpu: "1"
+              rdma/roce_gdr: "1"
+              rdma/roce_rail1: "1"
+            requests:
+              cpu: "8"
+              memory: 80Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              add:
+              - IPC_LOCK
+              drop:
+              - ALL
+          volumeMounts:
+          - mountPath: /model
+            name: model
+            readOnly: true
+          - mountPath: /dev/shm
+            name: shm
+        dnsPolicy: ClusterFirstWithHostNet
+        hostNetwork: true
+        nodeSelector:
+          kubernetes.io/hostname: spark-b4fd
+        runtimeClassName: nvidia
+        terminationGracePeriodSeconds: 90
+        volumes:
+        - hostPath:
+            path: /opt/models/Qwen3.6-35B-A3B-NVFP4
+            type: Directory
+          name: model
+        - emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi
+          name: shm
+    restartPolicy: RecreateGroupOnPodRestart
+    size: 2
+    workerTemplate:
+      metadata:
+        labels:
+          app: spark-vllm
+          role: worker
+      spec:
+        automountServiceAccountToken: false
+        containers:
+        - args:
+          - |
+            set -u
+            case "$PARALLEL_MODE" in
+              pp2) TP=1 PP=2 ;;
+              tp2) TP=2 PP=1 ;;
+              *) echo "Invalid PARALLEL_MODE: $PARALLEL_MODE" >&2; exit 2 ;;
+            esac
+            extra=()
+            case "$LWS_WORKER_INDEX" in
+              0) export VLLM_HOST_IP=10.100.32.1
+                 extra=(--host 127.0.0.1 --port 18000) ;;
+              1) export VLLM_HOST_IP=10.100.32.2
+                 extra=(--headless) ;;
+              *) exit 2 ;;
+            esac
+            test "$LWS_GROUP_SIZE" = 2
+            exec vllm serve /model --served-model-name Qwen3.6-35B-A3B \
+              --distributed-executor-backend mp \
+              --nnodes "$LWS_GROUP_SIZE" --node-rank "$LWS_WORKER_INDEX" \
+              --master-addr 10.100.32.1 --master-port 29501 \
+              --tensor-parallel-size "$TP" --pipeline-parallel-size "$PP" \
+              --gpu-memory-utilization 0.55 --max-model-len 8192 \
+              --max-num-batched-tokens 8192 --no-enable-prefix-caching \
+              --max-num-seqs 2 --enforce-eager "${extra[@]}"
+          command:
+          - /bin/bash
+          - -ec
+          env:
+          - name: HF_HUB_OFFLINE
+            value: "1"
+          - name: NCCL_NET
+            value: IB
+          - name: NCCL_IB_DISABLE
+            value: "0"
+          - name: NCCL_IB_HCA
+            value: =rocep1s0f0:1,roceP2p1s0f0:1
+          - name: NCCL_IB_GID_INDEX
+            value: "3"
+          - name: NCCL_CROSS_NIC
+            value: "0"
+          - name: NCCL_IB_MERGE_NICS
+            value: "1"
+          - name: NCCL_SOCKET_IFNAME
+            value: =enp1s0f0np0
+          - name: GLOO_SOCKET_IFNAME
+            value: enp1s0f0np0
+          - name: NCCL_DEBUG
+            value: INFO
+          - name: PARALLEL_MODE
+            value: pp2
+          image: vllm/vllm-openai:latest
+          imagePullPolicy: Never
+          name: vllm
+          resources:
+            limits:
+              memory: 100Gi
+              nvidia.com/gpu: "1"
+              rdma/roce_gdr: "1"
+              rdma/roce_rail1: "1"
+            requests:
+              cpu: "8"
+              memory: 80Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              add:
+              - IPC_LOCK
+              drop:
+              - ALL
+          volumeMounts:
+          - mountPath: /model
+            name: model
+            readOnly: true
+          - mountPath: /dev/shm
+            name: shm
+        dnsPolicy: ClusterFirstWithHostNet
+        hostNetwork: true
+        nodeSelector:
+          kubernetes.io/hostname: spark-189a
+        runtimeClassName: nvidia
+        terminationGracePeriodSeconds: 90
+        volumes:
+        - hostPath:
+            path: /home/devv/models/Qwen3.6-35B-A3B-NVFP4
+            type: Directory
+          name: model
+        - emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi
+          name: shm
+  networkConfig:
+    subdomainPolicy: Shared
+  podTerminationPolicy: Sequential
+  replicas: 1
+  rolloutStrategy:
+    rollingUpdateConfiguration:
+      maxSurge: 0
+      maxUnavailable: 1
+      partition: 0
+    type: RollingUpdate
+  startupPolicy: LeaderCreated
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-15T06:38:45Z"
+    message: Replicas are progressing
+    observedGeneration: 1
+    reason: GroupsProgressing
+    status: "False"
+    type: Progressing
+  - lastTransitionTime: "2026-12-15T06:35:12Z"
+    message: No replica has exhausted its restart budget
+    observedGeneration: 1
+    reason: AsExpected
+    status: "False"
+    type: Degraded
+  - lastTransitionTime: "2026-12-15T06:38:45Z"
+    message: All replicas are ready
+    observedGeneration: 1
+    reason: AllGroupsReady
+    status: "True"
+    type: Available
+  hpaPodSelector: leaderworkerset.sigs.k8s.io/name=spark-vllm,leaderworkerset.sigs.k8s.io/worker-index=0
+  observedGeneration: 1
+  readyReplicas: 1
+  replicas: 1
+  updatedReplicas: 1
