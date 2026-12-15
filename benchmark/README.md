@@ -55,6 +55,9 @@ python3 benchmark/run.py benchmark/results/preview --kv-budget 5722954 --dry-run
 - `17 * 23` 回答包含 `391`。
 - 使用 `get_weather` 工具调用。
 
+精确输出检查关闭 thinking 并使用独立的小输出预算，避免推理模型在输出 `OK` 前因 thinking 占满预算而截断；
+算术和工具调用仍开启 thinking。任何一项失败、空回答、缺少 usage 或检测到重复退化都会使 smoke 失败并中止后续模式。
+
 任一项失败、空回答、缺少 usage 或检测到重复退化都会使流程非零退出，后续模式不再执行。
 
 ## Quick
@@ -117,7 +120,8 @@ KV block 分配和服务内部状态仍可能影响结果。随机 nonce 也会�
 - `summary.md`：baseline/peak 中位数表与 Quick C1 表；任一轮无效则整格 INVALID。
 
 Quick 是有限请求的 C1 结果，baseline/peak 是 30 秒稳态窗口，两者不能直接横向排名。
-工具失败后保留已产生的数据，后续未执行项在 manifest 中保持缺失，汇总返回非零退出码。
+smoke 失败会中止后续模式。quick / baseline / peak 的单个任务失败或产生 INVALID 时，编排器仍会执行
+其余计划任务并保留全部原始产物，最终汇总与退出码保持非零；不会通过降低并发或缩短输出来掩盖无效格子。
 
 ```bash
 python3 benchmark/summarize.py benchmark/results/new-run

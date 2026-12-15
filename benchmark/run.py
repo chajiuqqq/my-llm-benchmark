@@ -79,10 +79,11 @@ def repeated(text):
                for index in range(3, len(lines)))
 
 
-def chat(host, model, messages, max_tokens, timeout, tools=None, greedy=False, seed=0):
+def chat(host, model, messages, max_tokens, timeout, tools=None, greedy=False, seed=0,
+         reasoning_effort="high"):
     body = {"model": model, "messages": messages, "max_tokens": max_tokens, "stream": True,
-            "stream_options": {"include_usage": True}, "reasoning_effort": "high",
-            "chat_template_kwargs": {"reasoning_effort": "high"}}
+            "stream_options": {"include_usage": True}, "reasoning_effort": reasoning_effort,
+            "chat_template_kwargs": {"reasoning_effort": reasoning_effort}}
     if greedy:
         body.update(temperature=0.0, seed=seed)
     else:
@@ -148,16 +149,19 @@ def chat(host, model, messages, max_tokens, timeout, tools=None, greedy=False, s
 
 
 def run_smoke(args):
-    cases = [("text", "Reply with exactly OK and nothing else.", (), 8),
-             ("arithmetic", "17 * 23. Reply with only the integer.", (), 32),
-             ("tool", "Call get_weather for Atlanta in fahrenheit.",
-              [{"type": "function", "function": {"name": "get_weather", "description": "Get weather",
-                "parameters": {"type": "object", "properties": {"city": {"type": "string"}, "unit": {"type": "string"}}, "required": ["city"]}}}], 128)]
+    weather_tool = [{"type": "function", "function": {"name": "get_weather", "description": "Get weather",
+        "parameters": {"type": "object", "properties": {"city": {"type": "string"}, "unit": {"type": "string"}},
+                       "required": ["city"]}}}]
+    cases = [("text", "Reply with exactly OK and nothing else.", None, 8, "none"),
+             ("arithmetic", "17 * 23. Reply with only the integer.", None, 32, "high"),
+             ("tool", "Call get_weather for Atlanta in fahrenheit.", weather_tool, 128, "high")]
     rows, failures = [], []
-    for name, prompt, tools, limit in cases:
+    for name, prompt, tools, limit, reasoning_effort in cases:
         row = {"name": name, "status": "ok"}
         try:
-            result = chat(args.host, args.model, [{"role": "user", "content": prompt}], min(limit, args.max_tokens), args.request_timeout, tools=tools)
+            result = chat(args.host, args.model, [{"role": "user", "content": prompt}],
+                          min(limit, args.max_tokens), args.request_timeout, tools=tools,
+                          reasoning_effort=reasoning_effort)
             answer = result["content"] + result["reasoning"]
             checks = {"nonempty": bool(answer.strip()), "usage": result["completion_tokens"] > 0,
                       "no_loop": not result["degenerated"]}
@@ -205,7 +209,7 @@ def run_quick_cell(args, cell, round_id, index):
             assistant = {"role": "assistant", "content": first["content"]}
             result_message = None
             if called_tool:
-                tool_call = first["tool_calls"][0]
+                tool_call = {**first["tool_calls"][0], "type": "function"}
                 assistant["tool_calls"] = [tool_call]
                 result_message = {"role": "tool", "tool_call_id": tool_call["id"],
                                   "content": json.dumps(cell["result"])}
@@ -239,16 +243,14 @@ def run_quick_cell(args, cell, round_id, index):
     return row
 
 
-def run_quick(args):
-    cells, rounds = quick_cells(), []
-    for round_id in range(1, args.rounds + 1):
-        rows = [run_quick_cell(args, cell, round_id, (round_id - 1) * len(cells) + index)
-                for index, cell in enumerate(cells)]
-        rounds.extend(rows)
-        for row in rows:
-            print(f"quick {row['name']} r{round_id}: {row['status']} {row.get('aggregate_decode_tok_s', 0):.2f} tok/s", flush=True)
-    return {"mode": "quick", "model": args.model, "rounds": args.rounds, "max_tokens": args.max_tokens,
-            "concurrency": 1, "cells": rounds, "status": "ok" if all(row["status"] == "ok" for row in rounds) else "failed"}
+def run_quick(args, round_id=1):
+    cells = quick_cells()
+    rows = [run_quick_cell(args, cell, round_id, (round_id - 1) * len(cells) + index)
+            for index, cell in enumerate(cells)]
+    for row in rows:
+        print(f"quick {row['name']} r{round_id}: {row['status']} {row.get('aggregate_decode_tok_s', 0):.2f} tok/s", flush=True)
+    return {"mode": "quick", "model": args.model, "round": round_id, "max_tokens": args.max_tokens,
+            "concurrency": 1, "cells": rows, "status": "ok" if all(row["status"] == "ok" for row in rows) else "failed"}
 
 
 def resolve_modes(args):
@@ -381,7 +383,7 @@ def main():
     local_dir.mkdir(parents=True, exist_ok=False)
     (local_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     bench_env = {**os.environ, "LLM_BENCH_NO_UPDATE_CHECK": "1"}
-    failure = None
+    failures = []
     for job in manifest["jobs"]:
         if args.phase_file:
             args.phase_file.write_text(job["file"] + "\n")
@@ -393,7 +395,7 @@ def main():
                 if job["mode"] == "smoke":
                     result, code = run_smoke(args), 0
                 elif job["mode"] == "quick":
-                    result, code = run_quick(args), 0
+                    result, code = run_quick(args, job["round"]), 0
                 else:
                     process = subprocess.run(job["command"], stdout=log, stderr=subprocess.STDOUT, env=bench_env)
                     result, code = None, process.returncode
@@ -411,18 +413,19 @@ def main():
                 log.write(job["error"] + "\n")
         (local_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
         if "error" in job:
-            failure = (job["error"], log_path)
-            break
+            failures.append((job["error"], log_path))
+            if job["mode"] == "smoke":
+                break
     if args.phase_file:
         args.phase_file.write_text("done\n")
     summary = subprocess.run([sys.executable, str(Path(__file__).with_name("summarize.py")), str(local_dir)])
     print(f"Artifacts: {local_dir}", flush=True)
-    if failure:
+    for failure in failures:
         reason, log_path = failure
         print(f"{log_path.stem}: {reason}. Log: {log_path}", file=sys.stderr)
         with log_path.open(encoding="utf-8", errors="replace") as log:
             sys.stderr.writelines(deque(log, maxlen=30))
-    if failure or summary.returncode:
+    if failures or summary.returncode:
         raise SystemExit(1)
 
 

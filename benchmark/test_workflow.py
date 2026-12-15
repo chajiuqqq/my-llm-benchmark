@@ -109,6 +109,36 @@ class WorkflowTests(unittest.TestCase):
             self.assertIn("benchmark exited with code 1", result.stdout.lower())
             self.assertFalse((output / "smoke.json").exists())
 
+    def test_invalid_benchmark_job_does_not_skip_later_jobs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output = root / "results"
+            bench = root / "invalid.py"
+            bench.write_text(
+                "import json\n"
+                "import sys\n"
+                "path = sys.argv[sys.argv.index('--output') + 1]\n"
+                "context = int(sys.argv[sys.argv.index('--contexts') + 1])\n"
+                "with open(path, 'w') as handle:\n"
+                "    json.dump({'results': [{'context_tokens': context, 'concurrency': 1,\n"
+                "        'effective_concurrency': 1, 'aggregate_tps': 1, 'output_tps_per_user_avg': 1,\n"
+                "        'input_seq_len_avg': context or 1, 'inter_token_latency_avg': 1,\n"
+                "        'inter_token_latency_p50': 1, 'inter_token_latency_p90': 1}]}, handle)\n"
+                "raise SystemExit(1)\n"
+            )
+            result = subprocess.run([sys.executable, str(ROOT / "run.py"), str(output),
+                                     "--bench", str(bench), "--mode", "baseline", "--rounds", "1",
+                                     "--kv-budget", "2000000", "--concurrency", "1",
+                                     "--contexts", "0,4k"], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            manifest = json.loads((output / "manifest.json").read_text())
+            self.assertEqual([job["file"] for job in manifest["jobs"]], ["baseline.json", "baseline-4k.json"])
+            self.assertTrue(all(job["exit_code"] == 1 for job in manifest["jobs"]))
+            self.assertTrue((output / "baseline.json").is_file())
+            self.assertTrue((output / "baseline-4k.json").is_file())
+            self.assertIn("baseline: Benchmark exited with code 1", result.stderr)
+            self.assertIn("baseline-4k: Benchmark exited with code 1", result.stderr)
+
     def test_request_prefix_is_unique_and_opt_in(self):
         import llm_decode_bench as bench
 
@@ -178,6 +208,59 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual({cell["workload"] for cell in cells}, {"prose", "code", "image", "agent"})
         self.assertEqual(sum(cell["agent"] for cell in cells), 4)
 
+    def test_smoke_text_check_disables_reasoning(self):
+        from types import SimpleNamespace
+        import run
+
+        args = SimpleNamespace(host="http://unused", model="test", max_tokens=512, request_timeout=1)
+        requests = []
+
+        def fake_chat(host, model, messages, max_tokens, timeout, tools=None, greedy=False,
+                      seed=0, reasoning_effort="high"):
+            requests.append({"max_tokens": max_tokens, "tools": tools, "reasoning_effort": reasoning_effort})
+            calls = [{"function": {"name": "get_weather", "arguments": "{}"}}] if tools else []
+            reasoning = "call get_weather" if tools else "391"
+            return {"content": "" if tools else "OK", "reasoning": reasoning,
+                    "tool_calls": calls, "completion_tokens": 2,
+                    "degenerated": False}
+
+        original_chat = run.chat
+        run.chat = fake_chat
+        try:
+            result = run.run_smoke(args)
+        finally:
+            run.chat = original_chat
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual([request["reasoning_effort"] for request in requests], ["none", "high", "high"])
+        self.assertEqual([request["max_tokens"] for request in requests], [8, 32, 128])
+        self.assertIsNone(requests[0]["tools"])
+        self.assertEqual(requests[2]["tools"][0]["function"]["name"], "get_weather")
+
+    def test_quick_job_runs_only_its_own_round(self):
+        from types import SimpleNamespace
+        import run
+
+        args = SimpleNamespace(host="http://unused", model="test", max_tokens=512,
+                               rounds=3, request_timeout=1)
+        calls = []
+
+        def fake_quick_cell(args, cell, round_id, index):
+            calls.append((cell["name"], round_id, index))
+            return {"name": cell["name"], "round": round_id, "status": "ok",
+                    "aggregate_decode_tok_s": 1.0}
+
+        original_quick_cell = run.run_quick_cell
+        run.run_quick_cell = fake_quick_cell
+        try:
+            result = run.run_quick(args, 2)
+        finally:
+            run.run_quick_cell = original_quick_cell
+        self.assertEqual(result["round"], 2)
+        self.assertEqual(len(result["cells"]), 10)
+        self.assertEqual({round_id for _, round_id, _ in calls}, {2})
+        self.assertEqual(calls[0], ("prose_t0", 2, 10))
+        self.assertEqual(calls[-1], ("agent_cuda_align", 2, 19))
+
     def test_quick_agent_flow_and_summary(self):
         from types import SimpleNamespace
         import run
@@ -188,7 +271,7 @@ class WorkflowTests(unittest.TestCase):
         def fake_chat(host, model, messages, max_tokens, timeout, tools=None, greedy=False, seed=0):
             prompts.append((messages, max_tokens))
             first = not any(message["role"] == "assistant" for message in messages)
-            call = {"id": "call-1", "type": "function",
+            call = {"id": "call-1",
                     "function": {"name": "read_file", "arguments": '{"path":"src/http_pool.py"}'}}
             return {"content": "checking" if first else "fixed", "reasoning": "", "tool_calls": [call] if first else [],
                     "prompt_tokens": 10, "completion_tokens": 4, "cached_tokens": 2,
@@ -207,6 +290,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertTrue(row["tool_called"])
         self.assertEqual(len(prompts), 2)
         self.assertEqual([max_tokens for _, max_tokens in prompts], [512, 512])
+        self.assertEqual(prompts[1][0][2]["tool_calls"][0]["type"], "function")
         self.assertEqual(prompts[1][0][2]["tool_calls"], [prompts[1][0][2]["tool_calls"][0]])
         self.assertEqual(prompts[1][0][3]["role"], "tool")
         self.assertAlmostEqual(row["aggregate_decode_tok_s"], 100)
