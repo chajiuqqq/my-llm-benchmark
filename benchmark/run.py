@@ -153,7 +153,7 @@ def run_smoke(args):
         "parameters": {"type": "object", "properties": {"city": {"type": "string"}, "unit": {"type": "string"}},
                        "required": ["city"]}}}]
     cases = [("text", "Reply with exactly OK and nothing else.", None, 8, "none"),
-             ("arithmetic", "17 * 23. Reply with only the integer.", None, 32, "high"),
+             ("arithmetic", "17 * 23. Reply with only the integer.", None, 256, "high"),
              ("tool", "Call get_weather for Atlanta in fahrenheit.", weather_tool, 128, "high")]
     rows, failures = [], []
     for name, prompt, tools, limit, reasoning_effort in cases:

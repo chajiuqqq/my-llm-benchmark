@@ -232,7 +232,7 @@ class WorkflowTests(unittest.TestCase):
             run.chat = original_chat
         self.assertEqual(result["status"], "ok")
         self.assertEqual([request["reasoning_effort"] for request in requests], ["none", "high", "high"])
-        self.assertEqual([request["max_tokens"] for request in requests], [8, 32, 128])
+        self.assertEqual([request["max_tokens"] for request in requests], [8, 256, 128])
         self.assertIsNone(requests[0]["tools"])
         self.assertEqual(requests[2]["tools"][0]["function"]["name"], "get_weather")
 

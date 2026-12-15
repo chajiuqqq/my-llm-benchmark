@@ -58,6 +58,12 @@ python3 benchmark/run.py benchmark/results/preview --kv-budget 5722954 --dry-run
 精确输出检查关闭 thinking 并使用独立的小输出预算，避免推理模型在输出 `OK` 前因 thinking 占满预算而截断；
 算术和工具调用仍开启 thinking。任何一项失败、空回答、缺少 usage 或检测到重复退化都会使 smoke 失败并中止后续模式。
 
+算术项的输出预算是 **256 tokens**，用来覆盖 thinking 段加最终答案。实测依据（Qwen3.6-35B-A3B-NVFP4，
+spark-b4fd，vLLM 0.34.0，thinking 开启）：32 与 64 tokens 会停在 thinking 前缀里、
+`finish_reason=length` 且不出现 `391`；128 与 192 tokens 能出现 `391` 但仍被截断；
+256 tokens 在 248 tokens 处 `finish_reason=stop` 正常结束。
+旧的 32 tokens 预算只对不输出 thinking 前缀的模型成立。
+
 任一项失败、空回答、缺少 usage 或检测到重复退化都会使流程非零退出，后续模式不再执行。
 
 ## Quick
