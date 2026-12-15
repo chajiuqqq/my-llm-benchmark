@@ -323,6 +323,7 @@ LLM 推理用权重（`config.json` 存在，可直接起服务）：
 | aiserver02 | `ssh pindev@10.10.80.29` | 评测结果同步来源；rsync 需 `-i ~/.ssh/test_server` |
 | GB10 测试机 | `ssh pindev@192.168.39.82`（`aitopatom-ae7f`） | GIGABYTE AI TOP ATOM，1 × GB10，128GB 统一内存，驱动 580.178.04 |
 | spark189a | `ssh spark189a`（`devv@10.10.20.79`） | NVIDIA DGX Spark（GB10），权重在 `/home/devv/models/`；**必须走 VPN**，mihomo 将 `10.0.0.0/8` 判 DIRECT 会掐断连接 |
+| spark-b4fd | `ssh spark-b4fd`（`devv@10.10.20.56`） | NVIDIA DGX Spark（GB10），与 spark-189a 组成双机 k3s 集群；权重在 `/opt/models/`；同样是 `devv@10.10.20.x`，**必须走 VPN** |
 | 16 卡 Turin 平台 | `ssh root@10.229.14.14` | 16 × RTX PRO 6000 Blackwell；DS4-Pro TP16、Kimi K2.6 辅助机 |
 
 ### 本机 SSH 配置
@@ -346,6 +347,119 @@ rsync -avz -e "ssh -i ~/.ssh/test_server" \
 | `/home/devv/models/Qwen3.6-35B-A3B-NVFP4` | 22G | `nv-community/Qwen3.6-35B-A3B-NVFP4` |
 | `/home/devv/models/Qwen4-35B-A3B` | 106G | `Qwen/Qwen4-35B-A3B` |
 | `/home/devv/models/Qwen4-35B-A3B-FP8` | 56G | `Qwen/Qwen4-35B-A3B-FP8` |
+
+## 双机 Spark 集群配置（k3s + LWS）
+
+两台 NVIDIA DGX Spark 组成单集群，用于双机分布式推理测试。原始部署材料在
+`/home/dev/my/spark-compose/docs/`，本节按本仓库口径维护其中与测试相关的集群配置；
+本仓库内的清单副本在 [`deployment/spark-lws/`](deployment/spark-lws/)。
+
+### 节点
+
+| 项 | spark-b4fd | spark-189a |
+|---|---|---|
+| k3s 角色 | control-plane | worker |
+| 管理网 IP（SSH / kubelet） | `10.10.20.56` | `10.10.20.79` |
+| RoCE 口 0 `enp1s0f0np0` | `10.100.32.1/24` | `10.100.32.2/24` |
+| RoCE 口 1 `enP2p1s0f0np0` | `10.100.33.1/24` | `10.100.33.2/24` |
+| GPU | 1 × NVIDIA GB10 | 1 × NVIDIA GB10 |
+| 驱动 | `580.178.04` | `580.196.07` |
+| CPU / 内存 | 20 核 / 121.69 GiB 统一内存 | 20 核 / 121.69 GiB 统一内存 |
+| 系统 / 内核 | Ubuntu 24.04.5 LTS / `7.0.0-1025-nvidia` | Ubuntu 24.04.5 LTS / `7.0.0-1025-nvidia` |
+| k3s | `v1.37.3+k3s1` | `v1.37.3+k3s1` |
+
+- **两台节点的驱动版本不同**（`580.178.04` vs `580.196.07`）。跨节点的双机数据不能
+  归因给单一变量，对比单机记录时必须写明这一点。
+- GB10 是统一内存 SoC，`nvidia-smi` 的 `memory.total` / `memory.used` 返回 N/A，
+  显存采样要同时记 `free -g`。
+- 管理网走 Wi-Fi（`wlP9s9`），**必须走 VPN**：mihomo 将 `10.0.0.0/8` 判 DIRECT 会掐断连接。
+  节点间数据面只走两张 RoCE 口。
+
+### 常驻组件
+
+| 组件 | 版本与镜像 | 状态 | 作用 |
+|---|---|---|---|
+| NVIDIA Device Plugin | `nvcr.io/nvidia/k8s-device-plugin:v0.18.0` | DaemonSet 2/2 | 每节点上报 1 个 `nvidia.com/gpu`，Pod 用 `runtimeClassName: nvidia` |
+| RDMA Shared Device Plugin | `ghcr.io/mellanox/k8s-rdma-shared-dev-plugin:v1.5.3` | DaemonSet 2/2 | 每节点各暴露 1 个 `rdma/roce_gdr` 和 `rdma/roce_rail1` |
+| LeaderWorkerSet | `registry.k8s.io/lws/lws:v1.1.0` | Deployment 2/2（`lws-system`） | 管理推理 Pod 组，CRD 已注册 |
+
+- 清单副本：[`cluster-nvidia-device-plugin.yaml`](deployment/spark-lws/cluster-nvidia-device-plugin.yaml)、
+  [`cluster-rdma-device-plugin.yaml`](deployment/spark-lws/cluster-rdma-device-plugin.yaml)。
+- LWS 控制器安装清单（3 MB，上游 `manifests.yaml` 原样归档）**未复制进本仓库**，
+  按上游发布地址取用，SHA-256 为
+  `653b67cc3f5bf7ba79824cf5b19dbb614bb257cd6363556302767ae1513aa638`。
+- RDMA 资源名由 ConfigMap `kube-system/rdma-devices` 定义，两口各 `rdmaHcaMax: 1`：
+  `enp1s0f0np0` → `roce_gdr`，`enP2p1s0f0np0` → `roce_rail1`。
+- 每节点可调度资源：`nvidia.com/gpu` 1、`rdma/roce_gdr` 1、`rdma/roce_rail1` 1、
+  `cpu` 20、内存约 121.7 GiB。
+- 推理工作负载的 namespace 是 `spark-inference`。
+
+### 双口 RoCE 与 NCCL
+
+以下取值来自 `spark-compose` 的实测记录（`docs/spark-lws.md`、`docs/tests/RoCE-check.md`），
+本仓库的 LWS 清单逐字保留了这组配置。
+
+| 变量 | 值 | 作用 |
+|---|---|---|
+| `NCCL_NET` / `NCCL_IB_DISABLE` | `IB` / `0` | 数据传输走 IB 后端 |
+| `NCCL_IB_HCA` | `=rocep1s0f0:1,roceP2p1s0f0:1` | 前导等号精确匹配两张 HCA 的 1 号端口 |
+| `NCCL_IB_GID_INDEX` | `3` | 两口均对应 RoCE v2 |
+| `NCCL_CROSS_NIC` | `0` | 两端按对应网口通信 |
+| `NCCL_IB_MERGE_NICS` | `1` | 允许自动合并双口，不设 `NCCL_NET_FORCE_MERGE` |
+| `NCCL_SOCKET_IFNAME` / `GLOO_SOCKET_IFNAME` | `=enp1s0f0np0` / `enp1s0f0np0` | 引导连接与 Gloo 走口 0，避开管理网 |
+
+- 推理 Pod 必须保留 `IPC_LOCK` capability：去掉后锁页上限只有 8 MiB，
+  256 MiB AllReduce 在 `ibv_reg_mr_iova2` 注册内存时失败。加大 `/dev/shm` 不能替代。
+- 双口对照实验（256 MiB FP32 AllReduce，每组 3 轮取中位数）：单口约 9.9 GB/s，
+  双口自动选择 **17.876 GB/s**（发送占比约各半），强制合并不带来额外收益。
+  该结论只验证了 NCCL RoCE 双口传输，**不能直接推算推理吞吐，也不能判定 PP2 与 TP2 孰优**。
+
+### 推理工作负载（LWS）
+
+[`vllm-lws.yaml`](deployment/spark-lws/vllm-lws.yaml) 是双机推理清单，与
+`spark-compose` 的原件相比只改了 vLLM 运行参数，RoCE / NCCL / RDMA / 安全上下文逐字保留。
+
+| 项 | 取值 |
+|---|---|
+| 模型 | `Qwen3.6-35B-A3B-NVFP4`（`nv-community`，ModelScope） |
+| 权重路径 | Leader `/opt/models/Qwen3.6-35B-A3B-NVFP4`；Worker `/home/devv/models/Qwen3.6-35B-A3B-NVFP4`；两端 hostPath 只读挂到 `/model` |
+| 镜像 | `vllm/vllm-openai:latest`，`imagePullPolicy: Never`（两端 containerd 已离线导入） |
+| 并行 | `PARALLEL_MODE=pp2` → TP1 / PP2；改 `tp2` 两端同时切 TP2 / PP1 |
+| 进程模型 | `--distributed-executor-backend mp`，`--nnodes 2`，master `10.100.32.1:29501` |
+| API | 仅 Leader：`--host 127.0.0.1 --port 18000`；Worker `--headless` |
+| 上下文与槽位 | `--max-model-len 8192`、`--max-num-batched-tokens 8192`、`--max-num-seqs 2` |
+| 显存与缓存 | `--gpu-memory-utilization 0.55`、`--no-enable-prefix-caching`、`--enforce-eager` |
+| 工具调用 | `--enable-auto-tool-choice --tool-call-parser qwen3_xml` |
+| 离线 | `HF_HUB_OFFLINE=1` |
+
+- **API 只监听 Leader 的 `127.0.0.1:18000`**，外部机器无法直连；基准客户端要么在
+  Leader 本机跑，要么先做端口转发。记录脚本的做法是把客户端放到 Leader 回环上跑，
+  避免 VPN 抖动影响计时。
+- Leader 与 Worker 的宿主机权重目录不同，容器内统一挂成 `/model`。
+- `qwen3_xml` 解析的 `<tool_call>` / `<function=` / `<parameter=` 标签与该 checkpoint 的
+  `chat_template.jinja` 逐字节一致；镜像 vLLM 0.34.0 中 `qwen3_xml` 与 `qwen3_coder`
+  是同一实现 `Qwen3EngineToolParser`。**不带这两个开关时，任何带 `tools` 的请求都会返回
+  HTTP 400**（`"auto" tool choice requires --enable-auto-tool-choice and --tool-call-parser`）。
+- 镜像**未按 digest 固定**：containerd 里的清单摘要与 Docker repo digest 不是同一个值，
+  离线环境按 repo digest 引用可能解析不到镜像。实际 imageID 由记录脚本从 Pod status 取证。
+
+### 部署与重建
+
+```bash
+# 在能 SSH 到 spark-b4fd 的机器上执行；kubectl 走 Leader 的 kubeconfig
+ssh spark-b4fd 'export KUBECONFIG=$HOME/.kube/config; kubectl apply -f -' \
+  < deployment/spark-lws/vllm-lws.yaml
+
+# 确认两个 Pod 就绪、零重启
+ssh spark-b4fd 'export KUBECONFIG=$HOME/.kube/config;
+  kubectl -n spark-inference get pods -o wide'
+```
+
+- 改 Pod template 会让 LWS 重建整组（`restartPolicy: RecreateGroupOnPodRestart`），
+  Leader 与 Worker 都会重启，**服务会中断数分钟**；重建后 KV 预算与启动参数需重新取证。
+- `kubectl` 每次调用都会向 stderr 写 `open /etc/rancher/k3s/config.yaml: permission denied`，
+  解析 JSON/YAML 时必须把 stderr 单独丢掉，否则会把警告当成内容。
+- 从 Leader 无法免密 SSH 到 Worker（`devv@10.10.20.79`），两台节点的显存采样要分别发起。
 
 ## site 子仓库
 
