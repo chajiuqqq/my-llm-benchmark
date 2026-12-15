@@ -1,0 +1,8 @@
+### 2026-12-14T18:59:52+08:00 MTP=1 服务启动
+container=ds4-0731-nvfp4-gb300-tp1-dspark SPEC_TOKENS=1
+### 2026-12-14T19:23:16+08:00 MTP=2 服务启动
+container=ds4-0731-nvfp4-gb300-tp1-dspark SPEC_TOKENS=2
+### 2026-12-14T19:41:58+08:00 MTP=3 服务启动
+container=ds4-0731-nvfp4-gb300-tp1-dspark SPEC_TOKENS=3
+### 2026-12-14T20:07:46+08:00 三档全部结束，容器已清理
+docker stop/rm ds4-0731-nvfp4-gb300-tp1-dspark exit=0

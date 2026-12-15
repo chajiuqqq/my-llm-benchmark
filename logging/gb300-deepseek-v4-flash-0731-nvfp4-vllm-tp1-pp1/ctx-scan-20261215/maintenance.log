@@ -1,0 +1,6 @@
+### 2026-12-15T13:32:20+08:00 轮次开始
+目的：max_num_seqs=256，ctx=0/1k/4k/8k/32k 吞吐拐点
+MTP=3, max_tokens=512, prefix_caching=OFF, ROUNDS=1
+### 2026-12-15T15:51:24+08:00 全部轮次结束
+ctx=0/1k/4k/8k/32k 吞吐阶梯，MTP=3, max_num_seqs=256, max_tokens=512, 各 1 轮
+docker stop/rm exit=0

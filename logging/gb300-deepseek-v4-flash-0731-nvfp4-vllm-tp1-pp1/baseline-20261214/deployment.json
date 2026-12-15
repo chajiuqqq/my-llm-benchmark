@@ -1,0 +1,98 @@
+{
+  "record": "gb300-deepseek-v4-flash-0731-nvfp4-vllm-tp1-pp1",
+  "round_dir": "baseline-20261214",
+  "sub_run": "perf",
+  "status": "complete",
+  "test_start_time": "2026-12-14T17:41:03+08:00",
+  "test_end_time": "2026-12-14T17:51:49+08:00",
+  "exit_code": 0,
+  "deployment": {
+    "method": "docker run",
+    "container": "ds4-0731-nvfp4-gb300-tp1",
+    "image": "docker.1ms.run/vllm/vllm-openai:latest",
+    "image_id": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "image_patch": "无（上游未修改镜像）",
+    "network": "host",
+    "port": 8000,
+    "api": "http://127.0.0.1:8000",
+    "start_script": "deployment/ds4-0731-nvfp4-gb300-tp1-start.sh"
+  },
+  "host": {
+    "hostname": "gb3admin",
+    "ip": "172.200.9.163",
+    "arch": "aarch64",
+    "gpus": "1 x NVIDIA GB300 (256703 MiB)",
+    "driver": "595.58.03",
+    "nvlink": false
+  },
+  "weights": {
+    "path": "/data/DeepSeek-V4-Flash-0731-NVFP4",
+    "repo": "nvidia/DeepSeek-V4-Flash-0731-NVFP4",
+    "mount": "bind, read-only",
+    "hf_hub_offline": true,
+    "size_gib": 163.49,
+    "note": "routed experts 为 NVFP4（149.64 GiB），attention/shared experts 为 FP8，mtp.*（DSpark 头）未量化；无 Engram 表"
+  },
+  "startup_args": {
+    "tensor_parallel_size": "1",
+    "pipeline_parallel_size": "1",
+    "max_model_len": "1048576",
+    "max_num_seqs": "24",
+    "max_num_batched_tokens": "8192",
+    "gpu_memory_utilization": "0.9",
+    "kv_cache_dtype": "fp8_ds_mla",
+    "enable_prefix_caching": "False",
+    "speculative_config": null,
+    "kv_cache_block_size": "256",
+    "attention_backend": "FLASHMLA_SPARSE_DSV4",
+    "model_loading_gib": "153.91",
+    "available_kv_cache_gib": "67.14",
+    "cuda_graph_gib": "3.57"
+  },
+  "speculative_decoding": {
+    "method": null,
+    "num_speculative_tokens": null,
+    "note": "本轮为 baseline，不启用推测解码（checkpoint 默认 dspark_block_size=5 未使用）"
+  },
+  "readiness": {
+    "startup_to_ready_seconds": 485,
+    "models_check": true,
+    "smoke_check": true,
+    "kv_cache_tokens": 6548103,
+    "max_model_len_reported": 1048576,
+    "note": "服务由本轮之前的启动流程拉起，就绪时刻 2026-12-14T17:37:26+08:00"
+  },
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "after_ready",
+      "during_test",
+      "after_cleanup"
+    ]
+  },
+  "benchmark": {
+    "suite": "perf",
+    "rounds": 3,
+    "contexts": "0",
+    "prefill_contexts": "8k",
+    "concurrency": "1,8,24",
+    "max_tokens": 512,
+    "model_context_limit": 1048576,
+    "result_dir": "results-perf",
+    "client_exit_code": 1,
+    "note": "客户端退出码 1 来自收尾阶段 deployment 写入的参数个数错误（脚本已修复），基准数据本身 3 轮全部 ok、无 failure_reason"
+  },
+  "maintenance": {
+    "evicted": [],
+    "note": "本轮开始时无容器运行；gdm 已由用户手动停止，GPU 仍残留约 9.7 GiB 驱动泄漏（无进程持有），未做 gpu-reset",
+    "log": "maintenance.log"
+  },
+  "sources": [
+    "results-perf/manifest.json",
+    "evidence/server.log",
+    "gpu-memory.log",
+    "evidence/models.json",
+    "evidence/smoke-text.json"
+  ]
+}

@@ -1,0 +1,6 @@
+### 2026-12-15T16:16:21+08:00 验证轮说明
+本轮为部署验证轮（确认未修改的上游镜像可加载本 checkpoint），非性能测试轮。
+容器 ds4-0731-nvfp4-gb300-tp1，镜像 docker.1ms.run/vllm/vllm-openai:latest（未打补丁）
+启动 16:38:00 → 就绪 16:56:42；/v1/models 通过；冒烟 17*19=323 通过
+KV 6,548,103 tokens（67.14 GiB），util=0.90
+容器已 stop+rm，exit=0；GPU 回到 9729 MiB 基线

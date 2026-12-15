@@ -1,0 +1,9 @@
+### 2026-12-14T16:38:00+08:00 服务启动前
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 9727 MiB, 0 %, 33, 148.70 W
+### 2026-12-14T16:57:01+08:00 服务就绪后
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 238181 MiB, 0 %, 36, 206.43 W
+### 2026-12-14T16:57:59+08:00 测试结束且容器清理后
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 9729 MiB, 0 %, 34, 149.36 W

@@ -1,0 +1,96 @@
+{
+  "record": "gb300-deepseek-v4-flash-0731-nvfp4-vllm-tp1-pp1",
+  "round_dir": "ctx-scan-20261215",
+  "sub_run": "peak-ctx1k",
+  "status": "incomplete",
+  "test_start_time": "2026-12-15T14:01:25+08:00",
+  "test_end_time": "2026-12-15T14:12:11+08:00",
+  "exit_code": 1,
+  "deployment": {
+    "method": "docker run",
+    "container": "ds4-0731-nvfp4-gb300-tp1-dspark",
+    "image": "docker.1ms.run/vllm/vllm-openai:latest",
+    "image_id": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "image_patch": "无（上游未修改镜像）",
+    "network": "host",
+    "port": 8000,
+    "api": "http://127.0.0.1:8000",
+    "start_script": "deployment/ds4-0731-nvfp4-gb300-tp1-start.sh"
+  },
+  "host": {
+    "hostname": "gb3admin",
+    "ip": "172.200.9.163",
+    "arch": "aarch64",
+    "gpus": "1 x NVIDIA GB300 (256703 MiB)",
+    "driver": "595.58.03",
+    "nvlink": false
+  },
+  "weights": {
+    "path": "/data/DeepSeek-V4-Flash-0731-NVFP4",
+    "repo": "nvidia/DeepSeek-V4-Flash-0731-NVFP4",
+    "mount": "bind, read-only",
+    "hf_hub_offline": true,
+    "size_gib": 163.49,
+    "note": "routed experts 为 NVFP4（149.64 GiB），attention/shared experts 为 FP8，mtp.*（DSpark 头）未量化；无 Engram 表"
+  },
+  "startup_args": {
+    "tensor_parallel_size": "1",
+    "pipeline_parallel_size": "1",
+    "max_model_len": "1048576",
+    "max_num_seqs": "256",
+    "max_num_batched_tokens": "8192",
+    "gpu_memory_utilization": "0.9",
+    "kv_cache_dtype": "fp8_ds_mla",
+    "enable_prefix_caching": "False",
+    "speculative_config": "{'method': 'dspark', 'num_speculative_tokens': 3}",
+    "kv_cache_block_size": "256",
+    "attention_backend": "FLASHMLA_SPARSE_DSV4"
+  },
+  "speculative_decoding": {
+    "method": "dspark",
+    "num_speculative_tokens": 3,
+    "draft_weights": "内置于目标 checkpoint（mtp.*，10.12 GiB，未量化），无需独立草稿模型",
+    "note": "num_speculative_tokens 覆盖 checkpoint 默认草稿宽度 dspark_block_size=5",
+    "verified_via_metrics": true
+  },
+  "readiness": {
+    "startup_to_ready_seconds": 5486,
+    "models_check": true,
+    "smoke_check": true,
+    "kv_cache_tokens": 5191706,
+    "max_model_len_reported": 1048576
+  },
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "after_ready",
+      "during_test",
+      "after_cleanup"
+    ]
+  },
+  "benchmark": {
+    "suite": "peak",
+    "rounds": 1,
+    "contexts": "1k",
+    "prefill_contexts": "8k",
+    "concurrency": "1,2,4,8,12,16,24,32,48,64,96,128,160,192,256",
+    "max_tokens": 512,
+    "model_context_limit": 1048576,
+    "result_dir": "results-peak-3-ctx1k",
+    "client_exit_code": 1
+  },
+  "maintenance": {
+    "evicted": [],
+    "note": "本轮开始时无容器运行；gdm 已由用户手动停止，GPU 仍残留约 9.7 GiB 驱动泄漏（无进程持有），未做 gpu-reset",
+    "log": "maintenance.log"
+  },
+  "sources": [
+    "results-peak-3-ctx1k/manifest.json",
+    "bench-ctx1k.out",
+    "boot.log",
+    "gpu-memory.log",
+    "evidence/server.log"
+  ],
+  "reconstruction_note": "五个 ctx 共用同一服务与 deployment-mtp3.* 文件名，trap 收尾时后者被最后一轮（ctx=32k）覆盖；本文件按 bench-ctx1k.out 与 results-peak-3-ctx1k/manifest.json 重建。"
+}

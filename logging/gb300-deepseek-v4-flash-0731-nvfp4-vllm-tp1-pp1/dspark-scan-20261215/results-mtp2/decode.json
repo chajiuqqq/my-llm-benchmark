@@ -1,0 +1,618 @@
+{
+  "metadata": {
+    "version": "0.7.9",
+    "engine": "vllm",
+    "model": "DeepSeek-V4-Flash-0731-NVFP4",
+    "server": "http://127.0.0.1:8000",
+    "timestamp": "2026-12-15T11:35:25.022786",
+    "decode_mode": "duration",
+    "primary_decode_layer": "sustained_decode",
+    "duration_per_test": 30.0,
+    "request_count": 0,
+    "warmup_request_count": 0,
+    "run_burst": false,
+    "prefill_mode": "skipped",
+    "standalone_prefill": false,
+    "prefill_only": false,
+    "skip_prefill": true,
+    "burst_e2e_status": "not_run_use_--run-burst",
+    "burst_request_count": 0,
+    "burst_warmup_request_count": 0,
+    "burst_requests_per_concurrency": 5,
+    "decode_warmup_seconds": 15.0,
+    "decode_warmup_context": 0,
+    "decode_warmup_loop_diagnostics": [],
+    "loop_detection": {
+      "enabled": true,
+      "scope": "decode_cells_and_their_warmups",
+      "confirmed_min_chars": 4096,
+      "confirmed_min_cycles": 4,
+      "max_period_chars": 32768,
+      "history_chars_per_request_channel": 131072,
+      "check_interval_chars": 256,
+      "invalid_cell_aggregate_tps_sentinel": -3.0,
+      "limitation": "exact repeated text heuristic; not a semantic correctness test"
+    },
+    "decode_warmup_concurrency": 1,
+    "cell_warmup_timeout_seconds": 0.0,
+    "cell_warmup_timeout_policy": "<=32k:60s,64k:120s,>=128k:180s when override is 0",
+    "show_capacity_limited_values": false,
+    "max_tokens": 512,
+    "temperature": 1.0,
+    "ignore_eos": false,
+    "max_total_tokens": 5333942,
+    "dcp_size": 0,
+    "metrics_available": true,
+    "metrics_warning": "",
+    "concurrency_levels": [
+      1
+    ],
+    "context_lengths": [
+      0
+    ],
+    "startup_diagnostics_available": true,
+    "nvidia_p2p_override_effective": false,
+    "p2pmark_status": "not_run",
+    "amd_fabric_status": "not_run",
+    "mixed_only": false,
+    "mixed_prefill": null
+  },
+  "startup_diagnostics": {
+    "version": "0.7.9",
+    "server_url": "http://127.0.0.1:8000",
+    "hostname": "gb3admin",
+    "uname": "Linux gb3admin 6.17.0-1018-nvidia-64k #18-Ubuntu SMP PREEMPT_DYNAMIC Tue May  5 23:12:15 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux",
+    "env": {
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "CUDA_VISIBLE_DEVICES": "0"
+    },
+    "args": {
+      "concurrency": "1",
+      "contexts": "0",
+      "max_tokens": 512,
+      "duration": 30.0,
+      "request_count": 0,
+      "run_burst": false,
+      "standalone_prefill": false,
+      "prefill_only": false,
+      "skip_prefill": true,
+      "prefill_contexts": "8k,64k,128k",
+      "prefill_metric": "client",
+      "mixed_prefill_contexts": "",
+      "mixed_only": false,
+      "dcp_size": 0,
+      "kv_budget": 5333942
+    },
+    "nvidia_p2p_override": {
+      "effective": false,
+      "configured": false,
+      "params_path": "/proc/driver/nvidia/params",
+      "params_available": true,
+      "modprobe_path": "/etc/modprobe.d/nvidia-p2p-override.conf",
+      "modprobe_available": false,
+      "runtime": {
+        "ForceP2P": "",
+        "RMForceP2PType": "",
+        "RMPcieP2PType": "",
+        "GrdmaPciTopoCheckOverride": "0",
+        "EnableResizableBar": "0",
+        "DmaRemapPeerMmio": "1"
+      },
+      "expected": {
+        "ForceP2P": "0x11",
+        "RMForceP2PType": "1",
+        "RMPcieP2PType": "2",
+        "GrdmaPciTopoCheckOverride": "1",
+        "EnableResizableBar": "1"
+      },
+      "missing": [
+        "ForceP2P",
+        "RMForceP2PType",
+        "RMPcieP2PType"
+      ],
+      "mismatched": {
+        "GrdmaPciTopoCheckOverride": {
+          "expected": "1",
+          "actual": "0"
+        },
+        "EnableResizableBar": {
+          "expected": "1",
+          "actual": "0"
+        }
+      },
+      "registry_dwords": "",
+      "suggested_modprobe_line": "options nvidia NVreg_RegistryDwords=\"ForceP2P=0x11;RMForceP2PType=1;RMPcieP2PType=2;GrdmaPciTopoCheckOverride=1;EnableResizableBar=1\"",
+      "suggested_reload": "stop GPU workloads, then reload NVIDIA modules or reboot; the modprobe file alone is not enough until the nvidia module is reloaded"
+    },
+    "p2pmark": {
+      "status": "not_run"
+    },
+    "amd_fabric": {
+      "status": "not_run"
+    },
+    "nvidia_smi_query": {
+      "cmd": [
+        "nvidia-smi",
+        "--query-gpu=index,name,driver_version,pci.bus_id,pcie.link.gen.current,pcie.link.width.current,power.limit",
+        "--format=csv,noheader,nounits"
+      ],
+      "returncode": 0,
+      "stdout": "0, NVIDIA GB300, 595.58.03, 00000009:06:00.0, 6, 16, 1300.00",
+      "stderr": ""
+    },
+    "nvidia_smi_topo": {
+      "cmd": [
+        "nvidia-smi",
+        "topo",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout": "\u001b[4mGPU0\tNIC0\tNIC1\tDD0\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tSYS\tSYS\tPXB\t0-71\t0,2-8\t\t1\nNIC0\tSYS\t X \tPIX\tSYS\t\t\t\t\nNIC1\tSYS\tPIX\t X \tSYS\t\t\t\t\nDD0\tPXB\tSYS\tSYS\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n  DD0: mlx5_0 data-direct function\n  DD0: mlx5_1 data-direct function",
+      "stderr": ""
+    }
+  },
+  "nvidia_p2p_override": {
+    "effective": false,
+    "configured": false,
+    "params_path": "/proc/driver/nvidia/params",
+    "params_available": true,
+    "modprobe_path": "/etc/modprobe.d/nvidia-p2p-override.conf",
+    "modprobe_available": false,
+    "runtime": {
+      "ForceP2P": "",
+      "RMForceP2PType": "",
+      "RMPcieP2PType": "",
+      "GrdmaPciTopoCheckOverride": "0",
+      "EnableResizableBar": "0",
+      "DmaRemapPeerMmio": "1"
+    },
+    "expected": {
+      "ForceP2P": "0x11",
+      "RMForceP2PType": "1",
+      "RMPcieP2PType": "2",
+      "GrdmaPciTopoCheckOverride": "1",
+      "EnableResizableBar": "1"
+    },
+    "missing": [
+      "ForceP2P",
+      "RMForceP2PType",
+      "RMPcieP2PType"
+    ],
+    "mismatched": {
+      "GrdmaPciTopoCheckOverride": {
+        "expected": "1",
+        "actual": "0"
+      },
+      "EnableResizableBar": {
+        "expected": "1",
+        "actual": "0"
+      }
+    },
+    "registry_dwords": "",
+    "suggested_modprobe_line": "options nvidia NVreg_RegistryDwords=\"ForceP2P=0x11;RMForceP2PType=1;RMPcieP2PType=2;GrdmaPciTopoCheckOverride=1;EnableResizableBar=1\"",
+    "suggested_reload": "stop GPU workloads, then reload NVIDIA modules or reboot; the modprobe file alone is not enough until the nvidia module is reloaded"
+  },
+  "p2pmark": {
+    "status": "not_run"
+  },
+  "amd_fabric": {
+    "status": "not_run"
+  },
+  "hardware_run_summary": {},
+  "event_log": [
+    "11:34:23 benchmark start engine=vllm",
+    "11:34:23 startup server=http://127.0.0.1:8000 model=DeepSeek-V4-Flash-0731-NVFP4",
+    "11:34:23 startup decode concurrency=1 contexts=0",
+    "11:34:23 startup NVIDIA P2P override: not effective: missing=ForceP2P,RMForceP2PType,RMPcieP2PType; mismatched=GrdmaPciTopoCheckOverride,EnableResizableBar",
+    "11:34:23 startup KV cache budget manual: 5,333,942 tokens",
+    "11:34:23 startup engine vLLM 0.34.0 models=['DeepSeek-V4-Flash-0731-NVFP4']",
+    "11:34:23 startup model context length: 1,048,576 tokens",
+    "11:34:23 startup prefill tests: skipped",
+    "11:34:23 startup startup preparation done",
+    "11:34:23 startup hardware monitor disabled",
+    "11:34:23 decode warmup start",
+    "11:34:23 decode warmup start C=1 ctx=0 15s",
+    "11:34:23 cell start C=1 ctx=0",
+    "11:34:28 ready C=1 ctx=0 running_reqs=1/1, queue_reqs=0, active_streams=1/1, stable=3.0s",
+    "11:34:43 cell done C=1 ctx=0 295.1 tok/s | norm 139.8 step/s len=2.11",
+    "11:34:43 waiting for scheduler drain after C=1 ctx=0: running=1 queue=0",
+    "11:34:44 scheduler drained after C=1 ctx=0",
+    "11:34:44 decode warmup done C=1 ctx=0",
+    "11:34:46 cell start C=1 ctx=0",
+    "11:34:52 ready C=1 ctx=0 running_reqs=1/1, queue_reqs=0, active_streams=1/1, stable=3.0s",
+    "11:35:22 cell done C=1 ctx=0 295.2 tok/s | norm 139.3 step/s len=2.12",
+    "11:35:22 waiting for scheduler drain after C=1 ctx=0: running=1 queue=0",
+    "11:35:23 scheduler drained after C=1 ctx=0"
+  ],
+  "prefill": {},
+  "results": [
+    {
+      "concurrency": 1,
+      "context_tokens": 0,
+      "benchmark_mode": "duration",
+      "request_count_target": 0,
+      "warmup_request_count": 0,
+      "measurement_seconds": 29.999674,
+      "measurement_wall_seconds": 30.000798,
+      "client_output_tokens": 8855,
+      "server_output_tokens": 8855,
+      "aggregate_source": "openai_continuous_usage",
+      "aggregate_tps": 295.16987849676616,
+      "failure_reason": "",
+      "per_request_avg_tps": 295.16987849676616,
+      "ttft_avg": 0.05648353843328854,
+      "ttft_p50": 0.058233411982655525,
+      "ttft_p90": 0.05938195902854204,
+      "ttft_p99": 0.059447744581848386,
+      "time_to_second_token_avg": 0.005069943821235072,
+      "time_to_second_token_p50": 0.005049868021160364,
+      "time_to_second_token_p90": 0.00522740394808352,
+      "time_to_second_token_p99": 0.005260421661660075,
+      "request_latency_avg": 1.7326375813107007,
+      "request_latency_p50": 1.7462609085487202,
+      "request_latency_p90": 1.798356229113415,
+      "request_latency_p99": 1.8165459457342512,
+      "inter_token_latency_avg": 0.003282589441903765,
+      "inter_token_latency_p50": 0.003316592864797919,
+      "inter_token_latency_p90": 0.003405674293713823,
+      "inter_token_latency_p99": 0.0034482533900420786,
+      "output_tps_per_user_avg": 304.91957479567355,
+      "output_tps_per_user_p50": 301.51424692910877,
+      "output_tps_per_user_p90": 319.021864507222,
+      "output_tps_per_user_p99": 319.2578286935623,
+      "e2e_output_tps_per_user_avg": 295.7747026096659,
+      "e2e_output_tps_per_user_p50": 293.1990772685032,
+      "e2e_output_tps_per_user_p90": 308.3397499890947,
+      "e2e_output_tps_per_user_p99": 309.72098309253266,
+      "chunk_inter_token_latency_avg": 0.006953561305843128,
+      "chunk_inter_token_latency_p50": 0.006950187725854702,
+      "chunk_inter_token_latency_p90": 0.0069743989872910975,
+      "chunk_inter_token_latency_p99": 0.006988602960627232,
+      "input_seq_len_avg": 144.0,
+      "output_seq_len_avg": 512.0,
+      "output_seq_len_p50": 512.0,
+      "output_seq_len_p90": 512.0,
+      "output_seq_len_p99": 512.0,
+      "request_count": 21,
+      "completed_request_count": 20,
+      "request_samples": [
+        {
+          "ttft": 0.05309707997366786,
+          "time_to_second_token": 0.0050154991913586855,
+          "latency": 1.7406609382014722,
+          "inter_token_latency_avg": 0.003302473303772611,
+          "chunk_inter_token_latency_avg": 0.006973404372842167,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 302.8033561566238,
+          "e2e_output_tps_per_user": 294.1411441845883,
+          "completed": true
+        },
+        {
+          "ttft": 0.05899421311914921,
+          "time_to_second_token": 0.0050902520306408405,
+          "latency": 1.75668827095069,
+          "inter_token_latency_avg": 0.0033222975691419585,
+          "chunk_inter_token_latency_avg": 0.006986395299718275,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 300.9965179784505,
+          "e2e_output_tps_per_user": 291.4575160924336,
+          "completed": true
+        },
+        {
+          "ttft": 0.05225343001075089,
+          "time_to_second_token": 0.004867403069511056,
+          "latency": 1.652762051904574,
+          "inter_token_latency_avg": 0.0031321108060544485,
+          "chunk_inter_token_latency_avg": 0.006958733138668796,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 319.273506565277,
+          "e2e_output_tps_per_user": 309.78446014657254,
+          "completed": true
+        },
+        {
+          "ttft": 0.05354632996022701,
+          "time_to_second_token": 0.005010571097955108,
+          "latency": 1.7046351619064808,
+          "inter_token_latency_avg": 0.0032310936045914945,
+          "chunk_inter_token_latency_avg": 0.006937348033387621,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 309.49273601326985,
+          "e2e_output_tps_per_user": 300.3575260217994,
+          "completed": true
+        },
+        {
+          "ttft": 0.05945975100621581,
+          "time_to_second_token": 0.005134763894602656,
+          "latency": 1.7028491429518908,
+          "inter_token_latency_avg": 0.0032160262073300883,
+          "chunk_inter_token_latency_avg": 0.006963514372651166,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 310.9427397453299,
+          "e2e_output_tps_per_user": 300.6725534784881,
+          "completed": true
+        },
+        {
+          "ttft": 0.05877443705685437,
+          "time_to_second_token": 0.005042603937909007,
+          "latency": 1.742735248990357,
+          "inter_token_latency_avg": 0.003295422332550886,
+          "chunk_inter_token_latency_avg": 0.0069298798845000105,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 303.45124208281084,
+          "e2e_output_tps_per_user": 293.79103928529827,
+          "completed": true
+        },
+        {
+          "ttft": 0.05890787788666785,
+          "time_to_second_token": 0.004925098968669772,
+          "latency": 1.7992074419744313,
+          "inter_token_latency_avg": 0.003405674293713823,
+          "chunk_inter_token_latency_avg": 0.0069891548758544714,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 293.6276090305509,
+          "e2e_output_tps_per_user": 284.5697433521821,
+          "completed": true
+        },
+        {
+          "ttft": 0.05939971888437867,
+          "time_to_second_token": 0.005032747983932495,
+          "latency": 1.661170809995383,
+          "inter_token_latency_avg": 0.003134581391606662,
+          "chunk_inter_token_latency_avg": 0.006934073987493525,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 319.021864507222,
+          "e2e_output_tps_per_user": 308.21634772249763,
+          "completed": true
+        },
+        {
+          "ttft": 0.05411266698502004,
+          "time_to_second_token": 0.005027467152103782,
+          "latency": 1.7982616499066353,
+          "inter_token_latency_avg": 0.0034132074029777208,
+          "chunk_inter_token_latency_avg": 0.0069488007287713755,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 292.97955908790914,
+          "e2e_output_tps_per_user": 284.7194122315753,
+          "completed": true
+        },
+        {
+          "ttft": 0.05364473001100123,
+          "time_to_second_token": 0.00522740394808352,
+          "latency": 1.654546411940828,
+          "inter_token_latency_avg": 0.003132880003776569,
+          "chunk_inter_token_latency_avg": 0.006960442095347073,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 319.1951172067036,
+          "e2e_output_tps_per_user": 309.450370388468,
+          "completed": true
+        },
+        {
+          "ttft": 0.05934666306711733,
+          "time_to_second_token": 0.005069098901003599,
+          "latency": 1.7565008520614356,
+          "inter_token_latency_avg": 0.003321241074352873,
+          "chunk_inter_token_latency_avg": 0.006955549954894747,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 301.0922656961434,
+          "e2e_output_tps_per_user": 291.48861465060776,
+          "completed": true
+        },
+        {
+          "ttft": 0.05513414111919701,
+          "time_to_second_token": 0.004996234783902764,
+          "latency": 1.6640603861305863,
+          "inter_token_latency_avg": 0.003148583649728746,
+          "chunk_inter_token_latency_avg": 0.00693502691815254,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 317.60312294264475,
+          "e2e_output_tps_per_user": 307.68114202306424,
+          "completed": true
+        },
+        {
+          "ttft": 0.058752164943143725,
+          "time_to_second_token": 0.005095628090202808,
+          "latency": 1.6800989189650863,
+          "inter_token_latency_avg": 0.0031728899295928427,
+          "chunk_inter_token_latency_avg": 0.006928832282145054,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 315.1700885281967,
+          "e2e_output_tps_per_user": 304.7439613349574,
+          "completed": true
+        },
+        {
+          "ttft": 0.053603864973410964,
+          "time_to_second_token": 0.005089004058390856,
+          "latency": 1.679930310929194,
+          "inter_token_latency_avg": 0.0031826349235925307,
+          "chunk_inter_token_latency_avg": 0.006950113016905056,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 314.2050609031867,
+          "e2e_output_tps_per_user": 304.7745472946466,
+          "completed": true
+        },
+        {
+          "ttft": 0.058233411982655525,
+          "time_to_second_token": 0.0050276280380785465,
+          "latency": 1.7530123658943921,
+          "inter_token_latency_avg": 0.003316592864797919,
+          "chunk_inter_token_latency_avg": 0.0069743989872910975,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 301.51424692910877,
+          "e2e_output_tps_per_user": 292.0686755901896,
+          "completed": true
+        },
+        {
+          "ttft": 0.05896838987246156,
+          "time_to_second_token": 0.005128652090206742,
+          "latency": 1.7805264769122005,
+          "inter_token_latency_avg": 0.003368998213385008,
+          "chunk_inter_token_latency_avg": 0.006941766479998947,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 296.8241407867201,
+          "e2e_output_tps_per_user": 287.55539815836573,
+          "completed": true
+        },
+        {
+          "ttft": 0.05394076299853623,
+          "time_to_second_token": 0.004908011062070727,
+          "latency": 1.7497865681070834,
+          "inter_token_latency_avg": 0.003318680636220249,
+          "chunk_inter_token_latency_avg": 0.006950187725854702,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 301.32456527631774,
+          "e2e_output_tps_per_user": 292.607115251708,
+          "completed": true
+        },
+        {
+          "ttft": 0.053524889051914215,
+          "time_to_second_token": 0.005049868021160364,
+          "latency": 1.7603386251721531,
+          "inter_token_latency_avg": 0.00334014429769127,
+          "chunk_inter_token_latency_avg": 0.006938267220000971,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 299.38826316312344,
+          "e2e_output_tps_per_user": 290.8531305730616,
+          "completed": true
+        },
+        {
+          "ttft": 0.05407839501276612,
+          "time_to_second_token": 0.0052166839595884085,
+          "latency": 1.82061300217174,
+          "inter_token_latency_avg": 0.003457014886808168,
+          "chunk_inter_token_latency_avg": 0.0069548606581061965,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 289.2669059123698,
+          "e2e_output_tps_per_user": 281.2239610445793,
+          "completed": true
+        },
+        {
+          "ttft": 0.05938195902854204,
+          "time_to_second_token": 0.005262636113911867,
+          "latency": 1.794366991147399,
+          "inter_token_latency_avg": 0.0033952740354576457,
+          "chunk_inter_token_latency_avg": 0.006939940128475428,
+          "input_tokens": 144,
+          "output_tokens": 512,
+          "output_tps_per_user": 294.52703656811343,
+          "e2e_output_tps_per_user": 285.3373933682341,
+          "completed": true
+        },
+        {
+          "ttft": 0.05899943015538156,
+          "time_to_second_token": 0.005251563852652907,
+          "latency": 0.0,
+          "inter_token_latency_avg": 0.003326556852835554,
+          "chunk_inter_token_latency_avg": 0.006974097261646469,
+          "input_tokens": 144,
+          "output_tokens": 240,
+          "output_tps_per_user": 300.61112562907226,
+          "e2e_output_tps_per_user": 0.0,
+          "completed": false
+        }
+      ],
+      "total_tokens": 8855,
+      "wall_time": 35.522015617927536,
+      "num_completed": 1,
+      "num_errors": 0,
+      "server_gen_throughput": 295.1398201181616,
+      "server_utilization": 0.0005289557683538781,
+      "server_spec_accept_rate": 0.5597318649748624,
+      "server_spec_accept_length": 2.1194637299497248,
+      "server_spec_drafts": 4177,
+      "server_spec_draft_tokens": 8354,
+      "server_spec_accepted_tokens": 4676,
+      "server_spec_pos_accept": [
+        0.6823,
+        0.4372
+      ],
+      "server_engine_steps": 4179.0,
+      "server_steps_per_s": 139.30151578068728,
+      "server_accept_len_effective": 2.11892797319933,
+      "accept_norm_tps": 0.0,
+      "accept_norm_ref_len": 0.0,
+      "avg_running_reqs": 1,
+      "max_running_reqs": 1,
+      "effective_concurrency": 1,
+      "avg_queue_reqs": 0,
+      "max_queue_reqs": 0,
+      "queue_fraction": 0.0,
+      "underfilled": false,
+      "warmup_timed_out": false,
+      "warmup_duration": 5.515,
+      "ready_reason": "running_reqs=1/1, queue_reqs=0, active_streams=1/1, stable=3.0s",
+      "timeout_reason": "",
+      "capacity_limited": false,
+      "hardware_summary": {},
+      "loop_detection_enabled": true,
+      "loop_detected": false,
+      "loop_diagnostics": [],
+      "loop_diagnostics_omitted": 0
+    }
+  ],
+  "summary_table": {
+    "0": {
+      "1": 295.16987849676616
+    }
+  },
+  "burst_results": [],
+  "burst_summary_table": {},
+  "mixed_prefill": {},
+  "methodology": {
+    "prefill": {
+      "name": "Prefill",
+      "present": false,
+      "mode": "skipped",
+      "formula": "prompt_tokens / TTFT",
+      "notes": "Default mode records the required decode scout request for each non-zero decode context, so normal runs do not pay for a separate prefill phase. Standalone mode repeats cold-prefill samples. Prometheus prefill counters, when available and uncontaminated, are stored as validation."
+    },
+    "sustained_decode": {
+      "name": "Sustained Decode",
+      "present": true,
+      "formula": "OpenAI stream usage completion_tokens per measured window; client chunk fallback only when continuous usage is unavailable",
+      "notes": "Duration-based steady-state cell after warmup. This is the main tuning/regression signal for kernels, NCCL, DCP, MTP, and scheduling. Prometheus metrics are stored as validation and scheduler state, not the default headline."
+    },
+    "burst_e2e_decode": {
+      "name": "Burst / E2E Decode",
+      "present": false,
+      "status": "not run; use --run-burst",
+      "formula": "sum(completion_tokens) / profiling_wall_time",
+      "notes": "Finite client-facing request burst using OpenAI stream usage. It includes request admission, scheduling, prefill/cache behavior, and completion."
+    },
+    "mixed_prefill": {
+      "name": "Mixed Prefill + Decode",
+      "present": false,
+      "formula": "slowdown = ttft_under_load_s / ttft_alone_s; bg_tok_s_<window> = background usage completion_tokens deltas in the window / window seconds",
+      "windows": {
+        "before": "window_seconds before the arrival is sent (after the background warmup)",
+        "during": "arrival send -> its first streamed token (its prefill under load)",
+        "after": "its first token -> window_seconds later"
+      },
+      "notes": "Per context: a unique prompt of that length is sent alone on an idle server (ttft_alone_s). Then decode_streams background streams decode unique decode_prompt_tokens prompts (max_tokens decode_max_tokens, restarted at once when one finishes, continuous usage stats); after warmup_seconds a second unique prompt of the same length arrives (ttft_under_load_s) and the background keeps running window_seconds after its first token. Background tokens come from usage.completion_tokens deltas, so multi-token chunks (MTP) count fully. Prompts are calibrated filler text whose leading tag is unique per request, so the prefix cache cannot shorten them; prompt token counts come from usage."
+    },
+    "acceptance_normalization": {
+      "name": "Acceptance-normalized decode (MTP / speculative)",
+      "present": true,
+      "formula": "engine_steps = spec_drafts + max(0, output_tokens - (accepted_tokens + spec_drafts)); accept_len_effective = output_tokens / engine_steps; steps_per_s = aggregate_tps / accept_len_effective",
+      "notes": "With speculative decoding tok/s = steps_per_s * accept_len, so raw tok/s mixes engine speed with data-dependent acceptance. steps_per_s (target-model forward passes per second) is the acceptance-independent speed used to compare runs; server_spec_pos_accept holds per-draft-position acceptance probabilities. Counters are vLLM window deltas; SGLang falls back to its lifetime accept-length gauge."
+    }
+  }
+}
