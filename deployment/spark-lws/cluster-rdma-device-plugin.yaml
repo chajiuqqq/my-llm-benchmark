@@ -1,0 +1,72 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rdma-devices
+  namespace: kube-system
+data:
+  config.json: '{"configList": [{"resourceName": "roce_gdr", "rdmaHcaMax": 1, "selectors":
+    {"ifNames": ["enp1s0f0np0"]}}, {"resourceName": "roce_rail1", "rdmaHcaMax": 1,
+    "selectors": {"ifNames": ["enP2p1s0f0np0"]}}]}'
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: rdma-shared-dp-ds
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      name: rdma-shared-dp-ds
+  template:
+    metadata:
+      labels:
+        name: rdma-shared-dp-ds
+    spec:
+      hostNetwork: true
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values: [spark-b4fd, spark-189a]
+      priorityClassName: system-node-critical
+      containers:
+      - image: ghcr.io/mellanox/k8s-rdma-shared-dev-plugin:v1.5.3
+        name: k8s-rdma-shared-dp-ds
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: device-plugin
+          mountPath: /var/lib/kubelet/device-plugins
+          readOnly: false
+        - name: plugins-registry
+          mountPath: /var/lib/kubelet/plugins_registry
+          readOnly: false
+        - name: config
+          mountPath: /k8s-rdma-shared-dev-plugin
+        - name: devs
+          mountPath: /dev/infiniband
+          readOnly: true
+      volumes:
+      - name: device-plugin
+        hostPath:
+          path: /var/lib/kubelet/device-plugins
+      - name: plugins-registry
+        hostPath:
+          path: /var/lib/kubelet/plugins_registry
+      - name: config
+        configMap:
+          name: rdma-devices
+          items:
+          - key: config.json
+            path: config.json
+      - name: devs
+        hostPath:
+          path: /dev/infiniband
+      automountServiceAccountToken: false
