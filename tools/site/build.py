@@ -2,6 +2,7 @@
 import posixpath
 import re
 import shutil
+import sqlite3
 from tempfile import TemporaryDirectory
 from html import escape as e
 from pathlib import Path
@@ -11,15 +12,13 @@ import markdown
 from bs4 import BeautifulSoup
 from markdown.extensions.toc import slugify_unicode
 
-from catalog import IMAGES, REPORTS
-from import_archive import ROOT, TOOLS, import_archive
+from site_db import DATABASE, ROOT, TOOLS, load
 from publish import publish_html
-from hardware import COUNTS, FAMILIES as HARDWARE_FAMILIES, PERFORMANCE, best_decode, hardware_reports
-from model_matrix import GPUS as MATRIX_GPUS, SUPPLEMENTAL, matrix_rows
+from hardware import best_decode, hardware_reports
+from model_matrix import matrix_rows
 
 PUBLIC: Path
 EVIDENCE: Path
-FAMILIES = {'pro6000': 'RTX PRO 6000', 'pro5000': 'RTX PRO 5000', 'gb10': 'NVIDIA GB10'}
 GITHUB = 'https://gitlab.pintechs.com/cgllm/ai-inference-performance-site'
 
 
@@ -86,28 +85,34 @@ def fallback_tile(report, prefix=''):
 
 
 def home_card(report):
+    values = report.get('values', {})
+    metrics = ''.join(
+        f'<div><dt>C{concurrency} 合计输出</dt><dd>{number(values[concurrency]) if values.get(concurrency) is not None else "暂无有效读数"}</dd></div>'
+        for concurrency in (1, 8)
+    )
+    outputs = f'<dl class="metrics">{metrics}</dl><p class="units">单位 tok/s · C 表示请求并发</p>'
     if 'source' in report:
         model = e(report['model'])
         tp = report.get('tp', '')
         badge = f'<span class="badge">TP{tp}</span>' if tp else ''
-        metrics = ' · '.join(f'C{concurrency} {value:.2f} tok/s' for concurrency, value in report.get('values', {}).items())
-        family = report.get('family', 'pro6000')
+        family = report['family']
+        date = report.get('date')
+        timestamp = f'<time datetime="{date}">{date}</time>' if date else '<span>日期未记录</span>'
         return f'''<article class="report-card" data-family="{family}" data-tp="{tp}" data-model="{model}">
-<div class="card-meta">{badge}</div><div class="hardware">{e(FAMILIES[family])}</div><h3>{model}</h3><p class="variant">{e(report["precision"])} {metrics}</p>
-<p>{e(report["note"])}</p><a class="card-link" href="{archive_doc(report["source"])}"
+<div class="card-meta">{badge}{timestamp}</div><div class="hardware">{e(FAMILIES[family])}</div><h3>{model}</h3><p class="variant">{e(report["precision"])}</p>
+<p>{e(report["note"])}</p>{outputs}<a class="card-link" href="{archive_doc(report["source"])}"
 aria-label="查看 {model} {e(report["precision"])} 实测报告">查看实测报告 →</a></article>'''
-    metrics = ''.join(f'<div><dt>C{c} 合计输出</dt><dd>{number(report["values"].get(c))}</dd></div>' for c in (1, 8))
     report_id = report['id']
     return f'''<article class="report-card" data-family="{report['family']}" data-tp="{report['tp']}" data-model="{e(report['model'])}">
 <div class="card-meta"><span class="badge">TP{report['tp']}</span><time datetime="{report['date']}">{report['date']}</time></div>
 <div class="hardware"><span aria-hidden="true">▦</span> {e(report['hardware'])}</div>
 <h3>{e(report['model'])}</h3><p class="variant">{e(report['variant'])}</p><p class="topology">{e(report['topology'])}</p>
-<dl class="metrics">{metrics}</dl><p class="units">单位 tok/s · C 表示请求并发</p>
+{outputs}
 <a class="card-link" href="reports/{report_id}.html" aria-label="查看 {e(report['hardware'])} · {e(report['model'])} · {e(report['variant'])} 实测报告">查看实测报告 <span aria-hidden="true">→</span></a></article>'''
 
 
 def supplemental_hardware(family, count):
-    return [entry for entry in SUPPLEMENTAL if family == entry.get('family', 'pro6000')
+    return [entry for entry in SUPPLEMENTAL if family == entry['family']
             and count in entry.get('counts', (entry.get('tp'),))]
 
 
@@ -175,12 +180,42 @@ def render_hardware(family, count):
 
 
 def render_model_matrix():
-    models = matrix_rows(REPORTS)
+    models = matrix_rows(REPORTS, PERFORMANCE, ARCHIVED, SUPPLEMENTAL, SETTINGS['requested_models'], SETTINGS['report_rounds'])
     rows = []
     missing = '<span class="matrix-missing" aria-label="暂无实测数据">-</span>'
+    vendors = {}
     for model in models:
-        cells = []
-        for family, gpu in MATRIX_GPUS.items():
+        vendor = next(name for prefix, name in VENDORS.items() if model['model'].startswith(prefix))
+        vendors.setdefault(vendor, {}).setdefault(model['model'], []).append(model)
+    for vendor, names in sorted(vendors.items()):
+        rows.append(f'<tbody><tr class="vendor"><th scope="rowgroup" colspan="{1 + len(MATRIX_GPUS)}">{e(vendor)}</th></tr>')
+        for name, variants in names.items():
+            cells = ''.join(matrix_cell(variants, family, gpu, missing) for family, gpu in MATRIX_GPUS.items())
+            source = next((path for variant in variants for path in variant['sources']), None)
+            heading = f'<a href="{archive_doc(source)}">{e(name)}</a>' if source else e(name)
+            rows.append(f'<tr><th scope="row">{heading}</th>{cells}</tr>')
+        rows.append('</tbody>')
+    gpu_headings = ''.join(f'<th scope="col">{gpu}</th>' for gpu in MATRIX_GPUS.values())
+    content = f'''<section class="detail-hero"><h1>模型性能矩阵</h1>
+<p>{sum(map(len, vendors.values()))} 个模型按厂商分组 · {len(MATRIX_GPUS)} 类 GPU · 单位 tok/s</p></section>
+<section><p>C1 和 C8 分别表示单请求和八并发的合计输出速度。数值旁标注权重格式，点击数值查看对应测试报告。</p>
+<div class="table-scroll matrix-scroll" tabindex="0" role="region" aria-label="模型性能矩阵，可横向滚动">
+<table class="model-performance"><caption class="visually-hidden">各厂商模型在不同 GPU 上的 C1 和 C8 实测吞吐</caption>
+<thead><tr><th scope="col">模型</th>{gpu_headings}</tr></thead>{"".join(rows)}</table></div>
+<p class="matrix-note">横线表示缺少有效读数。{e(SETTINGS['matrix_note'])}</p>
+<div class="performance-method"><h3>数据口径与选取规则</h3>
+<p>TP 表示张量并行度。同一批次多轮取中位数，然后按模型、权重精度和 GPU，为 C1 和 C8 分别选择最高有效值。权重格式以报告为准。</p>
+<p>{e(SETTINGS['matrix_method'])}</p></div></section>'''
+    save('model-matrix.html', page('模型性能矩阵', content))
+
+
+def matrix_cell(variants, family, gpu, missing):
+    blocks = []
+    for model in variants:
+        precision = model['precision'] or '精度未注明'
+        if extra_precision := SETTINGS['precision_notes'].get(model['model']):
+            precision += ' · ' + extra_precision
+        if any((family, concurrency) in model['cells'] for concurrency in (1, 8)):
             metrics = []
             for concurrency in (1, 8):
                 result = model['cells'].get((family, concurrency))
@@ -195,55 +230,22 @@ def render_model_matrix():
                 label = f'{model["model"]} · {gpu} · C{concurrency} · {result["tps"]:.2f} TPS · {topology}'
                 title = ' · '.join(filter(None, (result['variant'], basis, result['date'])))
                 metrics.append(f'''<a class="matrix-result" href="{href}"
-aria-label="{e(label)}，阅读测试报告" title="{e(title)}"><strong>{result["tps"]:,.2f}</strong>
+aria-label="{e(label)} · {e(precision)}，阅读测试报告" title="{e(title)}"><strong>{result["tps"]:,.2f}</strong> <span class="precision-chip">{e(precision)}</span>
 <small>C{concurrency} · {topology}</small></a>''')
-            measured = any((family, concurrency) in model['cells'] for concurrency in (1, 8))
-            if not measured and family == 'pro6000' and model.get('supplemental_source'):
-                href = archive_doc(model['supplemental_source'])
-                cells.append(f'<td><a href="{href}">查看实测</a><small>缺 C1 / C8 吞吐</small></td>')
-                continue
-            cells.append(f'<td class="matrix-measured"><div class="matrix-metrics">{"".join(metrics)}</div></td>'
-                         if measured else f'<td>{missing}</td>')
-        source_path = model['sources'][0] if model['sources'] else ''
-        if source_path and not (EVIDENCE / source_path).is_file():
-            raise FileNotFoundError(source_path)
-        source = archive_doc(source_path) if source_path else ''
-        precision = e(model['precision']) if model['precision'] else '-'
-        precision_note = '' if model['precision'] or not source else '<small>权重精度未注明</small>'
-        if model['model'] == 'DeepSeek-V4.1-Flash-1017':
-            precision_note = '<small>专家权重 FP4</small>'
-        precision_html = f'<a href="{source}">{precision}{precision_note}</a>' if source else missing
-        name = f'<a href="{source}">{e(model["model"])}</a>' if source else e(model['model'])
-        note = model.get('note') or ('暂无实测' if not model['cells'] else '')
-        status = f'<small>{e(note)}</small>' if note else ''
-        rows.append(f'''<tr><th scope="row">{name}{status}</th>
-<td class="matrix-precision">{precision_html}</td>{"".join(cells)}</tr>''')
-    gpu_headings = ''.join(f'<th scope="col">{gpu}</th>' for gpu in MATRIX_GPUS.values())
-    content = f'''<section class="detail-hero"><h1>模型性能矩阵</h1>
-<p>按模型名称字典排序，对照量化精度与三类 GPU 的实测输出速度。</p>
-<p class="muted">{len({model["model"] for model in models})} 个模型 · {len(models)} 组精度配置 · 单位 tok/s</p></section>
-<section><div class="section-heading"><div><h2>模型与 GPU 性能对照</h2>
-<p>量化格式单独列出；每个 GPU 单元格内分别标注 C1 / C8 与各自 TP，点击数值查看测试报告。</p></div></div>
-<div class="table-scroll matrix-scroll" tabindex="0" role="region" aria-label="模型性能矩阵，可横向滚动">
-<table class="model-performance"><caption class="visually-hidden">模型量化精度，以及 GB10、Pro5000、Pro6000 的 C1 和 C8 实测 TPS</caption>
-<thead><tr><th scope="col">模型</th><th scope="col">量化格式</th>{gpu_headings}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
-<p class="matrix-note">- 表示对应 GPU 档位缺数据或权重精度未注明。卡型缺失、其他并发档位与能力测试可点模型名查看。
-<a href="index.html#reports">全部实测报告</a></p>
-<div class="performance-method"><h3>数据口径与选取规则</h3>
-<p>单用户 TPS 固定为 C1 的合计输出速度；8 并发总 TPS 固定为 C8 的合计输出速度，不以 C8 的单用户速度代替。TP 表示张量并行度。</p>
-<p>同批多轮先取中位数，再在相同模型、精度及 GPU 的实测配置与独立批次之间择高；C1 和 C8 独立选择，可能来自不同部署配置。仅比较有效档位，容量受限、启动失败及未测档位不参与。</p>
-<p>主要使用短提示 ctx=0 的稳态 Decode 记录；DeepSeek-V4.1-Flash-1017 使用固定 128 输入 / 512 输出的两轮中位数。各报告的提示长度、引擎、采样方法和日期不同，数值用于查阅实测，条件以链接报告为准。</p>
-<p>量化精度指模型权重，未注明时显示 -，不使用 KV Cache 精度推断。不同精度分别列行；Qwen3.8-27B 尚未收录实测。</p></div></section>'''
-    save('model-matrix.html', page('模型性能矩阵', content))
+            blocks.append(f'<div class="matrix-metrics">{"".join(metrics)}</div>')
+        elif source := model.get('supplemental_sources', {}).get(family):
+            href = archive_doc(source)
+            blocks.append(f'<a href="{href}">查看实测</a><small>{e(model["note"])}</small>')
+    return f'<td class="matrix-measured">{"".join(blocks)}</td>' if blocks else f'<td>{missing}</td>'
 
 
 def render_home():
-    reports = (*REPORTS, *SUPPLEMENTAL)
+    reports = sorted((*REPORTS, *SUPPLEMENTAL), key=lambda report: report.get('date', ''), reverse=True)
     gpu_options = ''.join(f'<option value="{key}">{e(label)}</option>' for key, label in FAMILIES.items())
     tp_options = ''.join(f'<option value="{tp}">TP{tp}</option>' for tp in sorted({r['tp'] for r in reports if 'tp' in r}))
     models = sorted({r['model'] for r in reports})
     model_options = ''.join(f'<option value="{e(model)}">{e(model)}</option>' for model in models)
-    featured = original_tiles(('gb10', 'tp234-html', 'three-way'))
+    featured = original_tiles(SETTINGS['featured_images'])
     cards = ''.join(map(home_card, reports))
     content = f'''
 <section class="hero"><div class="hero-body"><h1>AI 推理性能实测</h1>
@@ -372,8 +374,8 @@ def render_source(path):
         toc = ''.join(f'<li><a href="#{quote(token["id"])}">{e(token["name"])}</a></li>' for token in toc_tokens[0]['children'] if token['level'] == 2)
     toc_html = f'<details class="doc-toc"><summary>报告目录</summary><ul>{toc}</ul></details>' if toc else ''
     title = markdown_title(path)
-    attribution = ('<p>测试硬件：RTX PRO 6000（由测试维护者补充确认）。</p>'
-                   if rel.parts[1] in {'knowledge-benchmarks', 'test-archive'} else '')
+    attribution_text = SETTINGS['attributions'].get(rel.parts[1])
+    attribution = f'<p>{e(attribution_text)}</p>' if attribution_text else ''
     content = f'''<p class="breadcrumbs"><a href="{prefix}index.html#reports">← 实测报告</a></p>
 <article class="document"><h1>{e(title)}</h1>{attribution}{toc_html}{soup}</article>'''
     save(rel.with_suffix('.html'), page(title, content, prefix))
@@ -407,8 +409,13 @@ if __name__ == '__main__':
     with TemporaryDirectory() as temporary:
         PUBLIC = Path(temporary) / 'stage'
         EVIDENCE = PUBLIC / 'evidence'
-        import_archive(EVIDENCE)
-        shutil.copytree(TOOLS / 'cards', PUBLIC / 'cards')
+        with sqlite3.connect(DATABASE.as_uri() + '?mode=ro', uri=True) as db:
+            db.execute('BEGIN')
+            REPORTS, SUPPLEMENTAL, PERFORMANCE, IMAGES, ARCHIVED, SETTINGS = load(db, PUBLIC)
+        COUNTS = SETTINGS['counts']
+        HARDWARE_FAMILIES = FAMILIES = SETTINGS['families']
+        MATRIX_GPUS = SETTINGS['gpus']
+        VENDORS = SETTINGS['vendors']
         shutil.copytree(TOOLS / 'assets', PUBLIC / 'assets')
         render()
         publish_html(PUBLIC, ROOT / 'site/public')
