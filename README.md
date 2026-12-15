@@ -10,6 +10,7 @@ LLM 推理性能基准仓库：部署脚本、测试脚本、测试日志与汇�
 | `deployment/` | 模型部署脚本：compose、deploy.sh、镜像补丁、Bento 迁移材料 |
 | `logging/` | 测试日志与原始记录，命名 `显卡-模型-引擎-TP-PP`（显卡前缀如 `pro6000` / `pro5000` / `gb10`） |
 | `reports/` | 跨记录对比、知识库实测摘录和历史日志汇总 |
+| [`reference/`](reference/) | 同事、社区等提供的外部报告及附件，必须按 `author-model-topic-date/` 建立子目录，日期格式为 `YYYY-MM-DD`，例如 [`Leaf-qwen3.6-eval-2026-12-14/`](reference/Leaf-qwen3.6-eval-2026-12-14/) |
 | `tools/site/` | 静态站构建脚本、发布清单与页面素材 |
 | `site/` | 子仓库：`git@gitlab.pintechs.com:cgllm/ai-inference-performance-site.git` |
 
@@ -34,6 +35,7 @@ LLM 推理性能基准仓库：部署脚本、测试脚本、测试日志与汇�
 | `gb10-qwen3.6-35b-a3b-vllm-tp1-pp1` | Qwen3.6-35B-A3B（NVFP4-Fast + MTP2） | vLLM（NIM） | TP1/PP1 | aitopatom-ae7f `192.168.39.82` | 2026-11-18，见 `REPORT.md` |
 | `gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1` | Qwen3.6-35B-A3B-NVFP4（nv-community） | vLLM 0.34.0 | TP1/PP1（MTP3，关闭前缀缓存） | spark-189a `10.10.20.79` | 2026-12-07，full 5 轮 + peak 3 轮 |
 | `pro6000-qwen4-35b-a3b-vllm-tp1-pp1` | Qwen4-35B-A3B（BF16 + NVFP4 KV） | vLLM（`vllm-openai:qwen4`） | TP1/PP1 | aiserver03 `10.10.80.30` | 2026-12-06 full（GPU5，MTP-7，前缀缓存开）；2026-12-08 full + peak（GPU1，MTP-3，前缀缓存关，`max_tokens=1024`） |
+| `gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8` | Qwen4-35B-A3B-FP8 + DFlash2（Preston） | vLLM（固定 arm64 digest） | TP1/PP1 | spark-189a `10.10.20.79` | 2026-12-14 full（19/19 任务执行）；2026-12-15 peak（8K，C1–C64，3 轮） |
 
 所有记录的 PP 均为 1（启动日志 `pipeline_parallel_size=1`），DCP 均为 1。
 
@@ -187,7 +189,7 @@ python3 benchmark/run.py benchmark/results/<peak-run> \
 SHA-256；`samples.csv` 存 decode 与 Quick 逐格样本；`summary.md` 按输入目标与并发汇总
 decode 中位数，并单列 Quick C1 表。Quick 是有限请求，不能与 30 秒稳态合计 TPS 直接横比。
 
-- 任一轮无效则整格 **INVALID**，返回非零退出码，不会悄悄降低并发。
+- smoke 失败会中止后续模式；quick / baseline / peak 的单个任务无效时仍会执行其余计划任务，任一轮无效则整格 **INVALID**，最终返回非零退出码，不会悄悄降低并发。
 - 容量跳过、循环、错误、预热超时、并发不足的格子不生成中位数。
 - 合计 TPS 用稳态窗口 `aggregate_tps`；单请求 TPS 用 `output_tps_per_user_avg`
   （不等于合计 TPS / C）；TPOT 排除 TTFT。
@@ -347,6 +349,7 @@ rsync -avz -e "ssh -i ~/.ssh/test_server" \
 | `/home/devv/models/Qwen3.6-35B-A3B-NVFP4` | 22G | `nv-community/Qwen3.6-35B-A3B-NVFP4` |
 | `/home/devv/models/Qwen4-35B-A3B` | 106G | `Qwen/Qwen4-35B-A3B` |
 | `/home/devv/models/Qwen4-35B-A3B-FP8` | 56G | `Qwen/Qwen4-35B-A3B-FP8` |
+| `/home/devv/models/Qwen4-35B-A3B-Dflash2` | 0.8G | `RadixArk/Qwen4-35B-A3B-Dflash2`（经 hf-mirror 拉取固定 revision） |
 
 ## 双机 Spark 集群配置（k3s + LWS）
 

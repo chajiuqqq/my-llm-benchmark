@@ -10,12 +10,18 @@ LLM 推理性能基准仓库。目录职责固定，改动前先看这里。
 | `deployment/` | 模型部署脚本：compose、deploy.sh、镜像补丁、Bento 迁移材料 | 任何 `.log` / `.csv` / `decode*.json` 等测试数据 |
 | `logging/` | 测试日志与原始记录，按 `显卡-模型-引擎-TP-PP` 命名；**该记录专属的 bench/smoke/分析脚本也放在这里** | 部署脚本（应归入 `deployment/`）、跨记录复用的公共脚本（应归入 `benchmark/`） |
 | `reports/` | 额外整理的测试报告（跨记录汇总、对比结论） | 原始 benchmark JSON |
+| `reference/` | 同事、社区等提供的外部报告及附件 | 本仓库实测记录 |
 | `tools/site/` | 站点构建脚本、发布清单和页面素材 | 测试原始记录 |
 | `site/` | 子仓库，AI 推理性能实测站点 | 手工编辑生成的 `public/` 产物 |
 
 更新或发布站点时，按[站点静态编译与发布流程](tools/site/README.md#静态编译与发布)操作。
+新增或修订报告时，先核对本轮部署记录，将站点数据和公开附件写入 `tools/site/site.sqlite3`，再从数据库构建、验证和发布站点。保留 `logging/` 下的原始记录。
 
 ## 命名规则
+
+- 外部报告及附件必须放在 `reference/author-model-topic-date/` 子目录中，禁止直接放在
+  `reference/` 根目录。依次填写作者、模型、主题和报告日期（`YYYY-MM-DD`），
+  例如 `reference/Leaf-qwen3.6-eval-2026-12-14/`。
 
 - `logging/` 下的目录名格式：`显卡-模型-引擎-TP-PP`，例如
   `pro5000-deepseek-v4.1-flash-vllm-tp8-pp1`、`pro6000-deepseek-v4-flash-vllm-tp2-pp1`、
