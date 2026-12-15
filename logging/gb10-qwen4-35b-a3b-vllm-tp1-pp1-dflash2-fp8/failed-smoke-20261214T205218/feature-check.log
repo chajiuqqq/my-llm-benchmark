@@ -1,0 +1,11 @@
+ok   models: served=['Qwen4-35B-A3B']
+ok   thinking on: reasoning_len=75 content='**391**\n\nQuick mental math: 17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = 391.'
+ok   thinking off (chat_template_kwargs): content='Hi!'
+ok   thinking off (reasoning_effort=none): content='Greetings'
+ok   tool call: tool_calls=[{"id": "call_3c4108cbd8d04d7793309c75", "type": "function", "function": {"name": "create_event", "arguments": "{\"title\": \"Dentist Appointment\", \"date\": \
+ok   tool round trip: content='Your dentist appointment has been scheduled! Here are the details:\n\n- **Event:** Dentist Appointment\n- **Date:** Decembe'
+ok   streaming: chunks=21 reasoning_len=0 content='1, 2, 3, 4, 5.'
+ok   image input: content='left: red. right: blue.'
+ok   speed: 128 tok in 2.1s = 62.0 tok/s
+
+all 9 checks passed

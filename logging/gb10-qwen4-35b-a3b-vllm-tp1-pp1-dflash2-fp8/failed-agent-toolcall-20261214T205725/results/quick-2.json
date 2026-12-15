@@ -1,0 +1,244 @@
+{
+  "mode": "quick",
+  "model": "Qwen4-35B-A3B",
+  "round": 2,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "cells": [
+    {
+      "name": "prose_t0",
+      "workload": "prose",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 53,
+          "completion_tokens": 512,
+          "cached_tokens": 0,
+          "ttft_s": 0.0924947349994909,
+          "uncached_prompt_tokens": 53,
+          "prefill_tok_s": 573.0055878347207,
+          "decode_tok_s": 81.60915087734006,
+          "decode_s": 6.261552711999684,
+          "wall_s": 6.354221896996023,
+          "finish_reason": "length",
+          "tool_calls": [],
+          "content": "",
+          "reasoning": "The user wants a vivid 700-word short story about a coastal lighthouse keeper who discovers a weathered brass cylinder washed ashore after an autumn storm. Let me write something atmospheric, literary, with strong sensory detail. Aim for roughly 700 words.\n\nLet me craft it well \u2014 a lighthouse keeper, isolation, the cylinder containing something. Maybe a logbook entry, or a letter, or something more strange. Let me make it emotionally resonant: perhaps the cylinder contains a recording? No \u2014 brass cylinder suggests a rolled document, or an old phonograph cylinder (that was wax, though). A brass cylinder could be a sealed tube \u2014 a message in a bottle variant. Let's make it a sealed brass tube with a rolled paper inside \u2014 a message from a ship that never arrived, or a confession, or a love letter.\n\nIdea: The keeper, Maren (or Elias), finds the tube. Inside, a chart? Or a letter dated decades ago, written by a woman who watched the same lighthouse. Twist: the letter is addressed to \"the keeper of this light\" and is a warning or a thank-you. Maybe the letter is from a man who was saved by the light in 1911 and is returning to say thank you \u2014 but he died. Or the letter is a plea for help that was never delivered, and the keeper realizes the ship sank.\n\nLet me go with something quiet and haunting: the cylinder contains a rolled page \u2014 a page torn from a logbook, or a letter written in 1893 by a keeper who was relieved of his post and never left, or a message from a drowned woman.\n\nBetter: The keeper finds the tube, opens it, finds a rolled slip of oilskin with a name and a date and three words. And a small brass key or a lock of hair. Then the keeper goes to the archive and finds the ship. Ending: he writes a reply and seals it in the tube and throws it back \u2014 hopeful, cyclical. That's a lovely ending.\n\nLet me write with vivid detail: gorse, kelp, storm wrack, the smell of iodine, the lamp, the Fresnel lens, wind, rain, the sea's \"long grey breath.\"\n\nWord count target ~700. Let me write and count approximately.\n\nDraft:\n\n---\n\nTitle: The Message in the Wrack Line\n\nThe storm came in on the Tuesday...\n\nLet me",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 81.60915087734006,
+      "ttft_s": 0.0924947349994909,
+      "prompt_tokens": 53,
+      "completion_tokens": 512,
+      "uncached_prompt_tokens": 53,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "prose_t1",
+      "workload": "prose",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 53,
+          "completion_tokens": 512,
+          "cached_tokens": 0,
+          "ttft_s": 0.10086559299816145,
+          "uncached_prompt_tokens": 53,
+          "prefill_tok_s": 525.4517266454386,
+          "decode_tok_s": 75.69033791133353,
+          "decode_s": 6.751191950002976,
+          "wall_s": 6.852246857000864,
+          "finish_reason": "length",
+          "tool_calls": [],
+          "content": "",
+          "reasoning": "The user wants a vivid 700-word short story about a coastal lighthouse keeper who discovers a weathered brass cylinder washed ashore after an autumn storm. Let me write something atmospheric, literary, with sensory detail. Aim for roughly 700 words.\n\nLet me craft it well \u2014 a lighthouse keeper, maybe named Maren or Euan. Let's set it on a rocky coast, perhaps Cornwall, Maine, or Nova Scotia. Let's do a slightly timeless setting.\n\nI'll write with strong imagery: salt, kelp, rain, the lamp, the log book. The cylinder contains something \u2014 maybe a message, a chart, a name. Emotional payoff: perhaps it's an old message from a ship lost, or from a former keeper, or a child's message in a bottle. Let me make it meaningful and not overly sentimental. Maybe the cylinder contains a slip of paper with coordinates or a date and a name \u2014 the name of a man who went missing decades ago \u2014 and the keeper realizes his own predecessor... Hmm.\n\nAlternative: the cylinder contains a rolled chart showing a wreck site, or the keeper finds a message written by someone who was also a keeper, and she realizes the handwriting matches her own long-dead... Let's do something restrained: the cylinder holds a brass-rimmed roll of paper with a list of names and depths \u2014 a memorial list. Or a young boy's message tossed overboard from a boat.\n\nI like: the cylinder contains a note in a careful hand dated fifty-one years ago, from a keeper named ... to whoever found it, asking that a light be kept burning \u2014 because his own light failed the night his brother's boat went down. And the keeper realizes her own recent lamp flicker. That gives tension and resonance.\n\nLet's aim for vivid prose, ~700 words. Title maybe.\n\nLet me write.\n\nDraft:\n\n---\n\nTitle: The Tide's Letter\n\nThe storm had been a monster that ate three days...\n\nI'll write carefully, count approximate words. Let's target 690-720.\n\nWrite in third person limited, past tense, keeper named Isolde? Let's go with \"Maud Vask\" or simply \"Maud.\" Keeper Maud Ilbery. Lighthouse: Corve Point Light. Setting: North Atlantic coast.\n\nBegin: dawn after storm, beach littered. She goes down. Finds the cylinder \"the length of her forearm, capped with brass",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 75.69033791133353,
+      "ttft_s": 0.10086559299816145,
+      "prompt_tokens": 53,
+      "completion_tokens": 512,
+      "uncached_prompt_tokens": 53,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "code_t0",
+      "workload": "code",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 63,
+          "completion_tokens": 512,
+          "cached_tokens": 0,
+          "ttft_s": 0.10681646699958947,
+          "uncached_prompt_tokens": 63,
+          "prefill_tok_s": 589.7967024152009,
+          "decode_tok_s": 90.62591976720226,
+          "decode_s": 5.638563462998718,
+          "wall_s": 5.745487594998849,
+          "finish_reason": "length",
+          "tool_calls": [],
+          "content": "",
+          "reasoning": "The user wants a thread-safe Python LRU cache class with get, put, delete, TTL expiration, O(1) average time, full type hints, docstrings, and five pytest unit tests.\n\nLet me write a clean implementation using `collections.OrderedDict` (or a doubly-linked list + dict for true O(1), but OrderedDict's move_to_end is O(1) amortized and it's the idiomatic approach). I'll use OrderedDict with `move_to_end` and `popitem(last=False)`.\n\nKey design points:\n- Thread safety: a `threading.RLock` (reentrant so that internal calls don't deadlock, though I'll be careful).\n- TTL: store expiry timestamp per entry. Use `time.monotonic()` to avoid clock jumps.\n- Lazy expiration: check on get; also optionally evict expired items on put.\n- Capacity: maxsize, evict LRU when full.\n- Type hints: `Generic[T]` for value type.\n- Docstrings: module docstring, class docstring, method docstrings.\n- Also `__len__`, `__contains__`, `clear()`, maybe `stats`.\n\nLet me write it.\n\n```python\n\"\"\"A thread-safe, O(1) LRU cache with per-entry TTL expiration.\"\"\"\n\nfrom __future__ import annotations\n\nimport threading\nimport time\nfrom collections import OrderedDict\nfrom typing import Generic, Hashable, Iterator, Mapping, TypeVar\n\nK = TypeVar(\"K\", bound=Hashable)\nV = TypeVar(\"V\")\n\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"...\"\"\"\n\n    __slots__ = (\"_maxsize\", \"_default_ttl\", \"_data\", \"_lock\", \"_hits\", \"_misses\", \"_evictions\")\n\n    def __init__(self, maxsize: int = 128, default_ttl: float | None = None, *, time_func=time.monotonic) -> None:\n        ...\n```\n\nHmm, injecting time_func is nice for testing TTL without sleeping. But the tests should be simple. I'll allow a `time_func` parameter for testability \u2014 that's a nice touch. Actually let me keep it but make tests use small sleeps mostly, plus one using an injected clock. Let's include it; it's clean.\n\nCareful with `__slots__` and Generic \u2014 Generic supports `__slots__` fine as long",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 90.62591976720226,
+      "ttft_s": 0.10681646699958947,
+      "prompt_tokens": 63,
+      "completion_tokens": 512,
+      "uncached_prompt_tokens": 63,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "code_t1",
+      "workload": "code",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 63,
+          "completion_tokens": 512,
+          "cached_tokens": 0,
+          "ttft_s": 0.09273352500167675,
+          "uncached_prompt_tokens": 63,
+          "prefill_tok_s": 679.3659574448493,
+          "decode_tok_s": 83.47777576464527,
+          "decode_s": 6.121389738997095,
+          "wall_s": 6.214349025998672,
+          "finish_reason": "length",
+          "tool_calls": [],
+          "content": "",
+          "reasoning": "The user wants a thread-safe Python LRU cache class with get, put, delete, TTL expiration, O(1) average time, full type hints, docstrings, and five pytest unit tests.\n\nLet me write a clean implementation using `collections.OrderedDict` (move_to_end + popitem(last=False) for O(1) LRU) plus a `threading.RLock` for thread safety.\n\nDesign:\n- `LRUCache` generic class with `KeyType` and `ValueType` TypeVars.\n- `__init__(self, maxsize: int, ttl: Optional[float] = None, timer: Callable[[], float] = time.monotonic)`.\n- Internal `_store: OrderedDict[KeyType, _Entry[ValueType]]` where entry holds value and expiry timestamp.\n- `get(key)`, `put(key, value)`, `delete(key)`, plus `__len__`, `__contains__`, `clear()`.\n- Lazy expiration: on access, check expiry; evict if expired. Also a `purge_expired()` maybe. Keep O(1).\n- Lock: `threading.RLock` so that public methods that call each other don't deadlock. Actually use a plain Lock but structure internal helpers as `_get_unlocked`. RLock is simpler and safe.\n- Type hints: use `from __future__ import annotations`, `TypeVar`, `Generic`.\n- Note about O(1) average: dict + doubly linked list ordering via OrderedDict.\n\nAlso should mention: TTL expiration is lazy (on access) \u2014 optionally add background sweeper. Keep simple but mention tradeoff. Maybe add optional `purge_expired` method that's O(n) but explicit.\n\nTests: five pytest unit tests:\n1. Test basic put/get and LRU eviction order.\n2. Test TTL expiration (using injected fake clock).\n3. Test delete + get missing returns None / raises KeyError? Let's make `get` return `Optional[ValueType]` with default param. `delete` returns bool.\n4. Test thread-safety with concurrent producers (no lost/corrupt entries, no exceptions), maybe hammering same keys.\n5. Test `__contains__`/`__len__`/capacity validation errors, or that access refreshes recency (get refreshes).\n\nLet me write five tests:\n1. `test_put_get_and_eviction_order`\n2. `test",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 83.47777576464527,
+      "ttft_s": 0.09273352500167675,
+      "prompt_tokens": 63,
+      "completion_tokens": 512,
+      "uncached_prompt_tokens": 63,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "image_t0",
+      "workload": "image",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 305,
+          "completion_tokens": 512,
+          "cached_tokens": 0,
+          "ttft_s": 0.10968946999491891,
+          "uncached_prompt_tokens": 305,
+          "prefill_tok_s": 2780.576841278642,
+          "decode_tok_s": 85.94101346037226,
+          "decode_s": 5.945938725002634,
+          "wall_s": 6.055782947994885,
+          "finish_reason": "length",
+          "tool_calls": [],
+          "content": "**Image Description**\n\nThe image is a minimalist, two-part composition divided exactly down the vertical center. The left half is a solid, saturated red, while the right half is a solid, saturated blue. There are no gradients, textures, text, or additional shapes\u2014just two flat color fields meeting at a crisp vertical seam. The layout is symmetrical in proportion, each color occupying precisely half the frame, producing a stark, balanced dichotomy.\n\n**Essay: Contrast in Visual Design**\n\nContrast is a foundational principle of visual design, governing how elements relate and how the eye moves across a composition. At its core, contrast is",
+          "reasoning": "The user wants two things: a description of the image's colors and layout, then a ~150-word essay on contrast in visual design. Let me look at the image carefully. It's a simple split: left half is a solid red, right half is a solid blue. The division is a clean vertical line down the middle. No gradients, no text, no other elements.\n\nFor the essay, I need to keep it concise, around 150 words, focused on contrast in visual design. I should mention types of contrast (color, value, size, etc.), its role in guiding attention, creating hierarchy, and readability. I'll aim for tight prose.\n\nLet me draft the description first, then the essay, ensuring the word count is close to 150. I'll write the essay and roughly count.\n\nDraft essay: \"Contrast is a foundational principle of visual design, governing how elements relate and how the eye moves across a composition. At its core, contrast is the difference between two or more visual elements\u2014color, value, size, shape, texture, or orientation. Without it, designs appear flat and monotonous; with it, they gain rhythm, hierarchy, and clarity. Color contrast, such as the red-and-blue pairing here, creates immediate visual tension and can evoke distinct moods or symbolic meanings. Value contrast, the lightness or darkness of tones, underpins readability, as seen in black text on a white page. Effective contrast directs attention to what matters most, separating figure from background and organizing information into a clear structure. Yet contrast must be balanced; too much overwhelms, too little bores. Designers wield it deliberately to guide, emphasize, and unify, turning a collection of parts into a coherent whole.\"\n\nThat's roughly 150 words. Good. I'll present both sections clearly.",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 85.94101346037226,
+      "ttft_s": 0.10968946999491891,
+      "prompt_tokens": 305,
+      "completion_tokens": 512,
+      "uncached_prompt_tokens": 305,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "image_t1",
+      "workload": "image",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 305,
+          "completion_tokens": 475,
+          "cached_tokens": 0,
+          "ttft_s": 0.11834691299736733,
+          "uncached_prompt_tokens": 305,
+          "prefill_tok_s": 2577.169038678557,
+          "decode_tok_s": 76.67469982211546,
+          "decode_s": 6.1819609480007784,
+          "wall_s": 6.30043616599869,
+          "finish_reason": "stop",
+          "tool_calls": [],
+          "content": "**Description of the image**\n\nThe image is a square canvas divided precisely in half by a straight vertical line running from top to bottom at the center. The two halves are equal in size and rendered in flat, saturated color with no gradients, textures, or text. The left half is a vivid red, and the right half is a deep, slightly purple-toned blue. The composition is minimalist and symmetrical, defined entirely by the sharp color boundary between the two fields.\n\n**Essay: Contrast in Visual Design**\n\nContrast is the engine of visual design, the force that gives a composition meaning, structure, and energy. Without it, elements blur into an undifferentiated field; with it, the eye is guided, ideas are separated, and hierarchy emerges. Contrast operates through color, as in this red-and-blue split where opposing hues create immediate tension and balance. It also works through size, shape, texture, and spacing, each pairing establishing relationships that tell the viewer what matters most.\n\nEffective contrast is never arbitrary. It establishes focal points, improves readability, and evokes emotion\u2014warm colors advance while cool ones recede. Yet contrast must be deliberate; too little yields monotony, too much produces chaos. The designer's task is to calibrate difference so that opposing elements interact harmoniously. Ultimately, contrast transforms a flat arrangement of parts into a coherent, compelling whole.",
+          "reasoning": "The user wants two things: a description of the image's colors and layout, then a ~150-word essay on contrast in visual design. Let me look at the image carefully. It's a simple square divided vertically down the middle into two equal halves. Left half is red, right half is blue. The split is a clean vertical line at the center. No gradients, no text, just flat color fields.\n\nFor the essay, I need to keep it concise, around 150 words, focused on contrast in visual design. I should cover why contrast matters: creating focal points, guiding the eye, establishing hierarchy, readability, emotional impact. I'll aim for tight prose.\n\nLet me draft the essay and roughly count words to stay near 150. I'll write the description first, clearly and self-contained, then the essay with a heading or just flowing text. The response must stand alone without the thinking block.",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 76.67469982211546,
+      "ttft_s": 0.11834691299736733,
+      "prompt_tokens": 305,
+      "completion_tokens": 475,
+      "uncached_prompt_tokens": 305,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "agent_retry_bug",
+      "workload": "agent",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [],
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    },
+    {
+      "name": "agent_kv_allocator",
+      "workload": "agent",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [],
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    },
+    {
+      "name": "agent_sql_migration",
+      "workload": "agent",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [],
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    },
+    {
+      "name": "agent_cuda_align",
+      "workload": "agent",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [],
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    }
+  ],
+  "status": "failed"
+}

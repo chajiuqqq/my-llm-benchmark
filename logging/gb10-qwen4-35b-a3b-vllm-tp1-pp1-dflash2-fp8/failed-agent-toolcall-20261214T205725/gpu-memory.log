@@ -1,0 +1,21 @@
+### 2026-12-14T20:57:25+08:00 测试前（服务启动前，GPU 空闲）before_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 40, 3.98 W
+# 2026-12-14T20:57:25+08:00 free -g (GB10 unified memory)
+               total        used        free      shared  buff/cache   available
+Mem:             121           4          77           0          40         117
+Swap:             15           0          15
+### 2026-12-14T20:59:21+08:00 服务就绪后（after_ready）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 47, 11.19 W
+# 2026-12-14T20:59:21+08:00 free -g (GB10 unified memory)
+               total        used        free      shared  buff/cache   available
+Mem:             121          78           3           1          42          43
+Swap:             15           0          15
+### 2026-12-14T21:06:12+08:00 测试结束且容器清理后（after_cleanup）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 64, 14.95 W
+# 2026-12-14T21:06:12+08:00 free -g (GB10 unified memory)
+               total        used        free      shared  buff/cache   available
+Mem:             121          79           1           1          43          41
+Swap:             15           0          15

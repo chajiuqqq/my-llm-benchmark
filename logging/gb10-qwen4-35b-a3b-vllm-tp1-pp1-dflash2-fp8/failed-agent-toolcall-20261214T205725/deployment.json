@@ -1,0 +1,114 @@
+{
+  "record": "gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8",
+  "round_dir": "full-20261214",
+  "status": "incomplete",
+  "phase_at_exit": "main_workflow",
+  "test_window": {
+    "script_start": "2026-12-14T20:57:25+08:00",
+    "test_end": "2026-12-14T21:06:15+08:00",
+    "work_exit": 130
+  },
+  "deployment": {
+    "runtime": "Docker Compose + vLLM 0.1.dev26393+gf247de72b",
+    "launch_method": "docker compose",
+    "server_container": "qwen4-35b-a3b-dflash2-spark189a",
+    "client_container": "qwen4-35b-a3b-dflash2-bench-spark189a",
+    "image": "vllm/vllm-openai@sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67",
+    "image_id": "sha256:b20a53a612d55298b1c4fe27af64c9e41216928120adce6166129fbd0cfb56a2",
+    "image_repo_digests": [
+      "vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286",
+      "vllm/vllm-openai@sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67"
+    ],
+    "host_port": "127.0.0.1:48190",
+    "container_port": 48190
+  },
+  "host": {
+    "name": "spark-189a",
+    "ip": "10.10.20.79",
+    "gpus": "1 × NVIDIA GB10",
+    "tested_gpu_index": 0,
+    "driver": "580.196.07",
+    "unified_memory_total": "121.69 GiB",
+    "inter_gpu_nvlink": false
+  },
+  "weights": {
+    "target_checkpoint": "Qwen/Qwen4-35B-A3B-FP8",
+    "target_revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+    "target_path": "/home/devv/models/Qwen4-35B-A3B-FP8",
+    "target_mount": "bind read-only at /model",
+    "drafter_checkpoint": "RadixArk/Qwen4-35B-A3B-Dflash2",
+    "drafter_revision": "cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+    "drafter_path": "/home/devv/models/Qwen4-35B-A3B-Dflash2",
+    "drafter_mount": "bind read-only at /dflash-model",
+    "hf_hub_offline": true,
+    "transformers_offline": true
+  },
+  "startup_args": {
+    "tensor_parallel_size": "1",
+    "pipeline_parallel_size": "1",
+    "max_model_len": "262144",
+    "gpu_memory_utilization": "0.6",
+    "kv_cache_dtype": "fp8",
+    "indexer_kv_dtype": "fp8",
+    "enable_prefix_caching": "True",
+    "moe_backend": "marlin",
+    "speculative_config": "{'method': 'dflash', 'model': '/dflash-model', 'num_speculative_tokens': 3, 'draft_sample_method': 'probabilistic', 'rejection_sample_method': 'block', 'draft_lm_head_quantization': 'fp8', 'quantization_config': {'targets': {'re:.*\\\\.mlp\\\\.(gate_up_proj|down_proj)$': 'fp8_per_block', 're:.*\\\\.fc$': 'fp8_per_block'}}}, 'attention_config': AttentionConfig(backend=None, minimax_m3_msa_decode_backend='cutlass', backend_per_kind={}, flash_attn_version=None, flash_attn_max_num_splits_for_cuda_graph=32, tokenspeed_mla_min_split_kv=1, tq_max_kv_splits_for_cuda_graph=32, use_trtllm_attention=None, disable_flashinfer_q_quantization=False, mla_prefill_backend=None, use_prefill_query_quantization=False, trtllm_ragged_backend='trtllm-gen', indexer_kv_dtype='fp8', indexer_decode_cp=False, indexer_sparse_logits=None, indexer_logits_dtype='auto', sparse_mla_shard_q=True, sparse_mla_shard_q_min_tokens=1024, minimax_m3_indexer_cp=False, hisparse_config=None, use_non_causal=False, sparse_mla_force_mqa=False, sparse_mla_prefill_workspace_factor=None, flex_attn_block_m=None, flex_attn_block_n=None, flex_attn_q_block_size=None, flex_attn_kv_block_size=None), 'engram_config': EngramConfig(cpu_offload=True, disk_offload=True, embedding_across_dp=False, dp_shared_memory=None, use_thp=False, peer_group_size=0, peer_group_transport='nvlink', peer_group_fetch='sync', peer_group_rdma_inflight=8, peer_group_thp_dir=None, peer_group_store=None)}",
+    "quantization_config": "{'targets': {'re:.*\\\\.mlp\\\\.(gate_up_proj|down_proj)$': 'fp8_per_block', 're:.*\\\\.fc$': 'fp8_per_block'}}}, 'attention_config': AttentionConfig(backend=None, minimax_m3_msa_decode_backend='cutlass', backend_per_kind={}, flash_attn_version=None, flash_attn_max_num_splits_for_cuda_graph=32, tokenspeed_mla_min_split_kv=1, tq_max_kv_splits_for_cuda_graph=32, use_trtllm_attention=None, disable_flashinfer_q_quantization=False, mla_prefill_backend=None, use_prefill_query_quantization=False, trtllm_ragged_backend='trtllm-gen', indexer_kv_dtype='fp8', indexer_decode_cp=False, indexer_sparse_logits=None, indexer_logits_dtype='auto', sparse_mla_shard_q=True, sparse_mla_shard_q_min_tokens=1024, minimax_m3_indexer_cp=False, hisparse_config=None, use_non_causal=False, sparse_mla_force_mqa=False, sparse_mla_prefill_workspace_factor=None, flex_attn_block_m=None, flex_attn_block_n=None, flex_attn_q_block_size=None, flex_attn_kv_block_size=None), 'engram_config': EngramConfig(cpu_offload=True, disk_offload=True, embedding_across_dp=False, dp_shared_memory=None, use_thp=False, peer_group_size=0, peer_group_transport='nvlink', peer_group_fetch='sync', peer_group_rdma_inflight=8, peer_group_thp_dir=None, peer_group_store=None)}",
+    "engram": "EngramConfig(cpu_offload=True, disk_offload=True, embedding_across_dp=False, dp_shared_memory=False, use_thp=False, peer_group_size=0, peer_group_transport='nvlink', peer_group_fetch='sync', peer_group_rdma_inflight=8, peer_group_thp_dir=None, peer_group_store=None)",
+    "dflash_trim_vocab": "65536",
+    "dflash_trim_quant": "fp8",
+    "vllm_use_rust_frontend": "1",
+    "vllm_disabled_kernels": "FlashInferFp8DeepGEMMDynamicBlockScaledKernel,DeepGemmFp8BlockScaledMMKernel,CutlassFp8BlockScaledMMKernel,B12xFp8BlockScaledMMKernel,MarlinFP8ScaledMMLinearKernel QWEN4_DFLASH_TRIM_VOCAB=65536 QWEN4_DFLASH_TRIM_QUANT=fp8 VLLM_MARLIN_USE_ATOMIC_ADD=0",
+    "marlin_atomic_add": "0"
+  },
+  "readiness": {
+    "startup_to_ready_seconds": 116,
+    "models_check": true,
+    "feature_check": true,
+    "smoke_check": false,
+    "kv_cache_tokens": 1290307,
+    "max_model_len_reported": 262144
+  },
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "after_ready",
+      "during_test",
+      "after_cleanup"
+    ],
+    "note": "GB10 reports N/A for nvidia-smi memory.total/used; each sample also records free -g."
+  },
+  "benchmark": {
+    "main_workflow": "smoke -> quick -> baseline",
+    "rounds": 3,
+    "max_tokens": 512,
+    "contexts": "0,4k,32k,128k,256k",
+    "concurrency": "1,2,4,8,16,32",
+    "model_context_limit": 262144,
+    "peak_context": "8k",
+    "peak_concurrency": "1,2,4,8,16,32,48,64",
+    "main_exit_code": null,
+    "baseline_exit_code": null,
+    "peak_exit_code": null
+  },
+  "teardown_restore": {
+    "server_container_removed": true,
+    "client_container_removed": true,
+    "no_cluster_workloads_touched": true,
+    "restore_exit": 0
+  },
+  "sources": [
+    "server.log",
+    "gpu-memory.log",
+    "models.json",
+    "feature-check.log",
+    "feature-check.json",
+    "results/manifest.json",
+    "results-baseline/manifest.json",
+    "results-peak/manifest.json",
+    "target-files.json",
+    "drafter-files.json",
+    "source-files.sha256"
+  ]
+}

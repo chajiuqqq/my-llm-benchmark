@@ -1,0 +1,244 @@
+{
+  "mode": "quick",
+  "model": "Qwen4-35B-A3B",
+  "round": 1,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "cells": [
+    {
+      "name": "prose_t0",
+      "workload": "prose",
+      "round": 1,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 53,
+          "completion_tokens": 512,
+          "cached_tokens": 0,
+          "ttft_s": 0.0950073429994518,
+          "uncached_prompt_tokens": 53,
+          "prefill_tok_s": 557.8516178513256,
+          "decode_tok_s": 78.01263655372087,
+          "decode_s": 6.55022086900135,
+          "wall_s": 6.645365749995108,
+          "finish_reason": "length",
+          "tool_calls": [],
+          "content": "",
+          "reasoning": "The user wants a vivid 700-word short story about a coastal lighthouse keeper who discovers a weathered brass cylinder washed ashore after an autumn storm. Let me write something atmospheric, literary, with strong sensory detail. Aim for roughly 700 words.\n\nLet me craft it well \u2014 a lighthouse keeper, isolation, the cylinder containing something surprising but not clich\u00e9d. Maybe a letter, or a wax cylinder recording, or a logbook. Let's think: a brass cylinder \u2014 like a sealed tube. Could contain a phonograph wax cylinder? Or a rolled paper. Let me make it emotionally resonant: the keeper, Maren or Elias, has been keeping the light for years; perhaps waiting for a ship that never came, or a person lost at sea. The cylinder could contain a message from decades ago.\n\nIdea: The keeper, Anwen Pryce, on a remote rock lighthouse. After the storm, she finds a brass tube capped with wax, sealed. Inside: a rolled sheet of paper \u2014 a message in a hand she recognizes: her own? Or her brother's? Maybe better: a chart/coordinates and a note. Or a recording.\n\nLet me go with: inside is a rolled paper, and a small brass key, and a wax cylinder? Too much. Keep it simple: a rolled paper, dated 1911, written by a keeper who also found a cylinder \u2014 a relay message passed hand to hand along the coast. The message: \"The light is out on the Skerry. If you are reading this, you are the one. Go.\" Something that gives her a task, connecting her across time. And she realizes the cylinder is meant to be resealed and passed on \u2014 a chain of keepers. Ending: she adds her own note, reseals it, and throws it back \u2014 or keeps it and waits.\n\nBetter emotional core: her father/grandfather was a keeper here and disappeared. The cylinder is in his handwriting. Hmm, but a brass cylinder washed ashore after a storm \u2014 someone threw it out, or it came from a shipwreck.\n\nLet me write: Elias Thorne, keeper of Corvane Light. Storm \"the Kestrel\" or \"the autumn gale.\" He finds it in the shingle. Opens it. Inside: a strip of oilcloth, a rolled page, and a small brass key with a tag. The page: a message from a keeper named... his grandmother",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 78.01263655372087,
+      "ttft_s": 0.0950073429994518,
+      "prompt_tokens": 53,
+      "completion_tokens": 512,
+      "uncached_prompt_tokens": 53,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "prose_t1",
+      "workload": "prose",
+      "round": 1,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 53,
+          "completion_tokens": 512,
+          "cached_tokens": 0,
+          "ttft_s": 0.08069742500083521,
+          "uncached_prompt_tokens": 53,
+          "prefill_tok_s": 656.7743642309708,
+          "decode_tok_s": 72.91743394365471,
+          "decode_s": 7.007926258003863,
+          "wall_s": 7.088810758003092,
+          "finish_reason": "length",
+          "tool_calls": [],
+          "content": "",
+          "reasoning": "The user wants a vivid 700-word short story about a coastal lighthouse keeper who discovers a weathered brass cylinder washed ashore after an autumn storm. Let me write something atmospheric, literary, with strong sensory detail. Aim for roughly 700 words.\n\nLet me craft it well. Lighthouse keeper \u2014 perhaps an older man, or a woman. Let's do a woman keeper, Maren? Or a man named Ewan. Let's think about the cylinder's contents \u2014 maybe a message, or a ship's log, or something surprising. Avoid clich\u00e9 if possible, or subvert it.\n\nIdea: The cylinder contains a letter written by the keeper's own mother? Or a message from a ship that sank decades ago? Or \u2014 something more strange and quiet: the cylinder holds a roll of paper covered in tide charts and a single line of coordinates, and at the end the keeper realizes it's a record of something impossible \u2014 the same handwriting as her own.\n\nAlternative: The cylinder is a brass shipping tube with a rolled paper \u2014 a letter never sent, from a man lost at sea, addressed to a woman still living in the village. And the keeper must decide whether to deliver it. That's emotionally resonant and grounded.\n\nLet me try: Keeper isisolated, wintery, autumn storm \"the Kestrel.\" She finds the cylinder in the shingle. Brass gone green-black at the seams, cork stopper, inside a rolled sheet \u2014 a list of names and dates, or a navigational note. Let's make it something vivid: the paper is a page torn from a hymnal? Hmm.\n\nLet me choose: inside is a rolled strip of oilcloth-wrapped paper containing pressed sea lavender and a line of pencil: \"the light was on. We saw it. Tell her we saw it.\" \u2014 from a shipwreck crew, telling the keeper that the light was lit, gratitude. That's lovely and poignant: a ship that went down anyway, but they saw the light. Perhaps the keeper has guilt about a night she let the light go dark, or a fog night. That gives emotional payoff.\n\nActually let's deepen: Twelve years ago there was a night the lamp failed \u2014 a backup didn't catch it \u2014 and the keeper, Ada, stood in the dark. A trawler, the *Marguerite*? went onto the Skerries. She never proved anything; the inquiry blamed the engine room. She's been",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 72.91743394365471,
+      "ttft_s": 0.08069742500083521,
+      "prompt_tokens": 53,
+      "completion_tokens": 512,
+      "uncached_prompt_tokens": 53,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "code_t0",
+      "workload": "code",
+      "round": 1,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 63,
+          "completion_tokens": 512,
+          "cached_tokens": 0,
+          "ttft_s": 0.11257437300082529,
+          "uncached_prompt_tokens": 63,
+          "prefill_tok_s": 559.6300323123997,
+          "decode_tok_s": 93.0059652969404,
+          "decode_s": 5.494271236995701,
+          "wall_s": 5.60700839600031,
+          "finish_reason": "length",
+          "tool_calls": [],
+          "content": "",
+          "reasoning": "The user wants a thread-safe Python LRU cache class with:\n- get, put, delete operations\n- TTL expiration\n- O(1) average time\n- Full type hints\n- Docstrings\n- Five pytest unit tests\n\nLet me write a clean implementation using `collections.OrderedDict` or a doubly-linked list + dict. OrderedDict is simpler and gives O(1) operations. For thread safety, use `threading.RLock` (reentrant so that internal calls don't deadlock, though I'll be careful).\n\nLet me design:\n\n```python\nclass ThreadSafeLRUCache(Generic[K, V]):\n    def __init__(self, capacity: int, ttl: float | None = None) -> None: ...\n    def get(self, key: K) -> V | None  # or raise KeyError?\n    def put(self, key: K, value: V) -> None\n    def delete(self, key: K) -> bool\n    def __len__, __contains__, clear()\n```\n\nDesign decisions:\n- `get` returns `Optional[V]` \u2014 but that's ambiguous if None is a valid value. I could offer `get(key, default=None)`. Let me use `get(key, default=None)` with a sentinel. Actually for clarity, I'll make `get` return `Optional[V]` and document it. Hmm, better: use a sentinel default so `get(key)` returns None if missing, and `get(key, default)` returns default. That's dict-like and Pythonic.\n\n- TTL: per-entry expiration time. `ttl` set at construction applies to all entries; `put` can accept an optional per-entry `ttl` override.\n\n- Expiration: lazy expiration on access + optional eviction of expired items. O(1) amortized.\n\n- Thread safety: `threading.RLock`.\n\n- Stats maybe: hits/misses \u2014 nice but optional. I'll add a small `stats` maybe not; keep focused. Actually a small amount of extra is fine but let's not bloat. I'll include `__len__`, `__contains__`, `clear`, and maybe `__enter__/__exit__`? Not needed.\n\nLet me write the code.\n\n```python\n\"\"\"A thread-safe, O(1) LRU cache with per-entry TTL expiration.\"\"\"\n\nfrom __future__ import annotations\n\nimport threading\nimport time\nfrom collections import OrderedDict\n",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 93.0059652969404,
+      "ttft_s": 0.11257437300082529,
+      "prompt_tokens": 63,
+      "completion_tokens": 512,
+      "uncached_prompt_tokens": 63,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "code_t1",
+      "workload": "code",
+      "round": 1,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 63,
+          "completion_tokens": 512,
+          "cached_tokens": 0,
+          "ttft_s": 0.09242019999510376,
+          "uncached_prompt_tokens": 63,
+          "prefill_tok_s": 681.6691589429325,
+          "decode_tok_s": 88.69473910970576,
+          "decode_s": 5.761333818998537,
+          "wall_s": 5.853913588995056,
+          "finish_reason": "length",
+          "tool_calls": [],
+          "content": "",
+          "reasoning": "The user wants a thread-safe Python LRU cache class with:\n- get, put, delete operations\n- TTL expiration\n- O(1) average time\n- Full type hints\n- Docstrings\n- Five pytest unit tests\n\nLet me write this properly. I'll use `collections.OrderedDict` or a doubly-linked list + dict. `OrderedDict` with `move_to_end` is O(1) and is the cleanest approach. Alternatively, I could implement a manual doubly-linked-list for a more \"from scratch\" feel, but OrderedDict is idiomatic and clearly O(1).\n\nLet me implement with OrderedDict.\n\nDesign:\n\n```python\nclass ThreadSafeLRUCache(Generic[K, V]):\n    def __init__(self, capacity: int, default_ttl: float | None = None) -> None:\n```\n\nStore values as `_Entry(value, expires_at: float | None)`.\n\nKey methods:\n- `get(key) -> V | None` \u2014 hmm, better to allow a sentinel for missing. Let's do `get(key, default=None) -> V | None`. But for type hints with generics, returning `Optional[V]` is fine.\n\nActually maybe I should provide `get` returning `V | None` plus `__contains__`/`__len__`. Let's keep it focused: get, put, delete, plus extras like `__len__`, `__contains__`, `clear`, `stats` maybe. Keep it reasonable but not bloated.\n\nTTL semantics: `expires_at = monotonic() + ttl` if ttl else None. On get, if expired \u2192 delete and return default.\n\nAlso handle: capacity >= 1, ttl > 0 validation.\n\nThread safety: a `threading.RLock` around all mutations/reads. Use `RLock` so public methods can call other public methods safely (e.g., `__len__` calling `_len`).\n\nAlso a note: TTL expiration is lazy (checked on access). Optionally a background sweeper \u2014 but keep lazy, mention in docstring. Maybe provide `purge_expired()` for explicit cleanup.\n\nFor O(1): dict + OrderedDict move_to_end.\n\nLet me also consider: should `put` on existing key update value and reset TTL? Yes.\n\nLet's also add `get_or_put` maybe? Not needed. Keep to spec plus small helpers.\n\nType hints: use `from typing import",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 88.69473910970576,
+      "ttft_s": 0.09242019999510376,
+      "prompt_tokens": 63,
+      "completion_tokens": 512,
+      "uncached_prompt_tokens": 63,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "image_t0",
+      "workload": "image",
+      "round": 1,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 305,
+          "completion_tokens": 449,
+          "cached_tokens": 0,
+          "ttft_s": 0.2716191590006929,
+          "uncached_prompt_tokens": 305,
+          "prefill_tok_s": 1122.8957527227376,
+          "decode_tok_s": 81.12970938514584,
+          "decode_s": 5.522021505996236,
+          "wall_s": 5.793780170999526,
+          "finish_reason": "stop",
+          "tool_calls": [],
+          "content": "**Description of the image:** The image is a square composition divided exactly in half by a vertical line down the center. The left half is a solid, saturated red, while the right half is a solid, saturated blue. There are no gradients, textures, text, or additional elements\u2014just two flat color fields placed side by side in equal proportion, creating a stark vertical split.\n\n**Essay on contrast in visual design:** Contrast is a fundamental principle of visual design that governs how elements relate to one another and how the viewer's eye moves across a composition. By juxtaposing differing qualities\u2014color, size, shape, texture, or value\u2014designers create emphasis, establish hierarchy, and generate visual interest. The red-and-blue pairing in the image exemplifies color contrast: warm red advances against cool blue, producing tension and balance simultaneously. Without contrast, designs appear flat and monotonous; with too much, they become chaotic. Effective contrast is therefore intentional and measured. It directs attention to focal points, separates information into digestible groups, and improves readability. Complementary hues, like red and blue's cooler counterparts, heighten vibrancy, while light-versus-dark contrast ensures legibility. Ultimately, contrast transforms a collection of elements into a coherent, engaging whole, guiding perception and shaping the viewer's experience.",
+          "reasoning": "The user wants two things: a description of the image's colors and layout, then a ~150-word essay on contrast in visual design. Let me look at the image carefully. It's a square divided vertically down the middle into two equal halves. Left half is a strong red (crimson-ish), right half is a vivid blue (royal/cobalt blue). No gradients, no text, just two flat color blocks split 50/50 vertically.\n\nFor the essay, I need to keep it concise, around 150 words, focused on contrast in visual design. I'll discuss how contrast creates emphasis, guides the eye, establishes hierarchy, and the role of color contrast (complementary or cool/warm). I'll aim for tight word count.\n\nLet me draft the description first, then the essay. I'll make sure the response stands alone.",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 81.12970938514584,
+      "ttft_s": 0.2716191590006929,
+      "prompt_tokens": 305,
+      "completion_tokens": 449,
+      "uncached_prompt_tokens": 305,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "image_t1",
+      "workload": "image",
+      "round": 1,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 305,
+          "completion_tokens": 460,
+          "cached_tokens": 0,
+          "ttft_s": 0.12022984600480413,
+          "uncached_prompt_tokens": 305,
+          "prefill_tok_s": 2536.807707362553,
+          "decode_tok_s": 79.9426780693559,
+          "decode_s": 5.7416140049972455,
+          "wall_s": 5.861959900001239,
+          "finish_reason": "stop",
+          "tool_calls": [],
+          "content": "**Image description:** The image is a square canvas split vertically into two equal rectangular halves. The left half is a flat, saturated red (a warm crimson-vermilion), and the right half is a flat, saturated blue (a cool royal-cobalt). A clean, straight vertical seam divides the two color fields at the exact center. There are no gradients, textures, text, or additional shapes\u2014only the stark juxtaposition of warm and cool hues meeting edge to edge.\n\n**Essay on contrast in visual design:** Contrast is the engine of visual interest. When two elements differ sharply in color, size, shape, or tone, the eye registers tension, and that tension gives a composition energy and direction. In this image, the warm red against the cool blue creates simultaneous contrast: each hue intensifies the other, making the boundary feel active rather than static. Designers use such opposition to establish hierarchy, separating figure from ground and signaling what matters most. Without contrast, layouts appear flat and monotone; with too much, they become chaotic. Effective contrast balances differentiation with unity, guiding the viewer through a deliberate visual journey. Whether through complementary colors, light versus dark, or large versus small, contrast transforms passive viewing into active engagement, turning simple shapes into meaningful communication.",
+          "reasoning": "The user wants two things: a description of the image's colors and layout, then a concise essay (~150 words) on contrast in visual design. Let me look at the image carefully. It's a simple square divided vertically down the middle into two equal halves. Left half is a saturated red (crimson/vermilion tone), right half is a saturated blue (royal/cobalt blue). No gradients, no text, no other elements\u2014just two flat color blocks meeting at a clean vertical seam.\n\nFor the essay, I need to address contrast in visual design: how opposing colors create visual interest, guide the eye, establish hierarchy, and evoke emotion. Keep it around 150 words, concise. I'll mention complementary/opposing hues, figure-ground, balance, and the tension that makes design dynamic.\n\nI'll structure the response: first paragraph describing the image, then the essay. Make sure the essay is self-contained and the whole response stands alone.",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 79.9426780693559,
+      "ttft_s": 0.12022984600480413,
+      "prompt_tokens": 305,
+      "completion_tokens": 460,
+      "uncached_prompt_tokens": 305,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "agent_retry_bug",
+      "workload": "agent",
+      "round": 1,
+      "concurrency": 1,
+      "samples": [],
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    },
+    {
+      "name": "agent_kv_allocator",
+      "workload": "agent",
+      "round": 1,
+      "concurrency": 1,
+      "samples": [],
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    },
+    {
+      "name": "agent_sql_migration",
+      "workload": "agent",
+      "round": 1,
+      "concurrency": 1,
+      "samples": [],
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    },
+    {
+      "name": "agent_cuda_align",
+      "workload": "agent",
+      "round": 1,
+      "concurrency": 1,
+      "samples": [],
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    }
+  ],
+  "status": "failed"
+}

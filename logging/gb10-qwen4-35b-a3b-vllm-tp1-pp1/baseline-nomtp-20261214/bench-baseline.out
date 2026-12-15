@@ -1,0 +1,51 @@
+c74e826f0db39ba092eb913a5ab4e22e78339bcfefec20a6aaf9591bf4fbd1d9
+Started qwen4-35b-a3b-tp1-nomtp-spark189a (tp=1 gpus=all util=0.8 seqs=64 batched=8192 len=262144 mtp=off block=auto kv=fp8 port=48190)
+models ok: 262144
+smoke ok
+Benchmark ready. Logical KV token budget 2102850
+{
+  "contexts": {
+    "0": 0,
+    "4k": 4096,
+    "32k": 32768,
+    "128k": 131072,
+    "256k": 260608
+  },
+  "local_dir": "/run-bench/results",
+  "rounds": 3
+}
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 0 --duration 30 --output /run-bench/results/decode-1.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 4096 --duration 30 --output /run-bench/results/decode-4k-1.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 32768 --duration 30 --output /run-bench/results/decode-32k-1.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 131072 --duration 30 --output /run-bench/results/decode-128k-1.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 260608 --duration 30 --output /run-bench/results/decode-256k-1.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --prefill-only --contexts 0 --prefill-contexts 8k,32k --prefill-duration 30 --prefill-metric client --output /run-bench/results/prefill-1.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 0 --duration 30 --output /run-bench/results/decode-2.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 4096 --duration 30 --output /run-bench/results/decode-4k-2.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 32768 --duration 30 --output /run-bench/results/decode-32k-2.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 131072 --duration 30 --output /run-bench/results/decode-128k-2.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 260608 --duration 30 --output /run-bench/results/decode-256k-2.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --prefill-only --contexts 0 --prefill-contexts 8k,32k --prefill-duration 30 --prefill-metric client --output /run-bench/results/prefill-2.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 0 --duration 30 --output /run-bench/results/decode-3.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 4096 --duration 30 --output /run-bench/results/decode-4k-3.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 32768 --duration 30 --output /run-bench/results/decode-32k-3.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 131072 --duration 30 --output /run-bench/results/decode-128k-3.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --skip-prefill --concurrency 1,2,4,8,16,32 --contexts 260608 --duration 30 --output /run-bench/results/decode-256k-3.json
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:48190 --model Qwen4-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15 --kv-budget 2102850 --cell-warmup-timeout-seconds 600 --prefill-only --contexts 0 --prefill-contexts 8k,32k --prefill-duration 30 --prefill-metric client --output /run-bench/results/prefill-3.json
+Running decode-1.json
+Running decode-4k-1.json
+Running decode-32k-1.json
+Running decode-128k-1.json
+Running decode-256k-1.json
+Running prefill-1.json
+Running decode-2.json
+Running decode-4k-2.json
+Running decode-32k-2.json
+Running decode-128k-2.json
+Running decode-256k-2.json
+Running prefill-2.json
+Running decode-3.json
+Running decode-4k-3.json
+Running decode-32k-3.json
+Running decode-128k-3.json
+Finished 2026-12-14T18:45:49+08:00 work_exit=130 teardown_exit=0

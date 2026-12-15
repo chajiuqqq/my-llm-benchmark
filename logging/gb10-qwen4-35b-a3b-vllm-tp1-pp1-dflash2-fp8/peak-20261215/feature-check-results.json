@@ -1,0 +1,54 @@
+{
+  "round_dir": "",
+  "source": "feature-check.log",
+  "checks": [
+    {
+      "status": "passed",
+      "name": "",
+      "detail": " models: served=['Qwen4-35B-A3B']"
+    },
+    {
+      "status": "passed",
+      "name": "",
+      "detail": " thinking on: reasoning_len=75 content='**391**\\n\\nQuick way: 17 × 23 = 17 × 20 + 17 × 3 = 340 + 51 = 391.'"
+    },
+    {
+      "status": "passed",
+      "name": "",
+      "detail": " thinking off (chat_template_kwargs): content='Hello!'"
+    },
+    {
+      "status": "passed",
+      "name": "",
+      "detail": " thinking off (reasoning_effort=none): content='Hey!'"
+    },
+    {
+      "status": "passed",
+      "name": "",
+      "detail": " tool call: tool_calls=[{\"id\": \"call_c12ade93114243aa87ffa2cf\", \"type\": \"function\", \"function\": {\"name\": \"create_event\", \"arguments\": \"{\\\"title\\\": \\\"Dentist Appointment\\\", \\\"date\\\": \\"
+    },
+    {
+      "status": "passed",
+      "name": "",
+      "detail": " tool round trip: content=\"Your dentist appointment is scheduled for **December 10, 2026 at 3:00 PM**. It's been added to your calendar (Event ID: \""
+    },
+    {
+      "status": "passed",
+      "name": "",
+      "detail": " streaming: chunks=27 reasoning_len=0 content='1, 2, 3, 4, 5'"
+    },
+    {
+      "status": "passed",
+      "name": "",
+      "detail": " image input: content='left: red. right: blue.'"
+    },
+    {
+      "status": "passed",
+      "name": "",
+      "detail": " speed: 128 tok in 2.2s = 59.5 tok/s"
+    }
+  ],
+  "passed": 9,
+  "total": 9,
+  "status": "passed"
+}

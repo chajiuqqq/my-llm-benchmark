@@ -1,0 +1,67 @@
+{
+  "record": "gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8",
+  "round_dir": "peak-20261215",
+  "purpose": "Correction to automatically extracted startup fields; raw server.log is unchanged.",
+  "startup_args_from_server_log": {
+    "tensor_parallel_size": 1,
+    "pipeline_parallel_size": 1,
+    "max_model_len": 262144,
+    "gpu_memory_utilization": 0.6,
+    "kv_cache_dtype": "fp8",
+    "indexer_kv_dtype": "fp8",
+    "enable_prefix_caching": true,
+    "enable_chunked_prefill": true,
+    "moe_backend": "marlin",
+    "max_num_scheduled_tokens": 2048,
+    "max_num_seqs": 128,
+    "max_num_batched_tokens": 2048,
+    "attention_block_size": 2176,
+    "engram": {
+      "cpu_offload": true,
+      "disk_offload": true
+    },
+    "target_online_quantization": {
+      "targets": {
+        "re:.*\\.linear_attn\\.(in_proj_qkvz|out_proj)$": "fp8_per_block",
+        "re:.*\\.mlp\\.shared_expert\\.(gate_up_proj|down_proj)$": "fp8_per_block",
+        "re:.*\\.self_attn\\.(qkv_proj|o_proj)$": "fp8_per_block",
+        "re:.*hyper_connection.*\\.input_mix_weight_up$": "fp8_per_block"
+      }
+    },
+    "speculation": {
+      "method": "dflash",
+      "model": "/dflash-model",
+      "num_speculative_tokens": 3,
+      "draft_sample_method": "probabilistic",
+      "rejection_sample_method": "block",
+      "draft_lm_head_quantization": "fp8",
+      "draft_quantization": {
+        "targets": {
+          "re:.*\\.mlp\\.(gate_up_proj|down_proj)$": "fp8_per_block",
+          "re:.*\\.fc$": "fp8_per_block"
+        }
+      },
+      "head_log": "verifier=FP8(248320) draft=FP8_trimmed(65536)"
+    },
+    "dflash_trim_vocab": 65536,
+    "dflash_trim_quant": "fp8",
+    "vllm_marlin_use_atomic_add": false,
+    "flashinfer_autotune": false,
+    "vllm_use_rust_frontend": true,
+    "kv_cache_tokens": 1287084,
+    "max_num_seqs_source": "SchedulerConfig default in pinned image; not passed by recipe",
+    "max_num_batched_tokens_source": "SchedulerConfig default in pinned image; effective scheduled-token cap logged as 2048"
+  },
+  "automatic_field_notes": [
+    "deployment.json startup_args.quantization_config captured the drafter quantization nested in speculative_config; target online quantization is recorded here",
+    "deployment.json startup_args.speculative_config contains trailing attention/engram repr fields; the structured DFlash2 values are recorded here",
+    "deployment.json startup_args.vllm_disabled_kernels includes the trailing environment line because the log regex is greedy; the five kernel names are recorded here"
+  ],
+  "vllm_disabled_kernels": [
+    "FlashInferFp8DeepGEMMDynamicBlockScaledKernel",
+    "DeepGemmFp8BlockScaledMMKernel",
+    "CutlassFp8BlockScaledMMKernel",
+    "B12xFp8BlockScaledMMKernel",
+    "MarlinFP8ScaledMMLinearKernel"
+  ]
+}

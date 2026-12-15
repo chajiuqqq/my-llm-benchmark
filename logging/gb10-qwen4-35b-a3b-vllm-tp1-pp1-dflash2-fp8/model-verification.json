@@ -1,0 +1,22 @@
+{
+  "target": {
+    "repository": "Qwen/Qwen4-35B-A3B-FP8",
+    "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+    "path": "/home/devv/models/Qwen4-35B-A3B-FP8",
+    "files": 55,
+    "lfs_files": 35,
+    "lfs_verified": 35,
+    "bad": [],
+    "missing": []
+  },
+  "drafter": {
+    "repository": "RadixArk/Qwen4-35B-A3B-Dflash2",
+    "revision": "cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+    "path": "/home/devv/models/Qwen4-35B-A3B-Dflash2/model.safetensors",
+    "bytes": 790326352,
+    "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+    "expected_sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+    "match": true
+  },
+  "source": "hf-mirror paths-info LFS metadata and local SHA-256"
+}

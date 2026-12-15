@@ -1,0 +1,2 @@
+## target
+{"target_files": 55, "target_lfs": 35, "target_lfs_verified": 35, "target_bad": [], "target_missing": [], "drafter_bytes": 790326352, "drafter_sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d", "drafter_expected_sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d", "drafter_match": true}
