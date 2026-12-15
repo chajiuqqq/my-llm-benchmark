@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DGX Spark</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f5;color:#242420;font:18px/1.5 Arial,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1360px;margin:auto;padding:42px 48px}
+header,.line,.label{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:2px solid #302e2a;padding-bottom:18px;margin-bottom:26px}
+h1,h2,h3,p{margin:0}
+h1{font:700 41px/1.35 "Noto Serif CJK SC",serif}
+small,p,time{color:#65645e;font-size:16px}
+time{letter-spacing:1px}
+section,article{background:white;border:1px solid #e5e2d9;border-radius:14px;padding:28px}
+section{border-top:5px solid #d97757}
+h2{font-size:36px;letter-spacing:-1px}
+h3{font-size:22px}
+em{color:#a3482b;font-style:normal;font-weight:700;letter-spacing:1px;font-size:17px}
+strong{font-size:16px;background:#f4f2ec;padding:4px 12px;border-radius:6px;color:#494841}
+.facts{display:grid;grid-template-columns:repeat(6,1fr);margin:12px 0 17px;background:#fcf3eb;border-radius:10px;overflow:hidden}
+.fact{padding:12px 18px}
+.fact.ref{background:#e6f4ef;border-color:white}
+.ref b,.ref{color:#126b61}
+.ref p{color:#42645e}
+.fact+.fact{border-left:1px solid #eddacc}
+b{font-size:46px;line-height:1.4;letter-spacing:-1px;color:#ae4827}
+b small{font-weight:400;letter-spacing:0;margin-left:7px}
+.split,.pair{display:grid;grid-template-columns:1.1fr 1fr;gap:36px}
+.split>div+div{border-left:1px solid #e5e2d9;padding-left:32px}
+table{border-collapse:collapse;width:100%;text-align:right;margin:12px 0}
+td,th{padding:6px 0}
+td:nth-child(2),th:nth-child(2){padding-right:20px}
+article>.line{min-height:32px}
+th{font-size:15px;font-weight:500;color:#68655d;vertical-align:bottom}
+td{font-size:19px;border-top:1px solid #eeece6}
+td:first-child,th:first-child{text-align:left}
+td:last-child{position:relative;isolation:isolate;padding-right:8px;width:42%}
+i{position:absolute;left:0;top:19%;height:62%;background:#f8dfd0;z-index:-1}
+.score{margin:21px 0}
+.score b{font-size:25px}
+.track{height:7px;background:#f1eee9;border-radius:6px;margin:6px 0}
+.track div{height:100%;background:#d97757;border-radius:6px}
+.pair{grid-template-columns:1.05fr 1fr;gap:24px;margin-top:24px}
+article{padding:28px;display:flex;flex-direction:column}
+article h3{font-size:25px;margin:8px 0 16px}
+article b{font-size:26px;color:#262522}
+article p{border-top:1px solid #e5e2d9;margin-top:auto;padding-top:14px}
+.compare{display:grid;grid-template-columns:1.4fr 1fr 1fr;text-align:right;gap:8px;align-items:center;padding:14px 0;border-top:1px solid #e5e2d9}
+.compare>div:first-child{text-align:left;font-weight:600}
+.compare small{display:block;font-weight:400}
+.compare.head{padding:0 0 10px;border:0;font-size:15px;color:#615f59}
+.compare.head small{font-size:14px}
+footer{margin-top:20px;color:#68655d;font-size:16px}
+aside{padding:10px 12px;background:#faf6f0;font-size:16px;margin:0 0 14px;border-radius:6px}
+aside strong{padding:0;background:none}
+.platform .compare{grid-template-columns:1.25fr 1fr 1fr}
+.platform .compare small{font-size:15px}
+.platform b{font-size:20px;white-space:nowrap}
+.platform span{color:#635e56;font-size:17px;letter-spacing:0}
+.score .delta{font-size:17px;letter-spacing:0}
+.split p+p{margin-top:6px}
+main{max-width:1920px;padding:14px 36px}
+header{padding-bottom:10px;margin-bottom:14px}
+h1{font-size:36px}
+section,article{padding:15px 24px}
+.model,.headline{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+h2{font-size:31px}
+b{font-size:38px}
+.split{grid-template-columns:1.62fr 1fr 1fr;gap:24px}
+.split>div+div{padding-left:24px}
+.plot svg{display:block;width:100%;font:16px Arial,"Noto Sans CJK SC",sans-serif}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:16px;margin:10px 0 0;font-weight:600}
+.score{margin:18px 0}
+table{margin:8px 0}
+td,th{padding:4px 0}
+.pair{margin-top:16px;gap:18px;grid-template-columns:1fr 1fr}
+article h3{margin:0;font-size:26px}
+article .headline{justify-content:space-between;margin-bottom:6px}
+.compare{padding:6px 0;min-height:65px}
+.compare.head{min-height:0;padding:0 0 4px}
+.platform b{font-size:24px}
+.platform span{font-size:20px}
+.compare small{display:inline;font-size:15px}
+.compare small:before{content:" · "}
+.compare>div:first-child small{display:block}
+.compare>div:first-child small:before{content:""}
+.compare.head>div:first-child small{display:inline}
+.compare.head>div:first-child small:before{content:" · "}
+aside{padding:7px 12px;margin:4px 0 7px}
+article p{padding:0;border:none}
+footer{margin:12px 0 0;text-align:center}
+@media(min-width:1920px){main{min-height:1080px;display:flex;flex-direction:column;justify-content:space-between} }
+@media(max-width:1690px){
+.facts{grid-template-columns:repeat(3,1fr)}
+.split{grid-template-columns:1fr 1fr}.plot{grid-column:1/-1;max-width:920px;margin:auto;width:100%}
+.split>div:nth-child(2){border:0;padding:0}
+}
+@media(max-width:1280px){
+.pair{grid-template-columns:1fr}
+main{padding:18px}
+}
+@media(max-width:920px){
+.facts{grid-template-columns:repeat(2,1fr)}
+.split{grid-template-columns:1fr}.split>div+div{border:0;padding:0}
+.compare small{display:block}.compare small:before{content:""}
+}
+@media(max-width:700px){
+.platform b{font-size:16px}.platform span{display:block;font-size:14px}
+main{padding:10px}section,article{padding:14px}h1,h2{font-size:25px}
+.facts{grid-template-columns:1fr}.fact+.fact{border:0}
+.compare{font-size:15px;grid-template-columns:1.2fr 1fr 1fr;gap:4px}
+.compare b,article h3{font-size:20px}small,p,.compare small,th{font-size:14px}
+.chart{overflow-x:auto}.plot svg{min-width:620px}.plot,.split{min-width:0}.split{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<main id="poster"></main>
+<script>
+const data=__DATA_JSON__;
+const {perf,platform,community}=data;
+const capacity=perf.rows.filter(row=>row[1]>=perf.threshold).at(-1);
+const maximum=Math.max(...perf.rows.map(row=>row[2]));
+const fixed=value=>value.toFixed(2);
+const owner=name=>'<strong>负责人 · '+name+'</strong>';
+function fact(label,value,unit,detail,style=""){
+  return '<div class="fact'+style+'">'+label+'<br><b>'+value+'<small>'+unit+'</small></b><p>'+detail+'</p></div>';
+}
+function scatter(){
+  const d=perf.scatter,orange='#ba4a24',green='#087467',blue='#415a94',grey='#60615d';
+  const x=n=>72+Math.log2(n/75)*56, y=n=>228-n*1.66;
+  const line=(a,b,c,e)=>'<path d="M'+a+' '+b+' L'+c+' '+e+'" stroke="#e7e6df"/>';
+  const text=(a,b,t,color=grey,anchor='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" fill="'+color+'">'+t+'</text>';
+  function dot([n,v],color,shape,dx,dy){
+    const mark=shape==='circle'?'<circle r="4.8"/>':shape==='diamond'?'<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z"/>':'<rect x="-6" y="-6" width="12" height="12"/>';
+    return '<g transform="translate('+x(n)+' '+y(v)+')" fill="'+color+'" stroke="white" stroke-width="1.4">'+mark+'</g><g font-weight="bold">'+text(x(n)+dx,y(v)+dy,fixed(v),color)+'</g>';
+  }
+  return '<div class="plot"><div class="line"><h3>单用户吞吐 × 上下文长度</h3><small>tok/s · 输入 tokens（对数轴）</small></div>'+
+    '<div class="legend"><span style="color:'+orange+'">● 本机 · Chris</span><span style="color:'+green+'">◆ 社区 · MTP-3</span><span style="color:'+blue+'">■ 社区 · 无 MTP</span></div>'+
+    '<div class="chart"><svg role="img" aria-label="本机和社区单用户吞吐随输入长度变化" viewBox="0 0 778 265">'+
+    [0,30,60,90,120].map(v=>line(48,y(v),756,y(v))+text(36,y(v)+5,v,grey,'end')).join('')+
+    [[76,'短输入'],[1024,'1K'],[4096,'4K'],[32768,'32K'],[131072,'128K'],[252928,'247K']].map(([n,t])=>line(x(n),18,x(n),228)+text(x(n),252,t)).join('')+
+    d.local.map((p,i)=>dot(p,orange,'circle',i===0?42:0,i===0?6:-13)).join('')+
+    dot(d.gpuwerk,green,'diamond',42,3)+dot(d.gpuwerk_nomtp,blue,'square',36,6)+
+    dot(d.plague_mtp3_1k,green,'diamond',0,24)+dot(d.plague_mtp3_4k,green,'diamond',0,24)+
+    '</svg></div><p>本机取五轮中位数。GPUwerk 约 70–80 → 512，THe-Plague 1K / 4K → 256。</p></div>';
+}
+function score([label,topic,passed,total,source,reference]){
+  const rate=fixed(passed/total*100);
+  const delta=rate-reference;
+  const comparison=source?source+' '+reference.toFixed(1)+'%　<b class="delta">'+(delta>0?'+':'−')+fixed(Math.abs(delta))+' pp</b>':'无同口径公开分数';
+  return '<div class="score"><div class="line">'+label+'<b>'+rate+'%</b></div><div class="track"><div style="width:'+rate+'%"></div></div><div class="line"><small>'+(source?passed.toLocaleString('en-US')+' / '+total.toLocaleString('en-US'):topic)+'</small><small>'+comparison+'</small></div></div>';
+}
+function compare(group){
+  const isPlatform=group===platform;
+  const heading=isPlatform?'跨平台性能对比':'社区版与基线对比';
+  const metric=value=>isPlatform?fixed(value[0])+' <span>/ '+fixed(value[1])+'</span>':fixed(value);
+  const extra=isPlatform?'聚合吞吐 / 单用户吞吐 · tok/s':'社区版代码生成 · 单用户 tok/s';
+  const foot=isPlatform?'聚合值取表头并发，单用户值取 1 并发。':'三轮中位数 '+fixed([...group.code].sort((first,second)=>first-second)[1])+'　最高 '+fixed(Math.max(...group.code));
+  const columns=group.labels.map((label,index)=>'<div>'+label+'<small>'+group.units[index]+'</small></div>').join('');
+  const rows=group.rows.map(([label,who,detail,first,second,precision])=>{
+    const caption=isPlatform?precision+' · '+who+' · '+detail:who+' · 输入 '+detail+' tokens';
+    return '<div class="compare"><div>'+label+'<small>'+caption+'</small></div><b>'+metric(first)+'</b><b>'+metric(second)+'</b></div>';
+  }).join('');
+  return '<article class="'+(isPlatform?'platform':'community')+'"><div class="headline"><h3>'+group.model+'</h3><em>'+heading+'</em>'+(group.owner?owner(group.owner):'')+'</div><div class="compare head"><div>'+(isPlatform?'平台 / 精度 / 负责人':'配置 / 轮次')+'<small>'+(isPlatform?'聚合 / 单用户':'输出 tok/s')+'</small></div>'+columns+'</div>'+rows+'<aside>'+extra+'　<strong>'+foot+'</strong></aside><p>'+group.note+'</p></article>';
+}
+document.title=data.title;
+document.querySelector('main').innerHTML=[
+  '<header><h1>'+data.title+'</h1><time>截至 '+data.date+'</time></header>',
+  '<section><div class="line"><div class="model"><em>阶段里程碑</em><h2>'+data.model+'</h2><small>'+data.config+' · MTP-3</small></div>'+owner(perf.owner)+'</div><div class="facts">',
+  fact('单用户峰值吞吐',fixed(Math.max(...perf.ctx0.singleUserTps)),'tok/s','ctx=0 · 实际输入 '+perf.ctx0.input+' tokens'),
+  fact('单用户输出速度',fixed(perf.rows[0][1]),'tok/s','输入 4K · 单路请求'),
+  fact('平均首字延迟',fixed(perf.ttft),'ms','输入 4K · 单路 TTFT'),
+  fact(capacity[0]+' 并发整机吞吐',fixed(capacity[2]),'tok/s','输入 4K · 每路 '+fixed(capacity[1])+' tok/s'),
+  fact('社区 · 短输入单用户',fixed(perf.references.short.tps),'tok/s','GPUwerk · 约 70–80 tokens',' ref'),
+  fact('社区 · 4K 单用户',fixed(perf.references.long.tps),'tok/s','THe-Plague · 4K tokens',' ref'),
+  '</div><div class="split">'+scatter()+' <div><div class="line"><h3>4K 输入性能</h3>'+owner(perf.owner)+'</div>',
+  '<table><tr><th>并发数</th><th>每路 tok/s</th><th>整机 tok/s</th></tr>',
+  ...perf.rows.map(([count,single,total])=>'<tr><td>'+count+'</td><td>'+fixed(single)+'</td><td><i style="width:'+total/maximum*100+'%"></i>'+fixed(total)+'</td></tr>'),
+  '</table><p>每路 ≥ '+perf.threshold+' tok/s 时，最高 '+capacity[0]+' 并发。</p><p>每路按首末 token 计时，整机按稳态窗口计时。</p></div>',
+  '<div><div class="line"><h3>EvalScope 基准测试</h3>'+owner(data.eval.owner)+'</div>',
+  ...data.eval.rows.map(score),
+  '<p>实测减公开分数，单位为百分点。评测设置有差异。</p></div></div></section>',
+  '<div class="pair">'+compare(platform)+compare(community)+'</div>',
+  '<footer>本机 Qwen3.6 输出上限为 '+perf.output+' tokens。ctx=0 取 '+perf.ctx0.singleUserTps.length+' 轮单用户平均速度的最高值，4K 输入取 '+perf.rounds+' 轮中位数。社区输出长度不同，未提供同口径峰值、4K TTFT 或 4K 下 16 并发吞吐。</footer>'
+].join('');
+</script>
+</html>

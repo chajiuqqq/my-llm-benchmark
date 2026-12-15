@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#312921;background:#faf9f5;font:20px/1.5 Arial,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1152px;margin:auto;padding:46px 52px}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{font-size:17px;font-weight:600;letter-spacing:1px;color:#77675b}
+header{border-bottom:1px solid #d9d1c7;padding-bottom:18px}
+strong,em{color:#b64e2c;font-style:normal;font-weight:700}
+h1{font:700 48px/1.3 "Noto Serif CJK SC";margin:28px 0 12px;letter-spacing:-1px}
+p{margin:6px 0;color:#64584f}
+section{background:white;border:1px solid #e5e0d8;border-radius:13px;padding:24px 30px;margin:22px 0}
+h2{font-size:25px;margin:0;border-left:4px solid #d97757;padding-left:13px;line-height:1.2}
+small,aside{font-size:17px;color:#695e54}
+aside{line-height:1.8}footer{margin-top:22px;border-top:1px solid #d9d1c7;padding-top:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:28px 0}
+.stat{background:#f3eee5;padding:18px 22px;border-radius:10px}
+.stat:first-child{background:#f9e8dd}
+.stat b{display:block;font:700 41px/1.3 Georgia;color:#a84524;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin-top:17px;text-align:right;font-size:21px}
+td,th{padding:10px 6px;border-bottom:1px solid #eeeae3}tr:last-child td{border:0}
+th{font-size:17px;color:#73675a;font-weight:500}
+td:first-child,th:first-child{text-align:left;font-weight:600}
+i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+section:has(.bar) table{table-layout:fixed}section:has(.bar) th:nth-child(2){width:46%}.bar{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.track{width:100%;height:13px;background:#f6f2ec;border-radius:3px}
+.fill{height:100%;border-radius:3px}
+.bar b{min-width:68px}svg{display:block;width:100%;margin-top:16px}
+.note{margin-top:14px;padding:12px 16px;background:#fcf2e9;border-radius:7px;font-size:18px}
+@media(max-width:700px){main{padding:16px}h1{font-size:29px}body,h2{font-size:16px}section{padding:14px 8px}.stats{gap:5px}.stat{padding:8px}.stat b{font-size:22px}table,th,small,aside,header,footer,.note{font-size:12px}td,th{padding:8px 2px}section:has(.bar) th:nth-child(2){width:36%}.bar{gap:3px}.bar b{min-width:33px}i{display:none}}
+</style>
+<main id="poster"></main>
+<script>
+const data={"theme":"minimal","model":"Qwen4-35B-A3B FP8","hardware":"DGX Spark  ·  NVIDIA GB10  ·  vLLM TP1 / PP1","tasks":[{"task":"prose_t0","speed":76.73,"ttft":98.42,"output":512,"tool":false},{"task":"prose_t1","speed":70.81,"ttft":97.58,"output":512,"tool":false},{"task":"code_t0","speed":99.08,"ttft":95.46,"output":512,"tool":false},{"task":"code_t1","speed":86.36,"ttft":109.69,"output":512,"tool":false},{"task":"image_t0","speed":81.54,"ttft":108.87,"output":446,"tool":false},{"task":"image_t1","speed":79.82,"ttft":109.53,"output":495,"tool":false},{"task":"agent_retry_bug","speed":81.05,"ttft":293.48,"output":361,"tool":true},{"task":"agent_kv_allocator","speed":80.39,"ttft":207.0,"output":611,"tool":true},{"task":"agent_sql_migration","speed":84.85,"ttft":170.92,"output":204,"tool":true},{"task":"agent_cuda_align","speed":88.91,"ttft":189.51,"output":166,"tool":true}],"source":"logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8/full-20261214/results/summary.md","rounds":3}
+const {runs,tasks}=data
+const colors=['#998577','#b58a34','#d97757']
+const fmt=value=>value==null?'—':value.toFixed(2)
+const stat=(name,value,detail)=>`<div class="stat">${name}<b>${value}</b><small>${detail}</small></div>`
+const panel=(title,unit,body)=>`<section><div class="line"><h2>${title}</h2><small>${unit}</small></div>${body}</section>`
+const table=(heads,rows)=>'<table><tr>'+heads.map(title=>'<th>'+title+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(value=>'<td>'+value+'</td>').join('')+'</tr>').join('')+'</table>'
+const legend=index=>`<i style="background:${colors[index]}"></i>${runs[index].name}`
+function compare(){
+ const concurrent=[1,2,4,8,16,32]
+ const values=key=>runs.map(run=>run.cells[key])
+ const delta=key=>{const [,old,now]=values(key);return old==null?'—':((now/old-1)*100).toFixed(1).replace(/^([0-9])/,'+$1').replace('-','−')+'%'}
+ const ratio=key=>fmt(values(key)[2]/values(key)[1])+'×'
+ const height=value=>value/400*320
+ const axis=[0,100,200,300,400].map(value=>`<text x="42" y="${369-height(value)}" text-anchor="end" fill="#77695f">${value}</text><path d="M55 ${362-height(value)}H985" stroke="#e6dfd5"/>`).join('')
+ const bars=concurrent.map((count,index)=>{
+ const center=132+index*154
+ return values('0 C'+count).map((value,series)=>{
+ const left=center+(series-1)*49
+ return `<rect x="${left-18}" y="${362-height(value)}" width="36" height="${height(value)}" rx="3" fill="${colors[series]}"/><text x="${left}" y="${351-height(value)}" font-size="16" font-weight="bold" fill="${series===2?'#b64e2c':'#675849'}">${value==null?'—':value.toFixed(1)}</text>`
+ }).join('')+`<text x="${center}" y="396" font-weight="bold">C${count}</text>`
+ }).join('')
+ const chart=`<svg viewBox="0 0 990 410" text-anchor="middle" font-size="18" fill="#483c31">${axis}${bars}</svg>`
+ const long=Object.keys(runs[2].cells).filter(key=>!key.startsWith('0 ')&&runs[2].cells[key]!=null)
+ return `<h1>${data.model} 推理吞吐对比</h1>
+ <p>与关闭 MTP 相比，DFlash2 在短输入下吞吐更高，但在 256K 双并发下降明显。</p>
+ <div class="stats">${stat('短输入 · C1',ratio('0 C1'),'相对关闭 MTP 的合计吞吐')}${stat('短输入 · C32',ratio('0 C32'),'相对关闭 MTP 的合计吞吐')}${stat('256K · C2',delta('256K C2'),'相对关闭 MTP 的吞吐变化')}</div>
+ ${panel('短输入下的合计吞吐',runs.map((run,index)=>legend(index)).join('　')+'　 tok/s',chart+'<small>横轴为目标并发数。短输入对应 0 档，前两组实际输入约 89 tokens，DFlash2 约 121–122 tokens。</small>')}
+ ${panel('长上下文下的合计吞吐','仅列 DFlash2 三轮均有效的组合  ·  tok/s',table(['输入档位 / 并发',...runs.map((run,index)=>legend(index)),'较关闭 MTP'],long.map(key=>[key,...values(key).map((value,index)=>index===2?'<em>'+fmt(value)+'</em>':fmt(value)),delta(key)]))+`<div class="note">256K 下，DFlash2 从单并发的 ${fmt(values('256K C1')[2])} 降至双并发的 ${fmt(values('256K C2')[2])} tok/s。32K 双并发也略低于关闭 MTP。</div>`)}
+ <aside>${runs.map(run=>run.name+' '+run.rounds+' 轮 / 输出上限 '+run.limit).join('　·　')} tokens<br>取稳态合计吞吐中位数。任一轮无效或缺测记为 —，不计为零。百分比按表中数值计算。<br>256K 目标输入分别为 252,928 / 260,608 / 260,608 tokens。批处理预算、槽位等参数也有差异，结果反映整套部署表现。</aside>`
+}
+function quick(){
+ const names=['故事 · T0','故事 · T1','代码 · T0','代码 · T1','图像 · T0','图像 · T1','重试逻辑修复','KV 分配器','SQL 迁移','CUDA 对齐']
+ const best=tasks.reduce((first,next)=>first.speed>next.speed?first:next)
+ const agents=tasks.slice(6)
+ const group=(start,end)=>table(['任务','<span style="display:block;text-align:right">解码速度 · tok/s</span>','首 token · ms','输出 tokens'],tasks.slice(start,end).map((task,index)=>[names[start+index],`<div class="bar"><div class="track"><div class="fill" style="width:${task.speed}%;background:#d97757"></div></div><b>${fmt(task.speed)}</b></div>`,fmt(task.ttft),task.output]))
+ return `<h1>DFlash2 任务实测 <em>Quick</em></h1><p>${data.model}　·　新增测试，历史两组无对应数据。</p>
+ <div class="stats">${stat('最快解码',fmt(best.speed),names[tasks.indexOf(best)]+'　tok/s')}${stat('任务通过',tasks.length+' / '+tasks.length,'每项均通过 '+data.rounds+' 轮测试')}${stat('Agent 工具调用',agents.filter(task=>task.tool).length+' / '+agents.length,'全部任务均触发工具调用')}</div>
+ ${panel('文本、代码与图像','T0 / T1 表示采样温度 0 / 1',group(0,6))}
+ ${panel('Agent 工具调用','每项包含两次模型请求',group(6,10)+'<div class="note">Agent 解码速度按两次有效输出总量除以两次解码总时长计算。首 token 时间为两次等待时间之和。</div>')}
+ <aside>各项取 ${data.rounds} 轮中位数。条形共用 0–100 tok/s 刻度。Quick 统计单任务解码速度，不与稳态合计吞吐横比。</aside>`
+}
+document.querySelector('main').innerHTML=`<header><strong>SPARK 189A　 /　 ${runs?'BASELINE':'QUICK'}</strong>${data.hardware}</header>${runs?compare():quick()}<footer><span>QWEN4　 /　 GB10　 ·　 2026.12</span><span>${runs?'12.07　MTP-7　　 12.14　关闭 MTP · DFlash2':'12.14　DFlash2　 /　 FP8 KV'}</span></footer>`
+</script></html>

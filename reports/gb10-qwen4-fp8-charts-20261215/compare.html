@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#312921;background:#faf9f5;font:20px/1.5 Arial,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1152px;margin:auto;padding:46px 52px}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{font-size:17px;font-weight:600;letter-spacing:1px;color:#77675b}
+header{border-bottom:1px solid #d9d1c7;padding-bottom:18px}
+strong,em{color:#b64e2c;font-style:normal;font-weight:700}
+h1{font:700 48px/1.3 "Noto Serif CJK SC";margin:28px 0 12px;letter-spacing:-1px}
+p{margin:6px 0;color:#64584f}
+section{background:white;border:1px solid #e5e0d8;border-radius:13px;padding:24px 30px;margin:22px 0}
+h2{font-size:25px;margin:0;border-left:4px solid #d97757;padding-left:13px;line-height:1.2}
+small,aside{font-size:17px;color:#695e54}
+aside{line-height:1.8}footer{margin-top:22px;border-top:1px solid #d9d1c7;padding-top:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:28px 0}
+.stat{background:#f3eee5;padding:18px 22px;border-radius:10px}
+.stat:first-child{background:#f9e8dd}
+.stat b{display:block;font:700 41px/1.3 Georgia;color:#a84524;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin-top:17px;text-align:right;font-size:21px}
+td,th{padding:10px 6px;border-bottom:1px solid #eeeae3}tr:last-child td{border:0}
+th{font-size:17px;color:#73675a;font-weight:500}
+td:first-child,th:first-child{text-align:left;font-weight:600}
+i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+section:has(.bar) table{table-layout:fixed}section:has(.bar) th:nth-child(2){width:46%}.bar{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.track{width:100%;height:13px;background:#f6f2ec;border-radius:3px}
+.fill{height:100%;border-radius:3px}
+.bar b{min-width:68px}svg{display:block;width:100%;margin-top:16px}
+.note{margin-top:14px;padding:12px 16px;background:#fcf2e9;border-radius:7px;font-size:18px}
+@media(max-width:700px){main{padding:16px}h1{font-size:29px}body,h2{font-size:16px}section{padding:14px 8px}.stats{gap:5px}.stat{padding:8px}.stat b{font-size:22px}table,th,small,aside,header,footer,.note{font-size:12px}td,th{padding:8px 2px}section:has(.bar) th:nth-child(2){width:36%}.bar{gap:3px}.bar b{min-width:33px}i{display:none}}
+</style>
+<main id="poster"></main>
+<script>
+const data={"theme":"minimal","model":"Qwen4-35B-A3B FP8","hardware":"DGX Spark  ·  NVIDIA GB10  ·  vLLM TP1 / PP1","runs":[{"name":"原版 FP8（关闭 MTP）","source":"logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1/baseline-nomtp-20261214/results-2round/summary.md","rounds":2,"limit":512,"cells":{"0 C1":31.07,"0 C2":57.59,"0 C4":null,"0 C8":135.75,"0 C16":186.9,"0 C32":268.34,"4K C1":30.21,"4K C2":null,"4K C4":null,"4K C8":null,"4K C16":186.63,"4K C32":258.34,"32K C1":30.72,"32K C2":55.89,"32K C4":null,"32K C8":null,"32K C16":182.49,"32K C32":261.56,"128K C1":30.54,"128K C2":55.86,"128K C4":null,"128K C8":127.26,"128K C16":null,"128K C32":null,"256K C1":30.11,"256K C2":54.83,"256K C4":null,"256K C8":null,"256K C16":null,"256K C32":null}},{"name":"DFlash2","source":"logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8/full-20261214/results/summary.md","rounds":3,"limit":512,"cells":{"0 C1":67.74,"0 C2":101.33,"0 C4":147.97,"0 C8":212.93,"0 C16":301.89,"0 C32":394.51,"4K C1":null,"4K C2":null,"4K C4":null,"4K C8":169.24,"4K C16":null,"4K C32":null,"32K C1":null,"32K C2":52.19,"32K C4":null,"32K C8":null,"32K C16":null,"32K C32":null,"128K C1":59.89,"128K C2":null,"128K C4":null,"128K C8":null,"128K C16":null,"128K C32":null,"256K C1":59.09,"256K C2":7.18,"256K C4":null,"256K C8":null,"256K C16":null,"256K C32":null}}]}
+const {runs}=data
+const colors=['#b58a34','#d97757']
+const fmt=value=>value==null?'—':value.toFixed(2)
+const stat=(name,value,detail)=>`<div class="stat">${name}<b>${value}</b><small>${detail}</small></div>`
+const panel=(title,unit,body)=>`<section><div class="line"><h2>${title}</h2><small>${unit}</small></div>${body}</section>`
+const table=(heads,rows)=>'<table><tr>'+heads.map(title=>'<th>'+title+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(value=>'<td>'+value+'</td>').join('')+'</tr>').join('')+'</table>'
+const legend=index=>`<i style="background:${colors[index]}"></i>${runs[index].name}`
+function compare(){
+ const concurrent=[1,2,4,8,16,32]
+ const values=key=>runs.map(run=>run.cells[key])
+ const delta=key=>{const [old,now]=values(key);return old==null?'—':((now/old-1)*100).toFixed(1).replace(/^([0-9])/,'+$1').replace('-','−')+'%'}
+ const ratio=key=>fmt(values(key)[1]/values(key)[0])+'×'
+ const height=value=>value/400*320
+ const axis=[0,100,200,300,400].map(value=>`<text x="42" y="${369-height(value)}" text-anchor="end" fill="#77695f">${value}</text><path d="M55 ${362-height(value)}H985" stroke="#e6dfd5"/>`).join('')
+ const bars=concurrent.map((count,index)=>{
+ const center=132+index*154
+ return values('0 C'+count).map((value,series)=>{
+ const left=center+(series-0.5)*60
+ return `<rect x="${left-23}" y="${362-height(value)}" width="46" height="${height(value)}" rx="3" fill="${colors[series]}"/><text x="${left}" y="${351-height(value)}" font-size="18" font-weight="bold" fill="${series===1?'#b64e2c':'#675849'}">${value==null?'—':value.toFixed(1)}</text>`
+ }).join('')+`<text x="${center}" y="396" font-weight="bold">C${count}</text>`
+ }).join('')
+ const chart=`<svg viewBox="0 0 990 410" text-anchor="middle" font-size="18" fill="#483c31">${axis}${bars}</svg>`
+ const long=Object.keys(runs[1].cells).filter(key=>!key.startsWith('0 ')&&runs[1].cells[key]!=null)
+ return `<h1>${data.model} 推理吞吐对比</h1>
+ <p>短输入下，两组均有效的并发档位中，DFlash2 吞吐更高。256K 双并发时，原版 FP8 更快。</p>
+ <div class="stats">${stat('短输入 · C1',ratio('0 C1'),'相对关闭 MTP 的合计吞吐')}${stat('短输入 · C32',ratio('0 C32'),'相对关闭 MTP 的合计吞吐')}${stat('256K · C2',delta('256K C2'),'相对关闭 MTP 的吞吐变化')}</div>
+ ${panel('短输入下的合计吞吐',runs.map((run,index)=>legend(index)).join('　')+'　 tok/s',chart+'<small>横轴为目标并发数。短输入对应 0 档，原版 FP8实际输入约 89 tokens，DFlash2 约 121–122 tokens。</small>')}
+ ${panel('长上下文下的合计吞吐','仅列 DFlash2 三轮均有效的组合  ·  tok/s',table(['输入档位 / 并发',...runs.map((run,index)=>legend(index)),'较关闭 MTP'],long.map(key=>[key,...values(key).map((value,index)=>index===1?'<em>'+fmt(value)+'</em>':fmt(value)),delta(key)]))+`<div class="note">256K 下，DFlash2 从单并发的 ${fmt(values('256K C1')[1])} 降至双并发的 ${fmt(values('256K C2')[1])} tok/s。32K 双并发也略低于关闭 MTP。</div>`)}
+ <aside>${runs.map(run=>run.name+' '+run.rounds+' 轮 / 输出上限 '+run.limit).join('　·　')} tokens<br>取稳态合计吞吐中位数。任一轮无效或缺测记为 —，不计为零。百分比按表中数值计算。<br>256K 目标输入均为 260,608 tokens。批处理预算、槽位等参数也有差异，结果反映整套部署表现。</aside>`
+}
+document.querySelector('main').innerHTML=`<header><strong>SPARK 189A　 /　 BASELINE</strong>${data.hardware}</header>${compare()}<footer><span>QWEN4　 /　 GB10　 ·　 2026.12</span><span>原版 FP8（关闭 MTP）　/　 DFlash2</span></footer>`
+</script></html>

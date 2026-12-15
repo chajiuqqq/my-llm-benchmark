@@ -1,0 +1,131 @@
+{
+  "theme": "minimal",
+  "eyebrow": "QWEN4-35B-A3B · DGX SPARK",
+  "meta": "社区方案 · 2026-12",
+  "title": "四套优化路径，四种速度取舍",
+  "subtitle": "量化 <span class=\"sep\">×</span> 推测解码 <span class=\"sep\">×</span> 内核与引擎",
+  "header_note": "单 GB10 / SM121 为主 · 四张卡展示各方案标志性单用户最高吞吐",
+  "sections": [
+    {
+      "type": "cards",
+      "columns": 4,
+      "items": [
+        {
+          "index": "01",
+          "title": "cfkydev",
+          "tag": "双机 / 1M",
+          "color": "#D97757",
+          "peak": {
+            "value": "280.6",
+            "unit": "tok/s",
+            "context": "双 Spark · Code greedy · 768 out",
+            "secondary": "单 Spark 同口径 <b>219.5</b>"
+          },
+          "params": "ctx 65K / 1M · max 16 · KV BF16",
+          "blocks": [
+            { "chips": ["NVFP4 + FP8", "SGLang", "TP=1 / 2"] }
+          ]
+        },
+        {
+          "index": "02",
+          "title": "Preston FP8",
+          "tag": "质量优先",
+          "color": "#6A8EA4",
+          "peak": {
+            "value": "95.4",
+            "unit": "tok/s",
+            "context": "Code · T=0 · 首轮中位数",
+            "secondary": "Agent turns <b>80.4</b>"
+          },
+          "params": "ctx 262K · util 0.60 · KV FP8",
+          "blocks": [
+            { "chips": ["严格 FP8", "vLLM", "DFlash2"] }
+          ]
+        },
+        {
+          "index": "03",
+          "title": "Preston NVFP4",
+          "tag": "均衡",
+          "color": "#8A9A5B",
+          "peak": {
+            "value": "195.8",
+            "unit": "tok/s",
+            "context": "fast · Agent · thinking on",
+            "secondary": "standard 同口径 <b>106.5</b>"
+          },
+          "params": "ctx 262K · util 0.60 · KV FP8",
+          "blocks": [
+            { "chips": ["NVFP4", "vLLM / Hibana", "DFlash2"] }
+          ]
+        },
+        {
+          "index": "04",
+          "title": "Tony",
+          "tag": "速度极限",
+          "color": "#B5838D",
+          "peak": {
+            "value": "78.22",
+            "unit": "tok/s",
+            "context": "fast-plus · 512 out · thinking off · 冷 9K",
+            "secondary": "head 更稳妥 <b>61.2</b>"
+          },
+          "params": "ctx 262K · 8 streams · cache off",
+          "blocks": [
+            { "chips": ["TensorFold", "MXFP8", "DFlash2"] }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "优化落点与代价",
+      "columns": [
+        { "title": "方案", "width": "18%" },
+        { "title": "生成方式", "width": "25%" },
+        { "title": "量化范围", "width": "27%" },
+        { "title": "质量 / 风险", "width": "30%" }
+      ],
+      "rows": [
+        {
+          "cells": [
+            { "type": "rowhead", "text": "cfkydev", "color": "#D97757" },
+            { "type": "text", "text": "SGLang + SM121 kernels；block=8；TP=2 加 RoCE" },
+            { "type": "text", "text": "专家 NVFP4 · dense FP8 · KV BF16" },
+            { "type": "text", "text": "Top-1 94.53%；1M recall 5/5；patch 维护成本高" }
+          ]
+        },
+        {
+          "cells": [
+            { "type": "rowhead", "text": "Preston FP8", "color": "#6A8EA4" },
+            { "type": "text", "text": "vLLM Compose；DFlash2 3 tokens；固定镜像 digest" },
+            { "type": "text", "text": "专家 / dense / KV 均 FP8；无 4-bit" },
+            { "type": "text", "text": "Gate 35/38，与 stock 相同；T=0 不确定" }
+          ]
+        },
+        {
+          "cells": [
+            { "type": "rowhead", "text": "Preston NVFP4", "color": "#8A9A5B" },
+            { "type": "text", "text": "standard 用 vLLM · fast 用 Hibana + expert skipping" },
+            { "type": "text", "text": "专家 NVFP4；dense FP8 / NVFP4；KV FP8" },
+            { "type": "text", "text": "standard 更稳；fast 换引擎且非严格无损" }
+          ]
+        },
+        {
+          "cells": [
+            { "type": "rowhead", "text": "Tony", "color": "#B5838D" },
+            { "type": "text", "text": "TensorFold 源码构建 · table warm / graph 调优" },
+            { "type": "text", "text": "head 仅输出头 MXFP8；fast-plus 量化 563 个张量" },
+            { "type": "text", "text": "无思考算术 206/400；不支持图像" }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "label": "比较边界",
+    "items": [
+      "均为原作者自报，本仓库未复现。Code、Agent、不同输出长度与 thinking 设置不同，<b>不可直接排名</b>。",
+      "cfkydev 的 280.6 来自<b>双 Spark</b>；Preston 195.8 与 Tony 78.22 均为各自方案的<b>速度上限档</b>，不是默认配置。"
+    ]
+  }
+}

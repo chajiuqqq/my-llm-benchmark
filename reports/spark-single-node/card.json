@@ -1,0 +1,178 @@
+{
+  "theme": "minimal",
+  "title": "DGX Spark 单机推理实测",
+  "date": "2026.12.15",
+  "model": "Qwen3.6-35B-A3B · NVFP4",
+  "config": "1 × GB10",
+  "perf": {
+    "owner": "Chris",
+    "input": 4096,
+    "output": 8192,
+    "rounds": 5,
+    "ctx0": {
+      "input": 77,
+      "singleUserTps": [105.20603290812383, 109.5197378761469, 106.94175418430241, 112.22509430174007, 101.166603411001]
+    },
+    "references": {
+      "source": "../qwen3.6-35b-a3b-hardware-comparison-20261206/spark-scatter/scatter-data.json",
+      "short": {
+        "name": "GPUwerk",
+        "input": "约 70–80",
+        "output": 512,
+        "tps": 120.0
+      },
+      "long": {
+        "name": "THe-Plague",
+        "input": "4K",
+        "output": 256,
+        "tps": 95.2
+      }
+    },
+    "scatter": {"local": [[77, 106.94], [4096, 100.7], [32768, 66.01], [131072, 32.18], [252928, 18.52]], "gpuwerk": [75, 120.0], "gpuwerk_nomtp": [75, 82.0], "plague_mtp3_1k": [1024, 92.2], "plague_mtp3_4k": [4096, 95.2]},
+    "ttft": 484.31,
+    "rows": [
+      [
+        1,
+        100.7,
+        99.47
+      ],
+      [
+        2,
+        82.05,
+        162.58
+      ],
+      [
+        4,
+        58.06,
+        229.71
+      ],
+      [
+        8,
+        40.01,
+        319.07
+      ],
+      [
+        16,
+        24.28,
+        400.06
+      ],
+      [
+        32,
+        12.6,
+        442.73
+      ]
+    ],
+    "threshold": 20
+  },
+  "eval": {
+    "owner": "Leaf",
+    "rows": [
+      [
+        "C-Eval",
+        "中文综合",
+        1220,
+        1346,
+        "Qwen 原版",
+        90
+      ],
+      [
+        "GPQA-Diamond",
+        "科学推理",
+        164,
+        198,
+        "NVIDIA NVFP4",
+        84.8
+      ],
+      [
+        "HumanEval",
+        "代码生成 · Pass@1",
+        143,
+        164
+      ]
+    ]
+  },
+  "platform": {
+    "model": "Qwen3.8-27B",
+    "labels": [
+      "短请求 · 32 并发",
+      "长请求 · 8 并发"
+    ],
+    "units": [
+      "77 → 256",
+      "1K → 1K"
+    ],
+    "rows": [
+      [
+        "Spark GB10",
+        "Leaf",
+        "vLLM Bench",
+        [
+          195.13,
+          11.28
+        ],
+        [
+          67.58,
+          11.3
+        ],
+        "FP8 / NVFP4 算子"
+      ],
+      [
+        "AMD AI Max+ 395",
+        "Jianning",
+        "AIPerf",
+        [
+          89.35,
+          12.5
+        ],
+        [
+          46.72,
+          12.27
+        ],
+        "Quark AWQ-MXFP4"
+      ]
+    ],
+    "note": "Spark 整模权重精度待确认。两端的模型配置和压测工具不同，结果仅供对照。"
+  },
+  "community": {
+    "model": "Qwen4-35B-A3B · FP8",
+    "owner": "Chris",
+    "labels": [
+      "单用户",
+      "32 并发"
+    ],
+    "units": [
+      "单请求",
+      "整机"
+    ],
+    "rows": [
+      [
+        "基线 · 无 MTP",
+        "2 轮",
+        "89",
+        31.32,
+        268.34
+      ],
+      [
+        "社区版 · DFlash2",
+        "3 轮",
+        "约 122",
+        70.08,
+        394.51
+      ]
+    ],
+    "note": "上表为短提示持续压测，两组输入长度与轮次不同。代码生成单独测量。",
+    "code": [
+      103.55,
+      87.47,
+      99.08
+    ]
+  },
+  "sources": [
+    "logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/full-20261206/results",
+    "reference/Leaf-qwen3.6-eval-2026-12-14",
+    "reference/Leaf-qwen3.8-spark-gb10-2026-12-14",
+    "reference/Jianning-qwen3.8-amd-aimax-395-2026-12-15",
+    "logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1/baseline-nomtp-20261214/results-2round",
+    "logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8/full-20261214/results"
+  ]
+}

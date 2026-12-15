@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1710" viewBox="0 0 1600 1710" role="img" aria-labelledby="title desc">
+  <title id="title">本地实测模型与硬件汇总</title>
+  <desc id="desc">GB10 两个模型按短提示、4K、32K、128K、256K 输入分组，每组展示单用户吞吐、TTFT 均值、输入输出 token，以及每用户二十、五十、一百 token 每秒时的并发与整机吞吐。下方展示 RTX PRO 6000 和 GB300 的 4K 数据。</desc>
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#11151a"/>
+      <stop offset="1" stop-color="#0b0e12"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2129"/>
+      <stop offset="1" stop-color="#151a21"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ee7c0"/>
+      <stop offset="1" stop-color="#6ee7c0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4bf68"/>
+      <stop offset="1" stop-color="#f4bf68" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a5adff"/>
+      <stop offset="1" stop-color="#a5adff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .num { font-family: "DejaVu Sans", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; }
+      .scene { fill: #f3f6fa; font-size: 22px; font-weight: 700; }
+      .token { fill: #929cab; font-size: 14px; }
+      .metric-label { fill: #8d98a7; font-size: 14px; }
+      .metric-value { fill: #f3f6fa; font-size: 30px; font-weight: 700; }
+      .metric-unit { fill: #929cab; font-size: 14px; }
+      .capacity-label { fill: #a7b1bf; font-size: 14px; }
+      .capacity-value { fill: #eef2f8; font-size: 20px; font-weight: 700; }
+      .capacity-throughput { fill: #929cab; font-size: 14px; }
+      .model-title { fill: #f3f6fa; font-size: 21px; font-weight: 700; }
+      .model-config { fill: #929cab; font-size: 14px; }
+      .card-label { fill: #8d98a7; font-size: 13px; }
+      .card-value { fill: #eef2f8; font-size: 24px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1710" fill="url(#page)"/>
+
+  <g transform="translate(54 46)">
+    <text x="0" y="0" fill="#7f8a99" font-size="13" letter-spacing="3">LOCAL INFERENCE BENCHMARK</text>
+    <text x="0" y="47" fill="#f5f7fa" font-size="36" font-weight="700">本地实测模型 · 硬件性能汇总</text>
+    <text x="0" y="81" fill="#929cab" font-size="16">单用户 / TTFT 取 C1 · 容量为每用户平均 TPS 达标时的最高实测并发 · 三轮 / 五轮中位数</text>
+  </g>
+
+  <!-- GB10 section -->
+  <g transform="translate(54 150)">
+    <rect width="1492" height="1020" rx="22" fill="url(#panel)" stroke="#2a323d" filter="url(#shadow)"/>
+    <path d="M22 0 H1470 Q1492 0 1492 22 V5 H0 V22 Q0 0 22 0" fill="url(#mint)"/>
+    <text x="28" y="47" fill="#e8faf3" font-size="28" font-weight="700">GB10</text>
+    <text x="126" y="46" fill="#929cab" font-size="15">NVIDIA GB10 · 单卡 · 121.69 GiB 统一内存</text>
+    <text x="1464" y="46" text-anchor="end" fill="#6ee7c0" font-size="14">5 档输入 × 2 个模型</text>
+
+    <g transform="translate(28 76)">
+      <text x="0" y="20" fill="#6ee7c0" font-size="14" font-weight="700" letter-spacing="1">QWEN3.6-35B-A3B</text>
+      <text x="0" y="44" class="model-config">NVFP4 · vLLM · TP1 · MTP-3</text>
+    </g>
+
+    <g transform="translate(28 136)">
+      <rect width="1436" height="238" rx="14" fill="#202730" stroke="#313a46"/>
+      <text x="20" y="34" class="scene">短提示</text>
+      <text x="115" y="34" class="token">77 input → 8,192 output target</text>
+      <line x1="20" y1="50" x2="1416" y2="50" stroke="#333d49"/>
+
+      <text x="20" y="76" class="metric-label">单用户吞吐</text>
+      <text x="20" y="113" class="metric-value num">107</text>
+      <text x="88" y="113" class="metric-unit">tok/s</text>
+      <text x="240" y="76" class="metric-label">TTFT 均值</text>
+      <text x="240" y="113" class="metric-value num">63.82</text>
+      <text x="344" y="113" class="metric-unit">ms</text>
+
+      <line x1="480" y1="66" x2="480" y2="146" stroke="#333d49"/>
+      <line x1="800" y1="66" x2="800" y2="146" stroke="#333d49"/>
+      <line x1="1120" y1="66" x2="1120" y2="146" stroke="#333d49"/>
+
+      <text x="508" y="76" class="capacity-label">≥20 tok/s / 用户</text>
+      <text x="508" y="111" class="capacity-value num">32 用户</text>
+      <text x="628" y="111" class="capacity-throughput num">659 tok/s</text>
+      <text x="828" y="76" class="capacity-label">≥50 tok/s / 用户</text>
+      <text x="828" y="111" class="capacity-value num">4 用户</text>
+      <text x="948" y="111" class="capacity-throughput num">244 tok/s</text>
+      <text x="1148" y="76" class="capacity-label">≥100 tok/s / 用户</text>
+      <text x="1148" y="111" class="capacity-value num">1 用户</text>
+      <text x="1268" y="111" class="capacity-throughput num">105 tok/s</text>
+
+      <line x1="20" y1="164" x2="1416" y2="164" stroke="#333d49"/>
+      <text x="20" y="191" class="token">4K 输入</text>
+      <text x="125" y="191" class="token">4,096 → 8,192</text>
+      <text x="340" y="191" class="num" fill="#f3f6fa" font-size="17" font-weight="700">101 tok/s<tspan dx="28" fill="#8d98a7" font-size="14" font-weight="400">TTFT 484.31 ms</tspan></text>
+      <text x="508" y="191" class="num" fill="#6ee7c0" font-size="17" font-weight="700">16 用户<tspan dx="14" fill="#a7b1bf" font-size="14" font-weight="400">400 tok/s</tspan></text>
+      <text x="828" y="191" class="num" fill="#eef2f8" font-size="17" font-weight="700">4 用户<tspan dx="14" fill="#a7b1bf" font-size="14" font-weight="400">230 tok/s</tspan></text>
+      <text x="1148" y="191" class="num" fill="#eef2f8" font-size="17" font-weight="700">1 用户<tspan dx="14" fill="#a7b1bf" font-size="14" font-weight="400">99 tok/s</tspan></text>
+
+      <line x1="20" y1="208" x2="1416" y2="208" stroke="#333d49"/>
+      <text x="20" y="230" class="token">32K 输入</text>
+      <text x="125" y="230" class="token">32,768 → 8,192</text>
+      <text x="340" y="230" class="num" fill="#f3f6fa" font-size="17" font-weight="700">66 tok/s<tspan dx="28" fill="#8d98a7" font-size="14" font-weight="400">TTFT 4,713.27 ms</tspan></text>
+      <text x="508" y="230" class="num" fill="#6ee7c0" font-size="17" font-weight="700">4 用户<tspan dx="14" fill="#a7b1bf" font-size="14" font-weight="400">139 tok/s</tspan></text>
+      <text x="828" y="230" class="num" fill="#eef2f8" font-size="17" font-weight="700">2 用户<tspan dx="14" fill="#a7b1bf" font-size="14" font-weight="400">109 tok/s</tspan></text>
+      <text x="1148" y="230" class="num" fill="#eef2f8" font-size="17" font-weight="700">1 用户<tspan dx="14" fill="#a7b1bf" font-size="14" font-weight="400">66 tok/s</tspan></text>
+    </g>
+
+    <g transform="translate(28 386)">
+      <rect width="1436" height="76" rx="12" fill="#202730" stroke="#313a46"/>
+      <text x="20" y="31" class="scene" style="font-size:19px">128K 输入</text>
+      <text x="20" y="55" class="token">131,072 → 8,192</text>
+      <text x="340" y="32" class="num" fill="#f3f6fa" font-size="18" font-weight="700">32 tok/s</text>
+      <text x="340" y="56" class="token">TTFT 34,122.91 ms</text>
+      <text x="508" y="32" class="num" fill="#6ee7c0" font-size="18" font-weight="700">≥20：2 用户</text>
+      <text x="508" y="56" class="token">54 tok/s</text>
+      <text x="828" y="32" class="num" fill="#737f8f" font-size="17">≥50：未达到</text>
+      <text x="1148" y="32" class="num" fill="#737f8f" font-size="17">≥100：未达到</text>
+    </g>
+
+    <g transform="translate(28 474)">
+      <rect width="1436" height="76" rx="12" fill="#202730" stroke="#313a46"/>
+      <text x="20" y="31" class="scene" style="font-size:19px">256K 输入</text>
+      <text x="20" y="55" class="token">252,928 → 8,192</text>
+      <text x="340" y="32" class="num" fill="#f3f6fa" font-size="18" font-weight="700">19 tok/s</text>
+      <text x="340" y="56" class="token">TTFT 103,541.37 ms</text>
+      <text x="508" y="32" class="num" fill="#737f8f" font-size="17">≥20：未达到</text>
+      <text x="828" y="32" class="num" fill="#737f8f" font-size="17">≥50：未达到</text>
+      <text x="1148" y="32" class="num" fill="#737f8f" font-size="17">≥100：未达到</text>
+    </g>
+
+    <g transform="translate(28 580)">
+      <text x="0" y="20" fill="#6ee7c0" font-size="14" font-weight="700" letter-spacing="1">QWEN4-35B-A3B</text>
+      <text x="0" y="44" class="model-config">FP8 · vLLM · TP1 · MTP-7</text>
+    </g>
+
+    <g transform="translate(28 640)">
+      <rect width="1436" height="230" rx="14" fill="#202730" stroke="#313a46"/>
+      <text x="20" y="31" class="scene" style="font-size:19px">短提示</text>
+      <text x="115" y="31" class="token">89 input → 8,192 output target</text>
+      <text x="340" y="31" class="num" fill="#f3f6fa" font-size="18" font-weight="700">23 tok/s</text>
+      <text x="340" y="55" class="token">TTFT 152.53 ms</text>
+      <text x="508" y="31" class="num" fill="#6ee7c0" font-size="18" font-weight="700">≥20：1 用户</text>
+      <text x="508" y="55" class="token">22 tok/s</text>
+      <text x="828" y="31" class="num" fill="#737f8f" font-size="17">≥50：未达到</text>
+      <text x="1148" y="31" class="num" fill="#737f8f" font-size="17">≥100：未达到</text>
+
+      <line x1="20" y1="72" x2="1416" y2="72" stroke="#333d49"/>
+      <text x="20" y="101" class="scene" style="font-size:19px">4K 输入</text>
+      <text x="115" y="101" class="token">4,096 → 8,192</text>
+      <text x="340" y="101" class="num" fill="#f3f6fa" font-size="18" font-weight="700">23 tok/s</text>
+      <text x="340" y="125" class="token">TTFT 776.91 ms</text>
+      <text x="508" y="101" class="num" fill="#6ee7c0" font-size="18" font-weight="700">≥20：1 用户</text>
+      <text x="508" y="125" class="token">22 tok/s</text>
+      <text x="828" y="101" class="num" fill="#737f8f" font-size="17">≥50：未达到</text>
+      <text x="1148" y="101" class="num" fill="#737f8f" font-size="17">≥100：未达到</text>
+
+      <line x1="20" y1="142" x2="1416" y2="142" stroke="#333d49"/>
+      <text x="20" y="171" class="scene" style="font-size:19px">32K 输入</text>
+      <text x="115" y="171" class="token">32,768 → 8,192</text>
+      <text x="340" y="171" class="num" fill="#f3f6fa" font-size="18" font-weight="700">22 tok/s</text>
+      <text x="340" y="195" class="token">TTFT 1,070.54 ms</text>
+      <text x="508" y="171" class="num" fill="#6ee7c0" font-size="18" font-weight="700">≥20：1 用户</text>
+      <text x="508" y="195" class="token">22 tok/s</text>
+      <text x="828" y="171" class="num" fill="#737f8f" font-size="17">≥50：未达到</text>
+      <text x="1148" y="171" class="num" fill="#737f8f" font-size="17">≥100：未达到</text>
+    </g>
+
+    <g transform="translate(28 882)">
+      <rect width="706" height="76" rx="12" fill="#202730" stroke="#313a46"/>
+      <text x="20" y="31" class="scene" style="font-size:19px">128K 输入</text>
+      <text x="20" y="55" class="token">131,072 → 8,192</text>
+      <text x="250" y="31" class="num" fill="#f3f6fa" font-size="18" font-weight="700">21 tok/s</text>
+      <text x="250" y="55" class="token">TTFT 786.72 ms</text>
+      <text x="470" y="31" class="num" fill="#6ee7c0" font-size="17" font-weight="700">≥20：1 · 21 tok/s</text>
+      <text x="470" y="55" class="num" fill="#737f8f" font-size="14">≥50 / ≥100：未达到</text>
+    </g>
+    <g transform="translate(758 882)">
+      <rect width="706" height="76" rx="12" fill="#202730" stroke="#313a46"/>
+      <text x="20" y="31" class="scene" style="font-size:19px">256K 输入</text>
+      <text x="20" y="55" class="token">252,928 → 8,192</text>
+      <text x="250" y="31" class="num" fill="#f3f6fa" font-size="18" font-weight="700">22 tok/s</text>
+      <text x="250" y="55" class="token">TTFT 1,088.34 ms</text>
+      <text x="470" y="31" class="num" fill="#6ee7c0" font-size="17" font-weight="700">≥20：1 · 22 tok/s</text>
+      <text x="470" y="55" class="num" fill="#737f8f" font-size="14">≥50 / ≥100：未达到</text>
+    </g>
+
+    <text x="28" y="992" fill="#7f8a99" font-size="12">TTFT 均值：原始结果 ttft_avg 的五轮中位数；容量：满足每用户阈值且整机吞吐仍增长的最高实测并发。</text>
+  </g>
+
+  <!-- RTX PRO 6000 -->
+  <g transform="translate(54 1200)">
+    <rect width="730" height="420" rx="20" fill="url(#panel)" stroke="#2a323d" filter="url(#shadow)"/>
+    <path d="M20 0 H710 Q730 0 730 20 V4 H0 V20 Q0 0 20 0" fill="url(#amber)"/>
+    <text x="24" y="43" fill="#fff5e7" font-size="25" font-weight="700">RTX PRO 6000</text>
+    <text x="24" y="69" fill="#929cab" font-size="13">Blackwell · PCIe · 96 GB · 无 NVLink · 4K Decode</text>
+
+    <g transform="translate(24 90)">
+      <rect width="682" height="92" rx="12" fill="#202730" stroke="#313a46"/>
+      <text x="16" y="26" class="model-title" style="font-size:19px">Qwen3.6-35B-A3B</text>
+      <text x="16" y="49" class="model-config" style="font-size:12px">NVFP4 · 1 卡 TP1 · MTP-3</text>
+      <text x="16" y="76" class="num" fill="#f3f6fa" font-size="18" font-weight="700">330 tok/s<tspan dx="18" fill="#8d98a7" font-size="12" font-weight="400">TTFT 3 ms</tspan><tspan dx="18" fill="#f4bf68" font-size="15" font-weight="700">≥20：32 · 3,387 tok/s</tspan></text>
+    </g>
+    <g transform="translate(24 192)">
+      <rect width="682" height="92" rx="12" fill="#202730" stroke="#313a46"/>
+      <text x="16" y="26" class="model-title" style="font-size:19px">DeepSeek-V4.1-Flash · TP4</text>
+      <text x="16" y="49" class="model-config" style="font-size:12px">BF16 · 4 卡 · DSpark-7</text>
+      <text x="16" y="76" class="num" fill="#f3f6fa" font-size="18" font-weight="700">214 tok/s<tspan dx="18" fill="#8d98a7" font-size="12" font-weight="400">TTFT 5 ms</tspan><tspan dx="18" fill="#f4bf68" font-size="15" font-weight="700">≥20：32 · 1,309 tok/s</tspan></text>
+    </g>
+    <g transform="translate(24 294)">
+      <rect width="682" height="92" rx="12" fill="#202730" stroke="#313a46"/>
+      <text x="16" y="26" class="model-title" style="font-size:19px">DeepSeek-V4.1-Flash · TP6</text>
+      <text x="16" y="49" class="model-config" style="font-size:12px">BF16 · 6 卡 · DSpark-7</text>
+      <text x="16" y="76" class="num" fill="#f3f6fa" font-size="18" font-weight="700">206 tok/s<tspan dx="18" fill="#8d98a7" font-size="12" font-weight="400">TTFT 5 ms</tspan><tspan dx="18" fill="#f4bf68" font-size="15" font-weight="700">≥20：32 · 1,299 tok/s</tspan></text>
+    </g>
+    <text x="24" y="406" fill="#7f8a99" font-size="11">aiserver03 · 2026-12-04 / 05 · 来源 logging/pro6000-*</text>
+  </g>
+
+  <!-- GB300 -->
+  <g transform="translate(816 1200)">
+    <rect width="730" height="420" rx="20" fill="url(#panel)" stroke="#2a323d" filter="url(#shadow)"/>
+    <path d="M20 0 H710 Q730 0 730 20 V4 H0 V20 Q0 0 20 0" fill="url(#violet)"/>
+    <text x="24" y="43" fill="#eef0ff" font-size="25" font-weight="700">GB300</text>
+    <text x="24" y="69" fill="#929cab" font-size="13">NVIDIA GB300 · 单卡 · 256,703 MiB · 4K Decode</text>
+
+    <g transform="translate(24 90)">
+      <rect width="682" height="132" rx="12" fill="#202730" stroke="#313a46"/>
+      <text x="16" y="27" class="model-title" style="font-size:19px">Qwen3.6-35B-A3B</text>
+      <text x="16" y="51" class="model-config" style="font-size:12px">NVFP4 · TP1 · MTP-3</text>
+      <text x="16" y="82" class="num" fill="#f3f6fa" font-size="18" font-weight="700">630 tok/s<tspan dx="18" fill="#8d98a7" font-size="12" font-weight="400">TTFT 2 ms</tspan><tspan dx="18" fill="#a5adff" font-size="15" font-weight="700">≥20：32 · 7,335 tok/s</tspan></text>
+      <text x="16" y="111" fill="#7f8a99" font-size="12">≥50：32 用户 · 7,335 tok/s　／　≥100：32 用户 · 7,335 tok/s</text>
+    </g>
+    <g transform="translate(24 232)">
+      <rect width="682" height="132" rx="12" fill="#202730" stroke="#313a46"/>
+      <text x="16" y="27" class="model-title" style="font-size:19px">DeepSeek-V4.1-Flash</text>
+      <text x="16" y="51" class="model-config" style="font-size:12px">NVFP4 · TP1 · DSpark-2 · Engram · 无推测基准</text>
+      <text x="16" y="82" class="num" fill="#f3f6fa" font-size="18" font-weight="700">83 tok/s<tspan dx="18" fill="#8d98a7" font-size="12" font-weight="400">TTFT 12 ms</tspan><tspan dx="18" fill="#a5adff" font-size="15" font-weight="700">≥20：8 · 187 tok/s</tspan></text>
+      <text x="16" y="111" fill="#7f8a99" font-size="12">≥50：2 用户 · 112 tok/s　／　≥100：未达到</text>
+    </g>
+    <text x="24" y="406" fill="#7f8a99" font-size="11">gb3admin · 2026-12-05 / 08 · 来源 logging/*gb300*</text>
+  </g>
+
+  <line x1="54" y1="1650" x2="1546" y2="1650" stroke="#29313b"/>
+  <text x="54" y="1678" fill="#7f8a99" font-size="12">输入 / 输出单位：token；吞吐单位：输出 tok/s；无效样本不替代、不插值。</text>
+  <text x="1546" y="1678" text-anchor="end" fill="#7f8a99" font-size="12">数据截至 2026-12-13</text>
+</svg>

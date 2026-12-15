@@ -1,0 +1,79 @@
+{
+  "theme": "minimal",
+  "model": "Qwen4-35B-A3B FP8",
+  "hardware": "DGX Spark  ·  NVIDIA GB10  ·  vLLM TP1 / PP1",
+  "tasks": [
+    {
+      "task": "prose_t0",
+      "speed": 76.73,
+      "ttft": 98.42,
+      "output": 512,
+      "tool": false
+    },
+    {
+      "task": "prose_t1",
+      "speed": 70.81,
+      "ttft": 97.58,
+      "output": 512,
+      "tool": false
+    },
+    {
+      "task": "code_t0",
+      "speed": 99.08,
+      "ttft": 95.46,
+      "output": 512,
+      "tool": false
+    },
+    {
+      "task": "code_t1",
+      "speed": 86.36,
+      "ttft": 109.69,
+      "output": 512,
+      "tool": false
+    },
+    {
+      "task": "image_t0",
+      "speed": 81.54,
+      "ttft": 108.87,
+      "output": 446,
+      "tool": false
+    },
+    {
+      "task": "image_t1",
+      "speed": 79.82,
+      "ttft": 109.53,
+      "output": 495,
+      "tool": false
+    },
+    {
+      "task": "agent_retry_bug",
+      "speed": 81.05,
+      "ttft": 293.48,
+      "output": 361,
+      "tool": true
+    },
+    {
+      "task": "agent_kv_allocator",
+      "speed": 80.39,
+      "ttft": 207.0,
+      "output": 611,
+      "tool": true
+    },
+    {
+      "task": "agent_sql_migration",
+      "speed": 84.85,
+      "ttft": 170.92,
+      "output": 204,
+      "tool": true
+    },
+    {
+      "task": "agent_cuda_align",
+      "speed": 88.91,
+      "ttft": 189.51,
+      "output": 166,
+      "tool": true
+    }
+  ],
+  "source": "logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8/full-20261214/results/summary.md",
+  "rounds": 3
+}

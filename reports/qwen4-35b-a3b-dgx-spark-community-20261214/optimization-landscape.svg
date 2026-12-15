@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1800" height="1340" viewBox="0 0 1800 1340" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">Qwen4-35B-A3B DGX Spark 四套社区方案横向梳理</title>
+  <desc id="svgDesc">对比 cfkydev、Preston FP8、Preston NVFP4 和 Tony 四套方案的部署引擎、量化与推测解码、关键部署参数、单用户最高输出吞吐、质量证据与风险。性能均为作者自报，未在本仓库复现，不同测试口径不能直接排名。</desc>
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10151c"/>
+      <stop offset="1" stop-color="#090c11"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a222c"/>
+      <stop offset="1" stop-color="#121821"/>
+    </linearGradient>
+    <linearGradient id="track" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="1" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="speedHighlight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8d477" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#f8d477" stop-opacity="0.04"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#8ea0b7"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .num { font-family: "DejaVu Sans", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; }
+      .mono { font-family: "DejaVu Sans Mono", "Noto Sans Mono CJK SC", monospace; }
+      .heading { fill: #f3f7fb; font-size: 40px; font-weight: 700; }
+      .subtitle { fill: #a2afc0; font-size: 18px; }
+      .colHead { fill: #a7b5c8; font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+      .rowLabel { fill: #8fa0b6; font-size: 16px; font-weight: 700; }
+      .rowHint { fill: #708096; font-size: 12px; }
+      .title { fill: #f3f7fb; font-size: 27px; font-weight: 700; }
+      .subtitleSmall { fill: #8fa0b6; font-size: 14px; }
+      .body { fill: #c1ccda; font-size: 15px; }
+      .small { fill: #8999ae; font-size: 13px; }
+      .metric { fill: #f8d477; font-size: 49px; font-weight: 700; }
+      .link { fill: #78c8ed; font-size: 13px; text-decoration: underline; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1340" fill="url(#page)"/>
+
+  <g transform="translate(56 43)">
+    <text x="0" y="0" fill="#7f91a8" font-size="14" letter-spacing="3">QWEN4-35B-A3B · DGX SPARK · COMMUNITY OPTIMIZATION LANDSCAPE</text>
+    <text x="0" y="49" class="heading">四套社区方案：优化路径与单用户速度</text>
+    <text x="0" y="83" class="subtitle">单 GB10 / SM121 为主 · 部署参数、生成方式、量化、质量证据与最高单用户输出吞吐</text>
+    <g transform="translate(1435 19)">
+      <rect x="-18" y="-24" width="292" height="58" rx="12" fill="#1d2632" stroke="#354154"/>
+      <circle cx="0" cy="-3" r="5" fill="#f8d477"/>
+      <text x="15" y="2" fill="#c4cfdd" font-size="14">原作者自报 · 本仓库未复现</text>
+      <text x="15" y="23" fill="#7f90a7" font-size="12">不同 client / 输出长度 / thinking 不可直排</text>
+    </g>
+  </g>
+
+  <path d="M136 249 H1664" stroke="url(#track)" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="56" y="222" fill="#73839a" font-size="12">更偏官方 / 低风险</text>
+  <text x="1484" y="222" fill="#73839a" font-size="12">更偏极限速度 / 自建引擎</text>
+  <text x="615" y="222" fill="#8ea0b7" font-size="12">混合精度 + 推测解码 + 内核 / 执行调优</text>
+
+  <g transform="translate(56 274)">
+    <rect width="1688" height="946" rx="24" fill="url(#panel)" stroke="#2b3746" filter="url(#shadow)"/>
+
+    <g transform="translate(0 0)">
+      <rect x="1" y="1" width="422" height="82" rx="23" fill="#213045"/>
+      <path d="M24 1 H399 Q422 1 422 24 V82 H1 V24 Q1 1 24 1" fill="#69b8e8" fill-opacity="0.55"/>
+      <text x="26" y="37" class="title">cfkydev</text>
+      <text x="26" y="62" class="subtitleSmall">NVFP4 · 1M 上下文 · 1× / 2×</text>
+      <text x="414" y="35" text-anchor="end" fill="#9dc9e5" font-size="13">HF checkpoint</text>
+      <text x="414" y="58" text-anchor="end" fill="#7b8ea5" font-size="12">SGLang + RoCEnante</text>
+    </g>
+    <g transform="translate(422 0)">
+      <rect x="1" y="1" width="422" height="82" fill="#252333"/>
+      <path d="M24 1 H399 Q422 1 422 24 V82 H1 V24 Q1 1 24 1" fill="#b4a0ec" fill-opacity="0.6"/>
+      <text x="26" y="37" class="title">Preston FP8</text>
+      <text x="26" y="62" class="subtitleSmall">官方权重 · 质量与功能优先</text>
+      <text x="414" y="35" text-anchor="end" fill="#c9bceb" font-size="13">vLLM Compose</text>
+      <text x="414" y="58" text-anchor="end" fill="#8c83a6" font-size="12">固定镜像 digest</text>
+    </g>
+    <g transform="translate(844 0)">
+      <rect x="1" y="1" width="422" height="82" fill="#22352f"/>
+      <path d="M24 1 H399 Q422 1 422 24 V82 H1 V24 Q1 1 24 1" fill="#6bd2ae" fill-opacity="0.6"/>
+      <text x="26" y="37" class="title">Preston NVFP4</text>
+      <text x="26" y="62" class="subtitleSmall">通用默认 · standard / fast</text>
+      <text x="414" y="35" text-anchor="end" fill="#9bddc3" font-size="13">vLLM / Hibana</text>
+      <text x="414" y="58" text-anchor="end" fill="#7e9f92" font-size="12">FP8 KV · 高并发优先</text>
+    </g>
+    <g transform="translate(1266 0)">
+      <rect x="1" y="1" width="422" height="82" rx="23" fill="#392f24"/>
+      <path d="M24 1 H399 Q422 1 422 24 V82 H1 V24 Q1 1 24 1" fill="#efb86f" fill-opacity="0.62"/>
+      <text x="26" y="37" class="title">Tony</text>
+      <text x="26" y="62" class="subtitleSmall">多引擎 A/B · TensorFold 极限速度</text>
+      <text x="414" y="35" text-anchor="end" fill="#edc896" font-size="13">vLLM / SGLang / TF</text>
+      <text x="414" y="58" text-anchor="end" fill="#ae9474" font-size="12">统一 client 对照</text>
+    </g>
+
+    <line x1="1" y1="226" x2="1687" y2="226" stroke="#2e3a49"/>
+
+    <g transform="translate(0 238)">
+      <text x="18" y="28" class="rowLabel">部署 / 生成方式</text>
+      <text x="18" y="51" class="rowHint">ENGINE · SPECULATION</text>
+
+      <g transform="translate(211 10)">
+        <text x="0" y="24" fill="#dbe7f3" font-size="16" font-weight="700">SGLang · TP=1</text>
+        <text x="0" y="49" class="body">SM121 定制 kernels + lossless pack</text>
+        <text x="0" y="72" class="body">DFlash2 block=8 · block verification</text>
+        <text x="0" y="100" class="small">镜像 lmsysorg/sglang:qwen4（未固定）</text>
+        <text x="0" y="120" class="small">TP=2 加 RoCEnante：≤2 MB 走 RDMA，否则 NCCL</text>
+      </g>
+      <g transform="translate(633 10)">
+        <text x="0" y="24" fill="#e4dcf7" font-size="16" font-weight="700">vLLM · TP=1</text>
+        <text x="0" y="49" class="body">官方 FP8 checkpoint + 241 层 online FP8</text>
+        <text x="0" y="72" class="body">DFlash2 3 tokens · probabilistic + block reject</text>
+        <text x="0" y="100" class="small">vllm-openai:qwen4-arm64-cu132</text>
+        <text x="0" y="120" class="small mono">sha256:d835af2…951d67</text>
+      </g>
+      <g transform="translate(1055 10)">
+        <text x="0" y="24" fill="#d9f2e8" font-size="16" font-weight="700">standard：vLLM · TP=1</text>
+        <text x="0" y="49" class="body">RadixArk NVFP4 + 在线 dense 量化</text>
+        <text x="0" y="72" class="body">DFlash2 3 tokens · 同 FP8 镜像 digest</text>
+        <text x="0" y="100" class="small">fast：Hibana 源码构建 @4073e1f</text>
+        <text x="0" y="120" class="small">3-bit GPTQ experts + DFlash2 / n-gram</text>
+      </g>
+      <g transform="translate(1477 10)">
+        <text x="0" y="24" fill="#f6e6cf" font-size="16" font-weight="700">TensorFold · TP=1</text>
+        <text x="0" y="49" class="body">源码构建 1.3.8 · DFlash2</text>
+        <text x="0" y="72" class="body">lossless 运行期开关：table warm / graph</text>
+        <text x="0" y="100" class="small">vLLM / SGLang 也提供 CONTEXT / SPEED</text>
+        <text x="0" y="120" class="small">vLLM MTP=1；SGLang DFlash2 block=8</text>
+      </g>
+    </g>
+
+    <line x1="211" y1="382" x2="1687" y2="382" stroke="#2e3a49"/>
+
+    <g transform="translate(0 394)">
+      <text x="18" y="28" class="rowLabel">量化了哪些部分</text>
+      <text x="18" y="51" class="rowHint">WEIGHTS · KV · DRAFTER</text>
+
+      <g transform="translate(211 10)">
+        <text x="0" y="24" fill="#8fc9eb" font-size="16" font-weight="700">混合精度派生 checkpoint</text>
+        <text x="0" y="48" class="body">Experts：NVFP4 W4A4 · PLE：FP8</text>
+        <text x="0" y="71" class="body">131 个 dense linear：BF16 → FP8 128×128</text>
+        <text x="0" y="94" class="body">KV：BF16 · GDN state：FP32</text>
+        <text x="0" y="117" class="small">其余 shared / router / norm 等保持原精度</text>
+      </g>
+      <g transform="translate(633 10)">
+        <text x="0" y="24" fill="#c7b7ec" font-size="16" font-weight="700">严格 FP8 / BF16，无 4-bit</text>
+        <text x="0" y="48" class="body">Routed experts：原生 FP8 128×128</text>
+        <text x="0" y="71" class="body">Dense：online fp8_per_block（241 层）</text>
+        <text x="0" y="94" class="body">KV + indexer KV：FP8</text>
+        <text x="0" y="117" class="small">Drafter LM head：FP8 · MLP / FC：FP8</text>
+      </g>
+      <g transform="translate(1055 10)">
+        <text x="0" y="24" fill="#91d9bb" font-size="16" font-weight="700">standard：NVFP4 + FP8 + BF16</text>
+        <text x="0" y="48" class="body">Experts：NVFP4 W4A4</text>
+        <text x="0" y="71" class="body">GDN / shared：weight-only NVFP4</text>
+        <text x="0" y="94" class="body">Attention：FP8 · indexer：BF16 · KV：FP8</text>
+        <text x="0" y="117" class="small">fast：experts 进一步压到 W3 GPTQ</text>
+      </g>
+      <g transform="translate(1477 10)">
+        <text x="0" y="24" fill="#ecc38d" font-size="16" font-weight="700">按 profile 改变权重</text>
+        <text x="0" y="48" class="body">lossless：不改权重，仅运行期优化</text>
+        <text x="0" y="71" class="body">head：仅 lm_head → MXFP8</text>
+        <text x="0" y="94" class="body">fast / fast-plus：320 / 563 tensors → MXFP8</text>
+        <text x="0" y="117" class="small">基础：RadixArk NVFP4 · 原生 KV BF16</text>
+      </g>
+    </g>
+
+    <line x1="211" y1="538" x2="1687" y2="538" stroke="#2e3a49"/>
+
+    <g transform="translate(0 550)">
+      <text x="18" y="28" class="rowLabel">关键部署参数</text>
+      <text x="18" y="51" class="rowHint">CONTEXT · MEMORY · KV</text>
+
+      <g transform="translate(211 10)">
+        <text x="0" y="24" class="body">默认：ctx 65,536 · pool 524,288</text>
+        <text x="0" y="47" class="body">1M：ctx 1,048,576 · pool 1,064,960</text>
+        <text x="0" y="70" class="body">mem 0.82（1M 0.80） · chunk prefill 4K</text>
+        <text x="0" y="93" class="body">max running 16 · mamba cache 128（1M 64）</text>
+        <text x="0" y="116" class="small">CPU：P-core 5–9,15–19 · 支持完整 1M</text>
+      </g>
+      <g transform="translate(633 10)">
+        <text x="0" y="24" class="body">ctx 262,144 · GPU mem util 0.60</text>
+        <text x="0" y="47" class="body">KV pool 1,335,430 tokens ≈ 5.1 × 262K</text>
+        <text x="0" y="70" class="body">FP8 KV · prefix cache 开启</text>
+        <text x="0" y="93" class="body">Engram / PLE disk offload 开启</text>
+        <text x="0" y="116" class="small">Marlin · atomic add 关闭 · tools / reasoning</text>
+      </g>
+      <g transform="translate(1055 10)">
+        <text x="0" y="24" class="body">ctx 262,144 · GPU mem util 0.60</text>
+        <text x="0" y="47" class="body">KV pool 1,893,582 tokens ≈ 7.2 × 262K</text>
+        <text x="0" y="70" class="body">FP8 KV · prefix cache 开启</text>
+        <text x="0" y="93" class="body">Marlin · Engram / PLE disk offload</text>
+        <text x="0" y="116" class="small">fast 可跳过低排名 experts，偏离 full routing</text>
+      </g>
+      <g transform="translate(1477 10)">
+        <text x="0" y="24" class="body">ctx 262,144 · 8 streams × 262K</text>
+        <text x="0" y="47" class="body">prompt cache 关闭（开启使 cache-hit 慢约 12%）</text>
+        <text x="0" y="70" class="body">memory guard：MemAvailable &lt;14 GiB 杀服务</text>
+        <text x="0" y="93" class="body">vLLM CONTEXT：KV pool 3,145,728 · util 0.62</text>
+        <text x="0" y="116" class="small">SPEED：n-gram 表留 RAM，KV 仅 596,285</text>
+      </g>
+    </g>
+
+    <line x1="211" y1="694" x2="1687" y2="694" stroke="#2e3a49"/>
+
+    <g transform="translate(0 706)">
+      <text x="18" y="37" class="rowLabel">单用户最高吞吐</text>
+      <text x="18" y="61" class="rowHint">OUTPUT TOK/S · C1</text>
+      <text x="18" y="91" class="small">作者自报</text>
+      <text x="18" y="112" class="small">各方案标志性读数</text>
+      <text x="18" y="142" fill="#d8b968" font-size="12">注意测试口径</text>
+
+      <g transform="translate(207 0)">
+        <rect x="0" y="0" width="419" height="180" rx="14" fill="#1b2a39" stroke="#35546e"/>
+        <text x="20" y="27" fill="#93b9d4" font-size="12">2× TP=2 · RoCEnante · 双 Spark</text>
+        <text x="20" y="91" class="metric num">280.6</text>
+        <text x="201" y="91" fill="#d8c17e" font-size="17">tok/s</text>
+        <text x="20" y="121" class="body">Code · greedy · 768-token 输出</text>
+        <text x="20" y="147" class="small">1× TP=1 同口径：219.5 tok/s</text>
+        <text x="20" y="168" class="small">C8 合计：847.9（code 512 tok/req）</text>
+      </g>
+      <g transform="translate(629 0)">
+        <rect x="0" y="0" width="419" height="180" rx="14" fill="#252233" stroke="#4d416b"/>
+        <text x="20" y="27" fill="#b8a6df" font-size="12">官方 FP8 · 单 Spark · vLLM</text>
+        <text x="20" y="91" class="metric num">95.4</text>
+        <text x="161" y="91" fill="#d8c17e" font-size="17">tok/s</text>
+        <text x="20" y="121" class="body">Code · T=0 · bench_quick 首轮中位数</text>
+        <text x="20" y="147" class="small">Agent turns：80.4（sampled · thinking on）</text>
+        <text x="20" y="168" class="small">C8 合计：206.1 · 100K prompt：92.9</text>
+      </g>
+      <g transform="translate(1051 0)">
+        <rect x="0" y="0" width="419" height="180" rx="14" fill="#20332b" stroke="#3b6652"/>
+        <text x="20" y="27" fill="#91c9ae" font-size="12">FAST · 单 Spark · Hibana 极限档</text>
+        <text x="20" y="91" class="metric num">195.8</text>
+        <text x="181" y="91" fill="#d8c17e" font-size="17">tok/s</text>
+        <text x="20" y="121" class="body">Agent turns · sampled · thinking on · tools</text>
+        <text x="20" y="147" class="small">standard 同口径：106.5 tok/s</text>
+        <text x="20" y="168" class="small">fast C8 合计：320.3 · 100K：144.7</text>
+      </g>
+      <g transform="translate(1473 0)">
+        <rect x="0" y="0" width="419" height="180" rx="14" fill="url(#speedHighlight)" stroke="#8a6734"/>
+        <text x="20" y="27" fill="#d9b77d" font-size="12">FAST-PLUS · 单 Spark · 极限速度档</text>
+        <text x="20" y="91" class="metric num">78.22</text>
+        <text x="191" y="91" fill="#d8c17e" font-size="17">tok/s</text>
+        <text x="20" y="121" class="body">统一 A/B · 512 out · thinking off · 冷 ~9K</text>
+        <text x="20" y="147" class="small">head：61.2（perf）/ 60.6–61.8（A/B）</text>
+        <text x="20" y="168" class="small">fast-plus C8 合计：223.3（perf.py）</text>
+      </g>
+    </g>
+
+    <line x1="211" y1="908" x2="1687" y2="908" stroke="#2e3a49"/>
+
+    <g transform="translate(0 920)">
+      <text x="18" y="26" class="rowLabel">质量证据 / 风险</text>
+
+      <g transform="translate(211 10)">
+        <text x="0" y="22" fill="#92c6e4" font-size="14" font-weight="700">保真度 + 1M 行为</text>
+        <text x="0" y="44" class="small">Top-1 94.53% · KLD 0.00278 · 1M recall 5/5</text>
+        <text x="0" y="66" class="small">非通用 benchmark；运行期 patch 需适配引擎版本</text>
+        <text x="194" y="101" class="link">
+          <a xlink:href="cfkydev-nvfp4.md" target="_blank">查看来源与原始指标 →</a>
+        </text>
+      </g>
+      <g transform="translate(633 10)">
+        <text x="0" y="22" fill="#c4b2e7" font-size="14" font-weight="700">官方权重 · 质量证据最完整</text>
+        <text x="0" y="44" class="small">Gate 35/38，与 stock FP8 相同 · 0 regression</text>
+        <text x="0" y="66" class="small">T=0 非 bit-exact；Marlin 路径有明确确定性取舍</text>
+        <text x="194" y="101" class="link">
+          <a xlink:href="preston-fp8-vllm.md" target="_blank">查看 gate 与测试边界 →</a>
+        </text>
+      </g>
+      <g transform="translate(1055 10)">
+        <text x="0" y="22" fill="#92d0b4" font-size="14" font-weight="700">standard 稳妥 · fast 有精度取舍</text>
+        <text x="0" y="44" class="small">standard 各项 ≥ v1.0.0；fast code 3/4、list 28/40</text>
+        <text x="0" y="66" class="small">fast 换引擎 + expert skipping，不是严格无损</text>
+        <text x="194" y="101" class="link">
+          <a xlink:href="preston-nvfp4-vllm.md" target="_blank">查看 standard / fast 对照 →</a>
+        </text>
+      </g>
+      <g transform="translate(1477 10)">
+        <text x="0" y="22" fill="#dfb981" font-size="14" font-weight="700">head 折中 · fast-plus 算术下降</text>
+        <text x="0" y="44" class="small">无思考算术：head 240/400 · fast-plus 206/400</text>
+        <text x="0" y="66" class="small">TF 不支持图像；小规模自建 gate，非公开评测</text>
+        <text x="194" y="101" class="link">
+          <a xlink:href="tony-dgx-spark.md" target="_blank">查看 TensorFold 实验矩阵 →</a>
+        </text>
+      </g>
+    </g>
+  </g>
+
+  <g transform="translate(56 1248)">
+    <rect x="0" y="0" width="1688" height="50" rx="12" fill="#181f29" stroke="#2c3745"/>
+    <text x="18" y="31" fill="#b5c1d1" font-size="13">读图结论：cfkydev 押注混合精度 / 内核与 1M；Preston FP8 保真；NVFP4 standard 均衡；fast / TensorFold 用更多量化换速度。</text>
+    <text x="1670" y="31" text-anchor="end" fill="#77899f" font-size="12">数据快照 2026-12-14 · 详见 README / INDEX</text>
+  </g>
+</svg>

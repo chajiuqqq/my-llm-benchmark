@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060" role="img" aria-labelledby="title desc">
+  <title id="title">本地实测模型与硬件汇总</title>
+  <desc id="desc">按 GB10、RTX PRO 6000、GB300 三类硬件分组，展示八个本地实测配置的模型名称、引擎与推测解码、4K 输入 Decode 的单用户吞吐、TTFT、每用户平均 TPS 不低于二十时的节点总吞吐，以及五十和一百 token 每秒以上的实测并发。</desc>
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101418"/>
+      <stop offset="1" stop-color="#090b0e"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1f26"/>
+      <stop offset="1" stop-color="#13171d"/>
+    </linearGradient>
+    <linearGradient id="gb10line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#62d6b5"/>
+      <stop offset="1" stop-color="#62d6b5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="proline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f2b65f"/>
+      <stop offset="1" stop-color="#f2b65f" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gb300line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8e9cff"/>
+      <stop offset="1" stop-color="#8e9cff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .num { font-family: "DejaVu Sans", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; }
+      .model { fill: #f5f7fa; font-size: 23px; font-weight: 700; }
+      .config { fill: #909aa8; font-size: 15px; }
+      .label { fill: #818b99; font-size: 14px; }
+      .value { fill: #edf1f7; font-size: 26px; font-weight: 700; }
+      .unit { fill: #909aa8; font-size: 14px; }
+      .chip { fill: #a8b1bf; font-size: 14px; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1060" fill="url(#page)"/>
+
+  <g transform="translate(54 44)">
+    <text x="0" y="0" fill="#7f8a99" font-size="14" letter-spacing="3">LOCAL INFERENCE BENCHMARK</text>
+    <text x="0" y="48" fill="#f5f7fa" font-size="38" font-weight="700">本地实测模型 · 硬件性能汇总</text>
+    <text x="0" y="84" fill="#909aa8" font-size="17">4K 输入 Decode · 三轮 / 五轮中位数 · 单节点合计输出 tok/s</text>
+    <g transform="translate(1200 28)">
+      <circle cx="0" cy="0" r="5" fill="#62d6b5"/>
+      <text x="15" y="5" fill="#a8b1bf" font-size="14">GB10</text>
+      <circle cx="93" cy="0" r="5" fill="#f2b65f"/>
+      <text x="108" y="5" fill="#a8b1bf" font-size="14">RTX PRO 6000</text>
+      <circle cx="264" cy="0" r="5" fill="#8e9cff"/>
+      <text x="279" y="5" fill="#a8b1bf" font-size="14">GB300</text>
+    </g>
+  </g>
+
+  <!-- GB10 -->
+  <g transform="translate(54 164)">
+    <rect width="476" height="812" rx="22" fill="url(#panel)" stroke="#2a313b" filter="url(#shadow)"/>
+    <path d="M22 0 H454 Q476 0 476 22 V5 H0 V22 Q0 0 22 0" fill="url(#gb10line)"/>
+    <text x="28" y="49" fill="#eaf7f2" font-size="28" font-weight="700">GB10</text>
+    <text x="28" y="78" fill="#909aa8" font-size="15">NVIDIA GB10 · 单卡 · 121.69 GiB 统一内存</text>
+
+    <g transform="translate(28 108)">
+      <rect width="420" height="190" rx="14" fill="#20262e" stroke="#2d3540"/>
+      <text x="20" y="36" class="model">Qwen3.6-35B-A3B</text>
+      <text x="20" y="62" class="config">NVFP4 · vLLM · TP1 · MTP-3</text>
+      <text x="20" y="94" class="label">单用户 · C1</text>
+      <text x="170" y="94" class="label">TTFT · 4K C1</text>
+      <text x="292" y="94" class="label">≥20 总吞吐</text>
+      <text x="20" y="128" class="value num">101</text>
+      <text x="66" y="128" class="unit">tok/s</text>
+      <text x="170" y="128" class="value num">10</text>
+      <text x="211" y="128" class="unit">ms</text>
+      <text x="292" y="128" class="value num">400</text>
+      <text x="354" y="128" class="unit">tok/s</text>
+      <line x1="20" y1="148" x2="400" y2="148" stroke="#333b46"/>
+      <text x="20" y="174" class="chip"><tspan fill="#62d6b5" font-weight="700">≥20：16 用户</tspan><tspan dx="18">≥50：4</tspan><tspan dx="18">≥100：1</tspan></text>
+    </g>
+
+    <g transform="translate(28 318)">
+      <rect width="420" height="190" rx="14" fill="#20262e" stroke="#2d3540"/>
+      <text x="20" y="36" class="model">Qwen4-35B-A3B</text>
+      <text x="20" y="62" class="config">FP8 · vLLM · TP1 · MTP-7</text>
+      <text x="20" y="94" class="label">单用户 · C1</text>
+      <text x="170" y="94" class="label">TTFT · 4K C1</text>
+      <text x="292" y="94" class="label">≥20 总吞吐</text>
+      <text x="20" y="128" class="value num">23</text>
+      <text x="55" y="128" class="unit">tok/s</text>
+      <text x="170" y="128" class="value num">44</text>
+      <text x="211" y="128" class="unit">ms</text>
+      <text x="292" y="128" class="value num">22</text>
+      <text x="333" y="128" class="unit">tok/s</text>
+      <line x1="20" y1="148" x2="400" y2="148" stroke="#333b46"/>
+      <text x="20" y="174" class="chip"><tspan fill="#62d6b5" font-weight="700">≥20：1 用户</tspan><tspan dx="18">≥50：—</tspan><tspan dx="18">≥100：—</tspan></text>
+    </g>
+
+    <text x="28" y="558" fill="#788392" font-size="14">节点总吞吐取每用户平均 TPS ≥20 的最高实测并发。</text>
+    <text x="28" y="584" fill="#788392" font-size="14">Qwen4 仅基础矩阵，未执行独立峰值阶梯。</text>
+    <rect x="28" y="728" width="420" height="52" rx="10" fill="#151b21"/>
+    <text x="44" y="749" fill="#a8b1bf" font-size="13">2026-12-06 / 07 · spark-189a</text>
+    <text x="44" y="769" fill="#6f7b8b" font-size="12">来源：logging/gb10-*</text>
+  </g>
+
+  <!-- RTX PRO 6000 -->
+  <g transform="translate(562 164)">
+    <rect width="476" height="812" rx="22" fill="url(#panel)" stroke="#2a313b" filter="url(#shadow)"/>
+    <path d="M22 0 H454 Q476 0 476 22 V5 H0 V22 Q0 0 22 0" fill="url(#proline)"/>
+    <text x="28" y="49" fill="#fff5e7" font-size="28" font-weight="700">RTX PRO 6000</text>
+    <text x="28" y="78" fill="#909aa8" font-size="15">Blackwell · PCIe · 96 GB · 无 NVLink</text>
+
+    <g transform="translate(28 108)">
+      <rect width="420" height="170" rx="14" fill="#20262e" stroke="#2d3540"/>
+      <text x="20" y="34" class="model">Qwen3.6-35B-A3B</text>
+      <text x="20" y="59" class="config">NVFP4 · vLLM · 1 卡 TP1 · MTP-3</text>
+      <text x="20" y="88" class="label">单用户</text>
+      <text x="170" y="88" class="label">TTFT · 4K C1</text>
+      <text x="292" y="88" class="label">≥20 总吞吐</text>
+      <text x="20" y="121" class="value num">330</text>
+      <text x="78" y="121" class="unit">tok/s</text>
+      <text x="170" y="121" class="value num">3</text>
+      <text x="191" y="121" class="unit">ms</text>
+      <text x="292" y="121" class="value num">3,387</text>
+      <text x="374" y="121" class="unit">tok/s</text>
+      <line x1="20" y1="138" x2="400" y2="138" stroke="#333b46"/>
+      <text x="20" y="161" class="chip"><tspan fill="#f2b65f" font-weight="700">≥20：128 用户</tspan><tspan dx="14">≥50：96</tspan><tspan dx="14">≥100：32</tspan></text>
+    </g>
+
+    <g transform="translate(28 292)">
+      <rect width="420" height="170" rx="14" fill="#20262e" stroke="#2d3540"/>
+      <text x="20" y="34" class="model">DeepSeek-V4.1-Flash</text>
+      <text x="20" y="59" class="config">BF16 · vLLM · 4 卡 TP4 · DSpark-7</text>
+      <text x="20" y="88" class="label">单用户</text>
+      <text x="170" y="88" class="label">TTFT · 4K C1</text>
+      <text x="292" y="88" class="label">≥20 总吞吐</text>
+      <text x="20" y="121" class="value num">214</text>
+      <text x="78" y="121" class="unit">tok/s</text>
+      <text x="170" y="121" class="value num">5</text>
+      <text x="191" y="121" class="unit">ms</text>
+      <text x="292" y="121" class="value num">1,309</text>
+      <text x="374" y="121" class="unit">tok/s</text>
+      <line x1="20" y1="138" x2="400" y2="138" stroke="#333b46"/>
+      <text x="20" y="161" class="chip"><tspan fill="#f2b65f" font-weight="700">≥20：96 用户</tspan><tspan dx="14">≥50：16</tspan><tspan dx="14">≥100：4</tspan></text>
+    </g>
+
+    <g transform="translate(28 476)">
+      <rect width="420" height="170" rx="14" fill="#20262e" stroke="#2d3540"/>
+      <text x="20" y="34" class="model">DeepSeek-V4.1-Flash</text>
+      <text x="20" y="59" class="config">BF16 · vLLM · 6 卡 TP6 · DSpark-7</text>
+      <text x="20" y="88" class="label">单用户</text>
+      <text x="170" y="88" class="label">TTFT · 4K C1</text>
+      <text x="292" y="88" class="label">≥20 总吞吐</text>
+      <text x="20" y="121" class="value num">206</text>
+      <text x="78" y="121" class="unit">tok/s</text>
+      <text x="170" y="121" class="value num">5</text>
+      <text x="191" y="121" class="unit">ms</text>
+      <text x="292" y="121" class="value num">1,299</text>
+      <text x="374" y="121" class="unit">tok/s</text>
+      <line x1="20" y1="138" x2="400" y2="138" stroke="#333b46"/>
+      <text x="20" y="161" class="chip"><tspan fill="#f2b65f" font-weight="700">≥20：64 用户</tspan><tspan dx="14">≥50：16</tspan><tspan dx="14">≥100：4</tspan></text>
+    </g>
+
+    <g transform="translate(28 660)">
+      <rect width="420" height="120" rx="14" fill="#20262e" stroke="#2d3540"/>
+      <text x="20" y="31" class="model" style="font-size:21px">Qwen4-35B-A3B</text>
+      <text x="20" y="54" class="config">BF16 · vLLM · 1 卡 TP1 · MTP-3</text>
+      <text x="20" y="94" class="num" fill="#edf1f7" font-size="20" font-weight="700">C1 INVALID<tspan dx="20" fill="#818b99" font-size="13">≥20：16 用户</tspan><tspan dx="20" fill="#edf1f7" font-size="20" font-weight="700">930<tspan fill="#909aa8" font-size="13"> tok/s</tspan></tspan></text>
+    </g>
+
+    <text x="28" y="808" fill="#788392" font-size="12">Qwen4：4K C1 无效；≥20 / ≥50 / ≥100 = 16 / 16 / 4。</text>
+    <text x="28" y="832" fill="#788392" font-size="12">2026-12-04 / 05 / 08 · aiserver03</text>
+    <text x="28" y="852" fill="#6f7b8b" font-size="12">来源：logging/pro6000-*</text>
+  </g>
+
+  <!-- GB300 -->
+  <g transform="translate(1070 164)">
+    <rect width="476" height="812" rx="22" fill="url(#panel)" stroke="#2a313b" filter="url(#shadow)"/>
+    <path d="M22 0 H454 Q476 0 476 22 V5 H0 V22 Q0 0 22 0" fill="url(#gb300line)"/>
+    <text x="28" y="49" fill="#eef0ff" font-size="28" font-weight="700">GB300</text>
+    <text x="28" y="78" fill="#909aa8" font-size="15">NVIDIA GB300 · 单卡 · 256,703 MiB</text>
+
+    <g transform="translate(28 108)">
+      <rect width="420" height="220" rx="14" fill="#20262e" stroke="#2d3540"/>
+      <text x="20" y="36" class="model">Qwen3.6-35B-A3B</text>
+      <text x="20" y="62" class="config">NVFP4 · vLLM · TP1 · MTP-3</text>
+      <text x="20" y="96" class="label">单用户</text>
+      <text x="170" y="96" class="label">TTFT · 4K C1</text>
+      <text x="292" y="96" class="label">≥20 总吞吐</text>
+      <text x="20" y="131" class="value num">630</text>
+      <text x="78" y="131" class="unit">tok/s</text>
+      <text x="170" y="131" class="value num">2</text>
+      <text x="191" y="131" class="unit">ms</text>
+      <text x="292" y="131" class="value num">7,335</text>
+      <text x="392" y="131" class="unit">tok/s</text>
+      <line x1="20" y1="151" x2="400" y2="151" stroke="#333b46"/>
+      <text x="20" y="178" class="chip"><tspan fill="#8e9cff" font-weight="700">≥20：32 用户</tspan><tspan dx="14">≥50：32</tspan><tspan dx="14">≥100：32</tspan></text>
+      <text x="20" y="204" fill="#788392" font-size="12">4K 最高有效并发 C32；基础矩阵未覆盖 C64 / C128。</text>
+    </g>
+
+    <g transform="translate(28 348)">
+      <rect width="420" height="220" rx="14" fill="#20262e" stroke="#2d3540"/>
+      <text x="20" y="36" class="model" style="font-size:22px">DeepSeek-V4.1-Flash</text>
+      <text x="20" y="62" class="config">NVFP4 · vLLM · TP1 · DSpark-2 · Engram</text>
+      <text x="20" y="96" class="label">单用户</text>
+      <text x="170" y="96" class="label">TTFT · 4K C1</text>
+      <text x="292" y="96" class="label">≥20 总吞吐</text>
+      <text x="20" y="131" class="value num">83</text>
+      <text x="62" y="131" class="unit">tok/s</text>
+      <text x="170" y="131" class="value num">12</text>
+      <text x="211" y="131" class="unit">ms</text>
+      <text x="292" y="131" class="value num">187</text>
+      <text x="354" y="131" class="unit">tok/s</text>
+      <line x1="20" y1="151" x2="400" y2="151" stroke="#333b46"/>
+      <text x="20" y="178" class="chip"><tspan fill="#8e9cff" font-weight="700">≥20：8 用户</tspan><tspan dx="14">≥50：2</tspan><tspan dx="14">≥100：—</tspan></text>
+      <text x="20" y="204" fill="#788392" font-size="12">4K 取无推测解码配置；C8 为 24 tok/s / 用户。</text>
+    </g>
+
+    <rect x="28" y="612" width="420" height="116" rx="14" fill="#181e25" stroke="#2d3540"/>
+    <text x="44" y="642" fill="#d7dce5" font-size="16" font-weight="700">硬件观察</text>
+    <text x="44" y="671" fill="#909aa8" font-size="14">Qwen3.6 在 GB300 的 4K 单用户吞吐约为 GB10 的 6.3×，</text>
+    <text x="44" y="695" fill="#909aa8" font-size="14">≥20 总吞吐约为 RTX PRO 6000 单卡配置的 2.2×。</text>
+    <text x="44" y="716" fill="#6f7b8b" font-size="11">不同日期与配置的横向观察，不代表单一变量归因。</text>
+
+    <text x="28" y="784" fill="#788392" font-size="12">2026-12-07 / 08 · gb3admin</text>
+    <text x="28" y="808" fill="#6f7b8b" font-size="12">来源：logging/*gb300*</text>
+  </g>
+
+  <line x1="54" y1="1004" x2="1546" y2="1004" stroke="#252c35"/>
+  <text x="54" y="1034" fill="#7f8a99" font-size="13">口径：ctx=4K；单用户与 TTFT 取 C1；节点总吞吐取每用户平均 TPS ≥20 的最高有效并发；INVALID 不替代、不插值。</text>
+  <text x="1546" y="1034" text-anchor="end" fill="#7f8a99" font-size="13">单位：输出 tok/s · 数据截至 2026-12-11</text>
+</svg>

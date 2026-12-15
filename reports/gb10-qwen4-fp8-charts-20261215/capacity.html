@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#312921;background:#faf9f5;font:20px/1.5 Arial,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1152px;margin:auto;padding:46px 52px}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{font-size:17px;font-weight:600;letter-spacing:1px;color:#77675b}
+header{border-bottom:1px solid #d9d1c7;padding-bottom:18px}
+strong,em{color:#b64e2c;font-style:normal;font-weight:700}
+h1{font:700 48px/1.3 "Noto Serif CJK SC";margin:28px 0 12px;letter-spacing:-1px}
+p{margin:6px 0;color:#64584f}
+section{background:white;border:1px solid #e5e0d8;border-radius:13px;padding:24px 30px;margin:22px 0}
+h2{font-size:25px;margin:0;border-left:4px solid #d97757;padding-left:13px;line-height:1.2}
+small,aside{font-size:17px;color:#695e54}
+aside{line-height:1.8}footer{margin-top:22px;border-top:1px solid #d9d1c7;padding-top:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:28px 0}
+.stat{background:#f3eee5;padding:18px 22px;border-radius:10px}
+.stat:first-child{background:#f9e8dd}
+.stat b{display:block;font:700 41px/1.3 Georgia;color:#a84524;margin:4px 0}
+table{border-collapse:collapse;width:100%;margin-top:17px;text-align:right;font-size:21px}
+td,th{padding:10px 6px;border-bottom:1px solid #eeeae3}tr:last-child td{border:0}
+th{font-size:17px;color:#73675a;font-weight:500}
+td:first-child,th:first-child{text-align:left;font-weight:600}
+i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+section:has(.bar) table{table-layout:fixed}section:has(.bar) th:nth-child(2){width:46%}.bar{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.track{width:100%;height:13px;background:#f6f2ec;border-radius:3px}
+.fill{height:100%;border-radius:3px}
+.bar b{min-width:68px}svg{display:block;width:100%;margin-top:16px}
+.note{margin-top:14px;padding:12px 16px;background:#fcf2e9;border-radius:7px;font-size:18px}
+@media(max-width:700px){main{padding:16px}h1{font-size:29px}body,h2{font-size:16px}section{padding:14px 8px}.stats{gap:5px}.stat{padding:8px}.stat b{font-size:22px}table,th,small,aside,header,footer,.note{font-size:12px}td,th{padding:8px 2px}section:has(.bar) th:nth-child(2){width:36%}.bar{gap:3px}.bar b{min-width:33px}i{display:none}}
+.pair{display:grid;grid-template-columns:10% 1fr 10% 15%;align-items:center;gap:6px 14px;padding:13px 0;border-bottom:1px solid #eeeae3}
+.pair:last-child{border:0}.pair span{grid-row:span 2;font-weight:bold}.pair strong,.pair b{text-align:right}.pair .track{height:18px}.pair b{font-size:19px}
+td,th{text-align:center}td{font-size:19px;padding:8px 2px}td.pass{background:#fcf0e6;color:#a34726;font-weight:bold}td.missing{color:#afa69d}td:nth-child(2){font-size:16px}td:first-child{width:12%}td:nth-child(n+3){width:12%}tr:nth-child(odd) td{border-bottom:2px solid #dfd8d1}
+@media(max-width:700px){.pair{gap:5px;grid-template-columns:13% 1fr 11% 23%}.pair b,td:nth-child(2){font-size:11px}td,th{font-size:10px;padding:6px 1px}}
+</style>
+<main id="poster"></main>
+<script>
+const data={"theme":"minimal","model":"Qwen4-35B-A3B FP8","hardware":"DGX Spark  ·  NVIDIA GB10  ·  vLLM TP1 / PP1","runs":[{"name":"原版 FP8（关闭 MTP）","source":"logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1/baseline-nomtp-20261214/results-2round/samples.csv","rounds":2,"samples":{"0 C1":[31.4011848562318,31.242165727542915],"0 C2":[28.92701793001007,28.970145751738148],"0 C8":[17.766307688751432,18.003598514998004],"0 C16":[12.101603883647275,12.059315377213416],"0 C32":[8.624303932776014,8.854338029170084],"4K C1":[30.929140357421886,31.066946310351334],"4K C16":[11.158716172711108,11.329302053068428],"4K C32":[7.30601392295421,7.383659964030461],"32K C1":[31.037022723172036,31.030089307204577],"32K C2":[28.592983963034456,28.139479635749424],"32K C16":[11.28319796327586,11.370748181421224],"32K C32":[7.888169324112665,7.824023809213919],"128K C1":[30.731679781347758,30.704966534937864],"128K C2":[28.13301878436115,28.09875837676402],"128K C8":[16.9514488801591,17.142716008870902],"256K C1":[30.469241929944566,30.468497954287002],"256K C2":[27.75890267704984,27.97192922805632]}},{"name":"DFlash2","source":"logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8/full-20261214/results/samples.csv","rounds":3,"samples":{"0 C1":[70.08145164853202,68.33345587040512,71.44728172255871],"0 C2":[54.94161792975717,53.3862607486654,52.43355284838522],"0 C4":[38.62190697703856,39.32564791088549,39.07355287185011],"0 C8":[28.07310272639689,28.25746183463052,28.029057978757454],"0 C16":[21.03048576254609,20.6025698095251,20.980750208081957],"0 C32":[13.58835410599443,13.4548248853533,13.390435516268216],"4K C8":[23.38434391058314,23.006140651124177,23.873867893989416],"32K C2":[40.779559470802496,37.68085635531226,39.76707104076577],"128K C1":[64.96667873604638,71.86471742425942,76.98682672087449],"256K C1":[64.00809399007106,68.60250150545781,62.75019545182223],"256K C2":[9.873775989676897,9.501009502468024,9.915793328711052]}}],"threshold":20,"contexts":["0","4K","32K","128K","256K"],"levels":[1,2,4,8,16,32],"peak":{"source":"logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8/peak-20261215/results-peak/samples.csv","rounds":3,"samples":{"8K C2":[46.62055164453975,45.600108904999615,50.473797383545474]}}}
+const {runs}=data
+const colors=['#b58a34','#d97757']
+const fmt=value=>value==null?'—':value.toFixed(2)
+const stat=(name,value,detail)=>`<div class="stat">${name}<b>${value}</b><small>${detail}</small></div>`
+const panel=(title,unit,body)=>`<section><div class="line"><h2>${title}</h2><small>${unit}</small></div>${body}</section>`
+const table=(heads,rows)=>'<table><tr>'+heads.map(title=>'<th>'+title+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(value=>'<td>'+value+'</td>').join('')+'</tr>').join('')+'</table>'
+const legend=index=>`<i style="background:${colors[index]}"></i>${runs[index].name}`
+const {contexts,levels,threshold}=data
+const label=context=>context==='0'?'短输入':context
+const median=values=>{const sorted=[...values].sort((left,right)=>left-right);const middle=Math.floor(sorted.length/2);return sorted.length%2?sorted[middle]:(sorted[middle-1]+sorted[middle])/2}
+const speed=(run,context,count)=>run.samples[context+' C'+count]
+const passes=values=>values&&Math.min(...values)>=threshold
+const maximum=(run,context)=>levels.filter(count=>passes(speed(run,context,count))).pop()
+const scale=Math.max(...contexts.flatMap(context=>runs.map(run=>maximum(run,context))))
+const pairs=contexts.map(context=>`<div class="pair"><span>${label(context)}</span>${runs.map((run,index)=>{
+ const count=maximum(run,context)
+ return `<div class="track"><div class="fill" style="background:${colors[index]};width:${count/scale*100}%"></div></div><strong style="color:${index?'#ae4726':'#86621a'}">C${count}</strong><b>${fmt(median(speed(run,context,count)))} <small>tok/s</small></b>`
+}).join('')}</div>`).join('')
+const matrix='<table><tr><th>上下文</th><th>方案</th>'+levels.map(count=>'<th>C'+count+'</th>').join('')+'</tr>'+contexts.map(context=>runs.map((run,index)=>'<tr><td>'+(index?'':label(context))+'</td><td>'+(index?'DFlash2':'原版 FP8')+'</td>'+levels.map(count=>{
+ const values=speed(run,context,count)
+ return `<td class="${!values?'missing':passes(values)?'pass':''}">${values?fmt(median(values)):'—'}</td>`
+}).join('')+'</tr>').join('')).join('')+'</table>'
+function capacity(){
+ const peak=maximum(data.peak,'8K')
+ return `<h1>单请求 ≥ ${threshold} tok/s 的最高实测并发</h1>
+ <p>${data.model}　·　只统计每轮均有效、且每轮单请求平均速度均达标的档位。</p>
+ ${panel('各上下文的最高达标档位',legend(0)+'　'+legend(1),'<p><small>条长表示并发数，右侧为该档单请求速度的跨轮中位数。</small></p>'+pairs)}
+ ${panel('各并发档的单请求速度','橙底为达标档位　·　— 表示无效或缺测　·　tok/s',matrix+'<div class="note">原版短输入 C4 无效，DFlash2 在 128K 下的 C2 也无效。缺失档位可能达标，因此图中最高值仅代表已验证的并发数。</div>')}
+ <aside><strong>8K 单独测试</strong>　DFlash2 的 Peak 测试最高达标档为 C${peak}（${fmt(median(speed(data.peak,'8K',peak)))} tok/s），原版未测。<br>原版 FP8 关闭 MTP，取 2 轮；DFlash2 取 3 轮。短输入对应 0 档，256K 目标输入为 260,608 tokens。<br>按每轮 per_user_tps 判断，不要求吞吐增幅，也不推算未测档位。两套部署的批处理预算和槽位不同。</aside>`
+}
+document.querySelector('main').innerHTML=`<header><strong>SPARK 189A　 /　 CONCURRENCY</strong>${data.hardware}</header>${capacity()}<footer><span>QWEN4　 /　 GB10　 ·　 2026.12</span><span>原版 FP8（关闭 MTP）　/　 DFlash2</span></footer>`
+</script></html>
