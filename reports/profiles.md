@@ -343,6 +343,11 @@ envs:
 
 ## Qwen3.6-35B-A3B-NVFP4
 
+[DGX Spark 实测配置 JSON](Qwen3.6-35B-A3B_nvfp4_profile.json) 按顺序收录 [单机 full](../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/full-20261206/deployment.md)、[双机 baseline](../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-baseline-20261215/deployment.md) 和 [双机 quick](../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-quick-20261215c/deployment.md)。同名 PP2 配置按上下文和并发区分。并发取服务槽位上限，KV 取引擎报告的整组 token 数。full 和 baseline 客户端退出码为 1，仅引用部署容量。
+
+- 模型大小按单机 server.log 的 checkpoint 21.82 GiB 换算为十进制 GB。实际权重来源为 ModelScope nv-community，HF 链接指向 NVIDIA 对应版本。
+- memory_gb 暂填 16。GB10 使用统一内存，nvidia-smi 无独立显存读数。vram_gb 沿用部署日志的 GiB 口径，按单卡（PP2 取 leader）启动时可用量减去预热后可用量，再加上 KV 扩容增量，四舍五入。该估值不宜与 memory_gb 直接相加。
+
 <a id="profile-vllm-gb10-nvfp4-tp1-pp1"></a>
 
 ### `vllm-gb10-nvfp4-tp1-pp1`
