@@ -1,0 +1,7 @@
+### 2026-12-20T00:13:20+08:00 baseline-dspark-128k 起服务（DSpark MAX_MODEL_LEN=131072 SPEC_TOKENS=2 OFFLOAD_GB=160）
+### 2026-12-20T00:21:34+08:00 首次 128k 启动 load-OOM（convert_weight_to_mxfp4_moe_kernel_format 4.22GiB），按 boundary 经验视为残留毛刺，优雅清理后重试
+### 2026-12-20T00:21:56+08:00 重试 128k 启动（第 2 次）
+### 2026-12-20T00:33:24+08:00 128k DSpark 服务就绪（KV 21.75GiB / 835,885 tokens），启动 baseline 子轮（3 rounds，ctx 0/4k/32k/128k × C1..24）
+### 2026-12-20T01:36:43+08:00 优雅停止并移除容器
+### 2026-12-20T01:37:22+08:00 修正：先前 01:36:43 的 after_cleanup 采样在 docker stop 之前，已替换为清理后真实采样
+### 2026-12-20T01:40:00+08:00 修正：bench.sh 的 spec_verified 变量未接线（只赋了 spec_absent），导致 deployment-baseline.md/json 误报"未能确认增长"。evidence/metrics.json 实为 spec_decode_num_draft_tokens_total=22 / accepted_tokens=12，DSpark 生效。已修 bench.sh 并回填 deployment-baseline.md/json。

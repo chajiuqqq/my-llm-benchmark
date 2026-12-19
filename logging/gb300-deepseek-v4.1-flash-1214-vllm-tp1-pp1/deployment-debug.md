@@ -141,6 +141,22 @@
 - 边界扫描踩坑：`search.sh` 的 `RETRIES` 重试分支在本环境未按预期续跑（一次候选后脚本即收尾），
   因此 192k 的第二次失败由手工 `docker run` 复现，结论一致。
 
+### 4.7 DSpark 128k baseline（`baseline-dspark-128k-20261220`）— 边界口径稳态矩阵
+
+- 目的：在 DSpark 可部署边界（128k）上跑 baseline 稳态矩阵，回答"DSpark 开启后吞吐如何"。
+- 启动：首跑再次踩到加载期 OOM（`convert_weight_to_mxfp4_moe_kernel_format` 分配 4.22 GiB，
+  free 4.66 GiB），与 4.4 / 4.6 同源；按边界扫描经验视为残留毛刺，优雅
+  `docker stop -t 30` + `docker rm` 后重试第 2 次成功，就绪 **688 s**
+  （`/v1/models` 通过，`max_model_len=131072`）。
+- 就绪容量：`Available KV cache memory 21.75 GiB` → `GPU KV cache size 835,885 tokens`，
+  单请求并发 6.38x（与 `smoke-quick-dspark-128k-20261219` 的 576,538 tokens 同口径波动，
+  源于驱动残留记账差异，见 4.6）。
+- 结果：baseline 3 轮 × 4 ctx × 6 并发跑完，矩阵见 record `README.md` 的
+  "DSpark 128k baseline 实测"一节；`accepted_length` 各格中位数 1.9–2.05，证明 DSpark 生效。
+- 质量门：128k C8+ 因 KV 835,885 容量受限标 `capacity_limited`，若干低/中并发格标
+  `underfilled`；吞吐数值本身有效（原始值在 `results-baseline/samples.csv`）。
+- 收尾：优雅 `docker stop -t 30` + `docker rm`，GPU 253,097 MiB → 1,664 MiB（残留归零）。
+
 ## 5. 根因结论
 
 - **OOM 根因不是 offload 不够**：是上一个被 SIGKILL 强杀的容器留下的 ~13.7 GiB 驱动侧残留，
@@ -172,6 +188,7 @@
 | `smoke-quick-20261219` | 完整 | 无推测解码，smoke + quick 全 ok |
 | `smoke-quick-dspark-20261219` | 启动失败 | DSpark，KV 分配不足 |
 | `smoke-quick-dspark-128k-20261219` | 完整 | DSpark，128k 边界，smoke + quick 单轮全 ok |
+| `baseline-dspark-128k-20261220` | 完整（含 INVALID 格） | DSpark，128k 边界，baseline 3 轮跑完 |
 | `dspark-boundary-20261219` | 完整 | 边界扫描，确定 DSpark 可部署边界 131072 |
 | `baseline-peak-20261219` | 启动失败 | 首跑 OOM（保留失败证据） |
 | `baseline-peak-20261219-rerun` | 进行中 | 三次启动定位残留后成功，跑 baseline + peak |
