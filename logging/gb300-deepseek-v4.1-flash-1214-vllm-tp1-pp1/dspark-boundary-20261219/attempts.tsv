@@ -1,0 +1,4 @@
+262144	exited	639	kv=3.15GiB; No available memory for the cache blocks. The KV cache gets 
+196608	exited	314	
+131072	ready	629	kv=17.04GiB
+196608	exited	311	load_oom

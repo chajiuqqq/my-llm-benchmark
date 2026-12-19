@@ -1,0 +1,1 @@
+{"object":"list","data":[{"id":"DeepSeek-V4.1-Flash-1214","object":"model","created":1797646512,"owned_by":"vllm-frontend-rs","root":"/models/DeepSeek-V4.1-Flash-1214","parent":null,"max_model_len":1048576}]}

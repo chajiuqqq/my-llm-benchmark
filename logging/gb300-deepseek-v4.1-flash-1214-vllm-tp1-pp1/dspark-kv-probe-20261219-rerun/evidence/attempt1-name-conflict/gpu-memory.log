@@ -1,0 +1,9 @@
+### 2026-12-19T15:47:55+08:00 测试前（before_test）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 556 MiB, 0 %, 31, 147.19 W
+### 2026-12-19T15:47:55+08:00 腾退后（after_evict，DSpark 启动前）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 556 MiB, 0 %, 32, 147.24 W
+### 2026-12-19T15:47:55+08:00 清理后（after_cleanup）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 556 MiB, 0 %, 31, 147.15 W

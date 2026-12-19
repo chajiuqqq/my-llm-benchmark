@@ -1,0 +1,36 @@
+### 2026-12-19T17:06:33+08:00 测试前（before_test）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 388 MiB, 0 %, 31, 147.28 W
+### 2026-12-19T17:06:33+08:00 尝试前（before_attempt_262144）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 388 MiB, 0 %, 31, 147.35 W
+### 2026-12-19T17:17:13+08:00 失败后（after_attempt_262144）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 2299 MiB, 0 %, 34, 206.47 W
+### 2026-12-19T17:17:14+08:00 尝试前（before_attempt_196608）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 1952 MiB, 0 %, 34, 197.87 W
+### 2026-12-19T17:22:29+08:00 失败后（after_attempt_196608）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 13671 MiB, 0 %, 35, 206.40 W
+### 2026-12-19T17:22:30+08:00 尝试前（before_attempt_131072）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 13671 MiB, 0 %, 35, 202.75 W
+### 2026-12-19T17:33:00+08:00 就绪（ready_131072）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 250266 MiB, 0 %, 33, 204.54 W
+### 2026-12-19T17:33:00+08:00 扫描结束（after_search）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 250284 MiB, 0 %, 33, 204.59 W
+### 2026-12-19T17:37:20+08:00 测试前（before_test）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 249642 MiB, 0 %, 34, 204.85 W
+### 2026-12-19T17:37:31+08:00 尝试前（before_attempt_196608）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 1418 MiB, 0 %, 34, 205.90 W
+### 2026-12-19T17:42:43+08:00 失败后（after_attempt_196608）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 8078 MiB, 0 %, 33, 149.36 W
+### 2026-12-19T17:42:43+08:00 扫描结束（after_search）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 8078 MiB, 0 %, 33, 149.36 W
