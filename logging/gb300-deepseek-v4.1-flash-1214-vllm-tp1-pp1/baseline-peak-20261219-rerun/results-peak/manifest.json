@@ -1,0 +1,100 @@
+{
+  "created_utc": "20261219T071827.418496Z",
+  "mode": "peak",
+  "suite": null,
+  "modes": [
+    "peak"
+  ],
+  "rounds": 1,
+  "settings": {
+    "result_dir": "/home/gb3admin/my-llm-benchmark/logging/gb300-deepseek-v4.1-flash-1214-vllm-tp1-pp1/baseline-peak-20261219-rerun/results-peak",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "host": "http://127.0.0.1:8000",
+    "python": "/home/gb3admin/.bench-venv/bin/python",
+    "bench": "/home/gb3admin/my-llm-benchmark/benchmark/llm_decode_bench.py",
+    "kv_budget": 2541449,
+    "model_context_limit": 294912,
+    "max_tokens": 512,
+    "context_margin": 1024,
+    "concurrency": "1,2,4,8,12,16,20,24",
+    "contexts": "8k",
+    "prefill_contexts": "8k,32k",
+    "prefill_duration": null,
+    "rounds": 1,
+    "duration": 30,
+    "warmup": 15,
+    "cell_warmup_timeout": 600,
+    "request_timeout": 600,
+    "mode": "peak",
+    "include_peak": false,
+    "suite": null,
+    "local_dir": "/home/gb3admin/my-llm-benchmark/logging/gb300-deepseek-v4.1-flash-1214-vllm-tp1-pp1/baseline-peak-20261219-rerun/results-peak",
+    "phase_file": null,
+    "strict_contexts": false,
+    "dry_run": false
+  },
+  "contexts": {
+    "peak": {
+      "8k": 8192
+    }
+  },
+  "jobs": [
+    {
+      "mode": "peak",
+      "file": "peak-8k.json",
+      "round": 1,
+      "label": "8k",
+      "context_tokens": 8192,
+      "concurrency": [
+        1,
+        2,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "command": [
+        "/home/gb3admin/.bench-venv/bin/python",
+        "/home/gb3admin/my-llm-benchmark/benchmark/llm_decode_bench.py",
+        "--host",
+        "http://127.0.0.1:8000",
+        "--model",
+        "DeepSeek-V4.1-Flash-1214",
+        "--display-mode",
+        "plain",
+        "--no-hw-monitor",
+        "--no-resume",
+        "--respect-eos",
+        "--temperature",
+        "1",
+        "--token-targeting",
+        "exact",
+        "--max-tokens",
+        "512",
+        "--decode-warmup-seconds",
+        "15",
+        "--kv-budget",
+        "2541449",
+        "--cell-warmup-timeout-seconds",
+        "600",
+        "--unique-request-prefix",
+        "--skip-prefill",
+        "--concurrency",
+        "1,2,4,8,12,16,20,24",
+        "--contexts",
+        "8192",
+        "--duration",
+        "30",
+        "--output",
+        "/home/gb3admin/my-llm-benchmark/logging/gb300-deepseek-v4.1-flash-1214-vllm-tp1-pp1/baseline-peak-20261219-rerun/results-peak/peak-8k.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "benchmark": {
+    "local_path": "/home/gb3admin/my-llm-benchmark/benchmark/llm_decode_bench.py",
+    "sha256": "b6ceab48620fb8bcc99c224288632b4db465003aeb2b91012f8cf6577a05b9c9"
+  }
+}

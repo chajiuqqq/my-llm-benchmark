@@ -1,0 +1,20 @@
+=== 2026-12-19T09:29:48+08:00 启动 baseline 容器 ===
+GPU 空闲检查：
+44 MiB
+无既有容器：
+0
+=== 2026-12-19T10:20:18+08:00 baseline 轮结束，停止容器 ds41-flash-1214-gb300-tp1 ===
+ds41-flash-1214-gb300-tp1
+stop exit=0
+ds41-flash-1214-gb300-tp1
+rm exit=0
+残留容器：
+=== 2026-12-19T09:38:00+08:00 补记：首次启动失败（CUDA OOM），日志未落盘 ===
+说明：本条为事后补记，非脚本现场采集。首次容器 ds41-flash-1214-gb300-tp1 于 09:29:52 启动，
+      09:32:04 退出（exit=1，OOMKilled=false），随后被 docker rm 移除，容器日志已丢失。
+      失败原因取自当时终端输出：模型构建期 torch.OutOfMemoryError，
+      在 mxfp4.py create_weights 分配 MoE 专家权重 4.22 GiB 时失败，
+      当时 GPU 249.50 GiB 中 PyTorch 已分配 82.09 GiB。
+      同参数（cpu_offload_gb=160）于 09:38:14 第二次启动成功，就绪于 10:15 前后，
+      启动到就绪 2218 秒。第二次的完整日志见 evidence/server.log。
+      差异原因未定位：两次参数一致，怀疑与主机 page cache / pinned 内存分配时序有关。

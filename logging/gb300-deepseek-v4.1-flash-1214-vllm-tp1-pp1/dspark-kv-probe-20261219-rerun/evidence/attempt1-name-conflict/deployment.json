@@ -1,0 +1,77 @@
+{
+  "record": "gb300-deepseek-v4.1-flash-1214-vllm-tp1-pp1",
+  "round_dir": "dspark-kv-probe-20261219-rerun",
+  "sub_run": "dspark_kv_probe",
+  "status": "failed_startup",
+  "test_start_time": "2026-12-19T15:47:55+08:00",
+  "test_end_time": "2026-12-19T15:47:55+08:00",
+  "deployment": {
+    "method": "docker run",
+    "container": "ds41-flash-1214-gb300-tp1-dspark",
+    "image": "ds41-flash-nvfp4-gb300-tp1:vllm034-mxfp4engram",
+    "image_id": "sha256:359d3a453874e59e10d49767d9ba8a0be59f7cdc53c3204b29c84c71c7b6aaf2",
+    "base_image": "docker.1ms.run/vllm/vllm-openai:latest",
+    "base_image_digest": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "image_patch": "vllm-project/vllm#61530 (MXFP4 Engram tables)",
+    "network": "host",
+    "port": 8000,
+    "api": "http://127.0.0.1:8000",
+    "start_script": "deployment/ds41-flash-1214-gb300-tp1-dspark-start.sh"
+  },
+  "host": {
+    "hostname": "gb3admin",
+    "arch": "aarch64",
+    "gpus": "1 x NVIDIA GB300 (256703 MiB)",
+    "driver": "595.58.03",
+    "nvlink": false
+  },
+  "weights": {
+    "path": "/data/DeepSeek-V4.1-Flash-1214",
+    "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "mount": "bind, read-only",
+    "hf_hub_offline": true,
+    "engram_embed_quant": "fp8",
+    "expert_dtype": "fp4"
+  },
+  "startup_args": {
+    "tensor_parallel_size": "1",
+    "pipeline_parallel_size": "1",
+    "max_model_len": "294912",
+    "max_num_seqs": "24",
+    "max_num_batched_tokens": "8192",
+    "gpu_memory_utilization": "0.97",
+    "kv_cache_dtype": "fp8_ds_mla",
+    "attention_backend": "FLASHMLA_MEGA_ATTN_DSV41",
+    "cpu_offload_gb": "160",
+    "offload_backend": "uva",
+    "speculative_config": "{\"method\": \"dspark\", \"num_speculative_tokens\": 2}"
+  },
+  "readiness": {
+    "startup_to_ready_seconds": null,
+    "models_check": false,
+    "kv_cache_gib": 2.97,
+    "kv_cache_tokens": null,
+    "total_cpu_offloaded_gib": 162.42,
+    "model_loading_gib": 125.0,
+    "consumed_gib": 236.49,
+    "device_free_at_start_gib": 246.44,
+    "kv_error": null,
+    "estimated_max_model_length": null,
+    "kv_blocks_fit": "0",
+    "memory_after_warmup": " 7.56 GiB free, 0.0 GiB committed to the KV cache, 3.14 GiB kept for transient activations (2.61 GiB allocated at peak, 3.14 GiB of torch reservation growth); 0 KV cache blocks (0.0 GiB) fit within the requested 242.02 GiB. Torch may reserve up to 134.43 GiB."
+  },
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "after_evict",
+      "after_ready",
+      "after_cleanup"
+    ]
+  },
+  "sources": [
+    "evidence/server.log",
+    "gpu-memory.log",
+    "maintenance.log"
+  ]
+}

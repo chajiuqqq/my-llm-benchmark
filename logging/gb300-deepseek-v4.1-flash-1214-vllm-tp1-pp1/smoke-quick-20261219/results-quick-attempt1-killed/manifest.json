@@ -1,0 +1,64 @@
+{
+  "created_utc": "20261219T020636.641101Z",
+  "mode": "quick",
+  "suite": null,
+  "modes": [
+    "quick"
+  ],
+  "rounds": 3,
+  "settings": {
+    "result_dir": "/home/gb3admin/my-llm-benchmark/logging/gb300-deepseek-v4.1-flash-1214-vllm-tp1-pp1/smoke-quick-20261219/results-quick",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "host": "http://127.0.0.1:8000",
+    "python": "/home/gb3admin/.bench-venv/bin/python",
+    "bench": "/home/gb3admin/my-llm-benchmark/benchmark/llm_decode_bench.py",
+    "kv_budget": 2533811,
+    "model_context_limit": 1048576,
+    "max_tokens": 512,
+    "context_margin": 1024,
+    "concurrency": "1,2,4,8,16,32",
+    "contexts": null,
+    "prefill_contexts": "8k,32k",
+    "prefill_duration": null,
+    "rounds": 3,
+    "duration": 30,
+    "warmup": 15,
+    "cell_warmup_timeout": 600,
+    "request_timeout": 600,
+    "mode": "quick",
+    "include_peak": false,
+    "suite": null,
+    "local_dir": "/home/gb3admin/my-llm-benchmark/logging/gb300-deepseek-v4.1-flash-1214-vllm-tp1-pp1/smoke-quick-20261219/results-quick",
+    "phase_file": null,
+    "strict_contexts": false,
+    "dry_run": false
+  },
+  "contexts": {},
+  "jobs": [
+    {
+      "mode": "quick",
+      "file": "quick-1.json",
+      "round": 1,
+      "command": [],
+      "exit_code": 0
+    },
+    {
+      "mode": "quick",
+      "file": "quick-2.json",
+      "round": 2,
+      "command": [],
+      "exit_code": 0
+    },
+    {
+      "mode": "quick",
+      "file": "quick-3.json",
+      "round": 3,
+      "command": [],
+      "exit_code": 0
+    }
+  ],
+  "benchmark": {
+    "local_path": "/home/gb3admin/my-llm-benchmark/benchmark/llm_decode_bench.py",
+    "sha256": "b6ceab48620fb8bcc99c224288632b4db465003aeb2b91012f8cf6577a05b9c9"
+  }
+}

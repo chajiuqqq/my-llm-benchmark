@@ -1,0 +1,19 @@
+=== 2026-12-19T13:20:50+08:00 启动 baseline 容器，MAX_MODEL_LEN=294912 (288k)，无推测解码 ===
+GPU：790 MiB
+主机内存：32GiB used / 743GiB total, 710GiB available
+既有容器：
+
+说明：本轮为 2026-12-19 11:24 那次 OOM 的重跑（新目录 baseline-peak-20261219-rerun，旧目录 baseline-peak-20261219 保留失败证据）。
+
+=== 2026-12-19T13:35:58+08:00 第一次启动失败（OOM），重试：OFFLOAD_GB=200 ===
+失败点：convert_weight_to_mxfp4_moe_kernel_format，process 118.56 GiB，free 5.57 GiB。
+原因：GPU 存在约 13.7 GiB 无主残留（无进程持有 /dev/nvidia*，GDM 已 dead，gnome-remote-desktop 仅 12 MB RSS），
+      使 mem_get_info free 从成功轮的 247.93 GiB 降到 235.11 GiB。
+处置：无法 reclaim（无 sudo），改用 OFFLOAD_GB=200 抵消 ~13 GiB 缺口。
+
+=== 2026-12-19T13:39:46+08:00 第二次失败（OFFLOAD_GB=200）与残留释放 ===
+offload 200 仍 OOM：process 65.74 GiB，但 "others" 涨到 178.13 GiB，free 5.63 GiB。
+→ 结论：UVA offload 的权重在统一池里仍计入占用，加大 offload 不能省设备内存。
+用 docker stop + docker rm（优雅停止，非 rm -f）后，13.7 GiB 无主残留被释放：
+GPU 215 MiB，mem_get_info free 248.62 GiB。SIGKILL(rm -f) 会漏，优雅停不会。
+=== 2026-12-19T13:39:46+08:00 第三次启动，OFFLOAD_GB=160，池已干净 ===

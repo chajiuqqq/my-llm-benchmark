@@ -1,0 +1,11 @@
+=== 2026-12-19T10:20:40+08:00 启动 dspark 容器（SPEC_TOKENS=2，前缀缓存保持默认开启）===
+GPU 空闲：1648 MiB
+既有容器：
+=== 2026-12-19T10:31:59+08:00 dspark 容器启动失败：KV cache 仅 1.79 GiB < 单请求 1M 上下文所需 2.1 GiB ===
+停止并移除容器：
+ds41-flash-1214-gb300-tp1-dspark
+stop exit=0
+ds41-flash-1214-gb300-tp1-dspark
+rm exit=0
+残留容器：
+GPU：763 MiB

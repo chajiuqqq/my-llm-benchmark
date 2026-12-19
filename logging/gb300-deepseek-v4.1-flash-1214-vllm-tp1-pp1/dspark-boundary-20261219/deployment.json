@@ -1,0 +1,86 @@
+{
+  "record": "gb300-deepseek-v4.1-flash-1214-vllm-tp1-pp1",
+  "round_dir": "dspark-boundary-20261219",
+  "sub_run": "dspark_boundary_search",
+  "status": "complete",
+  "test_start_time": "2026-12-19T17:06:33+08:00",
+  "test_end_time": "2026-12-19T18:35:58+08:00",
+  "deployment": {
+    "method": "docker run",
+    "container": "ds41-flash-1214-gb300-tp1-dspark",
+    "image": "ds41-flash-nvfp4-gb300-tp1:vllm034-mxfp4engram",
+    "image_id": "sha256:359d3a453874e59e10d49767d9ba8a0be59f7cdc53c3204b29c84c71c7b6aaf2",
+    "network": "host",
+    "port": 8000,
+    "api": "http://127.0.0.1:8000",
+    "start_script": "deployment/ds41-flash-1214-gb300-tp1-dspark-start.sh"
+  },
+  "host": {
+    "hostname": "gb3admin",
+    "arch": "aarch64",
+    "gpus": "1 x NVIDIA GB300 (256703 MiB)",
+    "driver": "595.58.03",
+    "nvlink": false
+  },
+  "weights": {
+    "path": "/data/DeepSeek-V4.1-Flash-1214",
+    "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "mount": "bind, read-only",
+    "hf_hub_offline": true,
+    "engram_embed_quant": "fp8",
+    "expert_dtype": "fp4"
+  },
+  "speculative_config": {
+    "method": "dspark",
+    "num_speculative_tokens": 2
+  },
+  "cpu_offload_gb": "160",
+  "candidates_tried": [
+    "262144",
+    "196608",
+    "131072",
+    "98304",
+    "65536"
+  ],
+  "boundary_max_model_len": 131072,
+  "attempts": [
+    {
+      "max_model_len": 262144,
+      "result": "exited",
+      "seconds": 639,
+      "detail": "kv=3.15GiB; No available memory for the cache blocks. The KV cache gets "
+    },
+    {
+      "max_model_len": 196608,
+      "result": "exited",
+      "seconds": 314,
+      "detail": ""
+    },
+    {
+      "max_model_len": 131072,
+      "result": "ready",
+      "seconds": 629,
+      "detail": "kv=17.04GiB"
+    },
+    {
+      "max_model_len": 196608,
+      "result": "exited",
+      "seconds": 311,
+      "detail": "load_oom"
+    }
+  ],
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "before_attempt",
+      "ready/after_attempt",
+      "after_search"
+    ]
+  },
+  "sources": [
+    "attempts.tsv",
+    "gpu-memory.log",
+    "evidence/server-*.log"
+  ]
+}

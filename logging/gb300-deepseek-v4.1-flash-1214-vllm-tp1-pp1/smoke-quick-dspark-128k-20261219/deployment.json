@@ -1,0 +1,101 @@
+{
+  "record": "gb300-deepseek-v4.1-flash-1214-vllm-tp1-pp1",
+  "round_dir": "smoke-quick-dspark-128k-20261219",
+  "sub_run": "dspark",
+  "status": "complete",
+  "test_start_time": "2026-12-19T18:19:09+08:00",
+  "test_end_time": "2026-12-19T18:19:58+08:00",
+  "exit_code": 0,
+  "deployment": {
+    "method": "docker run",
+    "container": "ds41-flash-1214-gb300-tp1-dspark",
+    "image": "ds41-flash-nvfp4-gb300-tp1:vllm034-mxfp4engram",
+    "image_id": "sha256:359d3a453874e59e10d49767d9ba8a0be59f7cdc53c3204b29c84c71c7b6aaf2",
+    "base_image": "docker.1ms.run/vllm/vllm-openai:latest",
+    "base_image_digest": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "image_patch": "vllm-project/vllm#61530 (MXFP4 Engram tables)",
+    "network": "host",
+    "port": 8000,
+    "api": "http://127.0.0.1:8000",
+    "start_script": "deployment/ds41-flash-1214-gb300-tp1-dspark-start.sh"
+  },
+  "host": {
+    "hostname": "gb3admin",
+    "ip": "172.200.9.163",
+    "arch": "aarch64",
+    "gpus": "1 x NVIDIA GB300 (256703 MiB)",
+    "driver": "595.58.03",
+    "nvlink": false
+  },
+  "weights": {
+    "path": "/data/DeepSeek-V4.1-Flash-1214",
+    "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "mount": "bind, read-only",
+    "hf_hub_offline": true,
+    "engram_embed_quant": "fp8 (config 未声明，取 vLLM 默认分支)",
+    "expert_dtype": "fp4"
+  },
+  "startup_args": {
+    "tensor_parallel_size": "1",
+    "pipeline_parallel_size": "1",
+    "max_model_len": "131072",
+    "max_num_seqs": "24",
+    "max_num_batched_tokens": "8192",
+    "gpu_memory_utilization": "0.97",
+    "kv_cache_dtype": "fp8_ds_mla",
+    "enable_prefix_caching": null,
+    "speculative_config": "{'method': 'dspark', 'num_speculative_tokens': 2}",
+    "cpu_offload_gb": "160.0",
+    "attention_backend": "FLASHMLA_MEGA_ATTN_DSV41"
+  },
+  "speculative_decoding": {
+    "enabled": true,
+    "method": "dspark",
+    "num_speculative_tokens": 2,
+    "draft_weights": "内置于目标 checkpoint（mtp.0/1/2），无需独立草稿模型",
+    "note": "num_speculative_tokens 覆盖 checkpoint 默认草稿宽度 dspark_block_size=5",
+    "verified_via_metrics": true,
+    "confirmed_absent_via_metrics": false
+  },
+  "readiness": {
+    "startup_to_ready_seconds": 1032,
+    "models_check": true,
+    "smoke_check": true,
+    "kv_cache_tokens": 576538,
+    "max_model_len_reported": 131072
+  },
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "after_ready",
+      "during_test",
+      "after_cleanup"
+    ]
+  },
+  "benchmark": {
+    "modes": [
+      "smoke",
+      "quick"
+    ],
+    "rounds": 1,
+    "max_tokens": 512,
+    "model_context_limit": 131072,
+    "smoke_result_dir": "results",
+    "quick_result_dir": "results-quick",
+    "client_exit_code": 0
+  },
+  "maintenance": {
+    "evicted": [],
+    "note": "本轮开始时无容器运行、GPU 空闲，未做腾退；容器由外层流程启停",
+    "log": "maintenance.log"
+  },
+  "sources": [
+    "results/manifest.json",
+    "results-quick/manifest.json",
+    "evidence/server.log",
+    "gpu-memory.log",
+    "evidence/models.json",
+    "evidence/smoke-text.json"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "mode": "smoke",
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "rounds": 1,
+  "max_tokens": 512,
+  "cases": [
+    {
+      "name": "text",
+      "status": "ok",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_ok": true
+      },
+      "sample": {
+        "prompt_tokens": 12,
+        "completion_tokens": 2,
+        "cached_tokens": 0,
+        "ttft_s": 0.38723535696044564,
+        "uncached_prompt_tokens": 12,
+        "prefill_tok_s": 30.98890580186805,
+        "decode_tok_s": 0,
+        "decode_s": 0,
+        "wall_s": 0.40740976901724935,
+        "finish_reason": "stop",
+        "tool_calls": [],
+        "content": "OK",
+        "reasoning": "",
+        "degenerated": false
+      }
+    },
+    {
+      "name": "arithmetic",
+      "status": "ok",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_391": true
+      },
+      "sample": {
+        "prompt_tokens": 41,
+        "completion_tokens": 18,
+        "cached_tokens": 0,
+        "ttft_s": 0.1544156540185213,
+        "uncached_prompt_tokens": 41,
+        "prefill_tok_s": 265.5171216972748,
+        "decode_tok_s": 108.4661339396696,
+        "decode_s": 0.15673094801604748,
+        "wall_s": 0.3113334490917623,
+        "finish_reason": "stop",
+        "tool_calls": [],
+        "content": "391",
+        "reasoning": "We need answer only integer. Compute 17*23 = 391.",
+        "degenerated": false
+      }
+    },
+    {
+      "name": "tool",
+      "status": "ok",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_tool": true
+      },
+      "sample": {
+        "prompt_tokens": 304,
+        "completion_tokens": 72,
+        "cached_tokens": 0,
+        "ttft_s": 0.4630429637618363,
+        "uncached_prompt_tokens": 304,
+        "prefill_tok_s": 656.5265510790933,
+        "decode_tok_s": 130.14301648553385,
+        "decode_s": 0.5455536679364741,
+        "wall_s": 1.033849214669317,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          {
+            "id": "call_33a84815ef394646bf910f40",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"city\":\"Atlanta\",\"unit\":\"fahrenheit\"}"
+            }
+          }
+        ],
+        "content": "",
+        "reasoning": "The user asks to call get_weather for Atlanta in fahrenheit.",
+        "degenerated": false
+      }
+    }
+  ],
+  "status": "ok"
+}

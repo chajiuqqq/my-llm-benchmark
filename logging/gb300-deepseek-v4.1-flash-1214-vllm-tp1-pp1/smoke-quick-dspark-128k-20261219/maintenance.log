@@ -1,0 +1,12 @@
+=== 2026-12-19T18:19:09+08:00 复用边界轮容器（MAX_MODEL_LEN=131072，SPEC_TOKENS=2）===
+本 `bench.sh` 只校验就绪、不启停容器；128k 容器由 `dspark-boundary-20261219` 启动，
+容器名 `ds41-flash-1214-gb300-tp1-dspark`，启动脚本 `deployment/ds41-flash-1214-gb300-tp1-dspark-start.sh`。
+本轮开始时该容器已就绪（/v1/models 通过，max_model_len=131072），未做腾退。
+GPU 快照见 gpu-memory.log（after_ready 249292 MiB）。
+
+=== 2026-12-19T18:38:12+08:00 测试跑完，优雅停止并移除容器 ===
+docker stop -t 30 ds41-flash-1214-gb300-tp1-dspark  → exit=0
+docker rm      ds41-flash-1214-gb300-tp1-dspark  → exit=0
+残留容器：无
+GPU 回收：249574 MiB → 1285 MiB（优雅停止同时释放了边界扫描累积的驱动残留，
+边界扫描期间因多次 SIGKILL 崩溃累计到 ~18.7 GiB，优雅停后归零）。

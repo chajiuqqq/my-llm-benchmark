@@ -1,0 +1,15 @@
+### 2026-12-19T13:20:50+08:00 测试前（腾退后/服务启动前，baseline+peak 重跑轮）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 790 MiB, 0 %, 31, 147.20 W
+### 2026-12-19T13:53:07+08:00 服务就绪后（after_ready，baseline 子轮开始前）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 246141 MiB, 0 %, 32, 204.57 W
+### 2026-12-19T13:58:08+08:00 测试进行中（during_test，baseline 子轮）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 248780 MiB, 100 %, 39, 343.70 W
+### 2026-12-19T15:18:26+08:00 服务就绪后（after_ready，peak 子轮开始前）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 250063 MiB, 0 %, 32, 204.47 W
+### 2026-12-19T15:23:27+08:00 测试进行中（during_test，peak 子轮）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 250060 MiB, 100 %, 41, 394.41 W
