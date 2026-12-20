@@ -25,6 +25,7 @@
 | `dspark-kv-probe-20261219` | **启动失败（KV 探针）** | 同口径首跑，`gpu-memory.log` 有并发串写（两进程同时采样），数值以 `-rerun` 为准。 |
 | `dspark-boundary-20261219` | **完整（边界扫描）** | 从高到低试 `max_model_len`。256k 因 KV 规划 0 block 失败；192k 加载期 OOM（重试仍失败）；**128k 就绪**，边界定为 `131072`。 |
 | `smoke-quick-dspark-128k-20261219` | **完整** | DSpark `num_speculative_tokens=2`，`max_model_len=131072`。边界值上 smoke 3 项全 ok、quick 10 格单轮全部 `ok`。 |
+| `baseline-dspark-128k-20261220` | **完整（含 INVALID 格）** | DSpark `num_speculative_tokens=2`，`max_model_len=131072`。baseline 3 轮跑完；128k C8+ 因 KV 容量受限、若干低/中并发格因 `underfilled` 被 summarize 标 INVALID（吞吐数值仍有效，见下）。 |
 
 ## baseline / peak 实测（`baseline-peak-20261219-rerun`，无推测解码，288k）
 
@@ -45,6 +46,27 @@
 
 **peak**（ctx 8k × C1..24，合计 TPS）：C1 69.4* / C2 90.3* / C4 116.8* / C8 130.5* /
 C12 179.5* / C16 214.7 / C20 236.9 / C24 257.1（`*` 同因 `underfilled`）。
+
+## DSpark 128k baseline 实测（`baseline-dspark-128k-20261220`）
+
+DSpark `num_speculative_tokens=2`，`max_model_len=131072`，可用 KV **21.75 GiB / 835,885 tokens**
+（单请求 6.38x）。合计 TPS（3 轮中位数）：
+
+| ctx | C1 | C2 | C4 | C8 | C16 | C24 |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 81.2 | 101.9* | 130.6 | 167.3 | 227.1 | 287.9 |
+| 4k | 77.9* | 97.6* | 120.6* | 154.2* | 229.2 | 281.5 |
+| 32k | 56.7* | 56.8* | 72.5* | 107.0* | 181.8 | 245.5* |
+| 128k | 32.5 | 22.9* | 45.6* | — | — | — |
+
+`*` = summarize 标 INVALID（`underfilled` / `capacity_limited`），吞吐数值本身有效。128k C8+
+需 8×(128k+512)≈1.06M > KV 835,885，`capacity_limited`；`—` 为缺格。
+
+- DSpark 生效证据：`accepted_length` 各格中位数 **1.9–2.05**（`num_speculative_tokens=2`），
+  即每步约接受 1.9 个 token。
+- 与无 DSpark 288k（`baseline-peak-20261219-rerun`）的低上下文格相比，短上下文有小幅收益
+  （ctx0 C1 +4.6%、C24 +9.8%；ctx4k C24 +8.0%），长上下文（32k C16 −16.6%）反而不及，
+  因 DSpark 常驻草稿权重挤压了 KV 预算，128k 下并发上限由 8.6x 降到 6.4x。
 
 ## DSpark KV 实测（`dspark-kv-probe-20261219-rerun`，288k）
 
