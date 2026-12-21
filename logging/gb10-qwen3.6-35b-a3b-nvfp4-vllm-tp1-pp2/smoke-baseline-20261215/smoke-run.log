@@ -1,0 +1,16 @@
+{
+  "modes": [
+    "smoke"
+  ],
+  "contexts": {},
+  "local_dir": "/run-bench/results-smoke",
+  "rounds": 3
+}
+[smoke] smoke.json
+Running smoke.json
+smoke text: ok
+smoke arithmetic: ok
+smoke tool: ok
+usage: summarize.py [-h] directory
+summarize.py: error: no decode results found
+Artifacts: /run-bench/results-smoke

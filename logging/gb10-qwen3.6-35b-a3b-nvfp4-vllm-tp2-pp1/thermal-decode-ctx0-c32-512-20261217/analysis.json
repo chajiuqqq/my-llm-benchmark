@@ -1,0 +1,981 @@
+{
+  "formal_window": {
+    "start": "2026-12-16T19:34:04-05:00",
+    "end": "2026-12-16T21:34:04-05:00",
+    "source": "baseline.json event_log ready C=32"
+  },
+  "validity": {
+    "status": "INVALID for benchmark comparison",
+    "reason": "capacity_limited=true despite effective concurrency 31.8/32",
+    "effective_concurrency": 31.8,
+    "target_concurrency": 32,
+    "avg_queue_reqs": 0.1,
+    "capacity_limited": true,
+    "underfilled": false,
+    "warmup_timed_out": false,
+    "request_errors": 0
+  },
+  "client": {
+    "measurement_seconds": 7199.986895,
+    "aggregate_output_tps": 771.5240431816972,
+    "output_tps_per_user_avg": 24.34276824702633,
+    "ttft_p50": 0.22678002600150649,
+    "ttft_p99": 0.4362674807666915,
+    "request_latency_p50": 21.311009439988993,
+    "request_latency_p99": 21.842671572307882,
+    "completed_requests": 10848
+  },
+  "equal_30m_windows": {
+    "first_output_tps": 768.0162101732811,
+    "last_output_tps": 774.8150837988827,
+    "decay_rate": -0.008852513183370991
+  },
+  "phases": [
+    {
+      "phase": "0-15",
+      "start": "2026-12-16T19:34:04-05:00",
+      "end": "2026-12-16T19:49:04-05:00",
+      "samples": 144,
+      "coverage": 0.9911111111111112,
+      "input_tps": 166.10874439461884,
+      "output_tps": 773.1188340807175,
+      "success_requests": 1344.0,
+      "running_avg": 31.756944444444443,
+      "waiting_avg": 0.16666666666666666,
+      "kv_cache_p50": 0.027450139395239104,
+      "kv_cache_p99": 0.027450139395239104,
+      "ttft_p50_approx": 0.24461206896551724,
+      "ttft_p99_approx": 0.494806800618238,
+      "tpot_p50_approx": 0.037500000000000006,
+      "tpot_p99_approx": 0.04975,
+      "latency_p50_approx": 25.0,
+      "latency_p99_approx": 29.9
+    },
+    {
+      "phase": "15-30",
+      "start": "2026-12-16T19:49:04-05:00",
+      "end": "2026-12-16T20:04:04-05:00",
+      "samples": 146,
+      "coverage": 0.99,
+      "input_tps": 165.08641975308643,
+      "output_tps": 762.561167227834,
+      "success_requests": 1312.0,
+      "running_avg": 31.972602739726028,
+      "waiting_avg": 0.0,
+      "kv_cache_p50": 0.027450139395239104,
+      "kv_cache_p99": 0.027450139395239104,
+      "ttft_p50_approx": 0.2738821138211382,
+      "ttft_p99_approx": 0.49547764227642277,
+      "tpot_p50_approx": 0.037500000000000006,
+      "tpot_p99_approx": 0.04975,
+      "latency_p50_approx": 25.0,
+      "latency_p99_approx": 29.9
+    },
+    {
+      "phase": "30-60",
+      "start": "2026-12-16T20:04:04-05:00",
+      "end": "2026-12-16T20:34:04-05:00",
+      "samples": 269,
+      "coverage": 0.9983333333333333,
+      "input_tps": 166.79632721202003,
+      "output_tps": 768.8519755147468,
+      "success_requests": 2720.0,
+      "running_avg": 31.702602230483272,
+      "waiting_avg": 0.137546468401487,
+      "kv_cache_p50": 0.027450139395239104,
+      "kv_cache_p99": 0.027450139395239104,
+      "ttft_p50_approx": 0.20569948186528497,
+      "ttft_p99_approx": 0.4913924050632912,
+      "tpot_p50_approx": 0.037500000000000006,
+      "tpot_p99_approx": 0.04975,
+      "latency_p50_approx": 25.0,
+      "latency_p99_approx": 29.9
+    },
+    {
+      "phase": "60-90",
+      "start": "2026-12-16T20:34:04-05:00",
+      "end": "2026-12-16T21:04:04-05:00",
+      "samples": 258,
+      "coverage": 0.9966666666666667,
+      "input_tps": 167.1014492753623,
+      "output_tps": 774.5039018952062,
+      "success_requests": 2720.0,
+      "running_avg": 31.7015503875969,
+      "waiting_avg": 0.1511627906976744,
+      "kv_cache_p50": 0.027450139395239104,
+      "kv_cache_p99": 0.027450139395239104,
+      "ttft_p50_approx": 0.20149253731343286,
+      "ttft_p99_approx": 0.49042253521126766,
+      "tpot_p50_approx": 0.037500000000000006,
+      "tpot_p99_approx": 0.04975,
+      "latency_p50_approx": 25.0,
+      "latency_p99_approx": 29.9
+    },
+    {
+      "phase": "90-120",
+      "start": "2026-12-16T21:04:04-05:00",
+      "end": "2026-12-16T21:34:04-05:00",
+      "samples": 250,
+      "coverage": 0.9944444444444445,
+      "input_tps": 167.45027932960895,
+      "output_tps": 774.8150837988827,
+      "success_requests": 2720.0,
+      "running_avg": 31.916,
+      "waiting_avg": 0.012,
+      "kv_cache_p50": 0.027450139395239104,
+      "kv_cache_p99": 0.027450139395239104,
+      "ttft_p50_approx": 0.17756653992395438,
+      "ttft_p99_approx": 0.42444444444444496,
+      "tpot_p50_approx": 0.037500000000000006,
+      "tpot_p99_approx": 0.04975,
+      "latency_p50_approx": 25.0,
+      "latency_p99_approx": 29.9
+    }
+  ],
+  "netdata": {
+    "spark-b4fd": [
+      {
+        "phase": "0-15",
+        "temp": {
+          "samples": 900,
+          "avg": 62.437777777777775,
+          "p50": 62.0,
+          "p99": 66.0,
+          "max": 68
+        },
+        "sm": {
+          "samples": 900,
+          "avg": 2505.3166666666666,
+          "p50": 2502.0,
+          "p99": 2515.0,
+          "max": 2528
+        },
+        "utilization": {
+          "samples": 900,
+          "avg": 93.85888888888888,
+          "p50": 95.0,
+          "p99": 95.0,
+          "max": 96
+        },
+        "power": {
+          "samples": 450,
+          "avg": 33.973333333333336,
+          "p50": 34.0,
+          "p99": 42.0,
+          "max": 44
+        },
+        "tlimit": {
+          "samples": 900,
+          "avg": 32.01555555555556,
+          "p50": 32.0,
+          "p99": 39.0,
+          "max": 41
+        },
+        "events": {
+          "sw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "hw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "sw_power_cap": {
+            "active_seconds": 0,
+            "duration_start": 230.8679,
+            "duration_end": 230.8679,
+            "duration_delta": 0.0
+          },
+          "hw_slowdown": {
+            "active_seconds": 0,
+            "duration_start": null,
+            "duration_end": null,
+            "duration_delta": null
+          },
+          "hw_power_brake": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          }
+        }
+      },
+      {
+        "phase": "15-30",
+        "temp": {
+          "samples": 900,
+          "avg": 60.17666666666667,
+          "p50": 60.0,
+          "p99": 62.0,
+          "max": 64
+        },
+        "sm": {
+          "samples": 900,
+          "avg": 2514.71,
+          "p50": 2515.0,
+          "p99": 2515.0,
+          "max": 2515
+        },
+        "utilization": {
+          "samples": 900,
+          "avg": 94.10333333333334,
+          "p50": 95.0,
+          "p99": 95.0,
+          "max": 96
+        },
+        "power": {
+          "samples": 450,
+          "avg": 33.6,
+          "p50": 33.0,
+          "p99": 41.0,
+          "max": 41
+        },
+        "tlimit": {
+          "samples": 900,
+          "avg": 34.42333333333333,
+          "p50": 35.0,
+          "p99": 35.0,
+          "max": 36
+        },
+        "events": {
+          "sw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "hw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "sw_power_cap": {
+            "active_seconds": 0,
+            "duration_start": 230.8679,
+            "duration_end": 230.8679,
+            "duration_delta": 0.0
+          },
+          "hw_slowdown": {
+            "active_seconds": 0,
+            "duration_start": null,
+            "duration_end": null,
+            "duration_delta": null
+          },
+          "hw_power_brake": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          }
+        }
+      },
+      {
+        "phase": "30-60",
+        "temp": {
+          "samples": 1800,
+          "avg": 61.781666666666666,
+          "p50": 61.0,
+          "p99": 65.0,
+          "max": 66
+        },
+        "sm": {
+          "samples": 1800,
+          "avg": 2511.516666666667,
+          "p50": 2515.0,
+          "p99": 2515.0,
+          "max": 2515
+        },
+        "utilization": {
+          "samples": 1800,
+          "avg": 93.8711111111111,
+          "p50": 95.0,
+          "p99": 95.0,
+          "max": 96
+        },
+        "power": {
+          "samples": 900,
+          "avg": 34.035555555555554,
+          "p50": 34.0,
+          "p99": 40.0,
+          "max": 41
+        },
+        "tlimit": {
+          "samples": 1800,
+          "avg": 32.68333333333333,
+          "p50": 33.0,
+          "p99": 34.0,
+          "max": 35
+        },
+        "events": {
+          "sw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "hw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "sw_power_cap": {
+            "active_seconds": 0,
+            "duration_start": 230.8679,
+            "duration_end": 230.8679,
+            "duration_delta": 0.0
+          },
+          "hw_slowdown": {
+            "active_seconds": 0,
+            "duration_start": null,
+            "duration_end": null,
+            "duration_delta": null
+          },
+          "hw_power_brake": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          }
+        }
+      },
+      {
+        "phase": "60-90",
+        "temp": {
+          "samples": 1800,
+          "avg": 63.096111111111114,
+          "p50": 63.0,
+          "p99": 65.0,
+          "max": 67
+        },
+        "sm": {
+          "samples": 1800,
+          "avg": 2501.2672222222222,
+          "p50": 2496.0,
+          "p99": 2515.0,
+          "max": 2515
+        },
+        "utilization": {
+          "samples": 1800,
+          "avg": 93.78722222222223,
+          "p50": 95.0,
+          "p99": 95.0,
+          "max": 96
+        },
+        "power": {
+          "samples": 900,
+          "avg": 34.27333333333333,
+          "p50": 34.0,
+          "p99": 40.0,
+          "max": 41
+        },
+        "tlimit": {
+          "samples": 1800,
+          "avg": 31.365,
+          "p50": 31.0,
+          "p99": 33.0,
+          "max": 33
+        },
+        "events": {
+          "sw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "hw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "sw_power_cap": {
+            "active_seconds": 0,
+            "duration_start": 230.8679,
+            "duration_end": 230.8679,
+            "duration_delta": 0.0
+          },
+          "hw_slowdown": {
+            "active_seconds": 0,
+            "duration_start": null,
+            "duration_end": null,
+            "duration_delta": null
+          },
+          "hw_power_brake": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          }
+        }
+      },
+      {
+        "phase": "90-120",
+        "temp": {
+          "samples": 1800,
+          "avg": 65.06777777777778,
+          "p50": 65.0,
+          "p99": 67.00999999999999,
+          "max": 69
+        },
+        "sm": {
+          "samples": 1800,
+          "avg": 2495.863888888889,
+          "p50": 2496.0,
+          "p99": 2496.0,
+          "max": 2496
+        },
+        "utilization": {
+          "samples": 1800,
+          "avg": 94.19111111111111,
+          "p50": 95.0,
+          "p99": 95.0,
+          "max": 96
+        },
+        "power": {
+          "samples": 900,
+          "avg": 34.74436826666667,
+          "p50": 35.0,
+          "p99": 38.0,
+          "max": 40
+        },
+        "tlimit": {
+          "samples": 1799,
+          "avg": 29.305725403001667,
+          "p50": 29,
+          "p99": 31.0,
+          "max": 32
+        },
+        "events": {
+          "sw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "hw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "sw_power_cap": {
+            "active_seconds": 0,
+            "duration_start": 230.8679,
+            "duration_end": 230.8679,
+            "duration_delta": 0.0
+          },
+          "hw_slowdown": {
+            "active_seconds": 0,
+            "duration_start": null,
+            "duration_end": null,
+            "duration_delta": null
+          },
+          "hw_power_brake": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          }
+        }
+      }
+    ],
+    "spark-189a": [
+      {
+        "phase": "0-15",
+        "temp": {
+          "samples": 900,
+          "avg": 61.83444444444444,
+          "p50": 62.0,
+          "p99": 65.0,
+          "max": 66
+        },
+        "sm": {
+          "samples": 900,
+          "avg": 2529.851111111111,
+          "p50": 2535.0,
+          "p99": 2554.0,
+          "max": 2554
+        },
+        "utilization": {
+          "samples": 900,
+          "avg": 91.85,
+          "p50": 93.0,
+          "p99": 95.0,
+          "max": 96
+        },
+        "power": {
+          "samples": 450,
+          "avg": 36.477777777777774,
+          "p50": 36.0,
+          "p99": 45.50999999999999,
+          "max": 47
+        },
+        "tlimit": {
+          "samples": 900,
+          "avg": 32.83222222222222,
+          "p50": 33.0,
+          "p99": 43.00999999999999,
+          "max": 45
+        },
+        "events": {
+          "sw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "hw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "sw_power_cap": {
+            "active_seconds": 0,
+            "duration_start": 27209.5,
+            "duration_end": 27209.5,
+            "duration_delta": 0.0
+          },
+          "hw_slowdown": {
+            "active_seconds": 0,
+            "duration_start": null,
+            "duration_end": null,
+            "duration_delta": null
+          },
+          "hw_power_brake": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          }
+        }
+      },
+      {
+        "phase": "15-30",
+        "temp": {
+          "samples": 900,
+          "avg": 62.11333333333334,
+          "p50": 62.0,
+          "p99": 65.0,
+          "max": 66
+        },
+        "sm": {
+          "samples": 900,
+          "avg": 2531.54,
+          "p50": 2535.0,
+          "p99": 2535.0,
+          "max": 2535
+        },
+        "utilization": {
+          "samples": 900,
+          "avg": 91.71111111111111,
+          "p50": 93.0,
+          "p99": 95.00999999999999,
+          "max": 96
+        },
+        "power": {
+          "samples": 450,
+          "avg": 36.46222222222222,
+          "p50": 36.0,
+          "p99": 43.0,
+          "max": 44
+        },
+        "tlimit": {
+          "samples": 900,
+          "avg": 32.64888888888889,
+          "p50": 33.0,
+          "p99": 33.0,
+          "max": 34
+        },
+        "events": {
+          "sw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "hw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "sw_power_cap": {
+            "active_seconds": 0,
+            "duration_start": 27209.5,
+            "duration_end": 27209.5,
+            "duration_delta": 0.0
+          },
+          "hw_slowdown": {
+            "active_seconds": 0,
+            "duration_start": null,
+            "duration_end": null,
+            "duration_delta": null
+          },
+          "hw_power_brake": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          }
+        }
+      },
+      {
+        "phase": "30-60",
+        "temp": {
+          "samples": 1800,
+          "avg": 63.346111111111114,
+          "p50": 63.0,
+          "p99": 66.0,
+          "max": 67
+        },
+        "sm": {
+          "samples": 1800,
+          "avg": 2518.8755555555554,
+          "p50": 2515.0,
+          "p99": 2535.0,
+          "max": 2535
+        },
+        "utilization": {
+          "samples": 1800,
+          "avg": 92.29055555555556,
+          "p50": 94.0,
+          "p99": 95.0,
+          "max": 96
+        },
+        "power": {
+          "samples": 900,
+          "avg": 37.053333333333335,
+          "p50": 37.0,
+          "p99": 44.0,
+          "max": 45
+        },
+        "tlimit": {
+          "samples": 1800,
+          "avg": 31.344444444444445,
+          "p50": 31.0,
+          "p99": 33.0,
+          "max": 33
+        },
+        "events": {
+          "sw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "hw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "sw_power_cap": {
+            "active_seconds": 0,
+            "duration_start": 27209.5,
+            "duration_end": 27209.5,
+            "duration_delta": 0.0
+          },
+          "hw_slowdown": {
+            "active_seconds": 0,
+            "duration_start": null,
+            "duration_end": null,
+            "duration_delta": null
+          },
+          "hw_power_brake": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          }
+        }
+      },
+      {
+        "phase": "60-90",
+        "temp": {
+          "samples": 1800,
+          "avg": 65.56388888888888,
+          "p50": 66.0,
+          "p99": 67.0,
+          "max": 69
+        },
+        "sm": {
+          "samples": 1800,
+          "avg": 2514.8733333333334,
+          "p50": 2515.0,
+          "p99": 2515.0,
+          "max": 2515
+        },
+        "utilization": {
+          "samples": 1800,
+          "avg": 92.67,
+          "p50": 95.0,
+          "p99": 95.0,
+          "max": 96
+        },
+        "power": {
+          "samples": 900,
+          "avg": 37.66222222222222,
+          "p50": 38.0,
+          "p99": 44.0,
+          "max": 44
+        },
+        "tlimit": {
+          "samples": 1800,
+          "avg": 29.095555555555556,
+          "p50": 29.0,
+          "p99": 30.0,
+          "max": 31
+        },
+        "events": {
+          "sw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "hw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "sw_power_cap": {
+            "active_seconds": 0,
+            "duration_start": 27209.5,
+            "duration_end": 27209.5,
+            "duration_delta": 0.0
+          },
+          "hw_slowdown": {
+            "active_seconds": 0,
+            "duration_start": null,
+            "duration_end": null,
+            "duration_delta": null
+          },
+          "hw_power_brake": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          }
+        }
+      },
+      {
+        "phase": "90-120",
+        "temp": {
+          "samples": 1800,
+          "avg": 67.30111111111111,
+          "p50": 67.0,
+          "p99": 70.0,
+          "max": 71
+        },
+        "sm": {
+          "samples": 1800,
+          "avg": 2514.902777777778,
+          "p50": 2515.0,
+          "p99": 2515.0,
+          "max": 2515
+        },
+        "utilization": {
+          "samples": 1800,
+          "avg": 92.57777777777778,
+          "p50": 94.0,
+          "p99": 95.0,
+          "max": 96
+        },
+        "power": {
+          "samples": 900,
+          "avg": 38.33064064444444,
+          "p50": 38.0,
+          "p99": 42.0,
+          "max": 43
+        },
+        "tlimit": {
+          "samples": 1799,
+          "avg": 27.100611450806003,
+          "p50": 28,
+          "p99": 29.0,
+          "max": 29
+        },
+        "events": {
+          "sw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "hw_thermal": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          },
+          "sw_power_cap": {
+            "active_seconds": 0,
+            "duration_start": 27209.5,
+            "duration_end": 27209.5,
+            "duration_delta": 0.0
+          },
+          "hw_slowdown": {
+            "active_seconds": 0,
+            "duration_start": null,
+            "duration_end": null,
+            "duration_delta": null
+          },
+          "hw_power_brake": {
+            "active_seconds": 0,
+            "duration_start": 0,
+            "duration_end": 0,
+            "duration_delta": 0
+          }
+        }
+      }
+    ]
+  },
+  "netdata_coverage": {
+    "spark-b4fd": {
+      "nvidia_smi.gpu0_temperature": {
+        "valid_epochs": 7201,
+        "expected_seconds": 7201,
+        "coverage": 1.0,
+        "first_epoch": 1797466430,
+        "last_epoch": 1797476782
+      },
+      "nvidia_smi.gpu0_clocks": {
+        "valid_epochs": 7201,
+        "expected_seconds": 7201,
+        "coverage": 1.0,
+        "first_epoch": 1797466430,
+        "last_epoch": 1797476791
+      },
+      "nvidia_smi.gpu0_gpu_utilization": {
+        "valid_epochs": 7201,
+        "expected_seconds": 7201,
+        "coverage": 1.0,
+        "first_epoch": 1797466430,
+        "last_epoch": 1797476801
+      },
+      "gpu_power.gpu0_power": {
+        "valid_epochs": 3601,
+        "expected_seconds": 7201,
+        "coverage": 0.5000694348007221,
+        "first_epoch": 1797466432,
+        "last_epoch": 1797476808
+      },
+      "gpu_clock_events.gpu0_active": {
+        "valid_epochs": 7200,
+        "expected_seconds": 7201,
+        "coverage": 0.9998611303985557,
+        "first_epoch": 1797466430,
+        "last_epoch": 1797476820
+      },
+      "gpu_clock_events.gpu0_duration": {
+        "valid_epochs": 7200,
+        "expected_seconds": 7201,
+        "coverage": 0.9998611303985557,
+        "first_epoch": 1797466430,
+        "last_epoch": 1797476838
+      },
+      "gpu_clock_events.gpu0_temperature_limit": {
+        "valid_epochs": 7200,
+        "expected_seconds": 7201,
+        "coverage": 0.9998611303985557,
+        "first_epoch": 1797466430,
+        "last_epoch": 1797476848
+      }
+    },
+    "spark-189a": {
+      "nvidia_smi.gpu0_temperature": {
+        "valid_epochs": 7201,
+        "expected_seconds": 7201,
+        "coverage": 1.0,
+        "first_epoch": 1797466430,
+        "last_epoch": 1797476856
+      },
+      "nvidia_smi.gpu0_clocks": {
+        "valid_epochs": 7201,
+        "expected_seconds": 7201,
+        "coverage": 1.0,
+        "first_epoch": 1797466430,
+        "last_epoch": 1797476864
+      },
+      "nvidia_smi.gpu0_gpu_utilization": {
+        "valid_epochs": 7201,
+        "expected_seconds": 7201,
+        "coverage": 1.0,
+        "first_epoch": 1797466430,
+        "last_epoch": 1797476872
+      },
+      "gpu_power.gpu0_power": {
+        "valid_epochs": 3601,
+        "expected_seconds": 7201,
+        "coverage": 0.5000694348007221,
+        "first_epoch": 1797466432,
+        "last_epoch": 1797476878
+      },
+      "gpu_clock_events.gpu0_active": {
+        "valid_epochs": 7200,
+        "expected_seconds": 7201,
+        "coverage": 0.9998611303985557,
+        "first_epoch": 1797466430,
+        "last_epoch": 1797476886
+      },
+      "gpu_clock_events.gpu0_duration": {
+        "valid_epochs": 7200,
+        "expected_seconds": 7201,
+        "coverage": 0.9998611303985557,
+        "first_epoch": 1797466430,
+        "last_epoch": 1797476895
+      },
+      "gpu_clock_events.gpu0_temperature_limit": {
+        "valid_epochs": 7200,
+        "expected_seconds": 7201,
+        "coverage": 0.9998611303985557,
+        "first_epoch": 1797466430,
+        "last_epoch": 1797476903
+      }
+    }
+  },
+  "cooldown": {
+    "spark-b4fd": {
+      "idle_mean": 40.59888888888889,
+      "target": 42.59888888888889,
+      "checks": {
+        "10s": 61.18181818181818,
+        "30s": 58.225806451612904,
+        "60s": 55.57377049180328,
+        "5m": 49.411960132890364,
+        "10m": 47.02495840266223,
+        "15m": 45.72253052164262,
+        "20m": 45.04246461282265,
+        "30m": 44.36202109938923
+      },
+      "seconds_to_target_for_60s": null
+    },
+    "spark-189a": {
+      "idle_mean": 38.98222222222222,
+      "target": 40.98222222222222,
+      "checks": {
+        "10s": 64.36363636363636,
+        "30s": 61.03225806451613,
+        "60s": 57.68852459016394,
+        "5m": 48.81395348837209,
+        "10m": 45.96006655574043,
+        "15m": 44.53163152053274,
+        "20m": 43.64945878434638,
+        "30m": 42.76679622431982
+      },
+      "seconds_to_target_for_60s": null
+    }
+  },
+  "idle_baseline": {
+    "spark-b4fd": 40.59888888888889,
+    "spark-189a": 38.98222222222222
+  }
+}

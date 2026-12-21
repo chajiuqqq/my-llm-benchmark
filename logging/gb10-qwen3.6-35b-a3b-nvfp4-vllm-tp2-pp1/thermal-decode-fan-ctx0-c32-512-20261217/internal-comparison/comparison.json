@@ -1,0 +1,43 @@
+{
+  "formal_windows": {
+    "native": {
+      "start": "2026-12-16T19:34:04-05:00",
+      "cell_done": "2026-12-16T21:34:04-05:00"
+    },
+    "fan": {
+      "start": "2026-12-17T00:49:03-05:00",
+      "cell_done": "2026-12-17T02:49:03-05:00"
+    }
+  },
+  "performance": {
+    "native": {
+      "aggregate_tps": 771.5240431816972,
+      "output_tps_per_user_avg": 24.34276824702633,
+      "ttft_p99_s": 0.4362674807666915,
+      "request_latency_p99_s": 21.842671572307882,
+      "inter_token_latency_p99_s": 0.04225469283440306,
+      "errors": 0,
+      "capacity_limited": true,
+      "first_30m_tps": 768.0162101732811,
+      "last_30m_tps": 774.8150837988827
+    },
+    "fan": {
+      "aggregate_tps": 726.057049498078,
+      "output_tps_per_user_avg": 22.92667327487149,
+      "ttft_p99_s": 0.43795406453835334,
+      "request_latency_p99_s": 23.22572871038632,
+      "inter_token_latency_p99_s": 0.04498306106512071,
+      "errors": 0,
+      "capacity_limited": true,
+      "first_30m_tps": 727.9737723214286,
+      "last_30m_tps": 723.4424040066777
+    }
+  },
+  "outputs": [
+    "comparison.csv",
+    "cooling-comparison.csv",
+    "thermal-comparison.md",
+    "leader-temperature-power.png",
+    "leader-temperature-power.svg"
+  ]
+}

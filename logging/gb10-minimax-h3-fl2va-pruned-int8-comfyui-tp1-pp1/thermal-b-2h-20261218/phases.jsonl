@@ -1,0 +1,15 @@
+{"detail": {"height": 352, "length": 39, "steps": 4, "width": 640}, "elapsed_seconds": 24.080863397975918, "name": "api-validation", "time": "2026-12-18T09:35:18.353+00:00"}
+{"detail": {"height": 352, "length": 39, "name": "640x352-39f-8step", "steps": 8, "width": 640}, "elapsed_seconds": 51.440628796000965, "name": "selection", "time": "2026-12-18T09:35:45.712+00:00"}
+{"detail": {"height": 544, "length": 39, "name": "960x544-39f-8step", "steps": 8, "width": 960}, "elapsed_seconds": 367.37816076900344, "name": "selection", "time": "2026-12-18T09:41:01.650+00:00"}
+{"detail": {"height": 544, "length": 124, "name": "960x544-124f-8step", "steps": 8, "width": 960}, "elapsed_seconds": 706.1754920210224, "name": "selection", "time": "2026-12-18T09:46:40.447+00:00"}
+{"detail": {"model_residency": "requested by leaving queue empty; no explicit pin API available", "seconds": 900}, "elapsed_seconds": 1169.2145993069862, "name": "idle-baseline", "time": "2026-12-18T09:54:23.486+00:00"}
+{"detail": {"T0": 114.55999994277954, "tier": {"height": 544, "length": 124, "name": "960x544-124f-8step", "steps": 8, "width": 960}}, "elapsed_seconds": 2069.644698514021, "name": "formal-start", "time": "2026-12-18T10:09:23.916+00:00"}
+{"detail": {"elapsed_seconds": 115.20797785295872, "wait_after_next": 343.6799998283386}, "elapsed_seconds": 2184.852669934975, "name": "ramp-25", "time": "2026-12-18T10:11:19.124+00:00"}
+{"detail": {"elapsed_seconds": 574.4349077660008, "wait_after_next": 343.6799998283386}, "elapsed_seconds": 2644.0795998310205, "name": "ramp-25", "time": "2026-12-18T10:18:58.351+00:00"}
+{"detail": {"elapsed_seconds": 1033.364811345993, "wait_after_next": 114.55999994277954}, "elapsed_seconds": 3103.009510946984, "name": "ramp-50", "time": "2026-12-18T10:26:37.281+00:00"}
+{"detail": {"elapsed_seconds": 1263.3464702289784, "wait_after_next": 38.18666664759318}, "elapsed_seconds": 3332.991162710008, "name": "ramp-75", "time": "2026-12-18T10:30:27.263+00:00"}
+{"detail": {"elapsed_seconds": 1418.0991057259962, "wait_after_next": 38.18666664759318}, "elapsed_seconds": 3487.743806494982, "name": "ramp-75", "time": "2026-12-18T10:33:02.016+00:00"}
+{"detail": {"elapsed_seconds": 1573.8779688569484, "wait_after_next": 38.18666664759318}, "elapsed_seconds": 3643.5226604100317, "name": "ramp-75", "time": "2026-12-18T10:35:37.794+00:00"}
+{"detail": {"elapsed_seconds": 1727.6569052679697, "wait_after_next": 38.18666664759318}, "elapsed_seconds": 3797.3016012529843, "name": "ramp-75", "time": "2026-12-18T10:38:11.573+00:00"}
+{"detail": {"formal_submit_seconds": 7245.865581115999}, "elapsed_seconds": 9315.510270380997, "name": "release", "time": "2026-12-18T12:10:09.782+00:00"}
+{"detail": {"seconds": 1800}, "elapsed_seconds": 9315.599147157976, "name": "cooldown", "time": "2026-12-18T12:10:09.871+00:00"}

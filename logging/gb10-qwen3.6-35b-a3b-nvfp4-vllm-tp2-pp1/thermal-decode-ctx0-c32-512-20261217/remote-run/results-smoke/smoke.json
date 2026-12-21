@@ -1,0 +1,95 @@
+{
+  "mode": "smoke",
+  "model": "Qwen3.6-35B-A3B",
+  "rounds": 1,
+  "max_tokens": 256,
+  "cases": [
+    {
+      "name": "text",
+      "status": "ok",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_ok": true
+      },
+      "sample": {
+        "prompt_tokens": 20,
+        "completion_tokens": 2,
+        "cached_tokens": 0,
+        "ttft_s": 1.848885914980201,
+        "uncached_prompt_tokens": 20,
+        "prefill_tok_s": 10.817325091804905,
+        "decode_tok_s": 0,
+        "decode_s": 0,
+        "wall_s": 1.9281784989871085,
+        "finish_reason": "stop",
+        "tool_calls": [],
+        "content": "OK",
+        "reasoning": "",
+        "degenerated": false
+      }
+    },
+    {
+      "name": "arithmetic",
+      "status": "ok",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_391": true
+      },
+      "sample": {
+        "prompt_tokens": 23,
+        "completion_tokens": 256,
+        "cached_tokens": 0,
+        "ttft_s": 0.08476376699400134,
+        "uncached_prompt_tokens": 23,
+        "prefill_tok_s": 271.34235317346963,
+        "decode_tok_s": 28.036446788038127,
+        "decode_s": 9.095303763984703,
+        "wall_s": 9.180157626979053,
+        "finish_reason": "length",
+        "tool_calls": [],
+        "content": "Thinking Process:\n\n1.  **Analyze User Input:** The user wants to calculate \"17 * 23\" and expects \"only the integer\" as the reply.\n2.  **Calculate:** 17 * 23.\n   - 17 * 20 = 340\n   - 17 * 3 = 51\n   - 340 + 51 = 391\n   - Alternatively: 23 * 10 = 230, 23 * 7 = 161, 230 + 161 = 391.\n   - Check: (20 - 3)(20 + 3) = 20^2 - 3^2 = 400 - 9 = 391. Correct.\n3.  **Format Output:** The user specified \"Reply with only the integer.\" So the output should just be \"391\".\n4.  **Final Verification:** 17 * 23 = 391. Output matches constraint. Proceed. \n   Output: 391.\u2705\n   No extra",
+        "reasoning": "",
+        "degenerated": false
+      }
+    },
+    {
+      "name": "tool",
+      "status": "ok",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_tool": true
+      },
+      "sample": {
+        "prompt_tokens": 282,
+        "completion_tokens": 121,
+        "cached_tokens": 0,
+        "ttft_s": 0.37991842700284906,
+        "uncached_prompt_tokens": 282,
+        "prefill_tok_s": 742.2646019691097,
+        "decode_tok_s": 27.06954803151231,
+        "decode_s": 4.433025622012792,
+        "wall_s": 4.927380110020749,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-a1049eb579c4dab8",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Atlanta\", \"unit\": \"fahrenheit\"}"
+            }
+          }
+        ],
+        "content": "The user wants to get the weather for \"Atlanta\" in \"fahrenheit\" units.\nI need to call the `get_weather` function.\nThe required parameter is `city` (string), which is \"Atlanta\".\nThe optional parameter is `unit` (string), which is \"fahrenheit\".\nBoth parameters are provided.\nI will call the function with these arguments.\n</think>\n\n",
+        "reasoning": "",
+        "degenerated": false
+      }
+    }
+  ],
+  "status": "ok"
+}

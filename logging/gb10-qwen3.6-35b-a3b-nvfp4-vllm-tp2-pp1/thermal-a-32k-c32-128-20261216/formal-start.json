@@ -1,0 +1,13 @@
+{
+  "status": "warmup_timeout_expected",
+  "note": "The client did not expose a plain-mode ready event. The 1800 s cell warmup limit began after baseline-32k calibration at approximately 2026-12-16T09:17:38-05:00, so the formal measurement window is expected to start near 2026-12-16T09:47:38-05:00. Final exact measurement_seconds and warmup fields must be read from baseline-32k.json after completion.",
+  "expected_formal_start": "2026-12-16T09:47:38-05:00",
+  "observed_at_timeout": "2026-12-16T09:48:44-05:00",
+  "observed": {
+    "vllm:num_requests_running": 29.0,
+    "vllm:num_requests_waiting": 2.0,
+    "vllm:prompt_tokens_total": 15088884.0,
+    "vllm:generation_tokens_total": 57997.0,
+    "vllm:request_success_total": 0.0
+  }
+}

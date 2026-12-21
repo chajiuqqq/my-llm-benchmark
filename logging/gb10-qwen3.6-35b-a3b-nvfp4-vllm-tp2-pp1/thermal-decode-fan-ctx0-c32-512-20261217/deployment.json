@@ -1,0 +1,166 @@
+{
+  "cooling": "Large external fan directed at both nodes, user reported. Ambient temperature not measured.",
+  "record": "gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp2-pp1",
+  "round_dir": "thermal-decode-fan-ctx0-c32-512-20261217",
+  "status": "incomplete",
+  "test_window": {
+    "script_start": "2026-12-17T00:43:24-05:00",
+    "test_end": "2026-12-17T03:19:49-05:00",
+    "work_exit": 1
+  },
+  "deployment": {
+    "runtime": "k3s + LeaderWorkerSet + vLLM 0.34.0",
+    "launch_method": "k8s apply; temporary LWS group; final replicas=0",
+    "namespace": "spark-inference",
+    "lws": "spark-vllm",
+    "leader_pod": "spark-vllm-0",
+    "worker_pod": "spark-vllm-0-1",
+    "image": "vllm/vllm-openai:latest",
+    "image_id_leader": "sha256:32e2f3115d88f8ffb6500dfa5f0cf3d1e6b8ee1d8495edd3f7137c32b680042e",
+    "image_id_worker": "sha256:32e2f3115d88f8ffb6500dfa5f0cf3d1e6b8ee1d8495edd3f7137c32b680042e",
+    "api_endpoint": "http://127.0.0.1:18000",
+    "manifest": "/home/dev/my/my-llm-benchmark/deployment/spark-lws/vllm-lws-matrix-tp2-bt32768.yaml",
+    "manifest_sha256": "0c21286a252894688222d5e01fdd2ba8ebeb05e77b4f47b0b2f65e98a34ee00d",
+    "client_container_image": "vllm/vllm-openai:latest",
+    "client_container": "spark-vllm-bench-client-decode-fan"
+  },
+  "hosts": {
+    "leader": {
+      "hostname": "spark-b4fd",
+      "ip": "10.10.20.56",
+      "gpu_name": "NVIDIA GB10",
+      "driver": "580.178.04",
+      "gpu_count": 1,
+      "mem_total": "121.69 GiB"
+    },
+    "worker": {
+      "hostname": "spark-189a",
+      "ip": "10.10.20.79",
+      "gpu_name": "NVIDIA GB10",
+      "driver": "580.196.07",
+      "gpu_count": 1,
+      "mem_total": "121.69 GiB"
+    },
+    "inter_node_link": "2 x RoCE v2, no NVLink"
+  },
+  "weights": {
+    "checkpoint": "nv-community/Qwen3.6-35B-A3B-NVFP4 (ModelScope)",
+    "leader_host_path": "/opt/models/Qwen3.6-35B-A3B-NVFP4",
+    "worker_host_path": "/home/devv/models/Qwen3.6-35B-A3B-NVFP4",
+    "mount": "hostPath read-only at /model on both pods",
+    "hf_hub_offline": true
+  },
+  "startup_args": {
+    "tensor_parallel_size": "2",
+    "pipeline_parallel_size": "1",
+    "nnodes": "2",
+    "max_model_len": "135168",
+    "max_num_seqs": "32",
+    "max_num_batched_tokens": "32768",
+    "gpu_memory_utilization": "0.55",
+    "kv_cache_dtype": "auto",
+    "enable_prefix_caching": "False",
+    "enforce_eager": "True",
+    "speculative_config": "None",
+    "engram": null,
+    "parallel_mode_env": "tp2",
+    "vllm_version": "0.34.0"
+  },
+  "nccl_env": {
+    "NCCL_NET": "IB",
+    "NCCL_IB_DISABLE": "0",
+    "NCCL_IB_HCA": "=rocep1s0f0:1,roceP2p1s0f0:1",
+    "NCCL_IB_GID_INDEX": "3",
+    "NCCL_CROSS_NIC": "0",
+    "NCCL_IB_MERGE_NICS": "1",
+    "NCCL_SOCKET_IFNAME": "=enp1s0f0np0",
+    "GLOO_SOCKET_IFNAME": "enp1s0f0np0",
+    "NCCL_DEBUG": "INFO"
+  },
+  "readiness": {
+    "pod_start_time": "2026-12-17T05:43:43Z",
+    "leader_ready_time": "2026-12-17T05:47:24Z",
+    "worker_ready_time": "2026-12-17T05:43:44Z",
+    "startup_to_ready_seconds": 221,
+    "models_check": true,
+    "max_model_len_reported": 135168,
+    "smoke_check": true,
+    "kv_cache_tokens": 4933632
+  },
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "after_ready",
+      "during_test",
+      "after_cleanup"
+    ],
+    "nodes_sampled": [
+      "spark-b4fd",
+      "spark-189a"
+    ]
+  },
+  "benchmark": {
+    "modes": [
+      "smoke",
+      "baseline"
+    ],
+    "client_host": "spark-b4fd",
+    "client_path": "/home/devv/spark-bench/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp2-pp1/thermal-decode-fan-ctx0-c32-512-20261217",
+    "rounds": 1,
+    "max_tokens": 512,
+    "smoke_max_tokens": 256,
+    "concurrency": [
+      32
+    ],
+    "contexts": [
+      "0"
+    ],
+    "kv_budget": 4933632,
+    "model_context_limit": 135168,
+    "cell_warmup_timeout_seconds": 1800,
+    "request_timeout_seconds": 800,
+    "duration_seconds": 7200,
+    "cooldown_seconds": 1800,
+    "mode_exit_codes": {
+      "smoke": 1,
+      "baseline": 1
+    },
+    "result": {
+      "measurement_seconds": 7199.983808,
+      "aggregate_tps": 726.057049498078,
+      "effective_concurrency": 31.8,
+      "avg_queue_reqs": 0.1,
+      "capacity_limited": true,
+      "underfilled": false,
+      "warmup_timed_out": false,
+      "num_errors": 0
+    },
+    "results": [
+      "remote-run/results-smoke/",
+      "remote-run/results-baseline/baseline.json"
+    ]
+  },
+  "teardown_restore": {
+    "workloads_disabled_or_scaled": [
+      "LeaderWorkerSet spark-inference/spark-vllm scaled to 0"
+    ],
+    "service_restored": false,
+    "cleanup_exit": 0,
+    "note": "No inference service is restored. The LWS object remains at zero replicas."
+  },
+  "sources": [
+    "server.log",
+    "server-worker.log",
+    "gpu-memory.log",
+    "models.json",
+    "maintenance.log",
+    "k8s-apply.log",
+    "manifest.sha256",
+    "evidence/k8s-leader-pod.json",
+    "evidence/k8s-worker-pod.json",
+    "evidence/hardware.json",
+    "remote-run/results-smoke/smoke.json",
+    "remote-run/results-baseline/baseline.json"
+  ]
+}

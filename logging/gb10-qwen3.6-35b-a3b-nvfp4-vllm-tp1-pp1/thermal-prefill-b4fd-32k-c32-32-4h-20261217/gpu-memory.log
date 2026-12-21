@@ -1,0 +1,342 @@
+### 2026-12-17T17:43:25+08:00 before_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 40, 3.75 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264  5151019008 82072203264     4530176 44617166848 125509984256
+Swap:              0           0           0
+### 2026-12-17T17:46:52+08:00 after_ready
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 50, 10.60 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 85899689984  1891168256   391004160 44435992576 44761313280
+Swap:              0           0           0
+### 2026-12-17T17:47:22+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 60, 12.03 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86924582912  1952915456   391086080 43366203392 43736420352
+Swap:              0           0           0
+### 2026-12-17T17:52:23+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 80, 82.55 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86956548096  1919893504   391086080 43367260160 43704455168
+Swap:              0           0           0
+### 2026-12-17T17:57:24+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 79, 77.02 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87001985024  1874165760   391086080 43367555072 43659018240
+Swap:              0           0           0
+### 2026-12-17T18:02:25+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 81, 78.69 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87008419840  1867386880   391086080 43367895040 43652583424
+Swap:              0           0           0
+### 2026-12-17T18:07:27+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 77, 80.95 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86985707520  1888256000   391086080 43369746432 43675295744
+Swap:              0           0           0
+### 2026-12-17T18:12:28+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 75, 81.89 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86993838080  1879769088   391086080 43370098688 43667165184
+Swap:              0           0           0
+### 2026-12-17T18:17:29+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 77, 82.89 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86961147904  1912123392   391086080 43370430464 43699855360
+Swap:              0           0           0
+### 2026-12-17T18:22:30+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 77, 80.41 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86987337728  1885335552   391086080 43371028480 43673665536
+Swap:              0           0           0
+### 2026-12-17T18:27:31+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 77, 78.22 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86966169600  1905532928   391086080 43372003328 43694833664
+Swap:              0           0           0
+### 2026-12-17T18:32:32+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 79, 83.11 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86962954240  1908355072   391086080 43372396544 43698049024
+Swap:              0           0           0
+### 2026-12-17T18:37:33+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 76, 84.33 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86962810880  1907900416   391086080 43372990464 43698192384
+Swap:              0           0           0
+### 2026-12-17T18:42:34+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 74, 81.94 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86998421504  1871663104   391090176 43373621248 43662581760
+Swap:              0           0           0
+### 2026-12-17T18:47:35+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 76, 75.95 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86986174464  1882693632   391086080 43374833664 43674828800
+Swap:              0           0           0
+### 2026-12-17T18:52:37+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 76, 78.74 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86972645376  1895907328   391086080 43375149056 43688357888
+Swap:              0           0           0
+### 2026-12-17T18:57:38+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 75, 82.10 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87004061696  1863876608   391086080 43375763456 43656941568
+Swap:              0           0           0
+### 2026-12-17T19:02:39+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 77, 83.52 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87020437504  1847189504   391086080 43376074752 43640565760
+Swap:              0           0           0
+### 2026-12-17T19:07:40+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 76, 84.21 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86963625984  1903558656   391086080 43376521216 43697377280
+Swap:              0           0           0
+### 2026-12-17T19:12:41+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 77, 79.62 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86978207744  1888686080   391086080 43376807936 43682795520
+Swap:              0           0           0
+### 2026-12-17T19:17:42+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 80, 78.49 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87018627072  1847848960   391086080 43377229824 43642376192
+Swap:              0           0           0
+### 2026-12-17T19:22:43+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 76, 81.92 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87012593664  1853464576   391086080 43377647616 43648409600
+Swap:              0           0           0
+### 2026-12-17T19:27:45+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 79, 82.72 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87017631744  1848164352   391086080 43377905664 43643371520
+Swap:              0           0           0
+### 2026-12-17T19:32:46+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 77, 84.50 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87059955712  1804840960   391086080 43378905088 43601047552
+Swap:              0           0           0
+### 2026-12-17T19:37:47+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 73, 80.13 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87002673152  1861828608   391086080 43379200000 43658330112
+Swap:              0           0           0
+### 2026-12-17T19:42:48+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 75, 78.53 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86979624960  1884418048   391086080 43379658752 43681378304
+Swap:              0           0           0
+### 2026-12-17T19:47:49+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 74, 81.14 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86957121536  1906487296   391086080 43380092928 43703881728
+Swap:              0           0           0
+### 2026-12-17T19:52:50+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 77, 85.03 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86967902208  1895137280   391086080 43380666368 43693101056
+Swap:              0           0           0
+### 2026-12-17T19:57:51+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 74, 84.58 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86957060096  1905680384   391086080 43380961280 43703943168
+Swap:              0           0           0
+### 2026-12-17T20:02:52+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 74, 78.37 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87066476544  1793212416   391094272 43384025088 43594526720
+Swap:              0           0           0
+### 2026-12-17T20:07:54+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 75, 82.92 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87004917760  1854480384   391086080 43384303616 43656085504
+Swap:              0           0           0
+### 2026-12-17T20:12:55+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 73, 84.22 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86984785920  1874112512   391086080 43384807424 43676217344
+Swap:              0           0           0
+### 2026-12-17T20:17:56+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 76, 77.38 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86991020032  1867476992   391086080 43385204736 43669983232
+Swap:              0           0           0
+### 2026-12-17T20:22:57+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 75, 81.73 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86992797696  1865363456   391086080 43385540608 43668205568
+Swap:              0           0           0
+### 2026-12-17T20:27:58+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 73, 84.08 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86952275968  1905418240   391086080 43386007552 43708727296
+Swap:              0           0           0
+### 2026-12-17T20:32:59+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 73, 80.75 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87005761536  1851609088   391086080 43386335232 43655241728
+Swap:              0           0           0
+### 2026-12-17T20:38:00+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 75, 77.26 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86967508992  1889394688   391086080 43386802176 43693494272
+Swap:              0           0           0
+### 2026-12-17T20:43:01+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 79, 83.51 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87012130816  1844342784   391086080 43387228160 43648872448
+Swap:              0           0           0
+### 2026-12-17T20:48:03+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 73, 81.37 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87012794368  1843245056   391086080 43387662336 43648208896
+Swap:              0           0           0
+### 2026-12-17T20:53:04+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 76, 76.79 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86993924096  1861640192   391086080 43388137472 43667079168
+Swap:              0           0           0
+### 2026-12-17T20:58:05+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 74, 83.27 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87027970048  1827155968   391086080 43388575744 43633033216
+Swap:              0           0           0
+### 2026-12-17T21:03:06+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 76, 85.25 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86987657216  1867116544   391086080 43388928000 43673346048
+Swap:              0           0           0
+### 2026-12-17T21:08:07+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 74, 75.82 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86994350080  1859944448   391086080 43389411328 43666653184
+Swap:              0           0           0
+### 2026-12-17T21:13:08+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 78, 83.62 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86976004096  1877839872   391086080 43389857792 43684999168
+Swap:              0           0           0
+### 2026-12-17T21:18:09+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 74, 82.52 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86964781056  1888624640   391086080 43390296064 43696222208
+Swap:              0           0           0
+### 2026-12-17T21:23:10+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 71, 76.15 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86970945536  1882144768   391086080 43390611456 43690057728
+Swap:              0           0           0
+### 2026-12-17T21:28:12+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 71, 80.46 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86981738496  1870811136   391086080 43391152128 43679264768
+Swap:              0           0           0
+### 2026-12-17T21:33:13+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 73, 84.59 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87022108672  1829871616   391086080 43391721472 43638894592
+Swap:              0           0           0
+### 2026-12-17T21:38:14+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 72, 78.99 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87005143040  1846607872   391086080 43391950848 43655860224
+Swap:              0           0           0
+### 2026-12-17T21:43:15+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 74, 80.93 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86978703360  1872670720   391086080 43392327680 43682299904
+Swap:              0           0           0
+### 2026-12-17T21:48:16+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 73, 83.32 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86973317120  1877409792   391086080 43392974848 43687686144
+Swap:              0           0           0
+### 2026-12-17T21:53:17+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 76, 75.95 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86970814464  1879457792   391086080 43393429504 43690188800
+Swap:              0           0           0
+### 2026-12-17T21:58:18+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 77, 81.49 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86995165184  1854492672   391086080 43394048000 43665838080
+Swap:              0           0           0
+### 2026-12-17T22:03:20+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 75, 84.42 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 87009779712  1838690304   391086080 43395231744 43651223552
+Swap:              0           0           0
+### 2026-12-17T22:08:21+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 73, 79.06 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86975864832  1872097280   391086080 43395739648 43685138432
+Swap:              0           0           0
+### 2026-12-17T22:13:22+08:00 during_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 73, 83.24 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 86967603200  1879801856   391086080 43396296704 43693400064
+Swap:              0           0           0
+### 2026-12-17T22:18:04+08:00 after_cleanup
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 60, 5.07 W
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264  5202444288 83914850304     4534272 42739859456 125458558976
+Swap:              0           0           0

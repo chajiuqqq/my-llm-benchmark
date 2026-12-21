@@ -71,7 +71,7 @@ b{font-size:38px}
 .split{grid-template-columns:1.62fr 1fr 1fr;gap:24px}
 .split>div+div{padding-left:24px}
 .plot svg{display:block;width:100%;font:16px Arial,"Noto Sans CJK SC",sans-serif}
-.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:16px;margin:10px 0 0;font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:16px;margin:10px 0 0;font-weight:600}
 .score{margin:18px 0}
 table{margin:8px 0}
 td,th{padding:4px 0}
@@ -112,12 +112,12 @@ main{padding:10px}section,article{padding:14px}h1,h2{font-size:25px}
 .facts{grid-template-columns:1fr}.fact+.fact{border:0}
 .compare{font-size:15px;grid-template-columns:1.2fr 1fr 1fr;gap:4px}
 .compare b,article h3{font-size:20px}small,p,.compare small,th{font-size:14px}
-.chart{overflow-x:auto}.plot svg{min-width:620px}.plot,.split{min-width:0}.split{grid-template-columns:minmax(0,1fr)}
+.chart{overflow-x:auto}.chart svg{min-width:620px}.plot,.split{min-width:0}.split{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 <main id="poster"></main>
 <script>
-const data={"theme":"minimal","title":"DGX Spark 单机推理实测","date":"2026.12.15","model":"Qwen3.6-35B-A3B · NVFP4","config":"1 × GB10","perf":{"owner":"Chris","input":4096,"output":8192,"rounds":5,"ctx0":{"input":77,"singleUserTps":[105.20603290812383,109.5197378761469,106.94175418430241,112.22509430174007,101.166603411001]},"references":{"source":"../qwen3.6-35b-a3b-hardware-comparison-20261206/spark-scatter/scatter-data.json","short":{"name":"GPUwerk","input":"约 70–80","output":512,"tps":120.0},"long":{"name":"THe-Plague","input":"4K","output":256,"tps":95.2}},"scatter":{"local":[[77,106.94],[4096,100.7],[32768,66.01],[131072,32.18],[252928,18.52]],"gpuwerk":[75,120.0],"gpuwerk_nomtp":[75,82.0],"plague_mtp3_1k":[1024,92.2],"plague_mtp3_4k":[4096,95.2]},"ttft":484.31,"rows":[[1,100.7,99.47],[2,82.05,162.58],[4,58.06,229.71],[8,40.01,319.07],[16,24.28,400.06],[32,12.6,442.73]],"threshold":20},"eval":{"owner":"Leaf","rows":[["C-Eval","中文综合",1220,1346,"Qwen 原版",90],["GPQA-Diamond","科学推理",164,198,"NVIDIA NVFP4",84.8],["HumanEval","代码生成 · Pass@1",143,164]]},"platform":{"model":"Qwen3.8-27B","labels":["短请求 · 32 并发","长请求 · 8 并发"],"units":["77 → 256","1K → 1K"],"rows":[["Spark GB10","Leaf","vLLM Bench",[195.13,11.28],[67.58,11.3],"FP8 / NVFP4 算子"],["AMD AI Max+ 395","Jianning","AIPerf",[89.35,12.5],[46.72,12.27],"Quark AWQ-MXFP4"]],"note":"Spark 整模权重精度待确认。两端的模型配置和压测工具不同，结果仅供对照。"},"community":{"model":"Qwen4-35B-A3B · FP8","owner":"Chris","labels":["单用户","32 并发"],"units":["单请求","整机"],"rows":[["基线 · 无 MTP","2 轮","89",31.32,268.34],["社区版 · DFlash2","3 轮","约 122",70.08,394.51]],"note":"上表为短提示持续压测，两组输入长度与轮次不同。代码生成单独测量。","code":[103.55,87.47,99.08]},"sources":["logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/full-20261206/results","reference/Leaf-qwen3.6-eval-2026-12-14","reference/Leaf-qwen3.8-spark-gb10-2026-12-14","reference/Jianning-qwen3.8-amd-aimax-395-2026-12-15","logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1/baseline-nomtp-20261214/results-2round","logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8/full-20261214/results"]};
+const data={"theme":"minimal","title":"DGX Spark 单机推理实测","date":"2026.12.15","model":"Qwen3.6-35B-A3B · NVFP4","config":"1 × GB10","perf":{"owner":"Chris","input":4096,"output":8192,"rounds":5,"ctx0":{"input":77,"singleUserTps":[105.20603290812383,109.5197378761469,106.94175418430241,112.22509430174007,101.166603411001]},"references":{"source":"../qwen3.6-35b-a3b-hardware-comparison-20261206/spark-scatter/scatter-data.json","short":{"name":"GPUwerk","input":"约 70–80","output":512,"tps":120.0},"long":{"name":"THe-Plague","input":"4K","output":256,"tps":95.2}},"communitySource":"community-qwen36.json","scatter":{"local":[[77,106.94],[4096,100.7],[32768,66.01],[131072,32.18],[252928,18.52]],"gpuwerk":[75,120.0],"gpuwerk_nomtp":[75,82.0],"wantez":[[2048,114.8],[6144,126.1],[10240,123.2]],"plague3":[[1024,92.2],[4096,95.2],[16384,90.7],[32768,89.7],[65536,84.4]],"plague4":[[1024,75.6],[4096,71.3],[16384,74],[32768,77.6],[65536,74.4]]},"ttft":484.31,"rows":[[1,100.7,99.47],[2,82.05,162.58],[4,58.06,229.71],[8,40.01,319.07],[16,24.28,400.06],[32,12.6,442.73]],"threshold":20},"eval":{"owner":"Leaf","rows":[["C-Eval","中文综合",1220,1346,"Qwen 原版",90],["GPQA-Diamond","科学推理",164,198,"NVIDIA NVFP4",84.8],["HumanEval","代码生成 · Pass@1",143,164]]},"platform":{"model":"Qwen3.8-27B","labels":["短请求 · 32 并发","长请求 · 8 并发"],"units":["77 → 256","1K → 1K"],"rows":[["Spark GB10","Leaf","vLLM Bench",[195.13,11.28],[67.58,11.3],"FP8 / NVFP4 算子"],["AMD AI Max+ 395","Jianning","AIPerf",[89.35,12.5],[46.72,12.27],"Quark AWQ-MXFP4"]],"note":"Spark 整模权重精度待确认。两端的模型配置和压测工具不同，结果仅供对照。"},"community":{"model":"Qwen4-35B-A3B · FP8","owner":"Chris","labels":["单用户","32 并发"],"units":["单请求","整机"],"rows":[["基线 · 无 MTP","2 轮","89",31.32,268.34],["社区版 · DFlash2","3 轮","约 122",70.08,394.51]],"note":"上表为短提示持续压测，两组输入长度与轮次不同。代码生成单独测量。","code":[103.55,87.47,99.08]},"sources":["logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/full-20261206/results","reference/Leaf-qwen3.6-eval-2026-12-14","reference/Leaf-qwen3.8-spark-gb10-2026-12-14","reference/Jianning-qwen3.8-amd-aimax-395-2026-12-15","logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1/baseline-nomtp-20261214/results-2round","logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8/full-20261214/results"]};
 const {perf,platform,community}=data;
 const capacity=perf.rows.filter(row=>row[1]>=perf.threshold).at(-1);
 const maximum=Math.max(...perf.rows.map(row=>row[2]));
@@ -127,23 +127,34 @@ function fact(label,value,unit,detail,style=""){
   return '<div class="fact'+style+'">'+label+'<br><b>'+value+'<small>'+unit+'</small></b><p>'+detail+'</p></div>';
 }
 function scatter(){
-  const d=perf.scatter,orange='#ba4a24',green='#087467',blue='#415a94',grey='#60615d';
-  const x=n=>72+Math.log2(n/75)*56, y=n=>228-n*1.66;
+  const d=perf.scatter, grey='#60615d';
+  const x=n=>69+Math.log2(n/75)*56, y=n=>229-n*1.56;
   const line=(a,b,c,e)=>'<path d="M'+a+' '+b+' L'+c+' '+e+'" stroke="#e7e6df"/>';
   const text=(a,b,t,color=grey,anchor='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" fill="'+color+'">'+t+'</text>';
-  function dot([n,v],color,shape,dx,dy){
-    const mark=shape==='circle'?'<circle r="4.8"/>':shape==='diamond'?'<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z"/>':'<rect x="-6" y="-6" width="12" height="12"/>';
-    return '<g transform="translate('+x(n)+' '+y(v)+')" fill="'+color+'" stroke="white" stroke-width="1.4">'+mark+'</g><g font-weight="bold">'+text(x(n)+dx,y(v)+dy,fixed(v),color)+'</g>';
+  const series=[
+    ['Chris','#ff6500','●',d.local,[[39,6],[0,-12],[0,23],[0,-12],[0,-12]]],
+    ['GPUwerk','#94dacc','◆',[d.gpuwerk],[[39,4]]],
+    ['GPUwerk 无 MTP','#c5d6a7','✚',[d.gpuwerk_nomtp],[[34,5]]],
+    ['wantez','#a6ccf7','▲',d.wantez,[[0,-12],[-14,-12],[19,-12]]],
+    ['Plague M3','#cfbbee','■',d.plague3,[[0,-12],[0,23],[-6,-13],[0,-13],[6,-13]]],
+    ['Plague M4','#edb6ca','▼',d.plague4,[[0,23],[0,23],[-10,23],[27,6],[9,23]]]
+  ];
+  const shapes={'●':'<circle r="6.1"/>','◆':'<path d="M0 -7L7 0 0 7 -7 0Z"/>','✚':'<path d="M-6 -2H-2V-6H2V-2H6V2H2V6H-2V2H-6Z"/>','▲':'<path d="M0 -7L7 5H-7Z"/>','■':'<rect x="-4.5" y="-4.5" width="9" height="9"/>','▼':'<path d="M0 7L7 -5H-7Z"/>'};
+  const ink=name=>name==='Chris'?'#e85400':'#667380';
+  const mark=(name,color,shape)=>'<g fill="'+color+'" stroke="'+(name==='Chris'?'white':'#526677')+'" stroke-opacity="'+(name==='Chris'?1:0.55)+'" stroke-width="1">'+shapes[shape]+'</g>';
+  function dots([name,color,shape,points,offsets]){
+    return points.map(([n,v],i)=>{
+      const [dx,dy]=offsets[i];
+      return '<g><title>'+name+' · '+(n===75?'约 70–80':n)+' tokens · '+fixed(v)+' tok/s</title><g transform="translate('+x(n)+' '+y(v)+')">'+mark(name,color,shape)+'</g><g font-weight="bold" font-size="15" stroke="white" stroke-width="3" paint-order="stroke">'+text(x(n)+dx,y(v)+dy,name==='Chris'?fixed(v):v.toFixed(1),ink(name))+'</g></g>';
+    }).join('');
   }
-  return '<div class="plot"><div class="line"><h3>单用户吞吐 × 上下文长度</h3><small>tok/s · 输入 tokens（对数轴）</small></div>'+
-    '<div class="legend"><span style="color:'+orange+'">● 本机 · Chris</span><span style="color:'+green+'">◆ 社区 · MTP-3</span><span style="color:'+blue+'">■ 社区 · 无 MTP</span></div>'+
-    '<div class="chart"><svg role="img" aria-label="本机和社区单用户吞吐随输入长度变化" viewBox="0 0 778 265">'+
+  return '<div class="plot"><div class="line"><h3>单用户吞吐 × 上下文长度</h3><small>tok/s · 上下文 tokens（对数轴）</small></div>'+
+    '<div class="legend">'+series.map(([name,color,shape])=>'<span style="color:'+ink(name)+'"><svg viewBox="-9 -9 18 18" style="display:inline-block;width:18px;height:18px;vertical-align:middle">'+mark(name,color,shape)+'</svg> '+name+'</span>').join('')+'</div>'+
+    '<div class="chart"><svg role="img" aria-label="本机和社区单用户吞吐随上下文长度变化" viewBox="0 0 778 265">'+
     [0,30,60,90,120].map(v=>line(48,y(v),756,y(v))+text(36,y(v)+5,v,grey,'end')).join('')+
-    [[76,'短输入'],[1024,'1K'],[4096,'4K'],[32768,'32K'],[131072,'128K'],[252928,'247K']].map(([n,t])=>line(x(n),18,x(n),228)+text(x(n),252,t)).join('')+
-    d.local.map((p,i)=>dot(p,orange,'circle',i===0?42:0,i===0?6:-13)).join('')+
-    dot(d.gpuwerk,green,'diamond',42,3)+dot(d.gpuwerk_nomtp,blue,'square',36,6)+
-    dot(d.plague_mtp3_1k,green,'diamond',0,24)+dot(d.plague_mtp3_4k,green,'diamond',0,24)+
-    '</svg></div><p>本机取五轮中位数。GPUwerk 约 70–80 → 512，THe-Plague 1K / 4K → 256。</p></div>';
+    [[76,'短输入'],[1024,'1K'],[2048,'2K'],[4096,'4K'],[6144,'6K'],[10240,'10K'],[16384,'16K'],[32768,'32K'],[65536,'64K'],[131072,'128K'],[252928,'247K']].map(([n,t])=>line(x(n),28,x(n),229)+text(x(n),253,t)).join('')+
+    series.map(dots).join('')+
+    '</svg></div><p>Chris 取五轮中位数。wantez 按预填深度加 2K 定位。Plague M3 / M4 表示 MTP 3 / 4。</p></div>';
 }
 function score([label,topic,passed,total,source,reference]){
   const rate=fixed(passed/total*100);
@@ -169,11 +180,11 @@ document.querySelector('main').innerHTML=[
   '<header><h1>'+data.title+'</h1><time>截至 '+data.date+'</time></header>',
   '<section><div class="line"><div class="model"><em>阶段里程碑</em><h2>'+data.model+'</h2><small>'+data.config+' · MTP-3</small></div>'+owner(perf.owner)+'</div><div class="facts">',
   fact('单用户峰值吞吐',fixed(Math.max(...perf.ctx0.singleUserTps)),'tok/s','ctx=0 · 实际输入 '+perf.ctx0.input+' tokens'),
+  fact('社区 · 短输入单用户',fixed(perf.references.short.tps),'tok/s','GPUwerk · 约 70–80 tokens',' ref'),
   fact('单用户输出速度',fixed(perf.rows[0][1]),'tok/s','输入 4K · 单路请求'),
+  fact('社区 · 4K 单用户',fixed(perf.references.long.tps),'tok/s','THe-Plague · 4K tokens',' ref'),
   fact('平均首字延迟',fixed(perf.ttft),'ms','输入 4K · 单路 TTFT'),
   fact(capacity[0]+' 并发整机吞吐',fixed(capacity[2]),'tok/s','输入 4K · 每路 '+fixed(capacity[1])+' tok/s'),
-  fact('社区 · 短输入单用户',fixed(perf.references.short.tps),'tok/s','GPUwerk · 约 70–80 tokens',' ref'),
-  fact('社区 · 4K 单用户',fixed(perf.references.long.tps),'tok/s','THe-Plague · 4K tokens',' ref'),
   '</div><div class="split">'+scatter()+' <div><div class="line"><h3>4K 输入性能</h3>'+owner(perf.owner)+'</div>',
   '<table><tr><th>并发数</th><th>每路 tok/s</th><th>整机 tok/s</th></tr>',
   ...perf.rows.map(([count,single,total])=>'<tr><td>'+count+'</td><td>'+fixed(single)+'</td><td><i style="width:'+total/maximum*100+'%"></i>'+fixed(total)+'</td></tr>'),

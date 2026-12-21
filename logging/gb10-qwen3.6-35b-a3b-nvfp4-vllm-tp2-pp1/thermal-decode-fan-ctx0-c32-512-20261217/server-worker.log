@@ -1,0 +1,427 @@
+W1217 05:43:45.492000 1 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1217 05:43:45.492000 1 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:43:45.492000 1 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(MainProcess pid=1) INFO 12-17 05:43:56 [model.py:761] Resolved architecture: Qwen3_5MoeForConditionalGeneration
+(MainProcess pid=1) INFO 12-17 05:43:56 [model.py:2214] Using max model len 135168
+(MainProcess pid=1) INFO 12-17 05:43:58 [arg_utils.py:2547] Inferred data_parallel_rank 0 from node_rank 1
+(MainProcess pid=1) INFO 12-17 05:43:58 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=32768.
+(MainProcess pid=1) WARNING 12-17 05:43:58 [vllm.py:1709] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=1) INFO 12-17 05:43:58 [vllm.py:815] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+(MainProcess pid=1) INFO 12-17 05:43:58 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1) INFO 12-17 05:43:58 [vllm.py:1917] Cudagraph is disabled under eager mode
+(MainProcess pid=1) INFO 12-17 05:43:58 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=1) INFO 12-17 05:43:58 [serve.py:224] Launching vLLM (v0.34.0) headless multiproc executor, with head node address 10.100.32.1:29501 for torch.distributed process group.
+(MainProcess pid=1) INFO 12-17 05:43:58 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+W1217 05:43:58.885000 177 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1217 05:43:58.885000 177 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:43:58.885000 177 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(Worker pid=177) INFO 12-17 05:44:03 [parallel_state.py:1935] world_size=2 rank=1 local_rank=0 distributed_init_method=tcp://10.100.32.1:29501 backend=nccl
+spark-189a:177:177 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+spark-189a:177:177 [0] NCCL INFO cudaDriverVersion 13000
+spark-189a:177:177 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to =enp1s0f0np0
+spark-189a:177:177 [0] NCCL INFO Bootstrap: Using enp1s0f0np0:10.100.32.2<0>
+spark-189a:177:177 [0] NCCL INFO NCCL version 2.31.2+cuda13.3
+spark-189a:177:177 [0] NCCL INFO NCCL git version unknown unknown
+spark-189a:177:177 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+spark-189a:177:177 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+spark-189a:177:177 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to =enp1s0f0np0
+spark-189a:177:177 [0] NCCL INFO NCCL_IB_HCA set to =rocep1s0f0:1,roceP2p1s0f0:1
+spark-189a:177:177 [0] NCCL INFO NCCL_IB_GID_INDEX set by environment to 3.
+spark-189a:177:177 [0] NCCL INFO NCCL_IB_MERGE_NICS set by environment to 1.
+spark-189a:177:177 [0] NCCL INFO NET/IB : Using [0]rocep1s0f0:1/RoCE [1]roceP2p1s0f0:1/RoCE [RO]; OOB enp1s0f0np0:10.100.32.2<0>
+spark-189a:177:177 [0] NCCL INFO Initialized NET plugin IB
+spark-189a:177:177 [0] NCCL INFO Assigned NET plugin IB to comm
+spark-189a:177:177 [0] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+spark-189a:177:177 [0] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+spark-189a:177:177 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+spark-189a:177:177 [0] NCCL INFO Using network IB
+spark-189a:177:177 [0] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+spark-189a:177:177 [0] NCCL INFO [Rank 1] ncclCommInitRank comm 0x39202b00 rank 1 nranks 2 cudaDev 0 nvmlDev 0 busId f01000 commId 0x2c924facac59f785 - Init START
+spark-189a:177:177 [0] NCCL INFO Socket handshake magic 0x564ab9f2fc4b9d6c (built-in default)
+spark-189a:177:177 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+spark-189a:177:177 [0] NCCL INFO Bootstrap timings total 0.003730 (create 0.000029, send 0.000365, recv 0.001659, ring 0.000659, delay 0.000000)
+spark-189a:177:177 [0] NCCL INFO NCCL_CROSS_NIC set by environment to 0.
+spark-189a:177:177 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity =  ; CPU affinity = 0-19).
+spark-189a:177:177 [0] NCCL INFO Rank 1: 2 Net devices
+spark-189a:177:177 [0] NCCL INFO Rank 1: 0 CollNet devices
+spark-189a:177:177 [0] NCCL INFO comm 0x39202b00 rank 1 nRanks 2 nNodes 2 localRanks 1 localRank 0 MNNVL 0
+spark-189a:177:177 [0] NCCL INFO Trees [0] -1/-1/-1->1->0 [1] -1/-1/-1->1->0 [2] -1/-1/-1->1->0 [3] -1/-1/-1->1->0 [4] -1/-1/-1->1->0 [5] -1/-1/-1->1->0 [6] -1/-1/-1->1->0 [7] -1/-1/-1->1->0 [8] -1/-1/-1->1->0 [9] -1/-1/-1->1->0 [10] -1/-1/-1->1->0 [11] -1/-1/-1->1->0 [12] -1/-1/-1->1->0 [13] -1/-1/-1->1->0 [14] -1/-1/-1->1->0 [15] -1/-1/-1->1->0 [16] -1/-1/-1->1->0 [17] -1/-1/-1->1->0 [18] -1/-1/-1->1->0 [19] -1/-1/-1->1->0 [20] -1/-1/-1->1->0 [21] -1/-1/-1->1->0 [22] -1/-1/-1->1->0 [23] -1/-1/-1->1->0 [24] -1/-1/-1->1->0 [25] -1/-1/-1->1->0 [26] -1/-1/-1->1->0 [27] -1/-1/-1->1->0 [28] -1/-1/-1->1->0 [29] -1/-1/-1->1->0 [30] -1/-1/-1->1->0 [31] -1/-1/-1->1->0 [32] 0/-1/-1->1->-1 [33] 0/-1/-1->1->-1 [34] 0/-1/-1->1->-1 [35] 0/-1/-1->1->-1 [36] 0/-1/-1->1->-1 [37] 0/-1/-1->1->-1 [38] 0/-1/-1->1->-1 [39] 0/-1/-1->1->-1 [40] 0/-1/-1->1->-1 [41] 0/-1/-1->1->-1 [42] 0/-1/-1->1->-1 [43] 0/-1/-1->1->-1 [44] 0/-1/-1->1->-1 [45] 0/-1/-1->1->-1 [46] 0/-1/-1->1->-1 [47] 0/-1/-1->1->-1 [48] 0/-1/-1->1->-1 [49] 0/-1/-1->1->-1 [50] 0/-1/-1->1->-1 [51] 0/-1/-
+spark-189a:177:177 [0] NCCL INFO P2P Chunksize set to 262144
+spark-189a:177:177 [0] NCCL INFO Tuning P2P operations with maxP2pPeers = 2
+spark-189a:177:177 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+spark-189a:177:177 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+spark-189a:177:238 [0] NCCL INFO [Proxy Service] Device 0 CPU core 13
+spark-189a:177:239 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 8
+spark-189a:177:238 [0] NCCL INFO proxy listening socket at 10.100.32.2<42751>
+spark-189a:177:177 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+spark-189a:177:177 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+spark-189a:177:177 [0] NCCL INFO 64 coll channels, 64 collnet channels, 0 nvls channels, 64 p2p channels, 2 p2p channels per peer
+spark-189a:177:177 [0] NCCL INFO symmetricSupport 0, cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 0, contiguousRanksPerHost 1, crossNicSupport 0
+spark-189a:177:177 [0] NCCL INFO ncclCommInitRank comm 0x39202b00 rank 1 nranks 2 cudaDev 0 nvmlDev 0 busId f01000 commId 0x2c924facac59f785 - Init COMPLETE
+spark-189a:177:177 [0] NCCL INFO Init timings - ncclCommInitRank: rank 1 nranks 2 total 0.24 (kernels 0.19, alloc 0.01, bootstrap 0.00, allgathers 0.00, topo 0.00, graphs 0.00, connections 0.03, rest 0.00)
+spark-189a:177:177 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:240 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 11
+spark-189a:177:177 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 02/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 03/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 04/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 05/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 06/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 07/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 08/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 09/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 10/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 11/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 12/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 13/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 14/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 15/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 16/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 17/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 18/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 19/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 20/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 21/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 22/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 23/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 24/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 25/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 26/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 27/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 28/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 29/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 30/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 31/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 32/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 33/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 34/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 35/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 36/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 37/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 38/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 39/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 40/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 41/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 42/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 43/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 44/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 45/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 46/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 47/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 48/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 49/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 50/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 51/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 52/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 53/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 54/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 55/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 56/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 57/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 58/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 59/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 60/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 61/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 62/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 63/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 00/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 01/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 02/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 03/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 04/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 05/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 06/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 07/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 08/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 09/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 10/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 11/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 12/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 13/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 14/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 15/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 16/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 17/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 18/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 19/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 20/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 21/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 22/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 23/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 24/0 : 1[0] -> 0[0] [send] via NET/IB/0
+s(Worker pid=177) WARNING 12-17 05:44:14 [symm_mem.py:67] SymmMemCommunicator: Device capability 12.1 not supported, communicator is not available.
+(Worker pid=177) WARNING 12-17 05:44:14 [flashinfer_all_reduce.py:446] FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+(Worker pid=177) WARNING 12-17 05:44:14 [custom_all_reduce.py:233] Custom collectives are disabled because this multi-node group does not have MNNVL-capable GPUs on every rank.
+park-189a:177:177 [0] NCCL INFO Channel 25/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 26/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 27/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 28/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 29/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 30/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 31/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 32/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 33/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 34/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 35/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 36/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 37/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 38/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 39/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 40/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 41/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 42/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 43/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 44/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 45/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 46/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 47/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 48/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 49/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 50/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 51/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 52/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 53/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 54/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 55/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 56/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 57/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 58/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 59/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 60/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 61/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 62/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 63/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+spark-189a:177:177 [0] NCCL INFO Initialized NET plugin IB
+spark-189a:177:177 [0] NCCL INFO Assigned NET plugin IB to comm
+spark-189a:177:177 [0] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+spark-189a:177:177 [0] NCCL INFO Using network IB
+spark-189a:177:177 [0] NCCL INFO [Rank 1] ncclCommInitRank comm 0x3f12f860 rank 1 nranks 2 cudaDev 0 nvmlDev 0 busId f01000 commId 0x831a1e7be4604e14 - Init START
+spark-189a:177:177 [0] NCCL INFO Bootstrap timings total 0.001001 (create 0.000018, send 0.000269, recv 0.000453, ring 0.000050, delay 0.000000)
+spark-189a:177:177 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity =  ; CPU affinity = 0-19).
+spark-189a:177:177 [0] NCCL INFO Rank 1: 2 Net devices
+spark-189a:177:177 [0] NCCL INFO Rank 1: 0 CollNet devices
+spark-189a:177:177 [0] NCCL INFO comm 0x3f12f860 rank 1 nRanks 2 nNodes 2 localRanks 1 localRank 0 MNNVL 0
+spark-189a:177:177 [0] NCCL INFO Trees [0] -1/-1/-1->1->0 [1] -1/-1/-1->1->0 [2] -1/-1/-1->1->0 [3] -1/-1/-1->1->0 [4] -1/-1/-1->1->0 [5] -1/-1/-1->1->0 [6] -1/-1/-1->1->0 [7] -1/-1/-1->1->0 [8] -1/-1/-1->1->0 [9] -1/-1/-1->1->0 [10] -1/-1/-1->1->0 [11] -1/-1/-1->1->0 [12] -1/-1/-1->1->0 [13] -1/-1/-1->1->0 [14] -1/-1/-1->1->0 [15] -1/-1/-1->1->0 [16] -1/-1/-1->1->0 [17] -1/-1/-1->1->0 [18] -1/-1/-1->1->0 [19] -1/-1/-1->1->0 [20] -1/-1/-1->1->0 [21] -1/-1/-1->1->0 [22] -1/-1/-1->1->0 [23] -1/-1/-1->1->0 [24] -1/-1/-1->1->0 [25] -1/-1/-1->1->0 [26] -1/-1/-1->1->0 [27] -1/-1/-1->1->0 [28] -1/-1/-1->1->0 [29] -1/-1/-1->1->0 [30] -1/-1/-1->1->0 [31] -1/-1/-1->1->0 [32] 0/-1/-1->1->-1 [33] 0/-1/-1->1->-1 [34] 0/-1/-1->1->-1 [35] 0/-1/-1->1->-1 [36] 0/-1/-1->1->-1 [37] 0/-1/-1->1->-1 [38] 0/-1/-1->1->-1 [39] 0/-1/-1->1->-1 [40] 0/-1/-1->1->-1 [41] 0/-1/-1->1->-1 [42] 0/-1/-1->1->-1 [43] 0/-1/-1->1->-1 [44] 0/-1/-1->1->-1 [45] 0/-1/-1->1->-1 [46] 0/-1/-1->1->-1 [47] 0/-1/-1->1->-1 [48] 0/-1/-1->1->-1 [49] 0/-1/-1->1->-1 [50] 0/-1/-1->1->-1 [51] 0/-1/-
+spark-189a:177:177 [0] NCCL INFO P2P Chunksize set to 262144
+spark-189a:177:177 [0] NCCL INFO Tuning P2P operations with maxP2pPeers = 2
+spark-189a:177:177 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+spark-189a:177:269 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 5
+spark-189a:177:268 [0] NCCL INFO [Proxy Service] Device 0 CPU core 14
+spark-189a:177:268 [0] NCCL INFO proxy listening socket at 10.100.32.2<39499>
+spark-189a:177:177 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+spark-189a:177:177 [0] NCCL INFO 64 coll channels, 64 collnet channels, 0 nvls channels, 64 p2p channels, 2 p2p channels per peer
+spark-189a:177:177 [0] NCCL INFO symmetricSupport 0, cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 0, contiguousRanksPerHost 1, crossNicSupport 0
+spark-189a:177:177 [0] NCCL INFO ncclCommInitRank comm 0x3f12f860 rank 1 nranks 2 cudaDev 0 nvmlDev 0 busId f01000 commId 0x831a1e7be4604e14 - Init COMPLETE
+spark-189a:177:177 [0] NCCL INFO Init timings - ncclCommInitRank: rank 1 nranks 2 total 0.05 (kernels 0.00, alloc 0.00, bootstrap 0.00, allgathers 0.00, topo 0.00, graphs 0.00, connections 0.04, rest 0.00)
+spark-189a:177:177 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 02/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:270 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 1
+spark-189a:177:177 [0] NCCL INFO Channel 03/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 04/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 05/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 06/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 07/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 08/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 09/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 10/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 11/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 12/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 13/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 14/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 15/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 16/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 17/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 18/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 19/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 20/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 21/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 22/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 23/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 24/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 25/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 26/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 27/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 28/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 29/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 30/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 31/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 32/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 33/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 34/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 35/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 36/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 37/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 38/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 39/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 40/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 41/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 42/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 43/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 44/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 45/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 46/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 47/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 48/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 49/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 50/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 51/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 52/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 53/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 54/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 55/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 56/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 57/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 58/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 59/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 60/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 61/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 62/0 : 0[0] -> 1[0] [receive] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 63/0 : 0[0] -> 1[0] [receive] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 00/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 01/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 02/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 03/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 04/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 05/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 06/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 07/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 08/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 09/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 10/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 11/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 12/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 13/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 14/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 15/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 16/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 17/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 18/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 19/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 20/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 21/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 22/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 23/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 24/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 25/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 26/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 27/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 28/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 29/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 30/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 31/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 32/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 33/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 34/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 35/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 36/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 37/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 38/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 39/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 40/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 41/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 42/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 43/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 44/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 45/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 46/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 47/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 48/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 49/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 50/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 51/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 52/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 53/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:177:177 [0] NCCL INFO Channel 54/0 : 1[0] -> 0[0] [send] via NET/IB/0
+spark-189a:177:177 [0] NCCL INFO Channel 55/0 : 1[0] -> 0[0] [send] via NET/IB/1
+spark-189a:17(Worker pid=177) INFO 12-17 05:44:16 [parallel_state.py:2394] rank 1 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 1, ETP rank 1, EP rank 1, EPLB rank N/A
+(Worker pid=177) INFO 12-17 05:44:16 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+(Worker_TP1 pid=177) INFO 12-17 05:44:16 [model_runner.py:412] Loading model from scratch...
+(Worker_TP1 pid=177) INFO 12-17 05:44:17 [cuda.py:608] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(Worker_TP1 pid=177) INFO 12-17 05:44:17 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(Worker_TP1 pid=177) INFO 12-17 05:44:17 [deep_gemm.py:259] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm
+(Worker_TP1 pid=177) INFO 12-17 05:44:17 [deep_gemm.py:286] DeepGEMM PDL enabled on vllm.third_party.deep_gemm.
+(Worker_TP1 pid=177) INFO 12-17 05:44:17 [deep_gemm.py:198] DeepGEMM E8M0 enabled on current platform.
+(Worker_TP1 pid=177) INFO 12-17 05:44:17 [qwen_gdn_linear_attn.py:379] Using FlashInfer GDN prefill kernel (requested=auto, head_k_dim=128).
+(Worker_TP1 pid=177) INFO 12-17 05:44:17 [__init__.py:1261] Using MarlinNvFp4LinearKernel for NVFP4 GEMM
+(Worker_TP1 pid=177) INFO 12-17 05:44:17 [nvfp4.py:304] Using MARLIN NvFp4 MoE backend out of potential backends: ['FLASHINFER_TRTLLM', 'FLASHINFER_CUTEDSL', 'FLASHINFER_CUTEDSL_BATCHED', 'FLASHINFER_CUTLASS', 'VLLM_CUTLASS', 'MARLIN', 'HUMMING', 'EMULATION'].
+(Worker_TP1 pid=177) INFO 12-17 05:44:17 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(Worker_TP1 pid=177) INFO 12-17 05:44:17 [flash_attn.py:1131] Using FlashAttention version 2
+(Worker_TP1 pid=177) INFO 12-17 05:44:17 [base_loader.py:95] Initializing model took 1.225470 seconds
+(Worker_TP1 pid=177) INFO 12-17 05:44:18 [weight_utils.py:1154] Filesystem type for checkpoints: EXT4. Checkpoint size: 21.82 GiB. Available RAM: 94.55 GiB.
+(Worker_TP1 pid=177) INFO 12-17 05:44:18 [weight_utils.py:1177] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(Worker_TP1 pid=177) WARNING 12-17 05:44:18 [utils.py:345] Attempted to load weight layers.0.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:18 [utils.py:345] Attempted to load weight layers.1.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:19 [utils.py:345] Attempted to load weight layers.10.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:19 [utils.py:345] Attempted to load weight layers.11.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:20 [utils.py:345] Attempted to load weight layers.12.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:20 [utils.py:345] Attempted to load weight layers.13.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:21 [utils.py:345] Attempted to load weight layers.14.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:22 [utils.py:345] Attempted to load weight layers.15.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:23 [utils.py:345] Attempted to load weight layers.2.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:24 [utils.py:345] Attempted to load weight layers.3.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:25 [utils.py:345] Attempted to load weight layers.4.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:26 [utils.py:345] Attempted to load weight layers.5.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:27 [utils.py:345] Attempted to load weight layers.6.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:28 [utils.py:345] Attempted to load weight layers.7.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:29 [utils.py:345] Attempted to load weight layers.8.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:29 [utils.py:345] Attempted to load weight layers.9.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:30 [utils.py:345] Attempted to load weight layers.16.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:30 [utils.py:345] Attempted to load weight layers.17.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:31 [utils.py:345] Attempted to load weight layers.18.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:31 [utils.py:345] Attempted to load weight layers.19.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:31 [utils.py:345] Attempted to load weight layers.20.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:32 [utils.py:345] Attempted to load weight layers.21.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:32 [utils.py:345] Attempted to load weight layers.22.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:32 [utils.py:345] Attempted to load weight layers.23.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:32 [utils.py:345] Attempted to load weight layers.24.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:33 [utils.py:345] Attempted to load weight layers.25.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:33 [utils.py:345] Attempted to load weight layers.26.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:34 [utils.py:345] Attempted to load weight layers.27.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:34 [utils.py:345] Attempted to load weight layers.28.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:34 [utils.py:345] Attempted to load weight layers.29.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:35 [utils.py:345] Attempted to load weight layers.30.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:35 [utils.py:345] Attempted to load weight layers.31.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:35 [utils.py:345] Attempted to load weight layers.32.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:35 [utils.py:345] Attempted to load weight layers.33.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:36 [utils.py:345] Attempted to load weight layers.34.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:36 [utils.py:345] Attempted to load weight layers.35.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:36 [utils.py:345] Attempted to load weight layers.36.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:36 [utils.py:345] Attempted to load weight lm_head.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:37 [utils.py:345] Attempted to load weight layers.37.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:37 [utils.py:345] Attempted to load weight layers.38.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) WARNING 12-17 05:44:37 [utils.py:345] Attempted to load weight layers.39.mlp.shared_expert.down_proj.input_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(Worker_TP1 pid=177) INFO 12-17 05:44:37 [default_loader.py:543] Loading weights took 19.73 seconds
+(Worker_TP1 pid=177) WARNING 12-17 05:44:38 [modelopt.py:2667] Dropping input_scale from a weight-only W4A16 NVFP4 checkpoint (deprecated).
+(Worker_TP1 pid=177) WARNING 12-17 05:44:38 [marlin.py:34] Your GPU does not have native support for FP4 computation but FP4 quantization is being used. Weight-only FP4 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads.
+(Worker_TP1 pid=177) WARNING 12-17 05:44:38 [marlin_utils_fp4.py:301] Your GPU does not have native support for FP4 computation but FP4 quantization is being used. Weight-only FP4 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads.
+(Worker_TP1 pid=177) INFO 12-17 05:44:38 [base.py:286] Using MoEPrepareAndFinalizeNoDPEPModular
+(Worker_TP1 pid=177) INFO 12-17 05:44:41 [model_runner.py:441] Model loading took 10.19 GiB memory and 25.239695 seconds
+(Worker_TP1 pid=177) INFO 12-17 05:44:41 [torch_utils.py:301] Reducing Torch threads from 20 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(Worker_TP1 pid=177) INFO 12-17 05:44:41 [interface.py:1120] Setting attention block size to 1088 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP1 pid=177) INFO 12-17 05:44:41 [interface.py:1144] Padding mamba page size by 3.82% to ensure that mamba page size and attention page size are exactly equal.
+(MainProcess pid=1) INFO 12-17 05:44:41 [torch_utils.py:301] Reducing Torch threads from 20 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(Worker_TP1 pid=177) INFO 12-17 05:44:45 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 32768 tokens, and profiled with 2 image items of the maximum feature size.
+(Worker_TP1 pid=177) INFO 12-17 05:45:12 [marlin_utils.py:661] Marlin kernel can achieve better performance for small size_n with experimental use_atomic_add feature. You can consider set environment variable VLLM_MARLIN_USE_ATOMIC_ADD to 1 if possible.
+(Worker_TP1 pid=177) INFO 12-17 05:45:29 [gpu_worker.py:795] Available KV cache memory: 51.32 GiB
+(Worker_TP1 pid=177) INFO 12-17 05:45:29 [qwen_triton_warmup.py:405] Warming up Qwen GDN Triton kernels for model_type=qwen3_5_moe_text.
+(Worker_TP1 pid=177) INFO 12-17 05:45:31 [qwen_vl_triton_warmup.py:57] Warmed position embedding and vision rotary kernels on grids=[(1, 16, 16), (1, 16, 2), (1, 2, 16), (1, 2, 2)].
+(Worker_TP1 pid=177) INFO 12-17 05:45:31 [kernel_warmup.py:161] Warming up ll_bf16 router GEMM kernels for shapes: ((2048, 256),).
+(Worker_TP1 pid=177) INFO 12-17 05:45:32 [kernel_warmup.py:578] Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)
+(Worker_TP1 pid=177) INFO 12-17 05:45:32 [flashinfer_autotune_cache.py:96] Using legacy FlashInfer autotune cache synchronization for multi-node deployments; managed-cache synchronization is currently supported only within one node.
+(Worker_TP1 pid=177) WARNING 12-17 05:45:32 [vllm.py:1709] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(Worker_TP1 pid=177) INFO 12-17 05:45:32 [vllm.py:815] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+(Worker_TP1 pid=177) INFO 12-17 05:45:32 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(Worker_TP1 pid=177) INFO 12-17 05:45:32 [vllm.py:1917] Cudagraph is disabled under eager mode
+2026-12-17 05:45:32,009 - INFO - autotuner.py:1121 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(Worker_TP1 pid=177) INFO 12-17 05:45:32 [kernel_warmup.py:476] Running FlashInfer autotune with 32768 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384, 32768).
+[AutoTuner]: Tuning fp8_gemm:   0%|          | 0/23 [00:00<?, ?profile/s]2026-12-17 05:45:32,109 - INFO - core.py:635 - flashinfer.jit: Building JIT module trtllm_utils; this can take several minutes on first use.
+[AutoTuner]: Tuning fp8_gemm:   4%|▍         | 1/23 [00:03<01:24,  3.82s/profile][AutoTuner]: Tuning fp8_gemm:   9%|▊         | 2/23 [00:04<00:36,  1.76s/profile][AutoTuner]: Tuning fp8_gemm:  13%|█▎        | 3/23 [00:04<00:22,  1.13s/profile][AutoTuner]: Tuning fp8_gemm:  17%|█▋        | 4/23 [00:04<00:15,  1.24profile/s][AutoTuner]: Tuning fp8_gemm:  22%|██▏       | 5/23 [00:05<00:11,  1.58profile/s][AutoTuner]: Tuning fp8_gemm:  26%|██▌       | 6/23 [00:05<00:08,  1.91profile/s][AutoTuner]: Tuning fp8_gemm:  30%|███       | 7/23 [00:05<00:08,  1.98profile/s][AutoTuner]: Tuning fp8_gemm:  35%|███▍      | 8/23 [00:06<00:07,  2.06profile/s][AutoTuner]: Tuning fp8_gemm:  39%|███▉      | 9/23 [00:06<00:06,  2.04profile/s][AutoTuner]: Tuning fp8_gemm:  43%|████▎     | 10/23 [00:07<00:05,  2.25profile/s][AutoTuner]: Tuning fp8_gemm:  48%|████▊     | 11/23 [00:07<00:04,  2.48profile/s][AutoTuner]: Tuning fp8_gemm:  52%|█████▏    | 12/23 [00:07<00:04,  2.69profile/s][AutoTuner]: Tuning fp8_gemm:  57%|█████▋    | 13/23 [00:08<00:03,  2.87profile/s][AutoTuner]: Tuning fp8_gemm:  61%|██████    | 14/23 [00:08<00:03,  2.95profile/s][AutoTuner]: Tuning fp8_gemm:  65%|██████▌   | 15/23 [00:08<00:02,  2.98profile/s][AutoTuner]: Tuning fp8_gemm:  70%|██████▉   | 16/23 [00:09<00:02,  2.89profile/s][AutoTuner]: Tuning fp8_gemm:  74%|███████▍  | 17/23 [00:09<00:02,  2.78profile/s][AutoTuner]: Tuning fp8_gemm:  78%|███████▊  | 18/23 [00:09<00:01,  2.64profile/s][AutoTuner]: Tuning fp8_gemm:  83%|████████▎ | 19/23 [00:10<00:01,  2.60profile/s][AutoTuner]: Tuning fp8_gemm:  87%|████████▋ | 20/23 [00:10<00:01,  2.53profile/s][AutoTuner]: Tuning fp8_gemm:  91%|█████████▏| 21/23 [00:11<00:00,  2.19profile/s][AutoTuner]: Tuning fp8_gemm:  96%|█████████▌| 22/23 [00:13<00:00,  1.14profile/s][AutoTuner]: Tuning fp8_gemm: 100%|██████████| 23/23 [00:16<00:00,  1.64s/profile][AutoTuner]: Tuning fp8_gemm: 100%|██████████| 23/23 [00:16<00:00,  1.38profile/s]
+[AutoTuner]: Tuning fp8_gemm:   0%|          | 0/23 [00:00<?, ?profile/s][AutoTuner]: Tuning fp8_gemm:   4%|▍         | 1/23 [00:00<00:06,  3.37profile/s][AutoTuner]: Tuning fp8_gemm:   9%|▊         | 2/23 [00:00<00:06,  3.44profile/s][AutoTuner]: Tuning fp8_gemm:  13%|█▎        | 3/23 [00:00<00:05,  3.42profile/s][AutoTuner]: Tuning fp8_gemm:  17%|█▋        | 4/23 [00:01<00:05,  3.38profile/s][AutoTuner]: Tuning fp8_gemm:  22%|██▏       | 5/23 [00:01<00:05,  3.36profile/s][AutoTuner]: Tuning fp8_gemm:  26%|██▌       | 6/23 [00:01<00:05,  3.34profile/s][AutoTuner]: Tuning fp8_gemm:  30%|███       | 7/23 [00:02<00:04,  3.20profile/s][AutoTuner]: Tuning fp8_gemm:  35%|███▍      | 8/23 [00:02<00:04,  3.27profile/s][AutoTuner]: Tuning fp8_gemm:  39%|███▉      | 9/23 [00:02<00:05,  2.73profile/s][AutoTuner]: Tuning fp8_gemm:  43%|████▎     | 10/23 [00:03<00:04,  3.03profile/s][AutoTuner]: Tuning fp8_gemm:  48%|████▊     | 11/23 [00:03<00:03,  3.13profile/s][AutoTuner]: Tuning fp8_gemm:  52%|█████▏    | 12/23 [00:03<00:03,  3.15profile/s][AutoTuner]: Tuning fp8_gemm:  57%|█████▋    | 13/23 [00:04<00:03,  3.15profile/s][AutoTuner]: Tuning fp8_gemm:  61%|██████    | 14/23 [00:04<00:02,  3.14profile/s][AutoTuner]: Tuning fp8_gemm:  65%|██████▌   | 15/23 [00:04<00:02,  3.18profile/s][AutoTuner]: Tuning fp8_gemm:  70%|██████▉   | 16/23 [00:05<00:02,  3.17profile/s][AutoTuner]: Tuning fp8_gemm:  74%|███████▍  | 17/23 [00:05<00:01,  3.18profile/s][AutoTuner]: Tuning fp8_gemm:  78%|███████▊  | 18/23 [00:05<00:01,  3.17profile/s][AutoTuner]: Tuning fp8_gemm:  83%|████████▎ | 19/23 [00:06<00:01,  3.09profile/s][AutoTuner]: Tuning fp8_gemm:  87%|████████▋ | 20/23 [00:06<00:01,  2.99profile/s][AutoTuner]: Tuning fp8_gemm:  91%|█████████▏| 21/23 [00:06<00:00,  2.80profile/s][AutoTuner]: Tuning fp8_gemm:  96%|█████████▌| 22/23 [00:07<00:00,  2.04profile/s][AutoTuner]: Tuning fp8_gemm: 100%|██████████| 23/23 [00:08<00:00,  1.36profile/s][AutoTuner]: Tuning fp8_gemm: 100%|██████████| 23/23 [00:08<00:00,  2.59profile/s]
+[AutoTuner]: Tuning fp8_gemm:   0%|          | 0/23 [00:00<?, ?profile/s][AutoTuner]: Tuning fp8_gemm:   4%|▍         | 1/23 [00:00<00:07,  2.77profile/s][AutoTuner]: Tuning fp8_gemm:   9%|▊         | 2/23 [00:00<00:07,  2.94profile/s][AutoTuner]: Tuning fp8_gemm:  13%|█▎        | 3/23 [00:01<00:06,  3.03profile/s][AutoTuner]: Tuning fp8_gemm:  17%|█▋        | 4/23 [00:01<00:06,  3.11profile/s][AutoTuner]: Tuning fp8_gemm:  22%|██▏       | 5/23 [00:01<00:05,  3.12profile/s][AutoTuner]: Tuning fp8_gemm:  26%|██▌       | 6/23 [00:01<00:05,  3.14profile/s][AutoTuner]: Tuning fp8_gemm:  30%|███       | 7/23 [00:02<00:04,  3.23profile/s][AutoTuner]: Tuning fp8_gemm:  35%|███▍      | 8/23 [00:02<00:04,  3.29profile/s][AutoTuner]: Tuning fp8_gemm:  39%|███▉      | 9/23 [00:02<00:04,  3.28profile/s][AutoTuner]: Tuning fp8_gemm:  43%|████▎     | 10/23 [00:03<00:04,  3.25profile/s][AutoTuner]: Tuning fp8_gemm:  48%|████▊     | 11/23 [00:03<00:03,  3.24profile/s][AutoTuner]: Tuning fp8_gemm:  52%|█████▏    | 12/23 [00:03<00:03,  3.22profile/s][AutoTuner]: Tuning fp8_gemm:  57%|█████▋    | 13/23 [00:04<00:03,  3.16profile/s][AutoTuner]: Tuning fp8_gemm:  61%|██████    | 14/23 [00:04<00:02,  3.09profile/s][AutoTuner]: Tuning fp8_gemm:  65%|██████▌   | 15/23 [00:04<00:02,  3.09profile/s][AutoTuner]: Tuning fp8_gemm:  70%|██████▉   | 16/23 [00:05<00:02,  2.98profile/s][AutoTuner]: Tuning fp8_gemm:  74%|███████▍  | 17/23 [00:05<00:02,  2.88profile/s][AutoTuner]: Tuning fp8_gemm:  78%|███████▊  | 18/23 [00:05<00:01,  2.77profile/s][AutoTuner]: Tuning fp8_gemm:  83%|████████▎ | 19/23 [00:06<00:01,  2.66profile/s][AutoTuner]: Tuning fp8_gemm:  87%|████████▋ | 20/23 [00:06<00:01,  2.56profile/s][AutoTuner]: Tuning fp8_gemm:  91%|█████████▏| 21/23 [00:07<00:00,  2.36profile/s][AutoTuner]: Tuning fp8_gemm:  96%|█████████▌| 22/23 [00:08<00:00,  1.39profile/s][AutoTuner]: Tuning fp8_gemm: 100%|██████████| 23/23 [00:11<00:00,  1.29s/profile][AutoTuner]: Tuning fp8_gemm: 100%|██████████| 23/23 [00:11<00:00,  2.04profile/s]
+2026-12-17 05:46:28,896 - INFO - autotuner.py:1146 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-17 05:46:28,961 - INFO - autotuner.py:4506 - flashinfer.jit: [Autotuner]: Saved 69 configs to /root/.cache/vllm/flashinfer_autotune_cache/0.7.3/121a/d0e146fa71d1ba081bb985df80ba75f16401f44c8f83a250477e68e9bd6efc74/autotune_configs_dp0_rank1.json (69 new, 0 from previous config)
+(Worker_TP1 pid=177) INFO 12-17 05:47:04 [gpu_worker.py:1175] Free memory on device (109.87/121.69 GiB) on startup. Desired GPU memory utilization is (0.55, 66.93 GiB). Actual usage is 14.46 GiB for consumed memory (weights + non-torch), 1.14 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=54946007245` (51.17 GiB) to fit into requested memory, or `--kv-cache-memory=101058227200` (94.12 GiB) to fully utilize gpu memory. Current kv cache memory in use is 51.32 GiB.
+(Worker_TP1 pid=177) INFO 12-17 05:47:06 [extensible_kv_cache.py:693] Memory after warmup: 93.4 GiB free, 0.41 GiB committed to the KV cache, 2.38 GiB kept for transient activations (1.32 GiB allocated at peak, 2.38 GiB of torch reservation growth); 4672 KV cache blocks (48.48 GiB) fit within the requested 66.93 GiB. Torch may reserve up to 57.52 GiB.
+(Worker_TP1 pid=177) INFO 12-17 05:47:08 [extensible_kv_cache.py:536] Extended KV cache to 4672 blocks (48.48 GiB).

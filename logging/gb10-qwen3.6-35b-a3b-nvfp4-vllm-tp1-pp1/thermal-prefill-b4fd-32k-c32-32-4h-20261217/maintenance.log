@@ -1,0 +1,165 @@
+2026-12-17T17:43:25+08:00 start
+2026-12-17T17:43:25+08:00 preflight
+spark-b4fd
+Thu Dec 17 17:43:25 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GB10                    On  |   0000000F:01:00.0 Off |                  N/A |
+| N/A   40C    P8              3W /  N/A  | Not Supported          |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Thu Dec 17 17:43:25 2026
+Driver Version                                         : 580.178.04
+CUDA Version                                           : 13.0
+
+Attached GPUs                                          : 1
+GPU 0000000F:01:00.0
+    Performance State                                  : P8
+    Clocks Event Reasons
+        Idle                                           : Not Active
+        Applications Clocks Setting                    : Not Active
+        SW Power Cap                                   : Not Active
+        HW Slowdown                                    : Not Active
+            HW Thermal Slowdown                        : Not Active
+            HW Power Brake Slowdown                    : Not Active
+        Sync Boost                                     : Not Active
+        SW Thermal Slowdown                            : Not Active
+        Display Clock Setting                          : Not Active
+    Clocks Event Reasons Counters
+        SW Power Capping                               : 1005934048 us
+        Sync Boost                                     : 0 us
+        SW Thermal Slowdown                            : 0 us
+        HW Thermal Slowdown                            : 0 us
+        HW Power Braking                               : 0 us
+    Sparse Operation Mode                              : N/A
+    Temperature
+        GPU Current Temp                               : 40 C
+        GPU T.Limit Temp                               : 56 C
+        GPU Shutdown T.Limit Temp                      : N/A
+        GPU Slowdown T.Limit Temp                      : N/A
+        GPU Max Operating T.Limit Temp                 : 0 C
+        GPU Target Temperature                         : N/A
+        Memory Current Temp                            : N/A
+        Memory Max Operating T.Limit Temp              : N/A
+    GPU Power Readings
+        Average Power Draw                             : 3.75 W
+        Instantaneous Power Draw                       : 3.75 W
+        Current Power Limit                            : N/A
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : N/A
+        Min Power Limit                                : N/A
+        Max Power Limit                                : N/A
+    Power Samples
+        Duration                                       : Not Found
+        Number of Samples                              : Not Found
+        Max                                            : Not Found
+        Min                                            : Not Found
+        Avg                                            : Not Found
+    GPU Memory Power Readings 
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+    Module Power Readings
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+        Current Power Limit                            : N/A
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : N/A
+        Min Power Limit                                : N/A
+        Max Power Limit                                : N/A
+
+sha256:32e2f3115d88f8ffb6500dfa5f0cf3d1e6b8ee1d8495edd3f7137c32b680042e []
+429043bd439eb1ae955e585a3bdcea8710647bb3c337bb35d37d2f115d69f5a2  llm_decode_bench.py
+7587ffeb8ad5050d27130fe167c50860dc3c563849adc3a1c1fd74c0ab9230af  deploy.sh
+ceb5120c47a30e6a5b4ce3f18088473baebb4031ffef4dccd0678ddc4208da74  run.sh
+2026-12-17T17:43:25+08:00 deployment
+f6367e46733f333082a3fff4c5fe6ef667e0bcbc9fe3708e65a858b29f97488e
+Started prefill-b4fd-32k-32-1797500605 (tp=1 gpus=all util=0.6 seqs=64 batched=8192 len=262144 mtp=3 cgbs=256 port=48170)
+["--model","/model","--served-model-name","Qwen3.6-35B-A3B","--tensor-parallel-size","1","--pipeline-parallel-size","1","--max-model-len","262144","--max-num-seqs","64","--max-num-batched-tokens","8192","--gpu-memory-utilization","0.6","--no-enable-prefix-caching","--max-cudagraph-capture-size","256","--speculative-config","{\"method\":\"mtp\",\"num_speculative_tokens\":3}","--trust-remote-code"] [{"Type":"bind","Source":"/opt/models/Qwen3.6-35B-A3B-NVFP4","Destination":"/model","Mode":"","RW":false,"Propagation":"rprivate"},{"Type":"volume","Name":"qwen36-35b-a3b-nvfp4-tp1-runtime","Source":"/var/lib/docker/volumes/qwen36-35b-a3b-nvfp4-tp1-runtime/_data","Destination":"/root/.cache","Driver":"local","Mode":"z","RW":true,"Propagation":""}]
+2026-12-17T17:46:52+08:00 smoke
+kv=1943802 ready=207
+2026-12-17T17:46:52+08:00 load
+input=32768 output=32 ignore_eos=true concurrency=32 duration=14400
+2026-12-17T17:46:52+08:00 client_start
+2026-12-17T22:17:58+08:00 cleanup
+prefill-b4fd-32k-32-1797500605-client
+prefill-b4fd-32k-32-1797500605
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Thu Dec 17 22:18:04 2026
+Driver Version                                         : 580.178.04
+CUDA Version                                           : 13.0
+
+Attached GPUs                                          : 1
+GPU 0000000F:01:00.0
+    Performance State                                  : P8
+    Clocks Event Reasons
+        Idle                                           : Not Active
+        Applications Clocks Setting                    : Not Active
+        SW Power Cap                                   : Not Active
+        HW Slowdown                                    : Not Active
+            HW Thermal Slowdown                        : Not Active
+            HW Power Brake Slowdown                    : Not Active
+        Sync Boost                                     : Not Active
+        SW Thermal Slowdown                            : Not Active
+        Display Clock Setting                          : Not Active
+    Clocks Event Reasons Counters
+        SW Power Capping                               : 1005967639 us
+        Sync Boost                                     : 0 us
+        SW Thermal Slowdown                            : 0 us
+        HW Thermal Slowdown                            : 0 us
+        HW Power Braking                               : 0 us
+    Sparse Operation Mode                              : N/A
+    Temperature
+        GPU Current Temp                               : 60 C
+        GPU T.Limit Temp                               : 36 C
+        GPU Shutdown T.Limit Temp                      : N/A
+        GPU Slowdown T.Limit Temp                      : N/A
+        GPU Max Operating T.Limit Temp                 : 0 C
+        GPU Target Temperature                         : N/A
+        Memory Current Temp                            : N/A
+        Memory Max Operating T.Limit Temp              : N/A
+    GPU Power Readings
+        Average Power Draw                             : 5.07 W
+        Instantaneous Power Draw                       : 5.11 W
+        Current Power Limit                            : N/A
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : N/A
+        Min Power Limit                                : N/A
+        Max Power Limit                                : N/A
+    Power Samples
+        Duration                                       : Not Found
+        Number of Samples                              : Not Found
+        Max                                            : Not Found
+        Min                                            : Not Found
+        Avg                                            : Not Found
+    GPU Memory Power Readings 
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+    Module Power Readings
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+        Current Power Limit                            : N/A
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : N/A
+        Min Power Limit                                : N/A
+        Max Power Limit                                : N/A
+
+2026-12-17T22:17:58+08:00 end rc=0 cleanup=0
+2026-12-17T22:18:04+08:00 finished

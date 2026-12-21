@@ -1,0 +1,529 @@
+{
+  "theme": "minimal",
+  "eyebrow": "双机 DGX Spark · Qwen3.6-35B-A3B-NVFP4 · vLLM 0.34.0",
+  "meta": "实测对比 · 2026-12-16",
+  "title": "TP2 对比 PP2：长上下文高并发快近一倍",
+  "subtitle": "双机 2 × GB10<span class=\"sep\">·</span>RoCE v2 无 NVLink<span class=\"sep\">·</span>max_model_len 135168<span class=\"sep\">·</span>max_num_seqs 32",
+  "header_note": "合计 TPS 取三轮中位数，仅统计有效格（无报错、未判容量受限、稳态窗口完整）",
+  "sections": [
+    {
+      "type": "cards",
+      "title": "三轮对照：PP2 两轮 + TP2 一轮",
+      "note": "同一镜像 <b>sha256:32e2f311</b>，gpu_memory_utilization 均为 0.55",
+      "columns": 3,
+      "items": [
+        {
+          "index": "轮 A",
+          "title": "PP2 全量",
+          "color": "#6A8EA4",
+          "blocks": [
+            {
+              "title": "范围",
+              "chips": [
+                "8192 · 600s",
+                "smoke",
+                "baseline",
+                "3 轮 × 24 格"
+              ]
+            },
+            {
+              "title": "实测",
+              "bullets": [
+                {
+                  "label": "有效格",
+                  "text": "13 / 24"
+                },
+                {
+                  "label": "KV 池",
+                  "text": "4,962,144 tokens"
+                },
+                {
+                  "label": "就绪",
+                  "text": "205 s"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": "轮 B",
+          "title": "PP2 调参",
+          "color": "#8A9A5B",
+          "blocks": [
+            {
+              "title": "范围",
+              "chips": [
+                "32768 · 800s",
+                "smoke",
+                "128K × C32 单格"
+              ]
+            },
+            {
+              "title": "实测",
+              "bullets": [
+                {
+                  "label": "结果",
+                  "text": "首次有效，0 报错"
+                },
+                {
+                  "label": "KV 池",
+                  "text": "4,673,856 tokens"
+                },
+                {
+                  "label": "就绪",
+                  "text": "246 s"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": "轮 C",
+          "title": "TP2 全量",
+          "color": "#D97757",
+          "blocks": [
+            {
+              "title": "范围",
+              "chips": [
+                "32768 · 800s",
+                "smoke",
+                "quick",
+                "baseline",
+                "3 轮 × 24 格"
+              ]
+            },
+            {
+              "title": "实测",
+              "bullets": [
+                {
+                  "label": "有效格",
+                  "text": "11 / 24"
+                },
+                {
+                  "label": "KV 池",
+                  "text": "4,929,408 tokens"
+                },
+                {
+                  "label": "就绪",
+                  "text": "216 s"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "合计 TPS：两轮均有效的格子",
+      "note": "单位 tok/s，30 秒稳态窗口；括号内为有效轮数",
+      "columns": [
+        {
+          "title": "场景",
+          "width": "22%"
+        },
+        {
+          "title": "PP2",
+          "sub": "轮 A / B"
+        },
+        {
+          "title": "TP2",
+          "sub": "轮 C"
+        },
+        {
+          "title": "变化",
+          "sub": "TP2 ÷ PP2"
+        },
+        {
+          "title": "TPOT",
+          "sub": "PP2 → TP2 ms"
+        }
+      ],
+      "rows": [
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "0 · C1",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "46.27 (3)"
+            },
+            {
+              "text": "27.52 (3)"
+            },
+            {
+              "type": "badge",
+              "text": "−40.5%",
+              "color": "#B5838D"
+            },
+            {
+              "text": "21.6 → 36.2"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "0 · C4",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "96.02 (3)"
+            },
+            {
+              "text": "107.03 (3)"
+            },
+            {
+              "type": "badge",
+              "text": "+11.5%",
+              "color": "#8A9A5B"
+            },
+            {
+              "text": "42.0 → 37.0"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "0 · C32",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "556.64 (2)"
+            },
+            {
+              "text": "729.31 (3)"
+            },
+            {
+              "type": "badge",
+              "text": "+31.0%",
+              "color": "#8A9A5B"
+            },
+            {
+              "text": "53.0 → 43.2"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "4k · C1",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "44.83 (3)"
+            },
+            {
+              "text": "27.32 (3)"
+            },
+            {
+              "type": "badge",
+              "text": "−39.1%",
+              "color": "#B5838D"
+            },
+            {
+              "text": "21.4 → 36.2"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "4k · C2",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "45.84 (3)"
+            },
+            {
+              "text": "53.48 (3)"
+            },
+            {
+              "type": "badge",
+              "text": "+16.7%",
+              "color": "#8A9A5B"
+            },
+            {
+              "text": "42.9 → 36.8"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "32k · C1",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "38.76 (3)"
+            },
+            {
+              "text": "24.36 (3)"
+            },
+            {
+              "type": "badge",
+              "text": "−37.2%",
+              "color": "#B5838D"
+            },
+            {
+              "text": "21.4 → 36.2"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "32k · C32",
+              "color": "#D97757"
+            },
+            {
+              "text": "207.01 (3)"
+            },
+            {
+              "text": "384.38 (3)"
+            },
+            {
+              "type": "badge",
+              "text": "+85.7%",
+              "color": "#8A9A5B"
+            },
+            {
+              "text": "324.4 → 202.6"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "128k · C1",
+              "color": "#D97757"
+            },
+            {
+              "text": "15.74 (3)"
+            },
+            {
+              "text": "26.66 (3)"
+            },
+            {
+              "type": "badge",
+              "text": "+69.3%",
+              "color": "#8A9A5B"
+            },
+            {
+              "text": "26.2 → 36.6"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "128k · C8",
+              "color": "#D97757"
+            },
+            {
+              "text": "63.97 (3)"
+            },
+            {
+              "text": "122.06 (2)"
+            },
+            {
+              "type": "badge",
+              "text": "+90.8%",
+              "color": "#8A9A5B"
+            },
+            {
+              "text": "339.4 → 204.9"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "128k · C16",
+              "color": "#D97757"
+            },
+            {
+              "text": "69.18 (3)"
+            },
+            {
+              "text": "135.49 (3)"
+            },
+            {
+              "type": "badge",
+              "text": "+95.8%",
+              "color": "#8A9A5B"
+            },
+            {
+              "text": "945.8 → 618.2"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "type": "rowhead",
+              "text": "128k · C32",
+              "color": "#D97757"
+            },
+            {
+              "text": "74.23 (1)"
+            },
+            {
+              "text": "145.83 (3)"
+            },
+            {
+              "type": "badge",
+              "text": "+96.5%",
+              "color": "#8A9A5B"
+            },
+            {
+              "text": "3179 → 1801"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "128K × C32：唯一可严格同口径对比的格子",
+      "note": "两轮均为 batched tokens 32768、读超时 800 s",
+      "columns": 2,
+      "items": [
+        {
+          "index": "PP2",
+          "title": "TP1 / PP2",
+          "tag": "1 轮",
+          "color": "#6A8EA4",
+          "blocks": [
+            {
+              "title": "指标",
+              "bullets": [
+                {
+                  "label": "合计 TPS",
+                  "text": "74.23 tok/s"
+                },
+                {
+                  "label": "TPOT",
+                  "text": "3179 ms"
+                },
+                {
+                  "label": "TTFT p50",
+                  "text": "345.3 s"
+                },
+                {
+                  "label": "准入耗时",
+                  "text": "682.6 s"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": "TP2",
+          "title": "TP2 / PP1",
+          "tag": "3 轮",
+          "color": "#D97757",
+          "blocks": [
+            {
+              "title": "指标",
+              "bullets": [
+                {
+                  "label": "合计 TPS",
+                  "text": "145.83 tok/s（146.31 / 145.83 / 145.37）"
+                },
+                {
+                  "label": "TPOT",
+                  "text": "1801 ms"
+                },
+                {
+                  "label": "TTFT p50",
+                  "text": "365.7 s"
+                },
+                {
+                  "label": "准入耗时",
+                  "text": "754.9 s"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "读法与限制",
+      "columns": 2,
+      "items": [
+        {
+          "index": "01",
+          "title": "TP2 强在高并发长上下文",
+          "tag": "结论",
+          "color": "#8A9A5B",
+          "blocks": [
+            {
+              "bullets": [
+                {
+                  "label": "C4 以上",
+                  "text": "全部领先，128K 段 +69% ~ +96%"
+                },
+                {
+                  "label": "C1 反而慢",
+                  "text": "0 / 4k / 32k 段慢 37% ~ 40%"
+                },
+                {
+                  "label": "Quick",
+                  "text": "C1 有限请求 10 格全部慢 35% ~ 41%"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": "02",
+          "title": "无效格与口径差",
+          "tag": "限制",
+          "color": "#B5838D",
+          "blocks": [
+            {
+              "bullets": [
+                {
+                  "label": "13 格无效",
+                  "text": "TP2 轮 num_errors 全为 0，均因准入不足被判无效"
+                },
+                {
+                  "label": "batch 口径",
+                  "text": "仅 128K × C32 一列两轮同为 32768"
+                },
+                {
+                  "label": "驱动版本",
+                  "text": "两节点 580.178.04 / 580.196.07 不同"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "label": "口径说明",
+    "items": [
+      "PP2 全量轮（A）用 max_num_batched_tokens 8192、客户端读超时 600 s；PP2 调参轮（B）与 TP2 全量轮（C）用 32768、800 s。除 128K × C32 外，各行 PP2 值来自轮 A。",
+      "TP2 轮 13 个无效格：32K 的 C2–C16 全部无效（有效并发 3.4–15.2，目标 4–16），128K 的 C2 / C4 有效并发仅 1.4 / 3.1；判据为 capacity_limited / underfilled / 有效并发低于目标 95%。",
+      "128K × C1 的 30 秒稳态窗口被单请求轮转吃掉一半（实测 15–16 s），三轮均如此，属口径限制而非故障。",
+      "数据来源：logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/ 与 logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp2-pp1/ 的 baseline-*.json，汇总表见各自 summary.md。"
+    ]
+  }
+}

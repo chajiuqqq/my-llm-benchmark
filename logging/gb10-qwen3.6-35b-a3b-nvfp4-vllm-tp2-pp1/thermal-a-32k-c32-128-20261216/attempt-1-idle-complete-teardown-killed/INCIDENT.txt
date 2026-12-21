@@ -1,0 +1,1 @@
+attempt-1 was killed externally during teardown after a complete 900 s idle baseline; the script trap did not run. The original service was restored from deployment/spark-lws/vllm-lws.yaml and passed health checks before attempt-2.

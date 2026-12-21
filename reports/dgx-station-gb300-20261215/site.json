@@ -1,0 +1,14 @@
+{
+  "id":"ds4f-gb300-0731-nvfp4-20261215",
+  "report":{
+    "family":"gb300","tp":1,"model":"DeepSeek-V4-Flash-0731","precision":"NVFP4","date":"2026-12-15",
+    "note":"DGX Station 单机汇总 · 短输入 C1 为 MTP=4 单轮有效读数，MTP=3 的 C1 和 C8 未通过检查",
+    "source":"dgx-station-gb300-20261215/README.md","values":{"1":305.91},"rounds":{"1":1}
+  },
+  "files":{
+    "dgx-station-gb300-20261215/README.md":"reports/dgx-station-gb300-20261215/README.md",
+    "dgx-station-gb300-20261215/measurements.md":"reports/dgx-station-gb300-20261215/measurements.md",
+    "dgx-station-gb300-20261215/card.png":"reports/dgx-station-gb300-20261215/card.png",
+    "dgx-station-gb300-20261215/card.json":"reports/dgx-station-gb300-20261215/card.json"
+  }
+}

@@ -1,0 +1,810 @@
+Dec 18 09:35:18 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:35:18 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:35:20 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:35:24 spark-b4fd python[2238163]: [601B blob data]
+Dec 18 09:35:24 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:35:24 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:35:24 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:35:26 spark-b4fd python[2238163]: [INFO] Prompt executed in 7.94 seconds
+Dec 18 09:35:27 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:35:27 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:35:29 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:35:33 spark-b4fd python[2238163]: [601B blob data]
+Dec 18 09:35:33 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:35:33 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:35:33 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:35:35 spark-b4fd python[2238163]: [INFO] Prompt executed in 7.92 seconds
+Dec 18 09:35:36 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:35:36 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:35:38 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:35:42 spark-b4fd python[2238163]: [601B blob data]
+Dec 18 09:35:42 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:35:42 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:35:42 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:35:44 spark-b4fd python[2238163]: [INFO] Prompt executed in 7.98 seconds
+Dec 18 09:35:45 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:35:45 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:35:47 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:35:55 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:35:55 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:35:55 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:35:55 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:35:57 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.07 seconds
+Dec 18 09:35:58 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:35:58 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:36:00 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:36:08 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:36:08 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:36:08 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:36:08 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:36:10 spark-b4fd python[2238163]: [INFO] Prompt executed in 11.97 seconds
+Dec 18 09:36:11 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:36:11 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:36:13 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:36:21 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:36:21 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:36:21 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:36:21 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:36:23 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.03 seconds
+Dec 18 09:36:24 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:36:25 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:36:26 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:36:34 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:36:34 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:36:34 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:36:35 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:36:37 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.06 seconds
+Dec 18 09:36:38 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:36:38 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:36:39 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:36:47 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:36:47 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:36:48 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:36:48 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:36:50 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.09 seconds
+Dec 18 09:36:51 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:36:51 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:36:52 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:37:01 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:37:01 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:37:01 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:37:01 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:37:03 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.19 seconds
+Dec 18 09:37:04 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:37:04 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:37:06 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:37:14 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:37:14 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:37:14 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:37:14 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:37:16 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.06 seconds
+Dec 18 09:37:17 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:37:17 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:37:19 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:37:27 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:37:27 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:37:27 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:37:27 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:37:29 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.24 seconds
+Dec 18 09:37:30 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:37:31 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:37:32 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:37:40 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:37:40 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:37:40 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:37:41 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:37:43 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.06 seconds
+Dec 18 09:37:44 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:37:44 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:37:45 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:37:54 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:37:54 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:37:54 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:37:54 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:37:56 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.07 seconds
+Dec 18 09:37:57 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:37:57 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:37:59 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:38:07 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:38:07 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:38:07 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:38:07 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:38:09 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.13 seconds
+Dec 18 09:38:10 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:38:10 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:38:12 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:38:20 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:38:20 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:38:20 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:38:20 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:38:22 spark-b4fd python[2238163]: [INFO] Prompt executed in 11.96 seconds
+Dec 18 09:38:23 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:38:23 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:38:25 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:38:33 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:38:33 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:38:33 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:38:33 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:38:35 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.18 seconds
+Dec 18 09:38:36 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:38:36 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:38:38 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:38:46 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:38:46 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:38:46 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:38:46 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:38:48 spark-b4fd python[2238163]: [INFO] Prompt executed in 11.99 seconds
+Dec 18 09:38:49 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:38:50 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:38:51 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:38:59 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:38:59 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:38:59 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:39:00 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:39:02 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.14 seconds
+Dec 18 09:39:03 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:39:03 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:39:04 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:39:13 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:39:13 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:39:13 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:39:13 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:39:15 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.34 seconds
+Dec 18 09:39:16 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:39:16 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:39:18 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:39:26 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:39:26 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:39:26 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:39:26 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:39:28 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.14 seconds
+Dec 18 09:39:29 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:39:29 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:39:31 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:39:39 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:39:39 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:39:39 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:39:39 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:39:41 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.03 seconds
+Dec 18 09:39:42 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:39:42 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:39:44 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:39:52 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:39:52 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:39:52 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:39:53 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:39:55 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.18 seconds
+Dec 18 09:39:56 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:39:56 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:39:57 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:40:06 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:40:06 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:40:06 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:40:06 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:40:08 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.04 seconds
+Dec 18 09:40:08 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:40:08 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:40:10 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:40:18 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:40:18 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:40:18 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:40:18 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:40:20 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.15 seconds
+Dec 18 09:40:21 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:40:21 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:40:23 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:40:31 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:40:31 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:40:31 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:40:31 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:40:33 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.28 seconds
+Dec 18 09:40:34 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:40:35 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:40:36 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:40:44 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:40:44 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:40:44 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:40:45 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:40:47 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.11 seconds
+Dec 18 09:40:48 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:40:48 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:40:49 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:40:58 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:40:58 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:40:58 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:40:58 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:41:00 spark-b4fd python[2238163]: [INFO] Prompt executed in 12.24 seconds
+Dec 18 09:41:01 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:41:01 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:41:03 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:41:33 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:41:33 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:41:33 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:41:33 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:41:38 spark-b4fd python[2238163]: [INFO] Prompt executed in 36.67 seconds
+Dec 18 09:41:39 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:41:39 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:41:41 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:42:11 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:42:11 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:42:11 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:42:11 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:42:15 spark-b4fd python[2238163]: [INFO] Prompt executed in 36.45 seconds
+Dec 18 09:42:16 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:42:16 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:42:18 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:42:48 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:42:48 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:42:48 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:42:48 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:42:53 spark-b4fd python[2238163]: [INFO] Prompt executed in 36.56 seconds
+Dec 18 09:42:54 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:42:54 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:42:56 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:43:26 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:43:26 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:43:26 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:43:26 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:43:30 spark-b4fd python[2238163]: [INFO] Prompt executed in 36.43 seconds
+Dec 18 09:43:32 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:43:32 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:43:33 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:44:03 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:44:03 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:44:03 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:44:04 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:44:08 spark-b4fd python[2238163]: [INFO] Prompt executed in 36.67 seconds
+Dec 18 09:44:10 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:44:10 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:44:11 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:44:41 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:44:41 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:44:41 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:44:41 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:44:46 spark-b4fd python[2238163]: [INFO] Prompt executed in 36.36 seconds
+Dec 18 09:44:47 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:44:47 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:44:49 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:45:19 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:45:19 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:45:19 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:45:19 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:45:23 spark-b4fd python[2238163]: [INFO] Prompt executed in 36.54 seconds
+Dec 18 09:45:25 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:45:25 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:45:26 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:45:56 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:45:56 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:45:56 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:45:56 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:46:01 spark-b4fd python[2238163]: [INFO] Prompt executed in 36.60 seconds
+Dec 18 09:46:02 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:46:02 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:46:04 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:46:34 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:46:34 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:46:34 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:46:34 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:46:39 spark-b4fd python[2238163]: [INFO] Prompt executed in 36.61 seconds
+Dec 18 09:46:40 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:46:40 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:46:42 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 09:46:42 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:48:19 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:48:19 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:48:19 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:48:19 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:48:35 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.22 seconds
+Dec 18 09:48:36 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:48:36 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:48:38 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 09:48:38 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:50:16 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:50:16 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:50:16 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:50:16 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:50:31 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.56 seconds
+Dec 18 09:50:32 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:50:32 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:50:34 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 09:50:34 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:52:11 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:52:11 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:52:11 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:52:11 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:52:27 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.32 seconds
+Dec 18 09:52:28 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:52:28 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:52:29 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 09:52:29 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:54:06 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 09:54:06 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:54:07 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:54:07 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:54:22 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.08 seconds
+Dec 18 10:09:24 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:09:24 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:09:25 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:09:25 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:11:01 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:11:01 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:11:01 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:11:02 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:11:18 spark-b4fd python[2238163]: [INFO] Prompt executed in 113.98 seconds
+Dec 18 10:17:02 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:17:02 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:17:04 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:17:04 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:18:40 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:18:40 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:18:40 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:18:41 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:18:57 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.45 seconds
+Dec 18 10:24:42 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:24:42 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:24:43 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:24:43 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:26:20 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:26:20 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:26:20 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:26:20 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:26:36 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.06 seconds
+Dec 18 10:28:31 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:28:31 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:28:33 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:28:33 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:30:09 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:30:09 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:30:09 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:30:09 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:30:26 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.27 seconds
+Dec 18 10:31:05 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:31:05 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:31:07 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:31:07 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:32:44 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:32:44 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:32:44 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:32:44 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:33:00 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.37 seconds
+Dec 18 10:33:40 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:33:40 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:33:41 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:33:41 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:35:20 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:35:20 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:35:20 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:35:21 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:35:36 spark-b4fd python[2238163]: [INFO] Prompt executed in 116.42 seconds
+Dec 18 10:36:16 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:36:16 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:36:17 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:36:17 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:37:54 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:37:54 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:37:54 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:37:54 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:38:11 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.25 seconds
+Dec 18 10:38:49 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:38:49 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:38:51 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:38:51 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:40:28 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:40:28 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:40:28 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:40:29 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:40:45 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.97 seconds
+Dec 18 10:40:47 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:40:47 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:40:48 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:40:48 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:42:26 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:42:26 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:42:26 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:42:26 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:42:42 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.52 seconds
+Dec 18 10:42:43 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:42:43 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:42:45 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:42:45 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:44:22 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:44:22 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:44:22 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:44:23 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:44:38 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.28 seconds
+Dec 18 10:44:40 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:44:40 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:44:41 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:44:41 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:46:19 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:46:19 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:46:19 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:46:19 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:46:35 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.55 seconds
+Dec 18 10:46:36 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:46:36 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:46:38 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:46:38 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:48:15 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:48:15 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:48:15 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:48:15 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:48:31 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.06 seconds
+Dec 18 10:48:32 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:48:33 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:48:34 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:48:34 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:50:12 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:50:12 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:50:12 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:50:12 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:50:28 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.29 seconds
+Dec 18 10:50:28 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:50:28 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:50:30 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:50:30 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:52:09 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:52:09 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:52:09 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:52:09 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:52:25 spark-b4fd python[2238163]: [INFO] Prompt executed in 117.08 seconds
+Dec 18 10:52:26 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:52:26 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:52:28 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:52:28 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:54:05 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:54:05 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:54:05 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:54:05 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:54:21 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.51 seconds
+Dec 18 10:54:22 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:54:22 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:54:24 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:54:24 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:56:01 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:56:01 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:56:01 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:56:02 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:56:18 spark-b4fd python[2238163]: [INFO] Prompt executed in 116.09 seconds
+Dec 18 10:56:19 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:56:19 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:56:21 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:56:21 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:57:58 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:57:58 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:57:58 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:57:59 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 10:58:14 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.44 seconds
+Dec 18 10:58:15 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 10:58:15 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 10:58:17 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 10:58:17 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 10:59:54 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 10:59:54 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 10:59:54 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 10:59:54 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:00:10 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.10 seconds
+Dec 18 11:00:11 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:00:11 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:00:13 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:00:13 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:01:50 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:01:50 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:01:50 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:01:50 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:02:06 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.27 seconds
+Dec 18 11:02:08 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:02:08 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:02:09 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:02:09 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:03:46 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:03:46 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:03:46 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:03:46 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:04:02 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.90 seconds
+Dec 18 11:04:04 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:04:04 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:04:05 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:04:05 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:05:43 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:05:43 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:05:43 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:05:43 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:05:59 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.87 seconds
+Dec 18 11:06:01 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:06:01 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:06:02 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:06:02 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:07:41 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:07:41 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:07:41 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:07:42 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:07:58 spark-b4fd python[2238163]: [INFO] Prompt executed in 117.18 seconds
+Dec 18 11:07:59 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:07:59 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:08:01 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:08:01 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:09:38 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:09:38 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:09:38 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:09:38 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:09:54 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.06 seconds
+Dec 18 11:09:55 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:09:55 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:09:57 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:09:57 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:11:34 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:11:34 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:11:34 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:11:35 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:11:50 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.98 seconds
+Dec 18 11:11:51 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:11:51 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:11:53 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:11:53 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:13:30 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:13:30 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:13:30 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:13:31 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:13:46 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.01 seconds
+Dec 18 11:13:48 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:13:48 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:13:49 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:13:49 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:15:26 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:15:26 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:15:27 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:15:27 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:15:43 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.44 seconds
+Dec 18 11:15:44 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:15:44 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:15:46 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:15:46 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:17:23 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:17:23 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:17:23 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:17:24 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:17:40 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.64 seconds
+Dec 18 11:17:41 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:17:41 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:17:43 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:17:43 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:19:20 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:19:20 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:19:20 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:19:20 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:19:36 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.79 seconds
+Dec 18 11:19:37 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:19:37 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:19:38 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:19:39 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:21:16 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:21:16 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:21:16 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:21:16 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:21:32 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.45 seconds
+Dec 18 11:21:33 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:21:33 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:21:35 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:21:35 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:23:14 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:23:14 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:23:14 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:23:14 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:23:31 spark-b4fd python[2238163]: [INFO] Prompt executed in 117.06 seconds
+Dec 18 11:23:32 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:23:32 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:23:34 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:23:34 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:25:10 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:25:10 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:25:10 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:25:11 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:25:26 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.62 seconds
+Dec 18 11:25:28 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:25:28 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:25:29 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:25:29 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:27:06 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:27:06 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:27:06 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:27:07 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:27:23 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.56 seconds
+Dec 18 11:27:24 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:27:25 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:27:26 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:27:26 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:29:03 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:29:03 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:29:03 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:29:04 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:29:20 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.46 seconds
+Dec 18 11:29:21 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:29:21 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:29:23 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:29:23 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:31:00 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:31:00 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:31:00 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:31:00 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:31:16 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.26 seconds
+Dec 18 11:31:18 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:31:18 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:31:19 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:31:19 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:32:56 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:32:56 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:32:57 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:32:57 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:33:13 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.06 seconds
+Dec 18 11:33:14 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:33:14 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:33:15 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:33:15 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:34:52 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:34:52 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:34:52 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:34:53 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:35:08 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.66 seconds
+Dec 18 11:35:10 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:35:10 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:35:11 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:35:11 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:36:49 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:36:49 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:36:49 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:36:49 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:37:05 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.15 seconds
+Dec 18 11:37:06 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:37:06 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:37:08 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:37:08 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:38:47 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:38:47 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:38:47 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:38:47 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:39:03 spark-b4fd python[2238163]: [INFO] Prompt executed in 116.76 seconds
+Dec 18 11:39:04 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:39:04 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:39:06 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:39:06 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:40:43 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:40:43 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:40:43 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:40:43 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:40:59 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.36 seconds
+Dec 18 11:41:01 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:41:01 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:41:02 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:41:02 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:42:40 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:42:40 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:42:40 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:42:40 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:42:56 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.68 seconds
+Dec 18 11:42:58 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:42:58 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:42:59 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:42:59 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:44:37 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:44:37 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:44:37 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:44:37 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:44:53 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.47 seconds
+Dec 18 11:44:54 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:44:54 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:44:56 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:44:56 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:46:33 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:46:33 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:46:33 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:46:34 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:46:50 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.12 seconds
+Dec 18 11:46:51 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:46:51 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:46:52 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:46:52 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:48:29 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:48:29 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:48:29 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:48:30 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:48:45 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.88 seconds
+Dec 18 11:48:47 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:48:47 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:48:48 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:48:48 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:50:25 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:50:25 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:50:25 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:50:25 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:50:42 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.88 seconds
+Dec 18 11:50:43 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:50:43 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:50:44 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:50:45 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:52:22 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:52:22 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:52:22 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:52:22 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:52:39 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.78 seconds
+Dec 18 11:52:40 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:52:40 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:52:42 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:52:42 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:54:21 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:54:21 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:54:21 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:54:21 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:54:37 spark-b4fd python[2238163]: [INFO] Prompt executed in 117.11 seconds
+Dec 18 11:54:38 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:54:38 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:54:40 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:54:40 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:56:17 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:56:17 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:56:17 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:56:17 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:56:32 spark-b4fd python[2238163]: [INFO] Prompt executed in 113.93 seconds
+Dec 18 11:56:33 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:56:33 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:56:35 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:56:35 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 11:58:12 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 11:58:12 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 11:58:12 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 11:58:12 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 11:58:29 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.76 seconds
+Dec 18 11:58:30 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 11:58:30 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 11:58:32 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 11:58:32 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 12:00:09 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 12:00:09 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 12:00:09 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 12:00:09 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 12:00:25 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.66 seconds
+Dec 18 12:00:26 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 12:00:26 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 12:00:28 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 12:00:28 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 12:02:05 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 12:02:05 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 12:02:05 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 12:02:05 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 12:02:21 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.05 seconds
+Dec 18 12:02:22 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 12:02:22 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 12:02:24 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 12:02:24 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 12:04:01 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 12:04:01 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 12:04:01 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 12:04:01 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 12:04:18 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.35 seconds
+Dec 18 12:04:19 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 12:04:19 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 12:04:20 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 12:04:20 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 12:05:57 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 12:05:57 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 12:05:57 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 12:05:57 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 12:06:14 spark-b4fd python[2238163]: [INFO] Prompt executed in 114.83 seconds
+Dec 18 12:06:15 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 12:06:15 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 12:06:16 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 12:06:16 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 12:07:53 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 12:07:53 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 12:07:54 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 12:07:54 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 12:08:10 spark-b4fd python[2238163]: [INFO] Prompt executed in 115.50 seconds
+Dec 18 12:08:11 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 12:08:11 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 12:08:13 spark-b4fd python[2238163]: [INFO] 0 models unloaded.
+Dec 18 12:08:13 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 12:09:52 spark-b4fd python[2238163]: [827B blob data]
+Dec 18 12:09:52 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 12:09:52 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 12:09:52 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 12:10:08 spark-b4fd python[2238163]: [INFO] Prompt executed in 116.78 seconds

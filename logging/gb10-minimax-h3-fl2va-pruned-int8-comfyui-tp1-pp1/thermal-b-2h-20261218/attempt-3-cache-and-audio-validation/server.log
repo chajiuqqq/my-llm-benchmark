@@ -1,0 +1,18 @@
+Dec 18 09:24:07 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:24:07 spark-b4fd python[2238163]: [INFO] Prompt executed in 0.00 seconds
+Dec 18 09:24:08 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:24:08 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:24:10 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:24:14 spark-b4fd python[2238163]: [601B blob data]
+Dec 18 09:24:14 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:24:14 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:24:14 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:24:16 spark-b4fd python[2238163]: [INFO] Prompt executed in 7.54 seconds
+Dec 18 09:24:17 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:24:17 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:24:18 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:24:23 spark-b4fd python[2238163]: [601B blob data]
+Dec 18 09:24:23 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:24:23 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:24:23 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:24:25 spark-b4fd python[2238163]: [INFO] Prompt executed in 8.03 seconds

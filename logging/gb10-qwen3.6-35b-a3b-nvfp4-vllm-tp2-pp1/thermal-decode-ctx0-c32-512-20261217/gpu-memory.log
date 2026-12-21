@@ -1,0 +1,70 @@
+### 2026-12-16T19:28:57-05:00 测试前（零副本、服务启动前）before_test · spark-b4fd
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 38, 3.82 W
+# 2026-12-17T00:28:58+00:00 free -g (GB10 unified memory)
+               total        used        free      shared  buff/cache   available
+Mem:             121           4          76           0          41         116
+Swap:              0           0           0
+### 2026-12-16T19:28:58-05:00 测试前（零副本、服务启动前）before_test · spark-189a
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 36, 4.03 W
+# 2026-12-17T08:28:59+08:00 free -g (GB10 unified memory)
+               total        used        free      shared  buff/cache   available
+Mem:             121           6          73           0          44         115
+Swap:              0           0           0
+### 2026-12-16T19:33:00-05:00 服务就绪后（after_ready） · spark-b4fd
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 45, 10.37 W
+# 2026-12-17T00:33:01+00:00 free -g (GB10 unified memory)
+               total        used        free      shared  buff/cache   available
+Mem:             121          78           2           2          44          42
+Swap:              0           0           0
+### 2026-12-16T19:33:01-05:00 服务就绪后（after_ready） · spark-189a
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 44, 10.85 W
+# 2026-12-17T08:33:02+08:00 free -g (GB10 unified memory)
+               total        used        free      shared  buff/cache   available
+Mem:             121          76           3           2          45          44
+Swap:              0           0           0
+### 2026-12-16T19:33:26-05:00 测试进行中（during_test，20 秒后采样） · spark-b4fd
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 47, 10.63 W
+# 2026-12-17T00:33:27+00:00 free -g (GB10 unified memory)
+               total        used        free      shared  buff/cache   available
+Mem:             121          78           2           2          44          42
+Swap:              0           0           0
+### 2026-12-16T19:33:27-05:00 测试进行中（during_test，20 秒后采样） · spark-189a
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 44, 10.94 W
+# 2026-12-17T08:33:28+08:00 free -g (GB10 unified memory)
+               total        used        free      shared  buff/cache   available
+Mem:             121          76           3           2          45          44
+Swap:              0           0           0
+### 2026-12-16T19:43:29-05:00 测试进行中（during_test，600 秒后采样） · spark-b4fd
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 95 %, 62, 37.60 W
+# 2026-12-17T00:43:30+00:00 free -g (GB10 unified memory)
+               total        used        free      shared  buff/cache   available
+Mem:             121          79           2           2          44          42
+Swap:              0           0           0
+### 2026-12-16T19:43:30-05:00 测试进行中（during_test，600 秒后采样） · spark-189a
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 95 %, 64, 46.28 W
+# 2026-12-17T08:43:31+08:00 free -g (GB10 unified memory)
+               total        used        free      shared  buff/cache   available
+Mem:             121          77           3           2          45          44
+Swap:              0           0           0
+### 2026-12-16T21:34:43-05:00 测试结束且容器清理后（after_cleanup） · spark-b4fd
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 53, 4.07 W
+# 2026-12-17T02:34:44+00:00 free -g (GB10 unified memory)
+               total        used        free      shared  buff/cache   available
+Mem:             121           4          76           0          41         116
+Swap:              0           0           0
+### 2026-12-16T21:34:44-05:00 测试结束且容器清理后（after_cleanup） · spark-189a
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 54, 5.20 W
+# 2026-12-17T10:34:46+08:00 free -g (GB10 unified memory)
+               total        used        free      shared  buff/cache   available
+Mem:             121           5          74           0          42         116
+Swap:              0           0           0

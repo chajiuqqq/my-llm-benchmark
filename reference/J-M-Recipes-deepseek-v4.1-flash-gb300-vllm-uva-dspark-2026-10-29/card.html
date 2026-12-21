@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#0b0f14;}
+  .card{width:1200px;box-sizing:border-box;padding:36px 44px;background:linear-gradient(160deg,#0b0f14 0%,#0f1620 100%);color:#e6edf3;font-family:Inter,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;border:1px solid #1e2a38;border-radius:14px;}
+  .mono{font-family:"JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace;}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;}
+  h1{margin:0;font-size:38px;font-weight:800;letter-spacing:-0.5px;}
+  .sub{margin-top:6px;font-size:15px;color:#9fb0c3;}
+  .brand{text-align:right;font-size:13px;color:#9fb0c3;line-height:1.5;white-space:nowrap}
+  .brand b{color:#6ee7b7;font-size:16px;letter-spacing:1px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+  .pill{border:1px solid #2a3a4d;background:#111a25;border-radius:999px;padding:6px 12px;font-size:13px;color:#cfd9e4}
+  .pill b{color:#fff;font-weight:600}
+  .pill.type{border-color:#6ee7b7;color:#6ee7b7}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .box{background:#111a25;border:1px solid #1e2a38;border-radius:10px;padding:16px 18px}
+  .lbl{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#7f93a8;margin-bottom:6px}
+  .hero{font-size:56px;font-weight:800;line-height:1;color:#fff}
+  .hero small{font-size:18px;font-weight:500;color:#9fb0c3;margin-left:6px}
+  .note{font-size:12px;color:#9fb0c3;margin-top:8px;line-height:1.4}
+  .row2{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin-top:14px}
+  .kv{font-size:14px;line-height:1.75}
+  .kv b{color:#fff;font-weight:600}
+  .acc span{display:inline-block;margin-right:12px}
+  .fid{margin-top:14px;background:#0e1a17;border:1px solid #1f4d3d;border-radius:10px;padding:16px 18px}
+  .fid .lbl{color:#6ee7b7}
+  .fid ul{margin:0;padding-left:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:14px;line-height:1.5}
+  .ok::before{content:"✓ ";color:#6ee7b7;font-weight:700}
+  .pend::before{content:"◌ ";color:#f59e0b;font-weight:700}
+  .pend{color:#d9c58a}
+  .meas::before{content:"≈ ";color:#93c5fd;font-weight:700}
+  .fail::before{content:"✗ ";color:#f87171;font-weight:700}
+  .fail{color:#fca5a5}
+  .pend-inline{color:#f59e0b;font-size:0.6em;font-weight:600;letter-spacing:1px}
+  .foot{display:flex;justify-content:space-between;margin-top:18px;font-size:12px;color:#7f93a8}
+  .foot .mono{color:#9fb0c3}
+  .fid li.pair { list-style: none; margin: 6px 0 2px -18px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; background: rgba(255,255,255,.04); }
+  .fid li.pair .big { font-size: 20px; font-weight: 700; color: #e8f0ff; letter-spacing: -.2px; }
+  .fid li.pair .sep { color: rgba(255,255,255,.35); margin: 0 6px; }
+  .fid li.pair .dim { font-size: 11.5px; color: rgba(255,255,255,.62); }
+</style></head><body>
+<div class="card">
+  <div class="top">
+    <div>
+      <h1>DeepSeek-V4.1-Flash · 1× DGX Station GB300</h1>
+      <div class="sub">Full 1,048,576-token context from a single GB300 — routed experts split HBM / Grace over NVLink-C2C, the 295 HBM experts per layer follow live traffic from a counter-seeded boot map, in-checkpoint DSpark drafter that now samples its drafts</div>
+    </div>
+    <div class="brand"><b>J-M-RECIPES</b><br>v28-prob · 2026-10-26 · v26 + probabilistic drafting (BR4) · v26 = rollback · 2026-10-26<br>status: verified</div>
+  </div>
+  <div class="pills">
+<span class="pill type"><b>MoE</b> · 384 routed experts + Engram; 295 hot per layer in HBM (re-chosen live), 89 cold in Grace</span>
+<span class="pill"><b>552B</b> total · <b>8B prefill / 16B decode</b> active</span>
+<span class="pill">checkpoint <b>510.3 GB</b> · rev <span class="mono">1bae0e10</span></span>
+<span class="pill">weights <b>as shipped · MXFP4 experts / FP8 attn+Engram · nothing re-quantized</b></span>
+<span class="pill">engine <b>vLLM <span class="mono">179dd0fa9</span> · day-0 image deepseekv41-flash-0909 (sha256 00d577a6) · FlashInfer 0.6.18 · autotune hash 62426808 (189 configs, hash hit) · hook v26ar.2 (python-side, sha1 69bf0777) · spec + draft_sample_method probabilistic</b></span>
+<span class="pill">memory <b>206.6 GiB hot experts in HBM + 62.3 GiB cold in pinned Grace · pinned host ~252.8 GiB (v23 alloc env) · KV 2,481,694 tok (2.37× at 1M; −0.56% for the draft-logits cache)</b></span>
+  </div>
+  <div class="grid">
+<div class="box"><div class="lbl">Decode · C1, probabilistic drafting (tool-JSON, temp 1.0, 256 forced)</div><div class="hero">294.0<small>tok/s</small></div><div class="note">v26 controls 254.6 / 251.4 → 1.162× · C1 per class: prose 217.2 (1.101×) · structured 241.9 (1.109×) · code 269.9 (1.045×) · shell 319.8 (1.113×) · 40 private transcript prompts per class, mean of r1/r2, seeded · temp 0 unchanged</div></div>
+<div class="box"><div class="lbl">Decode · C8 aggregate, tool-JSON, temp 1.0</div><div class="hero">791.8<small>tok/s</small></div><div class="note">controls 671.9 / 661.9 → 1.187× · C8 per class 1.082–1.187× · 24-seat lane, k=5 to 8 sequences · C16 not re-run on v28</div></div>
+<div class="box"><div class="lbl">Accepted tokens per verify step · temp-1.0 window</div><div class="hero">3.438<small>tok/step</small></div><div class="note">v26 controls 3.122 / 3.115 → +10.3% · acceptance at draft positions 1–5 .785/.587/.443/.346/.278 vs .699/.501/.378/.299/.245 · TTFT 8.2K 0.645 s unchanged (v23 base)</div></div>
+  </div>
+  <div class="row2">
+<div class="box"><div class="lbl">Guesser</div><div class="kv"><b>DSpark</b> · in-checkpoint MTP (mtp.0–2), 1017 revision<br>k = 5 at 1–8 seqs, 1 at 9–24 (v22 schedule, unchanged) · draft_sample_method probabilistic (v28)<br><span class="acc">accept: <span>temp-1.0 C1 tok/step, v28 / v26 <b>prose 2.81/2.56 · structured 3.05/2.77 · code 3.73/3.56 · shell 4.10/3.69 · tool-JSON 3.71/3.23</b></span> <span>temp 0 <b>unchanged (a sampled draft at temp 0 is the argmax)</b></span></span></div></div>
+<div class="box"><div class="lbl">Probabilistic drafting — Card BR4, A → P → PB → A2, 2026-10-26</div><div class="kv">change: <b>one key in --speculative-config · hash-hit boot 485 s · same autotune store</b><br>mixed traffic C1, temp 1.0: <b>181.1 vs 179.9 tok/s (+0.7%)</b><br>+ block verification (PB): <b>+1.5% / +2.5% / +1.4% tok/step (BR4–BR6) · retired for cause (BR6: shell_ops G2/G2b)</b><br>block verification on greedy drafts (BR3): <b>0.999× tok/step — a null</b><br>serving: <b>:30006 = sidecar sibling&#x27;s v27 pair · v28 parked as reference</b></div></div>
+<div class="box"><div class="lbl">v26 base, unchanged in v28 (Card AR6, 2026-10-24)</div><div class="kv">held-out mixed C1, maps frozen: <b>183.7 vs 127.1 tok/s (×1.445, seed map vs Sept map)</b><br>peak cold share after a domain shift: <b>25.4% → 5.7% · T90 8.7 s / 14.0 s</b><br>pinned host / hook guard at layer 9: <b>252.8 GiB / 196.9 GiB</b><br>128K / 1M request on v26 or v28: <b>not run</b></div></div>
+  </div>
+  <div class="fid"><div class="lbl">Output fidelity — does the recipe change what the model says?</div>
+    <ul>
+<li class="ok">Weights unchanged: 1017 checkpoint as shipped, 0 re-quantized bits · swaps move whole MXFP4 rows between the HBM and Grace banks, no re-encoding</li>
+<li class="ok">Speculation is target-verified: every emitted token accepted by the full model; probabilistic drafting keeps the target distribution (full p/q ratio test)</li>
+<li class="ok">Teacher-forced top-1 flips v28 vs controls 1.129% / 1.098% vs control floor 1.136% (79,544 positions, 39 docs, 0 token-mismatch) · margin-weighted flips 0 (Card BR4)</li>
+<li class="ok">Card BR4: gauntlet 12/12 on all four arms · replay tool turns [6, 8]/12 in control range 6–8 · temp-0 parity on every class · 0 errors, 0 foreign requests</li>
+<li class="meas">Card BR5 (+ block vs v28-prob): speed and fidelity PASS (TF flips 1.06–1.07% vs floor 1.075%, gauntlet 12/12, temp-0 parity) · G6 replay [6, 7] vs 8–9 FAIL, opposite of BR4 → instrument too narrow; BR6: 8-pass G6 PASS → block retired for cause (BR6: shell_ops G2/G2b)</li>
+<li class="ok">Greedy parity 49/50, September static map vs seed map, cross-boot (Card AR6) — the one miss, agent-tool-1, is the documented noise prompt that also flips within one map</li>
+<li class="ok">Restore round trip: static map → 15,382 swaps → restore_map → parity back at the fixed-map 49/50; unit test T6 restore_map PASS (v26ar.1, 2026-10-23)</li>
+<li class="ok">Agentic gauntlet 12/12 on the fixed seed map and 12/12 live under adaptation on the promoted lane (2026-10-24) · 0 stale swaps, 0 server errors</li>
+<li class="meas">Convergence after a domain shift: cold-share T90 8.7–14.0 s on the seed boot (AR6); cold share &lt; 1% in 9–16 s on the static-boot re-analysis — corrects the earlier 60–90 s, a windowing artifact</li>
+<li class="meas">Teacher-forced Δlogprob vs no-hook reference (2026-09-20, df42c109 weights, prefill-only, v18-hook lineage): mean |Δ| 0.030, top-1 flips 1.06% corpus-wide, 0.56% on agent/tool text — not re-run since</li>
+<li class="pend">Not re-run on v26 or v28: BFCL dev/held-out (v23: 92.3% / 77.65%), GSM8K-200 (v23: 97.0%), long context, and the 48 h soak (waived by James at v26 promotion)</li>
+    </ul>
+  </div>
+  <div class="fid"><div class="lbl">Agent claim card — fixed protocol, held-out sibling, cost per solved task</div>
+    <ul>
+<li class="ok">protocol <span class="mono">harness/protocol.yaml</span> sha256 <span class="mono">61c2d22b6351</span> · T=0, no thinking, tool_choice auto, 1 retry, C8 BFCL / C16 fund tools, 4-turn fund conversations</li>
+<li class="ok">dev suite (decides candidacy): <b>BFCL dev (simple_python 400 + multiple 200)</b> 554/600 solved (92.3%) · v23 live lane, Card P2f arm A, 2026-10-18 (NOT re-run on v26); v23 restart 556/600 (92.7%). Decides candidacy only</li>
+<li class="ok">held-out sibling (decides promotion): <b>BFCL live sibling (live_simple 258 + live_multiple 1,053)</b> 1018/1311 solved (77.65%)</li>
+<li class="pend">Pass@1 · $ / solved pair: pending (needs held-out run + priced cost)</li>
+    </ul>
+  </div>
+  <div class="foot">
+    <span>recipe <span class="mono">recipes/dgx-station-gb300/deepseek-v4.1-flash-vllm-uva-dspark</span> · run <span class="mono">2026-10-26-br4-probabilistic-drafting (v28-prob, Card BR4) · 2026-10-24-v26-seeded-adaptive (v26 base, Card AR6 v2) · 2026-10-23-ar-adaptive-residency (hook v26ar.1, restore round trip) · 2026-10-18-v23-pinexact-host (v23 base, prefill)</span></span>
+    <span>github.com/J-M-Recipes/recipes · al-engr.com/gb300-vs-4x-rtx6000-dsv41-flash-brrr.html · config idea: fraserprice BRRR · @jmeadlock</span>
+  </div>
+</div>
+</body></html>

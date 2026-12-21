@@ -1,0 +1,279 @@
+{
+  "full": {
+    "n": 839,
+    "mean": {
+      "gpu": 72.14,
+      "acpi": 79.9,
+      "sm": 2264.18,
+      "w": 79.22,
+      "util": 79.3
+    },
+    "peak": {
+      "gpu": 81.0,
+      "acpi": 89.8,
+      "sm": 2489.0,
+      "w": 99.56,
+      "util": 96.0
+    },
+    "margin": 7.0,
+    "active": {
+      "SW Power Cap": 313
+    },
+    "delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  },
+  "idle": {
+    "n": 10,
+    "mean": {
+      "gpu": 45.4,
+      "acpi": 47.51,
+      "sm": 2405.0,
+      "w": 10.5,
+      "util": 0.0
+    },
+    "peak": {
+      "gpu": 46.0,
+      "acpi": 47.8,
+      "sm": 2405.0,
+      "w": 10.59,
+      "util": 0.0
+    },
+    "margin": 50.0,
+    "active": {},
+    "delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  },
+  "default": {
+    "n": 51,
+    "mean": {
+      "gpu": 65.0,
+      "acpi": 73.98,
+      "sm": 2302.12,
+      "w": 89.32,
+      "util": 86.61
+    },
+    "peak": {
+      "gpu": 73.0,
+      "acpi": 81.1,
+      "sm": 2411.0,
+      "w": 99.56,
+      "util": 96.0
+    },
+    "margin": 16.0,
+    "active": {
+      "SW Power Cap": 3
+    },
+    "delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  },
+  "tensor": {
+    "n": 51,
+    "mean": {
+      "gpu": 68.69,
+      "acpi": 75.11,
+      "sm": 2473.71,
+      "w": 70.88,
+      "util": 84.73
+    },
+    "peak": {
+      "gpu": 72.0,
+      "acpi": 78.2,
+      "sm": 2489.0,
+      "w": 80.0,
+      "util": 96.0
+    },
+    "margin": 18.0,
+    "active": {},
+    "delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  },
+  "sustained": {
+    "n": 606,
+    "mean": {
+      "gpu": 77.67,
+      "acpi": 86.57,
+      "sm": 2212.65,
+      "w": 93.82,
+      "util": 95.37
+    },
+    "peak": {
+      "gpu": 81.0,
+      "acpi": 89.8,
+      "sm": 2411.0,
+      "w": 98.04,
+      "util": 96.0
+    },
+    "margin": 7.0,
+    "active": {
+      "SW Power Cap": 310
+    },
+    "delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  },
+  "load": {
+    "n": 595,
+    "mean": {
+      "gpu": 77.84,
+      "acpi": 86.75,
+      "sm": 2210.88,
+      "w": 94.46,
+      "util": 96.0
+    },
+    "peak": {
+      "gpu": 81.0,
+      "acpi": 89.8,
+      "sm": 2314.0,
+      "w": 98.04,
+      "util": 96.0
+    },
+    "margin": 7.0,
+    "active": {
+      "SW Power Cap": 306
+    },
+    "delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  },
+  "early": {
+    "n": 60,
+    "mean": {
+      "gpu": 74.62,
+      "acpi": 83.19,
+      "sm": 2229.12,
+      "w": 95.74,
+      "util": 96.0
+    },
+    "peak": {
+      "gpu": 77.0,
+      "acpi": 85.2,
+      "sm": 2307.0,
+      "w": 97.94,
+      "util": 96.0
+    },
+    "margin": 12.0,
+    "active": {
+      "SW Power Cap": 18
+    },
+    "delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    },
+    "median_gflops": 18587.0
+  },
+  "hot": {
+    "n": 60,
+    "mean": {
+      "gpu": 79.82,
+      "acpi": 89.2,
+      "sm": 2200.53,
+      "w": 93.95,
+      "util": 96.0
+    },
+    "peak": {
+      "gpu": 81.0,
+      "acpi": 89.7,
+      "sm": 2249.0,
+      "w": 94.7,
+      "util": 96.0
+    },
+    "margin": 8.0,
+    "active": {
+      "SW Power Cap": 3
+    },
+    "delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    },
+    "median_gflops": 18317.0
+  },
+  "late": {
+    "n": 60,
+    "mean": {
+      "gpu": 76.22,
+      "acpi": 85.35,
+      "sm": 2217.12,
+      "w": 94.56,
+      "util": 96.0
+    },
+    "peak": {
+      "gpu": 77.0,
+      "acpi": 85.7,
+      "sm": 2281.0,
+      "w": 95.62,
+      "util": 96.0
+    },
+    "margin": 12.0,
+    "active": {
+      "SW Power Cap": 41
+    },
+    "delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    },
+    "median_gflops": 18502.5
+  },
+  "cooldown": {
+    "n": 120,
+    "mean": {
+      "gpu": 51.17,
+      "acpi": 53.7,
+      "sm": 2406.3,
+      "w": 11.08,
+      "util": 0.0
+    },
+    "peak": {
+      "gpu": 65.0,
+      "acpi": 70.9,
+      "sm": 2411.0,
+      "w": 13.39,
+      "util": 0.0
+    },
+    "margin": 31.0,
+    "active": {},
+    "delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660"><rect width="100%" height="100%" fill="#f6f8fb"/><g font-family="sans-serif">
+<text x="42" y="54" font-size="27" fill="#162f43" text-anchor="start">Qwen4  ·  8K     输入处理越多，输出吞吐越低</text>
+<text x="42" y="88" font-size="16" fill="#506478" text-anchor="start">spark-189a   /   DFlash2 FP8   /   2026-12-15   /   仅选窗口末端 Running = 20 的 344 个样本</text>
+<text x="42" y="188" font-size="18" fill="#12659e" text-anchor="start">输出 tok/s</text>
+<polyline fill="none" stroke="#d9e2eb" stroke-width="1" points="185.0,233.0 1040.0,233.0"/>
+<polyline fill="none" stroke="#12659e" stroke-width="3" points="280.0,160.8 498.0,187.2 716.0,200.9 934.0,219.3"/>
+<circle cx="280" cy="160.8095238095238" r="6" fill="#12659e"/>
+<text x="280" y="146.8095238095238" font-size="19" fill="#12659e" text-anchor="middle">271.6</text>
+<circle cx="498" cy="187.16761904761904" r="6" fill="#12659e"/>
+<text x="498" y="173.16761904761904" font-size="19" fill="#12659e" text-anchor="middle">202.4</text>
+<circle cx="716" cy="200.8647619047619" r="6" fill="#12659e"/>
+<text x="716" y="186.8647619047619" font-size="19" fill="#12659e" text-anchor="middle">166.5</text>
+<circle cx="934" cy="219.28342857142857" r="6" fill="#12659e"/>
+<text x="934" y="205.28342857142857" font-size="19" fill="#12659e" text-anchor="middle">118.1</text>
+<text x="42" y="326" font-size="18" fill="#d47718" text-anchor="start">GPU W</text>
+<polyline fill="none" stroke="#d9e2eb" stroke-width="1" points="185.0,371.0 1040.0,371.0"/>
+<polyline fill="none" stroke="#d47718" stroke-width="3" points="280.0,351.8 498.0,332.6 716.0,321.3 934.0,307.2"/>
+<circle cx="280" cy="351.832" r="6" fill="#d47718"/>
+<text x="280" y="337.832" font-size="19" fill="#d47718" text-anchor="middle">46.1</text>
+<circle cx="498" cy="332.5706666666667" r="6" fill="#d47718"/>
+<text x="498" y="318.5706666666667" font-size="19" fill="#d47718" text-anchor="middle">53.3</text>
+<circle cx="716" cy="321.27733333333333" r="6" fill="#d47718"/>
+<text x="716" y="307.27733333333333" font-size="19" fill="#d47718" text-anchor="middle">57.5</text>
+<circle cx="934" cy="307.2266666666667" r="6" fill="#d47718"/>
+<text x="934" y="293.2266666666667" font-size="19" fill="#d47718" text-anchor="middle">62.8</text>
+<text x="42" y="464" font-size="18" fill="#b53456" text-anchor="start">GPU °C</text>
+<polyline fill="none" stroke="#d9e2eb" stroke-width="1" points="185.0,509.0 1040.0,509.0"/>
+<polyline fill="none" stroke="#b53456" stroke-width="3" points="280.0,490.0 498.0,470.4 716.0,459.2 934.0,446.3"/>
+<circle cx="280" cy="490.03999999999996" r="6" fill="#b53456"/>
+<text x="280" y="476.03999999999996" font-size="19" fill="#b53456" text-anchor="middle">71.2</text>
+<circle cx="498" cy="470.44" r="6" fill="#b53456"/>
+<text x="498" y="456.44" font-size="19" fill="#b53456" text-anchor="middle">72.7</text>
+<circle cx="716" cy="459.17333333333335" r="6" fill="#b53456"/>
+<text x="716" y="445.17333333333335" font-size="19" fill="#b53456" text-anchor="middle">73.5</text>
+<circle cx="934" cy="446.2533333333334" r="6" fill="#b53456"/>
+<text x="934" y="432.2533333333334" font-size="19" fill="#b53456" text-anchor="middle">74.5</text>
+<text x="280" y="550" font-size="18" fill="#162f43" text-anchor="middle">0 – &lt;1k</text>
+<text x="280" y="578" font-size="15" fill="#162f43" text-anchor="middle">n = 76</text>
+<text x="498" y="550" font-size="18" fill="#162f43" text-anchor="middle">1k – &lt;2k</text>
+<text x="498" y="578" font-size="15" fill="#162f43" text-anchor="middle">n = 51</text>
+<text x="716" y="550" font-size="18" fill="#162f43" text-anchor="middle">2k – &lt;3k</text>
+<text x="716" y="578" font-size="15" fill="#162f43" text-anchor="middle">n = 84</text>
+<text x="934" y="550" font-size="18" fill="#162f43" text-anchor="middle">≥ 3k</text>
+<text x="934" y="578" font-size="15" fill="#162f43" text-anchor="middle">n = 133</text>
+<text x="42" y="550" font-size="18" fill="#162f43" text-anchor="start">输入 tok/s</text>
+<text x="42" y="626" font-size="15" fill="#162f43" text-anchor="start">各点为分组均值，纵轴独立。Running 是瞬时读数，无法保证整个窗口并发相同。</text>
+</g></svg>

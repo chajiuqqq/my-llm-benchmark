@@ -1,0 +1,80 @@
+# card.yaml — at-a-glance card sidecar. Rendered by scripts/render_card.py; never hand-edit card.html.
+# Every number here must trace to recipe.yaml metrics or a results/<run_id>/ bundle. Unknown = pending (renders amber);
+# status measured = a number without a pass/fail verdict (renders blue ≈).
+title: "DeepSeek-V4.1-Flash · 1× DGX Station GB300"
+subtitle: "Full 1,048,576-token context from a single GB300 — routed experts split HBM / Grace over NVLink-C2C, the 295 HBM experts per layer follow live traffic from a counter-seeded boot map, in-checkpoint DSpark drafter that now samples its drafts"
+version: "v28-prob · 2026-10-26 · v26 + probabilistic drafting (BR4) · v26 = rollback"
+run_id: 2026-10-26-br4-probabilistic-drafting (v28-prob, Card BR4) · 2026-10-24-v26-seeded-adaptive (v26 base, Card AR6 v2) · 2026-10-23-ar-adaptive-residency (hook v26ar.1, restore round trip) · 2026-10-18-v23-pinexact-host (v23 base, prefill)
+handles: "github.com/J-M-Recipes/recipes · al-engr.com/gb300-vs-4x-rtx6000-dsv41-flash-brrr.html · config idea: fraserprice BRRR · @jmeadlock"
+
+model:
+  type: MoE
+  type_detail: "384 routed experts + Engram; 295 hot per layer in HBM (re-chosen live), 89 cold in Grace"
+  total_params: 552B              # backbone, model card; + 196B Engram. 284B was V4-Flash — corrected 2026-09-20
+  active_params: "8B prefill / 16B decode"   # model card (CED: 20-layer encoder + 20-layer decoder); config: 6 of 384 routed + 1 shared per MoE layer
+  checkpoint_gb: 510.3            # 1017 revision: 253 files, 510,311,114,235 B (stat sum on the box, 2026-10-18)
+  weights_short: "as shipped · MXFP4 experts / FP8 attn+Engram · nothing re-quantized"
+  engine_extra: "day-0 image deepseekv41-flash-0909 (sha256 00d577a6) · FlashInfer 0.6.18 · autotune hash 62426808 (189 configs, hash hit) · hook v26ar.2 (python-side, sha1 69bf0777) · spec + draft_sample_method probabilistic"
+  memory: "206.6 GiB hot experts in HBM + 62.3 GiB cold in pinned Grace · pinned host ~252.8 GiB (v23 alloc env) · KV 2,481,694 tok (2.37× at 1M; −0.56% for the draft-logits cache)"
+
+hero:
+  c1:      { value: 294.0, unit: tok/s, class: "tool-JSON, temp 1.0, 256 forced", label: "Decode · C1, probabilistic drafting", note: "v26 controls 254.6 / 251.4 → 1.162× · C1 per class: prose 217.2 (1.101×) · structured 241.9 (1.109×) · code 269.9 (1.045×) · shell 319.8 (1.113×) · 40 private transcript prompts per class, mean of r1/r2, seeded · temp 0 unchanged" }
+  c16:     { value: 791.8, unit: tok/s, label: "Decode · C8 aggregate, tool-JSON, temp 1.0", note: "controls 671.9 / 661.9 → 1.187× · C8 per class 1.082–1.187× · 24-seat lane, k=5 to 8 sequences · C16 not re-run on v28" }
+  prefill: { value: 3.438, unit: tok/step, label: "Accepted tokens per verify step · temp-1.0 window", note: "v26 controls 3.122 / 3.115 → +10.3% · acceptance at draft positions 1–5 .785/.587/.443/.346/.278 vs .699/.501/.378/.299/.245 · TTFT 8.2K 0.645 s unchanged (v23 base)" }
+
+guesser:
+  name: DSpark
+  source: "in-checkpoint MTP (mtp.0–2), 1017 revision"
+  schedule: "k = 5 at 1–8 seqs, 1 at 9–24 (v22 schedule, unchanged) · draft_sample_method probabilistic (v28)"
+  accept: { "temp-1.0 C1 tok/step, v28 / v26": "prose 2.81/2.56 · structured 3.05/2.77 · code 3.73/3.56 · shell 4.10/3.69 · tool-JSON 3.71/3.23", "temp 0": "unchanged (a sampled draft at temp 0 is the argmax)" }   # Card BR4 per-class window, 40 real prompts/class, 256 forced
+
+secondary:
+  - label: "Probabilistic drafting — Card BR4, A → P → PB → A2, 2026-10-26"
+    items:
+      "change": "one key in --speculative-config · hash-hit boot 485 s · same autotune store"
+      "mixed traffic C1, temp 1.0": "181.1 vs 179.9 tok/s (+0.7%)"
+      "+ block verification (PB)": "+1.5% / +2.5% / +1.4% tok/step (BR4–BR6) · retired for cause (BR6: shell_ops G2/G2b)"
+      "block verification on greedy drafts (BR3)": "0.999× tok/step — a null"
+      "serving": ":30006 = sidecar sibling's v27 pair · v28 parked as reference"
+  - label: "v26 base, unchanged in v28 (Card AR6, 2026-10-24)"
+    items:
+      "held-out mixed C1, maps frozen": "183.7 vs 127.1 tok/s (×1.445, seed map vs Sept map)"
+      "peak cold share after a domain shift": "25.4% → 5.7% · T90 8.7 s / 14.0 s"
+      "pinned host / hook guard at layer 9": "252.8 GiB / 196.9 GiB"
+      "128K / 1M request on v26 or v28": "not run"
+
+fidelity:
+  - { status: pass,    text: "Weights unchanged: 1017 checkpoint as shipped, 0 re-quantized bits · swaps move whole MXFP4 rows between the HBM and Grace banks, no re-encoding" }
+  - { status: pass,    text: "Speculation is target-verified: every emitted token accepted by the full model; probabilistic drafting keeps the target distribution (full p/q ratio test)" }
+  - { status: pass,    text: "Teacher-forced top-1 flips v28 vs controls 1.129% / 1.098% vs control floor 1.136% (79,544 positions, 39 docs, 0 token-mismatch) · margin-weighted flips 0 (Card BR4)" }
+  - { status: pass,    text: "Card BR4: gauntlet 12/12 on all four arms · replay tool turns [6, 8]/12 in control range 6–8 · temp-0 parity on every class · 0 errors, 0 foreign requests" }
+  - { status: measured, text: "Card BR5 (+ block vs v28-prob): speed and fidelity PASS (TF flips 1.06–1.07% vs floor 1.075%, gauntlet 12/12, temp-0 parity) · G6 replay [6, 7] vs 8–9 FAIL, opposite of BR4 → instrument too narrow; BR6: 8-pass G6 PASS → block retired for cause (BR6: shell_ops G2/G2b)" }
+  - { status: pass,    text: "Greedy parity 49/50, September static map vs seed map, cross-boot (Card AR6) — the one miss, agent-tool-1, is the documented noise prompt that also flips within one map" }
+  - { status: pass,    text: "Restore round trip: static map → 15,382 swaps → restore_map → parity back at the fixed-map 49/50; unit test T6 restore_map PASS (v26ar.1, 2026-10-23)" }
+  - { status: pass,    text: "Agentic gauntlet 12/12 on the fixed seed map and 12/12 live under adaptation on the promoted lane (2026-10-24) · 0 stale swaps, 0 server errors" }
+  - { status: measured, text: "Convergence after a domain shift: cold-share T90 8.7–14.0 s on the seed boot (AR6); cold share < 1% in 9–16 s on the static-boot re-analysis — corrects the earlier 60–90 s, a windowing artifact" }
+  - { status: measured, text: "Teacher-forced Δlogprob vs no-hook reference (2026-09-20, df42c109 weights, prefill-only, v18-hook lineage): mean |Δ| 0.030, top-1 flips 1.06% corpus-wide, 0.56% on agent/tool text — not re-run since" }
+  - { status: pending, text: "Not re-run on v26 or v28: BFCL dev/held-out (v23: 92.3% / 77.65%), GSM8K-200 (v23: 97.0%), long context, and the 48 h soak (waived by James at v26 promotion)" }
+
+# Agent claim card (per @getmeosu, adopted 2026-09-21): fixed outer protocol + held-out sibling + cost per solved task.
+harness:
+  protocol:
+    file: harness/protocol.yaml
+    sha256: 61c2d22b63516502c57ce876cb4a0884fb6f8e043a5707f5479cef95e99c32da
+    summary: "T=0, no thinking, tool_choice auto, 1 retry, C8 BFCL / C16 fund tools, 4-turn fund conversations"
+  dev:
+    name: BFCL dev (simple_python 400 + multiple 200)
+    solved: 554
+    n: 600
+    pct: "92.3%"
+    status: pass
+    note: "v23 live lane, Card P2f arm A, 2026-10-18 (NOT re-run on v26); v23 restart 556/600 (92.7%). Decides candidacy only"
+  heldout:
+    name: BFCL live sibling (live_simple 258 + live_multiple 1,053)
+    solved: 1018
+    n: 1311
+    pct: "77.65%"
+    status: pass
+    note: "v23 live lane 2026-10-18, NOT re-run on v26 (restart 1021/1311 = 77.88%); v20 read 78.8% on 2026-09-21 on a different image and weights"
+    unsolved: { "no-call": 32, "wrong-arg-value": 195, "wrong-function": 42, "missing-arg": 23, "extra-arg": 1 }   # bfcl-A-heldout-summary.json fail_kinds
+  # cost: not re-priced on v23 (no metered-plug run on this lane); v20's $0.30 / 1000 solved (2026-09-21) is not carried over.

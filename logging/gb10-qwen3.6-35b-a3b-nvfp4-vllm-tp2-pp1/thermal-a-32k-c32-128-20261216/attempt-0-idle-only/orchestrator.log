@@ -1,0 +1,9 @@
+2026-12-16T08:44:50-05:00 phase=idle_baseline
+2026-12-16T08:44:50-05:00 idle baseline 0/900s
+2026-12-16T08:45:50-05:00 idle baseline 60/900s
+2026-12-16T08:46:50-05:00 idle baseline 120/900s
+2026-12-16T08:47:50-05:00 idle baseline 180/900s
+2026-12-16T08:48:50-05:00 idle baseline 240/900s
+2026-12-16T08:49:50-05:00 idle baseline 300/900s
+2026-12-16T08:50:50-05:00 idle baseline 360/900s
+Finished 2026-12-16T08:51:54-05:00 work_exit=130 teardown_exit=0 restore_exit=0

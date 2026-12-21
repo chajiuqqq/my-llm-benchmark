@@ -1,10 +1,24 @@
 # DGX Spark 单机测试进展与结论
 
-截至 2026-12-15 · 单机 1 × NVIDIA GB10 · [高清汇总图](card.png) · [网页版](card.html)
+截至 2026-12-15 · 单机 1 × NVIDIA GB10 
 
-**本阶段以 Qwen3.6-35B-A3B NVFP4 为里程碑。** Chris 完成了单机推理性能测试，Leaf 完成了知识、推理和代码三项质量评测。对 4K 输入，如果要求每路平均输出至少 20 tok/s，建议从 **16 并发**开始做业务验证。该档每路平均 24.28 tok/s，整机 400.06 tok/s。输入增至 32K 时，同一门槛下的最高实测并发降至 4。
+## 单机测试进度
 
-另外两项工作回答不同的问题。Leaf 和 Jianning 对照了 Qwen3.8-27B 在 Spark（FP8 / NVFP4 算子，整模权重精度待确认）与 AMD（Quark AWQ-MXFP4）上的吞吐，Chris 对照了 Qwen4-35B FP8 基线与社区版。两组结果均有测试条件差异，适合筛选复测方案，不用于给三个模型排名。本文只汇总已有记录，不含双机测试。
+| 模型 | 测试阶段 | 负责人 | 关键结果 |
+| --- | --- | --- | --- |
+| **Qwen3.6-35B-A3B NVFP4** | Smoke | Chris | 模型列表校验和冒烟生成均通过。 |
+| **Qwen3.6-35B-A3B NVFP4** | 系统性能（baseline） | Chris | 4K 输入单用户 **100.70 tok/s**，平均首字延迟 484.31 ms。16 并发整机 400.06 tok/s，每路 24.28 tok/s。 |
+| **Qwen3.6-35B-A3B NVFP4** | 并发压测（peak） | Chris | [短输入](../../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/peak-20261207/results/summary.md)下整机最高有效吞吐为 833.09 tok/s（64 并发）。要求每路至少 20 tok/s 时，短输入和 32K 输入最高分别为 **32 并发和 4 并发**。 |
+| **Qwen3.6-35B-A3B NVFP4** | 基准测试（eval） | Leaf | C-Eval **90.64%**，GPQA-Diamond **82.83%**，HumanEval Pass@1 **87.20%**。 |
+| Qwen3.8-27B | 系统性能（baseline） | Leaf（Spark）、Jianning（AMD 对照） | 1K 输入、1K 输出上限，单用户吞吐为 Spark 11.30 tok/s、AMD 12.27 tok/s。 |
+| Qwen3.8-27B | 并发压测（peak） | Leaf（Spark）、Jianning（AMD 对照） | 短请求并发上限为 32 时，聚合吞吐为 Spark **195.13 tok/s**、AMD 89.35 tok/s。 |
+| Qwen3.8-27B | 稳定性测试 | Leaf | **部分验证**。9K 输入、1K 输出上限、8 并发，500 个排队请求全部成功，耗时约 140 分钟。固定到达率下的稳定性待验证。 |
+| Qwen4-35B-A3B FP8 | Smoke | Chris | 基线冒烟生成通过。DFlash2 的 [3 项公共冒烟检查和 9 项功能检查](../../logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8/full-20261214/EXECUTION-NOTE.md)均通过。 |
+| Qwen4-35B-A3B FP8 | 系统性能（baseline） | Chris | 短输入单用户吞吐为基线 31.32 tok/s、DFlash2 **70.08 tok/s**。DFlash2 代码生成单独测得 99.08 tok/s。 |
+| Qwen4-35B-A3B FP8 | 并发压测（peak） | Chris | [DFlash2 的 8K 压测](../../logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8/peak-20261215/results-peak/summary.md)仅 2 并发三轮均有效，整机 76.47 tok/s。**峰值待复测**。 |
+
+
+**本阶段里程碑为 Qwen3.6-35B-A3B NVFP4。** 建议从 4K 输入、16 并发开始业务验证。输入增至 32K 时，建议先测 4 并发。Qwen3.8 的跨平台对照和 Qwen4 的社区版对照均存在测试条件差异，结果仅用于筛选复测方案。
 
 ![单机实测总览，含性能、质量与两组对照的负责人](card.png)
 
@@ -16,7 +30,7 @@
 
 ### 社区对照 · 单用户输出速度
 
-[GB10 社区散点数据](../qwen3.6-35b-a3b-hardware-comparison-20261206/spark-scatter/scatter-data.json)中，选取同为 NVFP4、MTP-3 且明确记录输入长度及单路速度的两组数据。图中取并发 1 的 `per` 字段，本机取五轮中位数。
+[GB10 社区散点数据](../qwen3.6-35b-a3b-hardware-comparison-20261206/spark-scatter/scatter-data.json)中，顶部两项单用户吞吐对照选取同为 NVFP4、MTP-3 且明确记录输入长度及单路速度的两组数据。绿色数字取社区并发 1 的 `per` 字段，本机短输入展示五轮峰值，4K 展示五轮中位数。
 
 - 短输入下，本机 77 tokens 为 106.94 tok/s，GPUwerk（`gpuwerk`）约 70–80 tokens 为 120.00 tok/s，输出 512 tokens。GPUwerk 未标明该值为峰值。
 - 4K 输入下，本机为 100.70 tok/s，THe-Plague（`plague_mtp3_4k`）为 95.20 tok/s，输出 256 tokens。
@@ -27,7 +41,12 @@
 
 16:9 汇总图的横轴按实际输入 token 数取对数，1K = 1,024 tokens。橙色圆点取本机 `samples.csv` 中并发 1、状态为 `ok` 的五轮 `per_user_tps` 中位数。输入 77、4K、32K、128K、247K 时，分别为 **106.94、100.70、66.01、32.18、18.52 tok/s**。日志中的 256K 档实际输入为 252,928 tokens（247K）。
 
-社区散点仅收录已知输入长度且提供单并发 `per` 的记录。除上方两项外，还包括 THe-Plague 1K（92.20 tok/s）和 GPUwerk 关闭 MTP 的短输入（82.00 tok/s）。GPUwerk 两点均按 70–80 tokens 的中点 75 定位。未用整机吞吐替代缺失的单用户速度。
+[社区数据提取文件](community-qwen36.json)保留了 [Google 文档](https://docs.google.com/document/d/1VSb5NtEpdVgOmhIfU_an9BsbJSuiBUE9Viy13zaXG28/edit)第二节的 11 行配置、单流数据和多并发记录，另列补充来源。散点图共 20 点，其中本机 5 点、社区 15 点。图例按案例简称区分，未特别说明的系列均为 MTP-3。
+
+- GPUwerk 沿用仓库原始对照，70–80 tokens 按中点 75 定位。开启和关闭 MTP 分别为 120.0 和 82.0 tok/s。
+- [wantez #11 的逐档记录](../qwen3.6-35b-a3b-hardware-comparison-20261206/rtx-pro-6000-nvidia-forum.md#33-llama-benchy-037-结果pp2048--tg128)按 [llama-benchy 的深度定义](https://github.com/eugr/llama-benchy/blob/main/README.md)将预填深度加上 2K 提示，得到名义上下文 2K、6K、10K。取单并发 tg128，分别为 114.8、126.1、123.2 tok/s。代码任务峰值单独保留。
+- [THe-Plague 原始模型卡](https://huggingface.co/THe-Plague/Qwen3.6-35B-A3B-abliterated-NVFP4-MTP#benchmark-results)使用改版权重，输出 256 tokens。Plague M3、M4 分别对应 MTP-3、MTP-4，均为 seqs=1，覆盖 1K、4K、16K、32K、64K。MTP-2 标为 seqs=4，无 MTP 仅有约数，均留在提取文件中。
+- 未标明上下文的单流数据、仅给出多并发总吞吐的数据和双卡记录均不入图。各来源的权重、任务和输出长度不同，不据此计算加速比。
 
 ### 4K 输入下的并发选择 · Chris
 
@@ -115,9 +134,3 @@ Spark 还完成了 500 个请求的排队测试，目标输入 9K、输出上限
 基线第三轮由操作者中止，按执行说明使用前两轮完整产物。两组 4K 单并发没有同时有效的结果，因此不报告 4K 加速比。Chris 的 Qwen3.6 与 Qwen4 主流程均有非零退出记录，本文仅引用对应汇总中标记为 `ok` 的档位。
 
 来源：[基线部署](../../logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1/baseline-nomtp-20261214/deployment.md) · [执行说明](../../logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1/baseline-nomtp-20261214/EXECUTION-NOTE.md) · [两轮汇总](../../logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1/baseline-nomtp-20261214/results-2round/summary.md) · [社区版部署](../../logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8/full-20261214/deployment.md) · [三轮汇总](../../logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8/full-20261214/results/summary.md)
-
-## 4. 下一轮验证建议
-
-1. **Qwen3.6 优先验证业务容量。** 用真实输入长度分布复测 4K 的 8、16 并发和 32K 的 4 并发，同时记录 P95 首字延迟和每路低于 20 tok/s 的请求占比。
-2. **Qwen3.8 优先复测 1K 场景。** 对齐提示词、生成策略、压测客户端和计时方式，保留实际输入输出长度及权重版本。
-3. **Qwen4 验证社区版收益。** 固定输入、输出上限和轮次，补齐 4K 单用户及并发档位，再用同一质量评测集检查输出表现。

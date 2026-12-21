@@ -1,0 +1,64 @@
+{
+  "created_utc": "20261216T090845.449856Z",
+  "mode": "quick",
+  "suite": null,
+  "modes": [
+    "quick"
+  ],
+  "rounds": 3,
+  "settings": {
+    "result_dir": "/run-bench/results-quick",
+    "model": "Qwen3.6-35B-A3B",
+    "host": "http://127.0.0.1:18000",
+    "python": "/usr/bin/python3",
+    "bench": "/run-bench/benchmark/llm_decode_bench.py",
+    "kv_budget": 4929408,
+    "model_context_limit": 135168,
+    "max_tokens": 512,
+    "context_margin": 1024,
+    "concurrency": "1,2,4,8,16,32",
+    "contexts": "0,4k,32k,128k",
+    "prefill_contexts": "8k,32k",
+    "prefill_duration": null,
+    "rounds": 3,
+    "duration": 30,
+    "warmup": 15,
+    "cell_warmup_timeout": 1800.0,
+    "request_timeout": 800.0,
+    "mode": "quick",
+    "include_peak": false,
+    "suite": null,
+    "local_dir": "/run-bench/results-quick",
+    "phase_file": "/run-bench/phase-quick",
+    "strict_contexts": false,
+    "dry_run": false
+  },
+  "contexts": {},
+  "jobs": [
+    {
+      "mode": "quick",
+      "file": "quick-1.json",
+      "round": 1,
+      "command": [],
+      "exit_code": 0
+    },
+    {
+      "mode": "quick",
+      "file": "quick-2.json",
+      "round": 2,
+      "command": [],
+      "exit_code": 0
+    },
+    {
+      "mode": "quick",
+      "file": "quick-3.json",
+      "round": 3,
+      "command": [],
+      "exit_code": 0
+    }
+  ],
+  "benchmark": {
+    "local_path": "/run-bench/benchmark/llm_decode_bench.py",
+    "sha256": "429043bd439eb1ae955e585a3bdcea8710647bb3c337bb35d37d2f115d69f5a2"
+  }
+}

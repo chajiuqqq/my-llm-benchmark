@@ -1,0 +1,50 @@
+{
+  "created_utc": "20261216T090755.654168Z",
+  "mode": "smoke",
+  "suite": null,
+  "modes": [
+    "smoke"
+  ],
+  "rounds": 3,
+  "settings": {
+    "result_dir": "/run-bench/results-smoke",
+    "model": "Qwen3.6-35B-A3B",
+    "host": "http://127.0.0.1:18000",
+    "python": "/usr/bin/python3",
+    "bench": "/run-bench/benchmark/llm_decode_bench.py",
+    "kv_budget": 4929408,
+    "model_context_limit": 135168,
+    "max_tokens": 512,
+    "context_margin": 1024,
+    "concurrency": "1,2,4,8,16,32",
+    "contexts": "0,4k,32k,128k",
+    "prefill_contexts": "8k,32k",
+    "prefill_duration": null,
+    "rounds": 3,
+    "duration": 30,
+    "warmup": 15,
+    "cell_warmup_timeout": 1800.0,
+    "request_timeout": 800.0,
+    "mode": "smoke",
+    "include_peak": false,
+    "suite": null,
+    "local_dir": "/run-bench/results-smoke",
+    "phase_file": "/run-bench/phase-smoke",
+    "strict_contexts": false,
+    "dry_run": false
+  },
+  "contexts": {},
+  "jobs": [
+    {
+      "mode": "smoke",
+      "file": "smoke.json",
+      "round": 1,
+      "command": [],
+      "exit_code": 0
+    }
+  ],
+  "benchmark": {
+    "local_path": "/run-bench/benchmark/llm_decode_bench.py",
+    "sha256": "429043bd439eb1ae955e585a3bdcea8710647bb3c337bb35d37d2f115d69f5a2"
+  }
+}

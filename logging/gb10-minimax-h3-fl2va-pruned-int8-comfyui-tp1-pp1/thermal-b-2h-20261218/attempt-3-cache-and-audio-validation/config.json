@@ -1,0 +1,345 @@
+{
+  "addresses": "10.100.32.1 10.100.33.1 10.10.20.56 172.17.0.1 10.42.0.0 10.42.0.1",
+  "captured_at": "2026-12-18T09:23:31.271+00:00",
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  3.7T  261G  3.3T   8% /\n/dev/nvme0n1p2  3.7T  261G  3.3T   8% /\n",
+  "free": "               total        used        free      shared  buff/cache   available\nMem:     130661003264 49257152512  4868517888   256663552 77966835712 81403850752\nSwap:              0           0           0\n",
+  "hostname": "spark-b4fd",
+  "nvidia_smi": "Fri Dec 18 09:23:31 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GB10                    On  |   0000000F:01:00.0 Off |                  N/A |\n| N/A   44C    P0             10W /  N/A  | Not Supported          |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A         2238163      C   ...apps/ComfyUI/.venv/bin/python      37057MiB |\n+-----------------------------------------------------------------------------------------+\n",
+  "object_info": {
+    "MiniMaxH3ImageToVideo": {
+      "api_node": false,
+      "category": "model/conditioning/minimax",
+      "deprecated": false,
+      "description": "",
+      "dev_only": false,
+      "display_name": "MiniMax H3 Image to Video",
+      "essentials_category": null,
+      "experimental": false,
+      "has_intermediate_output": false,
+      "input": {
+        "optional": {
+          "first_frame": [
+            "IMAGE",
+            {}
+          ],
+          "last_frame": [
+            "IMAGE",
+            {}
+          ]
+        },
+        "required": {
+          "clip": [
+            "CLIP",
+            {}
+          ],
+          "height": [
+            "INT",
+            {
+              "default": 768,
+              "max": 16384,
+              "min": 32,
+              "step": 32
+            }
+          ],
+          "length": [
+            "INT",
+            {
+              "default": 124,
+              "max": 3600,
+              "min": 5,
+              "step": 17,
+              "tooltip": "Frame count at 24 fps, snapped up to the model's 17k+5 grid (124 = ~5s; trained range is ~124-362, longer is untested)"
+            }
+          ],
+          "prompt": [
+            "STRING",
+            {
+              "dynamicPrompts": true,
+              "multiline": true
+            }
+          ],
+          "vae": [
+            "VAE",
+            {}
+          ],
+          "width": [
+            "INT",
+            {
+              "default": 1344,
+              "max": 16384,
+              "min": 32,
+              "step": 32
+            }
+          ]
+        }
+      },
+      "input_order": {
+        "optional": [
+          "first_frame",
+          "last_frame"
+        ],
+        "required": [
+          "clip",
+          "vae",
+          "prompt",
+          "width",
+          "height",
+          "length"
+        ]
+      },
+      "is_input_list": false,
+      "name": "MiniMaxH3ImageToVideo",
+      "output": [
+        "CONDITIONING",
+        "LATENT"
+      ],
+      "output_is_list": [
+        false,
+        false
+      ],
+      "output_matchtypes": null,
+      "output_name": [
+        "positive",
+        "LATENT"
+      ],
+      "output_node": false,
+      "output_tooltips": [
+        null,
+        null
+      ],
+      "price_badge": null,
+      "python_module": "comfy_extras.nodes_minimax_h3",
+      "search_aliases": null
+    }
+  },
+  "queue": {
+    "queue_pending": [],
+    "queue_running": []
+  },
+  "service_show": "ExecStart={ path=/home/devv/apps/ComfyUI/.venv/bin/python ; argv[]=/home/devv/apps/ComfyUI/.venv/bin/python /home/devv/apps/ComfyUI/main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nEnvironment=PYTHONUNBUFFERED=1 TRITON_CUDACRT_PATH=/home/devv/apps/ComfyUI/h3-validation/toolchain/root/usr/include/python3.12 TRITON_CUDART_PATH=/home/devv/apps/ComfyUI/h3-validation/toolchain/root/usr/include\nFragmentPath=/home/devv/.config/systemd/user/comfyui.service\nDropInPaths=/home/devv/.config/systemd/user/comfyui.service.d/h3-triton-headers.conf\n",
+  "service_unit": "# /home/devv/.config/systemd/user/comfyui.service\n[Unit]\nDescription=ComfyUI (official v0.49.0, isolated venv)\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=simple\nWorkingDirectory=/home/devv/apps/ComfyUI\nEnvironment=PYTHONUNBUFFERED=1\nExecStart=/home/devv/apps/ComfyUI/.venv/bin/python /home/devv/apps/ComfyUI/main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch\nRestart=on-failure\nRestartSec=5\nTimeoutStartSec=300\nTimeoutStopSec=30\nNoNewPrivileges=true\n\n[Install]\nWantedBy=default.target\n\n# /home/devv/.config/systemd/user/comfyui.service.d/h3-triton-headers.conf\n[Service]\nEnvironment=TRITON_CUDACRT_PATH=/home/devv/apps/ComfyUI/h3-validation/toolchain/root/usr/include/python3.12\nEnvironment=TRITON_CUDART_PATH=/home/devv/apps/ComfyUI/h3-validation/toolchain/root/usr/include\n",
+  "system_stats": {
+    "devices": [
+      {
+        "index": 0,
+        "name": "cuda:0 NVIDIA GB10 : cudaMallocAsync",
+        "torch_vram_free": 59635512,
+        "torch_vram_total": 100663296,
+        "type": "cuda",
+        "vram_free": 4917757752,
+        "vram_total": 130661003264
+      }
+    ],
+    "system": {
+      "argv": [
+        "/home/devv/apps/ComfyUI/main.py",
+        "--listen",
+        "127.0.0.1",
+        "--port",
+        "8188",
+        "--disable-auto-launch"
+      ],
+      "comfy_package_versions": [
+        {
+          "installed": "1.61.21",
+          "name": "comfyui-frontend-package",
+          "required": "1.61.21"
+        },
+        {
+          "installed": "0.11.135",
+          "name": "comfyui-workflow-templates",
+          "required": "0.11.135"
+        },
+        {
+          "installed": "0.5.20",
+          "name": "comfyui-embedded-docs",
+          "required": "0.5.20"
+        },
+        {
+          "installed": "0.6.2",
+          "name": "comfy-aimdo",
+          "required": "0.6.2"
+        },
+        {
+          "installed": "0.2.44",
+          "name": "comfy-kitchen",
+          "required": "0.2.44"
+        }
+      ],
+      "comfyui_version": "0.49.0",
+      "deploy_environment": "local-git",
+      "embedded_python": false,
+      "installed_templates_version": "0.11.135",
+      "os": "linux",
+      "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "pytorch_version": "2.14.1+cu130",
+      "ram_free": 81393455104,
+      "ram_total": 130661003264,
+      "required_frontend_version": "1.61.21",
+      "required_templates_version": "0.11.135"
+    }
+  },
+  "workflow": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "10": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "guider": [
+          "7",
+          0
+        ],
+        "latent_image": [
+          "5",
+          1
+        ],
+        "noise": [
+          "6",
+          0
+        ],
+        "sampler": [
+          "8",
+          0
+        ],
+        "sigmas": [
+          "9",
+          0
+        ]
+      }
+    },
+    "11": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "10",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "12": {
+      "class_type": "VAEDecodeAudio",
+      "inputs": {
+        "samples": [
+          "10",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ]
+      }
+    },
+    "13": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "audio": [
+          "12",
+          0
+        ],
+        "bit_depth": 8,
+        "color_space": "sRGB",
+        "fps": 24,
+        "images": [
+          "11",
+          0
+        ]
+      }
+    },
+    "14": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "codec": "auto",
+        "filename_prefix": "h3-validation/MiniMax_H3_lake_clouds",
+        "format": "auto",
+        "video": [
+          "13",
+          0
+        ]
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "device": "default",
+        "type": "minimax"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    "5": {
+      "class_type": "MiniMaxH3ImageToVideo",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "height": 352,
+        "length": 39,
+        "prompt": "Original scenic shot with no people and no animals: a calm alpine lake at sunrise, a sea of clouds drifting between distant mountain ridges, soft golden light, slow cinematic forward camera movement, realistic natural colors, clear detail.",
+        "vae": [
+          "3",
+          0
+        ],
+        "width": 640
+      }
+    },
+    "6": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": 20261218
+      }
+    },
+    "7": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "conditioning": [
+          "5",
+          0
+        ],
+        "model": [
+          "1",
+          0
+        ]
+      }
+    },
+    "8": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    "9": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "denoise": 1.0,
+        "model": [
+          "1",
+          0
+        ],
+        "scheduler": "simple",
+        "steps": 4
+      }
+    }
+  },
+  "workflow_sha256": "b390382f43fcf03dcf784347bff77e5b1f378bda73f7ffc56a1a59739b73ee4e"
+}

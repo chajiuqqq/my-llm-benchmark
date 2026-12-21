@@ -1,0 +1,221 @@
+[
+  {
+    "stage": "check",
+    "samples": 1,
+    "gpu_peak": 38.0,
+    "acpi_peak": 39.8,
+    "margin_min": 59.0,
+    "cpu_pct": null,
+    "median_gflops": null,
+    "means": {
+      "w": 9.68,
+      "gpu": 38.0,
+      "sm": 2405.0,
+      "util": 0.0
+    },
+    "active": {},
+    "counter_delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  },
+  {
+    "stage": "idle",
+    "samples": 600,
+    "gpu_peak": 38.0,
+    "acpi_peak": 39.8,
+    "margin_min": 58.0,
+    "cpu_pct": 1.17,
+    "median_gflops": null,
+    "means": {
+      "w": 9.73,
+      "gpu": 38.0,
+      "sm": 2407.6,
+      "util": 0.0
+    },
+    "active": {},
+    "counter_delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  },
+  {
+    "stage": "gpu",
+    "samples": 1800,
+    "gpu_peak": 82.0,
+    "acpi_peak": 89.8,
+    "margin_min": 7.0,
+    "cpu_pct": 1.32,
+    "median_gflops": 18480.0,
+    "means": {
+      "w": 94.6,
+      "gpu": 77.15,
+      "sm": 2211.76,
+      "util": 96.0
+    },
+    "active": {
+      "SW Power Cap": 1190
+    },
+    "counter_delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  },
+  {
+    "stage": "combined5",
+    "samples": 900,
+    "gpu_peak": 74.0,
+    "acpi_peak": 90.9,
+    "margin_min": 15.0,
+    "cpu_pct": 26.34,
+    "median_gflops": 16749.5,
+    "means": {
+      "w": 68.83,
+      "gpu": 73.8,
+      "sm": 1986.91,
+      "util": 96.0
+    },
+    "active": {
+      "SW Power Cap": 527
+    },
+    "counter_delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  },
+  {
+    "stage": "combined10",
+    "samples": 900,
+    "gpu_peak": 74.0,
+    "acpi_peak": 97.9,
+    "margin_min": 14.0,
+    "cpu_pct": 51.41,
+    "median_gflops": 15040.5,
+    "means": {
+      "w": 51.33,
+      "gpu": 68.21,
+      "sm": 1771.18,
+      "util": 96.0
+    },
+    "active": {
+      "SW Power Cap": 519
+    },
+    "counter_delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  },
+  {
+    "stage": "combined15",
+    "samples": 900,
+    "gpu_peak": 68.0,
+    "acpi_peak": 95.0,
+    "margin_min": 20.0,
+    "cpu_pct": 76.4,
+    "median_gflops": 14800.0,
+    "means": {
+      "w": 49.37,
+      "gpu": 67.94,
+      "sm": 1742.6,
+      "util": 96.0
+    },
+    "active": {
+      "SW Power Cap": 227
+    },
+    "counter_delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  },
+  {
+    "stage": "combined20",
+    "samples": 900,
+    "gpu_peak": 68.0,
+    "acpi_peak": 95.1,
+    "margin_min": 23.0,
+    "cpu_pct": 99.97,
+    "median_gflops": 14632.0,
+    "means": {
+      "w": 48.36,
+      "gpu": 67.91,
+      "sm": 1728.88,
+      "util": 96.0
+    },
+    "active": {
+      "SW Power Cap": 80
+    },
+    "counter_delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  },
+  {
+    "stage": "recovery",
+    "samples": 900,
+    "gpu_peak": 82.0,
+    "acpi_peak": 93.8,
+    "margin_min": 7.0,
+    "cpu_pct": 1.24,
+    "median_gflops": 18455.0,
+    "means": {
+      "w": 94.46,
+      "gpu": 78.34,
+      "sm": 2205.51,
+      "util": 96.0
+    },
+    "active": {
+      "SW Power Cap": 638
+    },
+    "counter_delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  },
+  {
+    "stage": "cooldown",
+    "samples": 1800,
+    "gpu_peak": 65.0,
+    "acpi_peak": 71.8,
+    "margin_min": 31.0,
+    "cpu_pct": 1.16,
+    "median_gflops": null,
+    "means": {
+      "w": 9.88,
+      "gpu": 38.95,
+      "sm": 2405.66,
+      "util": 0.0
+    },
+    "active": {},
+    "counter_delta_us": {
+      "SW Power Capping": 0,
+      "Sync Boost": 0,
+      "SW Thermal Slowdown": 0,
+      "HW Thermal Slowdown": 0,
+      "HW Power Braking": 0
+    }
+  }
+]

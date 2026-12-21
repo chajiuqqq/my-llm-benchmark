@@ -9965,6 +9965,7 @@ async def stream_one_request(
     loop_phase: str = "measurement",
     request_prefixes: list = None,
     unique_request_prefix: bool = False,
+    read_timeout: float = 600.0,
 ) -> StreamResult:
     """Stream requests in a loop until cancel_event. When a request finishes
     (hits max_tokens or EOS), immediately start a new one to keep concurrency
@@ -10021,7 +10022,10 @@ async def stream_one_request(
                 request_payload = with_request_prefix(payload, request_nonce)
                 if request_prefixes is not None:
                     request_prefixes.append(request_nonce)
-            async with client.stream("POST", url, json=request_payload, timeout=httpx.Timeout(600.0, connect=30.0)) as resp:
+            async with client.stream(
+                "POST", url, json=request_payload,
+                timeout=httpx.Timeout(read_timeout, connect=30.0),
+            ) as resp:
                 if resp.status_code != 200:
                     body = await resp.aread()
                     result.error = f"HTTP {resp.status_code}: {body.decode()[:200]}"
@@ -10492,7 +10496,13 @@ async def run_one_cell(
     forced_token_id: Optional[int] = None,
     loop_detection: bool = True,
     unique_request_prefix: bool = False,
+    stream_read_timeout_seconds: Optional[float] = None,
 ) -> CellResult:
+    stream_read_timeout = (
+        float(stream_read_timeout_seconds)
+        if stream_read_timeout_seconds and stream_read_timeout_seconds > 0
+        else 600.0
+    )
     messages = build_messages(context_tokens, context_text)
     request_prefixes = []
     stream_options = {"include_usage": True}
@@ -10746,7 +10756,7 @@ async def run_one_cell(
             scout_ok = False
             try:
                 async with client.stream("POST", url, json=scout_payload,
-                                         timeout=httpx.Timeout(600.0, connect=30.0)) as resp:
+                                         timeout=httpx.Timeout(stream_read_timeout, connect=30.0)) as resp:
                     resp.raise_for_status()
                     async for line in resp.aiter_lines():
                         if not line or not line.startswith("data: "):
@@ -10912,6 +10922,7 @@ async def run_one_cell(
                         loop_phase="warmup",
                         request_prefixes=request_prefixes,
                         unique_request_prefix=unique_request_prefix,
+                        read_timeout=stream_read_timeout,
                     )
                 )
                 for i in range(workers)
@@ -11026,6 +11037,7 @@ async def run_one_cell(
                     output_viewer=state.output_viewer,
                     request_prefixes=request_prefixes,
                     unique_request_prefix=unique_request_prefix,
+                    read_timeout=stream_read_timeout,
                 )
             )
             for i in range(workers)
@@ -11327,7 +11339,8 @@ async def run_one_cell(
                                output_viewer=state.output_viewer,
                                loop_phase="sustained_decode",
                                request_prefixes=request_prefixes,
-                               unique_request_prefix=unique_request_prefix)
+                               unique_request_prefix=unique_request_prefix,
+                               read_timeout=stream_read_timeout)
         )
         for i in range(concurrency)
     ]
@@ -16764,6 +16777,7 @@ async def run_benchmark(args):
                         forced_token_id=args.forced_token_id,
                         loop_detection=args.loop_detection,
                         unique_request_prefix=args.unique_request_prefix,
+                        stream_read_timeout_seconds=args.stream_read_timeout_seconds,
                     )
                 finally:
                     state.prefill_contexts = saved_prefill_contexts
@@ -16843,6 +16857,7 @@ async def run_benchmark(args):
                             forced_token_id=args.forced_token_id,
                             loop_detection=args.loop_detection,
                             unique_request_prefix=args.unique_request_prefix,
+                            stream_read_timeout_seconds=args.stream_read_timeout_seconds,
                         )
                         if result.aggregate_tps == -2:
                             state.results[(ctx, conc)] = -2
@@ -16926,6 +16941,7 @@ async def run_benchmark(args):
                             forced_token_id=args.forced_token_id,
                             loop_detection=args.loop_detection,
                             unique_request_prefix=args.unique_request_prefix,
+                            stream_read_timeout_seconds=args.stream_read_timeout_seconds,
                         )
                         result.benchmark_mode = "burst-e2e"
                         if result.aggregate_tps == -2:
@@ -17637,6 +17653,7 @@ def save_results(results: list, args, filepath: str, prefill_results: dict = Non
             "decode_warmup_concurrency": 1 if getattr(args, "decode_warmup_seconds", 0) > 0 else 0,
             "cell_warmup_timeout_seconds": getattr(args, "cell_warmup_timeout_seconds", 0),
             "cell_warmup_timeout_policy": "<=32k:60s,64k:120s,>=128k:180s when override is 0",
+            "stream_read_timeout_seconds": getattr(args, "stream_read_timeout_seconds", 600.0),
             "show_capacity_limited_values": getattr(args, "show_capacity_limited_values", False),
             "max_tokens": args.max_tokens,
             "temperature": getattr(args, "temperature", None),
@@ -19790,6 +19807,12 @@ def parse_args():
              "(<=32k: 60s, 64k: 120s, >=128k: 180s)."
     )
     parser.add_argument(
+        "--stream-read-timeout-seconds", type=float, default=600.0,
+        help="Per-request read timeout for decode streams. A stream that sends "
+             "no bytes for this long raises ReadTimeout, so it must exceed the "
+             "longest prefill stall at the largest cell. (default: 600)"
+    )
+    parser.add_argument(
         "--prefill-duration", type=float, default=10.0,
         help="Duration per standalone prefill context in seconds. Only used with "
              "--standalone-prefill. (default: 10)"
@@ -20151,6 +20174,8 @@ def parse_args():
         parser.error("--burst-requests-per-concurrency must be >= 1")
     if args.cell_warmup_timeout_seconds < 0:
         parser.error("--cell-warmup-timeout-seconds must be >= 0")
+    if args.stream_read_timeout_seconds <= 0:
+        parser.error("--stream-read-timeout-seconds must be > 0")
     if args.hw_gpu_limit < 1:
         parser.error("--hw-gpu-limit must be >= 1")
     if args.p2pmark_size_mb < 1:

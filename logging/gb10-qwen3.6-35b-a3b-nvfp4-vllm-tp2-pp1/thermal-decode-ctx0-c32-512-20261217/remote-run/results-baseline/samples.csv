@@ -1,0 +1,2 @@
+file,round,label,context_tokens,concurrency,aggregate_source,aggregate_tps,per_user_tps,tpot_avg_ms,tpot_p50_ms,tpot_p90_ms,ttft_p50_ms,input_tokens,effective_concurrency,cached_tokens,prefill_tok_s,queue,steps_per_s,accepted_length,status
+baseline.json,1,0,0,32,openai_continuous_usage,771.5240431816972,24.34276824702633,41.08950601897409,41.23314089330761,41.71695148533255,226.78002600150649,110.20418510324484,31.8,0.0,485.73080630619484,0.1,0.0,0.0,capacity_limited=True

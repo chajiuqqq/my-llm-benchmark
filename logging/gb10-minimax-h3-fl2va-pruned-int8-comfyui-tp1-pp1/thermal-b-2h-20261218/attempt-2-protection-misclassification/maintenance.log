@@ -1,0 +1,2 @@
+2026-12-18T09:16:47.942+00:00 start; queue empty; no service or model changes
+2026-12-18T09:17:26.928+00:00 end; status=failed; failure=RuntimeError('three consecutive task failures'); queue=[[], []]

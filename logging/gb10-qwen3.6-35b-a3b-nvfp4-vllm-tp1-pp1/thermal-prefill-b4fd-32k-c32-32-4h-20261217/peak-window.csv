@@ -1,0 +1,3 @@
+window,start_epoch,end_epoch,temp_avg,temp_min,temp_max,sm_avg,utilization_avg,power_avg,tlimit_avg,sw_thermal_active,hw_thermal_active,sw_power_cap_active,hw_power_brake_active
+before_60s,1797507400,1797507460,76.48333333333333,74,80,2440.016666666667,96.0,81.03333333333333,14.333333333333334,0,0,0,0
+after_60s,1797507461,1797507521,76.48333333333333,73,80,2437.0,96.0,80.4,14.833333333333334,0,0,0,0

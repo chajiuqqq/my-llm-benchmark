@@ -1,0 +1,30 @@
+{
+  "modes": [
+    "baseline"
+  ],
+  "contexts": {
+    "baseline": {
+      "0": 0
+    }
+  },
+  "local_dir": "/run-bench/results-baseline",
+  "rounds": 1
+}
+/usr/bin/python3 /run-bench/benchmark/llm_decode_bench.py --host http://127.0.0.1:18000 --model Qwen3.6-35B-A3B --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15.0 --kv-budget 4933632 --cell-warmup-timeout-seconds 1800.0 --stream-read-timeout-seconds 800.0 --unique-request-prefix --skip-prefill --concurrency 32 --contexts 0 --duration 7200.0 --output /run-bench/results-baseline/baseline.json
+Running baseline.json
+# Decode 上下文基准
+
+每格为各轮统计值的中位数；任一轮无效则整格标记 INVALID，原始值保留在 samples.csv。
+TPOT 来自 inter_token_latency（排除 TTFT），单请求 TPS 来自 output_tps_per_user；合计 TPS 使用稳态窗口。
+Prefill tok/s 为请求未缓存输入 tokens / TTFT 的中位数，包含排队与网络开销，不是纯服务端 prefill 内核速率。
+TPOT p50/p90 是请求平均 TPOT 的分位数，再跨轮取中位数；不是所有 token 间隔的分位数。
+
+| 场景 | 目标输入 | 并发 | 样本数 | 实际输入 | 缓存 tokens | Prefill tok/s | 合计 TPS | 单请求 TPS | TPOT avg ms | TPOT p50 ms | TPOT p90 ms | TPS vs 0 | TPOT vs 0 | 状态 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 0 | 0 | 32 | 1 | — | — | — | — | — | — | — | — | — | — | INVALID |
+
+无效／缺失样本：
+
+- baseline.json / ctx=0 / C32: capacity_limited=True
+
+Artifacts: /run-bench/results-baseline

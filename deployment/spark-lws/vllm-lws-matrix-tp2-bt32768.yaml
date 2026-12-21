@@ -1,0 +1,147 @@
+# 双机独占测试模板（TP2 / PP1 全量实测用）。权重与 GPU 就绪后再部署。仅在 Leader 本机提供 HTTP。
+#
+# 与 vllm-lws-matrix-bt32768.yaml 的唯一差别是 PARALLEL_MODE：pp2 → tp2，即
+# --tensor-parallel-size 2 --pipeline-parallel-size 1。其余（上下文、槽位、
+# --max-num-batched-tokens 32768、显存利用率、RoCE / NCCL / RDMA / 安全上下文）
+# 逐字一致，用于 PP2 与 TP2 在同一口径下对比。
+#
+# 与 vllm-lws-matrix.yaml 的差别仍是 --max-num-batched-tokens：8192 → 32768。
+# 该取值来自 2026-12-16 的 128K × C32 实测：8192 时每步只放得下一个 prefill chunk，
+# 32 个请求准入到 24 个耗时 551 秒，8 个流在 600 秒读超时处被客户端杀掉；
+# 32768 时 32 个流 640 秒全部准入、num_errors=0。客户端读超时同步放宽到 800 秒
+# （见 benchmark/llm_decode_bench.py 的 --stream-read-timeout-seconds）。
+#
+# 与 vllm-lws.yaml 的唯一差别是上下文与槽位：smoke / quick 用的 8192 上下文 + 2 槽位
+# 放不下 baseline 默认矩阵（0 / 4K / 32K / 128K × C1–C32），本文件改为
+# --max-model-len 135168 --max-num-seqs 32，其余参数与 RoCE / NCCL / RDMA / 安全上下文
+# 与 vllm-lws.yaml 逐字一致，便于 PP2 与 TP2 两轮在同一口径下对比。
+#   * max_model_len=135168 是为了让 run.py 的 --model-context-limit 135168 下
+#     128K 上下文保持精确 131072 tokens（135168 - 512 输出 - 1024 校准余量 = 133632）。
+#   * gpu-memory-utilization 仍为 0.55：与 smoke / quick 轮一致，不引入新变量；
+#     KV 预算约 3.5M tokens，128K × C32 需要 4.21M tokens，会被客户端按容量受限跳过。
+#
+# 本文件从 /home/dev/my/spark-compose/docs/inference/vllm-lws.yaml 复制而来，
+# RoCE / NCCL / RDMA 资源配置逐字保留，只按本仓库实测需要调整 vLLM 运行参数：
+#   * 新增 --enable-auto-tool-choice --tool-call-parser qwen3_xml
+#     （2026-12-15 smoke 的 tool 项返回 400：服务未启用自动工具选择。
+#      qwen3_xml 解析的 <tool_call>/<function=>/<parameter=> 标签与本模型
+#      chat_template.jinja 逐字节一致，镜像 vLLM 0.34.0 中 qwen3_xml 与
+#      qwen3_coder 是同一实现 Qwen3EngineToolParser。）
+#   * 未加 --reasoning-parser：smoke / quick 不需要它，且本轮未验证它与
+#     本模板的兼容性；thinking 文本仍留在 content 字段，与上一轮口径一致。
+#   * 镜像引用保持 vllm/vllm-openai:latest + imagePullPolicy: Never
+#     （两端 containerd 已离线导入；实际 imageID 由记录脚本从 Pod status 取证，
+#      本轮为 sha256:32e2f3115d88f8ffb6500dfa5f0cf3d1e6b8ee1d8495edd3f7137c32b680042e。
+#      未按 digest 固定：containerd 里的清单摘要与 Docker repo digest 不同，
+#      离线环境下按 repo digest 引用可能解析不到镜像。）
+apiVersion: leaderworkerset.x-k8s.io/v1
+kind: LeaderWorkerSet
+metadata:
+  name: spark-vllm
+  namespace: spark-inference
+spec:
+  replicas: 1
+  startupPolicy: LeaderCreated
+  leaderWorkerTemplate:
+    size: 2
+    restartPolicy: RecreateGroupOnPodRestart
+    workerTemplate:
+      metadata:
+        labels: {app: spark-vllm, role: worker}
+      spec: &common
+        nodeSelector: {kubernetes.io/hostname: spark-189a}
+        hostNetwork: true
+        dnsPolicy: ClusterFirstWithHostNet
+        runtimeClassName: nvidia
+        automountServiceAccountToken: false
+        terminationGracePeriodSeconds: 90
+        volumes:
+          - name: model
+            hostPath:
+              path: /home/devv/models/Qwen3.6-35B-A3B-NVFP4
+              type: Directory
+          - &shm
+            name: shm
+            emptyDir: {medium: Memory, sizeLimit: 8Gi}
+        containers:
+          - &engine
+            name: vllm
+            image: vllm/vllm-openai:latest
+            imagePullPolicy: Never
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities: {drop: [ALL], add: [IPC_LOCK]}
+            resources:
+              requests: {cpu: "8", memory: 80Gi}
+              limits:
+                memory: 100Gi
+                nvidia.com/gpu: "1"
+                rdma/roce_gdr: "1"
+                rdma/roce_rail1: "1"
+            volumeMounts:
+              - {name: model, mountPath: /model, readOnly: true}
+              - {name: shm, mountPath: /dev/shm}
+            env:
+              - {name: HF_HUB_OFFLINE, value: "1"}
+              # 复用 results/matrix/D.yaml 的通信参数，不设置 NCCL_NET_FORCE_MERGE。
+              - {name: NCCL_NET, value: IB}
+              - {name: NCCL_IB_DISABLE, value: "0"}
+              - {name: NCCL_IB_HCA, value: "=rocep1s0f0:1,roceP2p1s0f0:1"}
+              - {name: NCCL_IB_GID_INDEX, value: "3"}
+              - {name: NCCL_CROSS_NIC, value: "0"}
+              - {name: NCCL_IB_MERGE_NICS, value: "1"}
+              - {name: NCCL_SOCKET_IFNAME, value: "=enp1s0f0np0"}
+              - {name: GLOO_SOCKET_IFNAME, value: enp1s0f0np0}
+              - {name: NCCL_DEBUG, value: INFO}
+              # 两端同步切换 pp2 / tp2，保持通信与推理预算不变。
+              - {name: PARALLEL_MODE, value: tp2}
+            command: ["/bin/bash", "-ec"]
+            args:
+              - |
+                set -u
+                case "$PARALLEL_MODE" in
+                  pp2) TP=1 PP=2 ;;
+                  tp2) TP=2 PP=1 ;;
+                  *) echo "Invalid PARALLEL_MODE: $PARALLEL_MODE" >&2; exit 2 ;;
+                esac
+                extra=()
+                case "$LWS_WORKER_INDEX" in
+                  0) export VLLM_HOST_IP=10.100.32.1
+                     extra=(--host 127.0.0.1 --port 18000) ;;
+                  1) export VLLM_HOST_IP=10.100.32.2
+                     extra=(--headless) ;;
+                  *) exit 2 ;;
+                esac
+                test "$LWS_GROUP_SIZE" = 2
+                exec vllm serve /model --served-model-name Qwen3.6-35B-A3B \
+                  --distributed-executor-backend mp \
+                  --nnodes "$LWS_GROUP_SIZE" --node-rank "$LWS_WORKER_INDEX" \
+                  --master-addr 10.100.32.1 --master-port 29501 \
+                  --tensor-parallel-size "$TP" --pipeline-parallel-size "$PP" \
+                  --gpu-memory-utilization 0.55 --max-model-len 135168 \
+                  --max-num-batched-tokens 32768 --no-enable-prefix-caching \
+                  --max-num-seqs 32 --enforce-eager \
+                  --enable-auto-tool-choice --tool-call-parser qwen3_xml \
+                  "${extra[@]}"
+    leaderTemplate:
+      metadata:
+        labels: {app: spark-vllm, role: leader}
+      spec:
+        <<: *common
+        nodeSelector: {kubernetes.io/hostname: spark-b4fd}
+        # 两端宿主机目录不同，容器内统一只读挂载为 /model。
+        volumes:
+          - name: model
+            hostPath:
+              path: /opt/models/Qwen3.6-35B-A3B-NVFP4
+              type: Directory
+          - *shm
+        containers:
+          - <<: *engine
+            readinessProbe:
+              exec:
+                command: ["python3", "-c", "import urllib.request; urllib.request.build_opener(urllib.request.ProxyHandler({})).open('http://127.0.0.1:18000/health', timeout=3).close()"]
+              initialDelaySeconds: 30
+              failureThreshold: 3
+              timeoutSeconds: 5
+              periodSeconds: 15

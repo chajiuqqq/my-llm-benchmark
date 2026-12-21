@@ -351,7 +351,9 @@ def main():
               "--display-mode", "plain", "--no-hw-monitor", "--no-resume", "--respect-eos",
               "--temperature", "1", "--token-targeting", "exact", "--max-tokens", str(args.max_tokens),
               "--decode-warmup-seconds", str(args.warmup), "--kv-budget", str(args.kv_budget),
-              "--cell-warmup-timeout-seconds", str(args.cell_warmup_timeout), "--unique-request-prefix"]
+              "--cell-warmup-timeout-seconds", str(args.cell_warmup_timeout),
+              "--stream-read-timeout-seconds", str(args.request_timeout),
+              "--unique-request-prefix"]
     for mode in modes:
         if mode in ("smoke", "quick"):
             rounds = 1 if mode == "smoke" else args.rounds

@@ -1,0 +1,12 @@
+# 2026-12-16T04:01:34-05:00 腾退：删除 spark-inference/spark-vllm，准备按矩阵清单重新部署
+# 2026-12-16T04:02:12-05:00 腾退完成：teardown_exit=0
+# 2026-12-16T04:02:17-05:00 部署：apply /home/dev/my/my-llm-benchmark/deployment/spark-lws/vllm-lws-matrix-tp2-bt32768.yaml
+# 2026-12-16T04:06:11-05:00 部署完成：两个 Pod 就绪，/health 200
+# 2026-12-16T04:08:32-05:00 模式 smoke 退出码 1，继续执行后续模式并保留全部原始产物
+# 2026-12-16T06:39:31-05:00 模式 baseline 退出码 1，继续执行后续模式并保留全部原始产物
+# 2026-12-16T06:39:35-05:00 采集完成：远端产物已同步到 remote-run/
+# 2026-12-16T06:39:35-05:00 清理：删除 spark-inference/spark-vllm
+# 2026-12-16T06:40:05-05:00 清理完成：teardown_exit=0
+# 2026-12-16T06:40:05-05:00 恢复：按 /home/dev/my/my-llm-benchmark/deployment/spark-lws/vllm-lws.yaml 重新 apply
+# 2026-12-16T06:43:51-05:00 恢复完成：restore_exit=0，服务保持运行（8192 上下文、2 槽位）
+# 2026-12-16T06:43:54-05:00 恢复：LWS 组 spark-vllm 处于就绪状态，restore_exit=0

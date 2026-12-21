@@ -1,0 +1,13 @@
+{
+  "average_power": 86.33494047619047,
+  "median_execution_seconds": 114.55999994277954,
+  "reason": "highest continuous average GPU power among valid tiers; ties use shorter median",
+  "tier": {
+    "height": 544,
+    "length": 124,
+    "name": "960x544-124f-8step",
+    "steps": 8,
+    "width": 960
+  },
+  "videos_per_30_minutes": 15.712290510641274
+}

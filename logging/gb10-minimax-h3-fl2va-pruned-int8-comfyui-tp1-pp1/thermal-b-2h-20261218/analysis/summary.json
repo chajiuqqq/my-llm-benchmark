@@ -1,0 +1,164 @@
+{
+  "all_execution": {
+    "max": 117.17700004577637,
+    "mean": 115.35249996185303,
+    "p50": 115.27450001239777,
+    "p95": 117.06719999313354,
+    "samples": 54
+  },
+  "cooldown": {
+    "baseline_gpu_mean_celsius": 47.8,
+    "first_sustained_recovery_minute": 2,
+    "gpu_temperature_by_minute": {
+      "0": 65.0,
+      "1": 52.0,
+      "10": 42.0,
+      "11": 41.0,
+      "12": 41.0,
+      "13": 41.0,
+      "14": 41.0,
+      "15": 41.0,
+      "16": 41.0,
+      "17": 41.0,
+      "18": 41.0,
+      "19": 41.0,
+      "2": 48.0,
+      "20": 41.0,
+      "21": 41.0,
+      "22": 41.0,
+      "23": 41.0,
+      "24": 41.0,
+      "25": 41.0,
+      "26": 41.0,
+      "27": 41.0,
+      "28": 41.0,
+      "29": 41.0,
+      "3": 46.0,
+      "4": 45.0,
+      "5": 44.0,
+      "6": 43.0,
+      "7": 43.0,
+      "8": 42.0,
+      "9": 42.0
+    },
+    "recovery_threshold_celsius": 49.8,
+    "samples": 30
+  },
+  "decay_rate": -0.0005589999443360583,
+  "first_30_minutes": {
+    "latency": {
+      "max": 117.17700004577637,
+      "mean": 115.44918747246265,
+      "p50": 115.27450001239777,
+      "p95": 117.10050004720688,
+      "samples": 16
+    },
+    "samples": 16,
+    "throughput_video_seconds_per_hour": 161.1098389448305
+  },
+  "first_5_minutes_full_speed": {
+    "latency": {
+      "max": 115.55200004577637,
+      "mean": 115.45066666603088,
+      "p50": 115.5239999294281,
+      "p95": 115.54920003414153,
+      "samples": 3
+    },
+    "samples": 3,
+    "throughput_video_seconds_per_hour": 161.10777475027513
+  },
+  "formal_all_samples": 54,
+  "formal_success_samples": 54,
+  "full_speed": {
+    "generated_frames_per_second": 1.0636328020286752,
+    "gpu_joules_per_valid_video_second": 1922.5539971949509,
+    "mean_power_watts": 85.22640805669526,
+    "observation_seconds": 5362.753000020981,
+    "peak_power_watts": 94,
+    "qualified_videos_per_hour": 30.879661994380893,
+    "valid_video_seconds": 237.66666666666669,
+    "valid_video_seconds_per_hour": 159.54492030430131
+  },
+  "gpu_temperature_peak": 86,
+  "last_30_minutes": {
+    "latency": {
+      "max": 117.10899996757507,
+      "mean": 115.38468743860722,
+      "p50": 115.35749995708466,
+      "p95": 116.85999995470047,
+      "samples": 16
+    },
+    "samples": 16,
+    "throughput_video_seconds_per_hour": 161.19989933583267
+  },
+  "limit_duration_delta_seconds": {
+    "hw_power_brake": 0,
+    "hw_thermal": 0,
+    "sw_power_cap": 0,
+    "sw_thermal": 0
+  },
+  "monitor_samples": 11237,
+  "power_mean": 59.02349590601638,
+  "power_peak": 96,
+  "selected": {
+    "average_power": 86.33494047619047,
+    "median_execution_seconds": 114.55999994277954,
+    "reason": "highest continuous average GPU power among valid tiers; ties use shorter median",
+    "tier": {
+      "height": 544,
+      "length": 124,
+      "name": "960x544-124f-8step",
+      "steps": 8,
+      "width": 960
+    },
+    "videos_per_30_minutes": 15.712290510641274
+  },
+  "selection": [
+    {
+      "average_power": 76.69840579710144,
+      "median_execution_seconds": 12.109000205993652,
+      "observed_seconds": 302.82070341100916,
+      "samples": 23,
+      "tier": {
+        "height": 352,
+        "length": 39,
+        "name": "640x352-39f-8step",
+        "steps": 8,
+        "width": 640
+      },
+      "valid": true,
+      "videos_per_30_minutes": 148.64976210910007
+    },
+    {
+      "average_power": 72.10090277777778,
+      "median_execution_seconds": 36.551000118255615,
+      "observed_seconds": 301.05998577701394,
+      "samples": 8,
+      "tier": {
+        "height": 544,
+        "length": 39,
+        "name": "960x544-39f-8step",
+        "steps": 8,
+        "width": 960
+      },
+      "valid": true,
+      "videos_per_30_minutes": 49.24625849296472
+    },
+    {
+      "average_power": 86.33494047619047,
+      "median_execution_seconds": 114.55999994277954,
+      "observed_seconds": 346.6880976469838,
+      "samples": 3,
+      "tier": {
+        "height": 544,
+        "length": 124,
+        "name": "960x544-124f-8step",
+        "steps": 8,
+        "width": 960
+      },
+      "valid": true,
+      "videos_per_30_minutes": 15.712290510641274
+    }
+  ],
+  "technical_pass_rate": 1.0
+}

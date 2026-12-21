@@ -1,0 +1,114 @@
+{
+  "baseline_T0_seconds": null,
+  "container": "not applicable",
+  "container_cleanup": "not applicable; existing service retained and not modified",
+  "deployment_method": "existing user systemd service; not containerized",
+  "environment_unknowns": {
+    "external_fan": "unknown; not confirmed or changed",
+    "inlet_room_temperature": "unknown; no trusted sensor was available",
+    "room_temperature": "unknown"
+  },
+  "failure": "RuntimeError('three consecutive task failures')",
+  "final_gpu_sample": {
+    "hw_power_brake": null,
+    "hw_thermal": null,
+    "index": "0",
+    "name": "NVIDIA GB10",
+    "power": 11.26,
+    "sm_clock": 2405.0,
+    "sw_power_cap": null,
+    "sw_thermal": null,
+    "temperature": 52.0,
+    "time": "2026-12-18T09:24:26.451+00:00",
+    "tlimit": 42,
+    "utilization": 0.0
+  },
+  "gpu_snapshots": [
+    {
+      "phase": "测试前：现有服务空闲，实验脚本启动后",
+      "time": "2026-12-18T09:23:31.179+00:00"
+    },
+    {
+      "phase": "异常退出：当前现场状态",
+      "time": "2026-12-18T09:24:26.316+00:00"
+    }
+  ],
+  "hardware": {
+    "distributed": "not applicable; single-host single-GPU ComfyUI",
+    "driver": "580.178.04",
+    "gpu": "NVIDIA GB10",
+    "gpu_count": 1,
+    "nvlink": "not applicable; single GPU"
+  },
+  "host": "spark-b4fd",
+  "host_ip": "10.10.20.56",
+  "maintenance": {
+    "deployments_stopped_or_scaled": "none",
+    "other_tasks_cleared": "none; script refuses submission if the queue is non-empty",
+    "recovery_exit_code": 1,
+    "service_changes": "none"
+  },
+  "offline": "not changed; inherited from existing service and not independently set",
+  "phases": [
+    {
+      "detail": {
+        "height": 352,
+        "length": 39,
+        "steps": 4,
+        "width": 640
+      },
+      "elapsed_seconds": 36.36344041599659,
+      "name": "api-validation",
+      "time": "2026-12-18T09:24:07.541+00:00"
+    }
+  ],
+  "record": "gb10-minimax-h3-fl2va-pruned-int8-comfyui-tp1-pp1/thermal-b-2h-20261218",
+  "selected_tier": null,
+  "service": {
+    "endpoint": "http://127.0.0.1:8188",
+    "exec_start_and_environment": "ExecStart={ path=/home/devv/apps/ComfyUI/.venv/bin/python ; argv[]=/home/devv/apps/ComfyUI/.venv/bin/python /home/devv/apps/ComfyUI/main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }\nEnvironment=PYTHONUNBUFFERED=1 TRITON_CUDACRT_PATH=/home/devv/apps/ComfyUI/h3-validation/toolchain/root/usr/include/python3.12 TRITON_CUDART_PATH=/home/devv/apps/ComfyUI/h3-validation/toolchain/root/usr/include\n",
+    "models_endpoint": "not applicable; ComfyUI does not expose /v1/models",
+    "readiness_check": "/system_stats, /queue, /object_info/MiniMaxH3ImageToVideo, WebSocket, first decoded video",
+    "startup_to_ready_seconds": "not available; service was already running before this experiment",
+    "unit": "comfyui.service"
+  },
+  "startup_parameters": {
+    "batched_tokens": "not applicable",
+    "context_limit": "not applicable",
+    "engram": "not applicable",
+    "kv_dtype": "not applicable",
+    "pipeline_parallel_size": "not applicable",
+    "slots": "ComfyUI default; not changed",
+    "speculative_decoding": "not applicable",
+    "tensor_parallel_size": "not applicable",
+    "turbo_lora": "disabled; workflow does not reference the available Turbo LoRA",
+    "vram_utilization": "ComfyUI NORMAL_VRAM and DynamicVRAM; not changed"
+  },
+  "status": "failed",
+  "successful_task_count": 0,
+  "task_count": 3,
+  "test_end_time": "2026-12-18T09:24:26.421+00:00",
+  "test_start_time": "2026-12-18T09:23:31.178+00:00",
+  "weights": [
+    {
+      "path": "/home/devv/apps/ComfyUI/models/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "sha256": "e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a",
+      "size_bytes": 20970379616
+    },
+    {
+      "path": "/home/devv/apps/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
+      "size_bytes": 15687142551
+    },
+    {
+      "path": "/home/devv/apps/ComfyUI/models/vae/minimax_h3_video_vae_int8_convrot.safetensors",
+      "sha256": "52a2c8c73583c86e4f41cdcce3a6ad0ea562987bc0bf3d60a0cef5f5c8e60c0e",
+      "size_bytes": 2811065184
+    },
+    {
+      "path": "/home/devv/apps/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors",
+      "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+      "size_bytes": 605254808
+    }
+  ]
+}

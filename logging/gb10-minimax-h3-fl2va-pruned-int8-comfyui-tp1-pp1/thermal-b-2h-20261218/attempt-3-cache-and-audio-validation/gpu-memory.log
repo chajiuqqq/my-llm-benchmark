@@ -1,0 +1,179 @@
+### 2026-12-18T09:23:31.179+00:00 测试前：现有服务空闲，实验脚本启动后
+## nvidia-smi full
+$ nvidia-smi
+exit=0
+Fri Dec 18 09:23:31 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GB10                    On  |   0000000F:01:00.0 Off |                  N/A |
+| N/A   44C    P0             10W /  N/A  | Not Supported          |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A         2238163      C   ...apps/ComfyUI/.venv/bin/python      37057MiB |
++-----------------------------------------------------------------------------------------+
+
+## nvidia-smi query
+$ nvidia-smi --query-gpu=index,name,uuid,driver_version,memory.total,memory.used,utilization.gpu,temperature.gpu,power.draw,clocks.sm,clocks.max.sm,clocks_event_reasons.sw_thermal_slowdown,clocks_event_reasons.hw_thermal_slowdown,clocks_event_reasons.sw_power_cap,clocks_event_reasons.hw_power_brake_slowdown --format=csv
+exit=0
+index, name, uuid, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.max.sm [MHz], clocks_event_reasons.sw_thermal_slowdown, clocks_event_reasons.hw_thermal_slowdown, clocks_event_reasons.sw_power_cap, clocks_event_reasons.hw_power_brake_slowdown
+0, NVIDIA GB10, GPU-f587439a-13cb-22e6-547d-9da8b8f3c7c6, 580.178.04, [N/A], [N/A], 0 %, 44, 10.43 W, 2405 MHz, 3003 MHz, Not Active, Not Active, Not Active, Not Active
+
+## free
+$ free -b
+exit=0
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 49267548160  4858122240   256663552 77966835712 81393455104
+Swap:              0           0           0
+
+## swap
+$ swapon --show
+exit=0
+
+## disk
+$ df -h /home/devv/apps/ComfyUI /home/devv/h3-runs/thermal-b-2h-20261218
+exit=0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  3.7T  261G  3.3T   8% /
+/dev/nvme0n1p2  3.7T  261G  3.3T   8% /
+
+## service
+$ systemctl --user status comfyui --no-pager -l
+exit=0
+● comfyui.service - ComfyUI (official v0.49.0, isolated venv)
+     Loaded: loaded (/home/devv/.config/systemd/user/comfyui.service; enabled; preset: enabled)
+    Drop-In: /home/devv/.config/systemd/user/comfyui.service.d
+             └─h3-triton-headers.conf
+     Active: active (running) since Fri 2026-12-18 07:16:41 UTC; 2h 6min ago
+   Main PID: 2238163 (python)
+      Tasks: 129 (limit: 153878)
+     Memory: 6.5G (peak: 6.5G)
+        CPU: 1min 22.861s
+     CGroup: /user.slice/user-1001.slice/user@1001.service/app.slice/comfyui.service
+             └─2238163 /home/devv/apps/ComfyUI/.venv/bin/python /home/devv/apps/ComfyUI/main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch
+
+Dec 18 09:14:53 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:14:53 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:14:55 spark-b4fd python[2238163]: [INFO] Prompt executed in 7.95 seconds
+Dec 18 09:17:19 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:17:19 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:17:23 spark-b4fd python[2238163]: [601B blob data]
+Dec 18 09:17:23 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:17:23 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:17:23 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:17:25 spark-b4fd python[2238163]: [INFO] Prompt executed in 6.29 seconds
+
+## queue
+$ curl -fsS http://127.0.0.1:8188/queue
+exit=0
+{"queue_running": [], "queue_pending": []}
+## system stats
+$ curl -fsS http://127.0.0.1:8188/system_stats
+exit=0
+{"system": {"os": "linux", "ram_total": 130661003264, "ram_free": 81393455104, "comfyui_version": "0.49.0", "required_frontend_version": "1.61.21", "installed_templates_version": "0.11.135", "required_templates_version": "0.11.135", "comfy_package_versions": [{"name": "comfyui-frontend-package", "installed": "1.61.21", "required": "1.61.21"}, {"name": "comfyui-workflow-templates", "installed": "0.11.135", "required": "0.11.135"}, {"name": "comfyui-embedded-docs", "installed": "0.5.20", "required": "0.5.20"}, {"name": "comfy-aimdo", "installed": "0.6.2", "required": "0.6.2"}, {"name": "comfy-kitchen", "installed": "0.2.44", "required": "0.2.44"}], "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]", "pytorch_version": "2.14.1+cu130", "embedded_python": false, "deploy_environment": "local-git", "argv": ["/home/devv/apps/ComfyUI/main.py", "--listen", "127.0.0.1", "--port", "8188", "--disable-auto-launch"]}, "devices": [{"name": "cuda:0 NVIDIA GB10 : cudaMallocAsync", "type": "cuda", "index": 0, "vram_total": 130661003264, "vram_free": 4917757752, "torch_vram_total": 100663296, "torch_vram_free": 59635512}]}
+## processes
+$ pgrep -af ComfyUI|python.*main.py|ffmpeg
+exit=0
+2238163 /home/devv/apps/ComfyUI/.venv/bin/python /home/devv/apps/ComfyUI/main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch
+2384744 bash -c  cd /home/devv/h3-runs/thermal-b-2h-20261218 export PYTHONPATH=/tmp/h3-b4fd-pydeps nohup setsid /home/devv/apps/ComfyUI/.venv/bin/python run_experiment.py > runner.stdout 2> runner.stderr < /dev/null & echo $! > runner.pid sleep 5 ps -o pid,stat,lstart,cmd -p "$(cat runner.pid)" 
+2384745 /home/devv/apps/ComfyUI/.venv/bin/python run_experiment.py
+
+### 2026-12-18T09:24:26.316+00:00 异常退出：当前现场状态
+## nvidia-smi full
+$ nvidia-smi
+exit=0
+Fri Dec 18 09:24:26 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GB10                    On  |   0000000F:01:00.0 Off |                  N/A |
+| N/A   52C    P0             11W /  N/A  | Not Supported          |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A         2238163      C   ...apps/ComfyUI/.venv/bin/python      37057MiB |
++-----------------------------------------------------------------------------------------+
+
+## nvidia-smi query
+$ nvidia-smi --query-gpu=index,name,uuid,driver_version,memory.total,memory.used,utilization.gpu,temperature.gpu,power.draw,clocks.sm,clocks.max.sm,clocks_event_reasons.sw_thermal_slowdown,clocks_event_reasons.hw_thermal_slowdown,clocks_event_reasons.sw_power_cap,clocks_event_reasons.hw_power_brake_slowdown --format=csv
+exit=0
+index, name, uuid, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz], clocks.max.sm [MHz], clocks_event_reasons.sw_thermal_slowdown, clocks_event_reasons.hw_thermal_slowdown, clocks_event_reasons.sw_power_cap, clocks_event_reasons.hw_power_brake_slowdown
+0, NVIDIA GB10, GPU-f587439a-13cb-22e6-547d-9da8b8f3c7c6, 580.178.04, [N/A], [N/A], 0 %, 52, 11.40 W, 2405 MHz, 3003 MHz, Not Active, Not Active, Not Active, Not Active
+
+## free
+$ free -b
+exit=0
+               total        used        free      shared  buff/cache   available
+Mem:     130661003264 50177101824  3088805888   256663552 79726845952 80483901440
+Swap:              0           0           0
+
+## swap
+$ swapon --show
+exit=0
+
+## disk
+$ df -h /home/devv/apps/ComfyUI /home/devv/h3-runs/thermal-b-2h-20261218
+exit=0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  3.7T  261G  3.3T   8% /
+/dev/nvme0n1p2  3.7T  261G  3.3T   8% /
+
+## service
+$ systemctl --user status comfyui --no-pager -l
+exit=0
+● comfyui.service - ComfyUI (official v0.49.0, isolated venv)
+     Loaded: loaded (/home/devv/.config/systemd/user/comfyui.service; enabled; preset: enabled)
+    Drop-In: /home/devv/.config/systemd/user/comfyui.service.d
+             └─h3-triton-headers.conf
+     Active: active (running) since Fri 2026-12-18 07:16:41 UTC; 2h 7min ago
+   Main PID: 2238163 (python)
+      Tasks: 129 (limit: 153878)
+     Memory: 6.5G (peak: 6.5G)
+        CPU: 1min 40.741s
+     CGroup: /user.slice/user-1001.slice/user@1001.service/app.slice/comfyui.service
+             └─2238163 /home/devv/apps/ComfyUI/.venv/bin/python /home/devv/apps/ComfyUI/main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch
+
+Dec 18 09:24:14 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:24:16 spark-b4fd python[2238163]: [INFO] Prompt executed in 7.54 seconds
+Dec 18 09:24:17 spark-b4fd python[2238163]: [INFO] got prompt
+Dec 18 09:24:17 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3TEModel_ prepared for dynamic VRAM loading. 14956MB Staged. 0 patches attached. Force pre-loaded 410 weights: 4572 KB.
+Dec 18 09:24:18 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3 prepared for dynamic VRAM loading. 19995MB Staged. 0 patches attached. Force pre-loaded 210 weights: 1175 KB.
+Dec 18 09:24:23 spark-b4fd python[2238163]: [601B blob data]
+Dec 18 09:24:23 spark-b4fd python[2238163]: [INFO] Comfy model compiler graph breaks: 1, rogues: 0
+Dec 18 09:24:23 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3AudioVAE prepared for dynamic VRAM loading. 576MB Staged. 0 patches attached. Force pre-loaded 401 weights: 539 KB.
+Dec 18 09:24:23 spark-b4fd python[2238163]: [INFO] Model MiniMaxH3VideoVAE prepared for dynamic VRAM loading. 2677MB Staged. 0 patches attached. Force pre-loaded 128 weights: 691 KB.
+Dec 18 09:24:25 spark-b4fd python[2238163]: [INFO] Prompt executed in 8.03 seconds
+
+## queue
+$ curl -fsS http://127.0.0.1:8188/queue
+exit=0
+{"queue_running": [], "queue_pending": []}
+## system stats
+$ curl -fsS http://127.0.0.1:8188/system_stats
+exit=0
+{"system": {"os": "linux", "ram_total": 130661003264, "ram_free": 80483860480, "comfyui_version": "0.49.0", "required_frontend_version": "1.61.21", "installed_templates_version": "0.11.135", "required_templates_version": "0.11.135", "comfy_package_versions": [{"name": "comfyui-frontend-package", "installed": "1.61.21", "required": "1.61.21"}, {"name": "comfyui-workflow-templates", "installed": "0.11.135", "required": "0.11.135"}, {"name": "comfyui-embedded-docs", "installed": "0.5.20", "required": "0.5.20"}, {"name": "comfy-aimdo", "installed": "0.6.2", "required": "0.6.2"}, {"name": "comfy-kitchen", "installed": "0.2.44", "required": "0.2.44"}], "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]", "pytorch_version": "2.14.1+cu130", "embedded_python": false, "deploy_environment": "local-git", "argv": ["/home/devv/apps/ComfyUI/main.py", "--listen", "127.0.0.1", "--port", "8188", "--disable-auto-launch"]}, "devices": [{"name": "cuda:0 NVIDIA GB10 : cudaMallocAsync", "type": "cuda", "index": 0, "vram_total": 130661003264, "vram_free": 3148400440, "torch_vram_total": 100663296, "torch_vram_free": 59635512}]}
+## processes
+$ pgrep -af ComfyUI|python.*main.py|ffmpeg
+exit=0
+2238163 /home/devv/apps/ComfyUI/.venv/bin/python /home/devv/apps/ComfyUI/main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch
+2384745 /home/devv/apps/ComfyUI/.venv/bin/python run_experiment.py
+

@@ -1,0 +1,19 @@
+2026-12-16T08:52:55-05:00 phase=idle_baseline
+2026-12-16T08:52:55-05:00 idle baseline 0/900s
+2026-12-16T08:53:55-05:00 idle baseline 60/900s
+2026-12-16T08:54:55-05:00 idle baseline 120/900s
+2026-12-16T08:55:55-05:00 idle baseline 180/900s
+2026-12-16T08:56:55-05:00 idle baseline 240/900s
+2026-12-16T08:57:55-05:00 idle baseline 300/900s
+2026-12-16T08:58:55-05:00 idle baseline 360/900s
+2026-12-16T08:59:55-05:00 idle baseline 420/900s
+2026-12-16T09:00:56-05:00 idle baseline 480/900s
+2026-12-16T09:01:56-05:00 idle baseline 540/900s
+2026-12-16T09:02:56-05:00 idle baseline 600/900s
+2026-12-16T09:03:56-05:00 idle baseline 660/900s
+2026-12-16T09:04:56-05:00 idle baseline 720/900s
+2026-12-16T09:05:56-05:00 idle baseline 780/900s
+2026-12-16T09:06:56-05:00 idle baseline 840/900s
+2026-12-16T09:07:56-05:00 phase=teardown
+2026-12-16T09:08:23-05:00 phase=deploy
+./bench-thermal-a.sh: line 652: bectl_leader: command not found

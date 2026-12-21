@@ -1,0 +1,95 @@
+{
+  "created_utc": "20261216T141737.778005Z",
+  "mode": "baseline",
+  "suite": null,
+  "modes": [
+    "baseline"
+  ],
+  "rounds": 1,
+  "settings": {
+    "result_dir": "/run-bench/results-baseline",
+    "model": "Qwen3.6-35B-A3B",
+    "host": "http://127.0.0.1:18000",
+    "python": "/usr/bin/python3",
+    "bench": "/run-bench/benchmark/llm_decode_bench.py",
+    "kv_budget": 4929408,
+    "model_context_limit": 135168,
+    "max_tokens": 128,
+    "context_margin": 1024,
+    "concurrency": "32",
+    "contexts": "32k",
+    "prefill_contexts": "8k,32k",
+    "prefill_duration": null,
+    "rounds": 1,
+    "duration": 7200.0,
+    "warmup": 15,
+    "cell_warmup_timeout": 1800.0,
+    "request_timeout": 800.0,
+    "mode": "baseline",
+    "include_peak": false,
+    "suite": null,
+    "local_dir": "/run-bench/results-baseline",
+    "phase_file": "/run-bench/phase-baseline",
+    "strict_contexts": false,
+    "dry_run": false
+  },
+  "contexts": {
+    "baseline": {
+      "32k": 32768
+    }
+  },
+  "jobs": [
+    {
+      "mode": "baseline",
+      "file": "baseline-32k.json",
+      "round": 1,
+      "label": "32k",
+      "context_tokens": 32768,
+      "concurrency": [
+        32
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/run-bench/benchmark/llm_decode_bench.py",
+        "--host",
+        "http://127.0.0.1:18000",
+        "--model",
+        "Qwen3.6-35B-A3B",
+        "--display-mode",
+        "plain",
+        "--no-hw-monitor",
+        "--no-resume",
+        "--respect-eos",
+        "--temperature",
+        "1",
+        "--token-targeting",
+        "exact",
+        "--max-tokens",
+        "128",
+        "--decode-warmup-seconds",
+        "15",
+        "--kv-budget",
+        "4929408",
+        "--cell-warmup-timeout-seconds",
+        "1800.0",
+        "--stream-read-timeout-seconds",
+        "800.0",
+        "--unique-request-prefix",
+        "--skip-prefill",
+        "--concurrency",
+        "32",
+        "--contexts",
+        "32768",
+        "--duration",
+        "7200.0",
+        "--output",
+        "/run-bench/results-baseline/baseline-32k.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "benchmark": {
+    "local_path": "/run-bench/benchmark/llm_decode_bench.py",
+    "sha256": "429043bd439eb1ae955e585a3bdcea8710647bb3c337bb35d37d2f115d69f5a2"
+  }
+}

@@ -1,0 +1,2648 @@
+[
+  {
+    "run": "full-20261214",
+    "node": "spark-189a",
+    "source": "../../logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8/full-20261214",
+    "script_start": "2026-12-14T21:06:35+08:00",
+    "test_end": "2026-12-15T00:53:18+08:00",
+    "work_exit": 1,
+    "start_epoch": 1797253595,
+    "end_epoch": 1797267198,
+    "metrics": {
+      "temp": {
+        "points": 13603,
+        "first": 1797253596,
+        "last": 1797267198,
+        "coverage": 1.0,
+        "maximum": 82
+      },
+      "sm": {
+        "points": 13603,
+        "first": 1797253596,
+        "last": 1797267198,
+        "coverage": 1.0,
+        "maximum": 2535
+      },
+      "utilization": {
+        "points": 13603,
+        "first": 1797253596,
+        "last": 1797267198,
+        "coverage": 1.0,
+        "maximum": 96
+      },
+      "power": {
+        "points": 6802,
+        "first": 1797253596,
+        "last": 1797267198,
+        "coverage": 1.0,
+        "maximum": 96
+      }
+    },
+    "events": {
+      "first_entry": "2026-12-16T18:25:51+08:00",
+      "coverage": 0,
+      "verdict": "数据不足，无法判断",
+      "active": {
+        "sw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "sw_power_cap": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_slowdown": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_power_brake": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        }
+      },
+      "duration": {
+        "sw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "sw_power_cap": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_power_brake": {
+          "first": null,
+          "last": null,
+          "delta": null
+        }
+      },
+      "thermal_ranges": null,
+      "control_sm": null
+    },
+    "files": [
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797253295__1797255095.json.gz",
+        "fetched": "2026-12-16T18:42:55.247008+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797255095__1797256895.json.gz",
+        "fetched": "2026-12-16T18:42:55.493232+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797256895__1797258695.json.gz",
+        "fetched": "2026-12-16T18:42:55.498791+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797258695__1797260495.json.gz",
+        "fetched": "2026-12-16T18:42:55.504798+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797260495__1797262295.json.gz",
+        "fetched": "2026-12-16T18:42:55.787751+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797262295__1797264095.json.gz",
+        "fetched": "2026-12-16T18:42:55.800792+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797264095__1797265895.json.gz",
+        "fetched": "2026-12-16T18:42:55.885149+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797265895__1797267498.json.gz",
+        "fetched": "2026-12-16T18:42:55.838880+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797253295__1797255095.json.gz",
+        "fetched": "2026-12-16T18:42:52.558089+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797255095__1797256895.json.gz",
+        "fetched": "2026-12-16T18:42:52.551440+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797256895__1797258695.json.gz",
+        "fetched": "2026-12-16T18:42:53.244771+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797258695__1797260495.json.gz",
+        "fetched": "2026-12-16T18:42:53.333037+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797260495__1797262295.json.gz",
+        "fetched": "2026-12-16T18:42:53.146828+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797262295__1797264095.json.gz",
+        "fetched": "2026-12-16T18:42:53.851732+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797264095__1797265895.json.gz",
+        "fetched": "2026-12-16T18:42:53.708225+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797265895__1797267498.json.gz",
+        "fetched": "2026-12-16T18:42:54.142359+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797253295__1797255095.json.gz",
+        "fetched": "2026-12-16T18:42:54.269319+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797255095__1797256895.json.gz",
+        "fetched": "2026-12-16T18:42:54.342190+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797256895__1797258695.json.gz",
+        "fetched": "2026-12-16T18:42:54.526571+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797258695__1797260495.json.gz",
+        "fetched": "2026-12-16T18:42:54.699384+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797260495__1797262295.json.gz",
+        "fetched": "2026-12-16T18:42:55.140790+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797262295__1797264095.json.gz",
+        "fetched": "2026-12-16T18:42:55.151801+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797264095__1797265895.json.gz",
+        "fetched": "2026-12-16T18:42:55.164323+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797265895__1797267498.json.gz",
+        "fetched": "2026-12-16T18:42:55.376967+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797253295__1797255095.json.gz",
+        "fetched": "2026-12-16T18:42:52.098330+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797255095__1797256895.json.gz",
+        "fetched": "2026-12-16T18:42:52.093266+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797256895__1797258695.json.gz",
+        "fetched": "2026-12-16T18:42:52.126025+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797258695__1797260495.json.gz",
+        "fetched": "2026-12-16T18:42:52.120499+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797260495__1797262295.json.gz",
+        "fetched": "2026-12-16T18:42:52.104214+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797262295__1797264095.json.gz",
+        "fetched": "2026-12-16T18:42:52.221931+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797264095__1797265895.json.gz",
+        "fetched": "2026-12-16T18:42:52.221650+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797265895__1797267498.json.gz",
+        "fetched": "2026-12-16T18:42:52.203669+08:00",
+        "response": "json"
+      }
+    ]
+  },
+  {
+    "run": "peak-20261215",
+    "node": "spark-189a",
+    "source": "../../logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1-dflash2-fp8/peak-20261215",
+    "script_start": "2026-12-15T00:58:27+08:00",
+    "test_end": "2026-12-15T02:53:10+08:00",
+    "work_exit": 6,
+    "start_epoch": 1797267507,
+    "end_epoch": 1797274390,
+    "metrics": {
+      "temp": {
+        "points": 6883,
+        "first": 1797267508,
+        "last": 1797274390,
+        "coverage": 1.0,
+        "maximum": 78
+      },
+      "sm": {
+        "points": 6883,
+        "first": 1797267508,
+        "last": 1797274390,
+        "coverage": 1.0,
+        "maximum": 2554
+      },
+      "utilization": {
+        "points": 6883,
+        "first": 1797267508,
+        "last": 1797274390,
+        "coverage": 1.0,
+        "maximum": 96
+      },
+      "power": {
+        "points": 3442,
+        "first": 1797267508,
+        "last": 1797274390,
+        "coverage": 1.0,
+        "maximum": 98
+      }
+    },
+    "events": {
+      "first_entry": "2026-12-16T18:25:51+08:00",
+      "coverage": 0,
+      "verdict": "数据不足，无法判断",
+      "active": {
+        "sw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "sw_power_cap": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_slowdown": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_power_brake": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        }
+      },
+      "duration": {
+        "sw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "sw_power_cap": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_power_brake": {
+          "first": null,
+          "last": null,
+          "delta": null
+        }
+      },
+      "thermal_ranges": null,
+      "control_sm": null
+    },
+    "files": [
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797267207__1797269007.json.gz",
+        "fetched": "2026-12-16T18:42:58.416355+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797269007__1797270807.json.gz",
+        "fetched": "2026-12-16T18:42:58.543543+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797270807__1797272607.json.gz",
+        "fetched": "2026-12-16T18:42:58.504223+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797272607__1797274407.json.gz",
+        "fetched": "2026-12-16T18:42:58.486206+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797274407__1797274690.json.gz",
+        "fetched": "2026-12-16T18:42:58.551752+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797267207__1797269007.json.gz",
+        "fetched": "2026-12-16T18:42:57.265471+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797269007__1797270807.json.gz",
+        "fetched": "2026-12-16T18:42:57.550345+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797270807__1797272607.json.gz",
+        "fetched": "2026-12-16T18:42:57.456494+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797272607__1797274407.json.gz",
+        "fetched": "2026-12-16T18:42:57.497470+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797274407__1797274690.json.gz",
+        "fetched": "2026-12-16T18:42:57.543224+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797267207__1797269007.json.gz",
+        "fetched": "2026-12-16T18:42:58.128511+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797269007__1797270807.json.gz",
+        "fetched": "2026-12-16T18:42:58.174928+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797270807__1797272607.json.gz",
+        "fetched": "2026-12-16T18:42:58.124800+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797272607__1797274407.json.gz",
+        "fetched": "2026-12-16T18:42:58.204911+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797274407__1797274690.json.gz",
+        "fetched": "2026-12-16T18:42:58.048007+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797267207__1797269007.json.gz",
+        "fetched": "2026-12-16T18:42:56.136441+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797269007__1797270807.json.gz",
+        "fetched": "2026-12-16T18:42:56.412302+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797270807__1797272607.json.gz",
+        "fetched": "2026-12-16T18:42:56.421633+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797272607__1797274407.json.gz",
+        "fetched": "2026-12-16T18:42:56.564981+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797274407__1797274690.json.gz",
+        "fetched": "2026-12-16T18:42:56.278248+08:00",
+        "response": "json"
+      }
+    ]
+  },
+  {
+    "run": "smoke-baseline-20261215",
+    "node": "spark-189a",
+    "source": "../../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-baseline-20261215",
+    "script_start": "2026-12-15T10:38:47-05:00",
+    "test_end": "2026-12-15T13:52:48-05:00",
+    "work_exit": 1,
+    "start_epoch": 1797349127,
+    "end_epoch": 1797360768,
+    "metrics": {
+      "temp": {
+        "points": 11641,
+        "first": 1797349128,
+        "last": 1797360768,
+        "coverage": 1.0,
+        "maximum": 83
+      },
+      "sm": {
+        "points": 11641,
+        "first": 1797349128,
+        "last": 1797360768,
+        "coverage": 1.0,
+        "maximum": 2567
+      },
+      "utilization": {
+        "points": 11641,
+        "first": 1797349128,
+        "last": 1797360768,
+        "coverage": 1.0,
+        "maximum": 96
+      },
+      "power": {
+        "points": 5821,
+        "first": 1797349128,
+        "last": 1797360768,
+        "coverage": 1.0,
+        "maximum": 91
+      }
+    },
+    "events": {
+      "first_entry": "2026-12-16T18:25:51+08:00",
+      "coverage": 0,
+      "verdict": "数据不足，无法判断",
+      "active": {
+        "sw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "sw_power_cap": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_slowdown": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_power_brake": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        }
+      },
+      "duration": {
+        "sw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "sw_power_cap": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_power_brake": {
+          "first": null,
+          "last": null,
+          "delta": null
+        }
+      },
+      "thermal_ranges": null,
+      "control_sm": null
+    },
+    "files": [
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_active__1797348827__1797350627.json.gz",
+        "fetched": "2026-12-16T18:43:03.283387+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_active__1797350627__1797352427.json.gz",
+        "fetched": "2026-12-16T18:43:03.321209+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_active__1797352427__1797354227.json.gz",
+        "fetched": "2026-12-16T18:43:03.321673+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_active__1797354227__1797356027.json.gz",
+        "fetched": "2026-12-16T18:43:03.339187+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_active__1797356027__1797357827.json.gz",
+        "fetched": "2026-12-16T18:43:03.336113+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_active__1797357827__1797359627.json.gz",
+        "fetched": "2026-12-16T18:43:03.338391+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_active__1797359627__1797361068.json.gz",
+        "fetched": "2026-12-16T18:43:03.392414+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_duration__1797348827__1797350627.json.gz",
+        "fetched": "2026-12-16T18:43:03.381318+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_duration__1797350627__1797352427.json.gz",
+        "fetched": "2026-12-16T18:43:03.381318+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_duration__1797352427__1797354227.json.gz",
+        "fetched": "2026-12-16T18:43:03.392244+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_duration__1797354227__1797356027.json.gz",
+        "fetched": "2026-12-16T18:43:03.403730+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_duration__1797356027__1797357827.json.gz",
+        "fetched": "2026-12-16T18:43:03.463111+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_duration__1797357827__1797359627.json.gz",
+        "fetched": "2026-12-16T18:43:03.464261+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_duration__1797359627__1797361068.json.gz",
+        "fetched": "2026-12-16T18:43:03.493947+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_temperature_limit__1797348827__1797350627.json.gz",
+        "fetched": "2026-12-16T18:43:03.493175+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_temperature_limit__1797350627__1797352427.json.gz",
+        "fetched": "2026-12-16T18:43:03.492110+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_temperature_limit__1797352427__1797354227.json.gz",
+        "fetched": "2026-12-16T18:43:03.664107+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_temperature_limit__1797354227__1797356027.json.gz",
+        "fetched": "2026-12-16T18:43:03.664790+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_temperature_limit__1797356027__1797357827.json.gz",
+        "fetched": "2026-12-16T18:43:03.697365+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_temperature_limit__1797357827__1797359627.json.gz",
+        "fetched": "2026-12-16T18:43:03.688106+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_temperature_limit__1797359627__1797361068.json.gz",
+        "fetched": "2026-12-16T18:43:03.687315+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797348827__1797350627.json.gz",
+        "fetched": "2026-12-16T18:43:02.697524+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797350627__1797352427.json.gz",
+        "fetched": "2026-12-16T18:43:02.791777+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797352427__1797354227.json.gz",
+        "fetched": "2026-12-16T18:43:02.895100+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797354227__1797356027.json.gz",
+        "fetched": "2026-12-16T18:43:03.244218+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797356027__1797357827.json.gz",
+        "fetched": "2026-12-16T18:43:03.255271+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797357827__1797359627.json.gz",
+        "fetched": "2026-12-16T18:43:03.276165+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797359627__1797361068.json.gz",
+        "fetched": "2026-12-16T18:43:03.283813+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797348827__1797350627.json.gz",
+        "fetched": "2026-12-16T18:43:00.621856+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797350627__1797352427.json.gz",
+        "fetched": "2026-12-16T18:43:00.634675+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797352427__1797354227.json.gz",
+        "fetched": "2026-12-16T18:43:00.645467+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797354227__1797356027.json.gz",
+        "fetched": "2026-12-16T18:43:01.357832+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797356027__1797357827.json.gz",
+        "fetched": "2026-12-16T18:43:01.358623+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797357827__1797359627.json.gz",
+        "fetched": "2026-12-16T18:43:01.714487+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797359627__1797361068.json.gz",
+        "fetched": "2026-12-16T18:43:01.679167+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797348827__1797350627.json.gz",
+        "fetched": "2026-12-16T18:43:01.707117+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797350627__1797352427.json.gz",
+        "fetched": "2026-12-16T18:43:02.300133+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797352427__1797354227.json.gz",
+        "fetched": "2026-12-16T18:43:02.306243+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797354227__1797356027.json.gz",
+        "fetched": "2026-12-16T18:43:02.326048+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797356027__1797357827.json.gz",
+        "fetched": "2026-12-16T18:43:02.533967+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797357827__1797359627.json.gz",
+        "fetched": "2026-12-16T18:43:02.455380+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797359627__1797361068.json.gz",
+        "fetched": "2026-12-16T18:43:02.836384+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797348827__1797350627.json.gz",
+        "fetched": "2026-12-16T18:42:59.306190+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797350627__1797352427.json.gz",
+        "fetched": "2026-12-16T18:42:59.319658+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797352427__1797354227.json.gz",
+        "fetched": "2026-12-16T18:42:59.300190+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797354227__1797356027.json.gz",
+        "fetched": "2026-12-16T18:42:59.367672+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797356027__1797357827.json.gz",
+        "fetched": "2026-12-16T18:42:59.330921+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797357827__1797359627.json.gz",
+        "fetched": "2026-12-16T18:43:00.213106+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797359627__1797361068.json.gz",
+        "fetched": "2026-12-16T18:43:00.206398+08:00",
+        "response": "json"
+      }
+    ]
+  },
+  {
+    "run": "smoke-baseline-20261215",
+    "node": "spark-b4fd",
+    "source": "../../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-baseline-20261215",
+    "script_start": "2026-12-15T10:38:47-05:00",
+    "test_end": "2026-12-15T13:52:48-05:00",
+    "work_exit": 1,
+    "start_epoch": 1797349127,
+    "end_epoch": 1797360768,
+    "metrics": {
+      "temp": {
+        "points": 11641,
+        "first": 1797349128,
+        "last": 1797360768,
+        "coverage": 1.0,
+        "maximum": 84
+      },
+      "sm": {
+        "points": 11641,
+        "first": 1797349128,
+        "last": 1797360768,
+        "coverage": 1.0,
+        "maximum": 2554
+      },
+      "utilization": {
+        "points": 11641,
+        "first": 1797349128,
+        "last": 1797360768,
+        "coverage": 1.0,
+        "maximum": 96
+      },
+      "power": {
+        "points": 5821,
+        "first": 1797349128,
+        "last": 1797360768,
+        "coverage": 1.0,
+        "maximum": 99
+      }
+    },
+    "events": {
+      "first_entry": "2026-12-16T18:26:56+08:00",
+      "coverage": 0,
+      "verdict": "数据不足，无法判断",
+      "active": {
+        "sw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "sw_power_cap": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_slowdown": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_power_brake": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        }
+      },
+      "duration": {
+        "sw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "sw_power_cap": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_power_brake": {
+          "first": null,
+          "last": null,
+          "delta": null
+        }
+      },
+      "thermal_ranges": null,
+      "control_sm": null
+    },
+    "files": [
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_active__1797348827__1797350627.json.gz",
+        "fetched": "2026-12-16T18:43:07.661785+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_active__1797350627__1797352427.json.gz",
+        "fetched": "2026-12-16T18:43:07.661492+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_active__1797352427__1797354227.json.gz",
+        "fetched": "2026-12-16T18:43:07.678386+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_active__1797354227__1797356027.json.gz",
+        "fetched": "2026-12-16T18:43:07.710165+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_active__1797356027__1797357827.json.gz",
+        "fetched": "2026-12-16T18:43:07.710062+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_active__1797357827__1797359627.json.gz",
+        "fetched": "2026-12-16T18:43:07.757982+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_active__1797359627__1797361068.json.gz",
+        "fetched": "2026-12-16T18:43:07.739496+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_duration__1797348827__1797350627.json.gz",
+        "fetched": "2026-12-16T18:43:07.739496+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_duration__1797350627__1797352427.json.gz",
+        "fetched": "2026-12-16T18:43:07.788014+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_duration__1797352427__1797354227.json.gz",
+        "fetched": "2026-12-16T18:43:07.787707+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_duration__1797354227__1797356027.json.gz",
+        "fetched": "2026-12-16T18:43:07.799521+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_duration__1797356027__1797357827.json.gz",
+        "fetched": "2026-12-16T18:43:07.799815+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_duration__1797357827__1797359627.json.gz",
+        "fetched": "2026-12-16T18:43:07.824029+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_duration__1797359627__1797361068.json.gz",
+        "fetched": "2026-12-16T18:43:07.851374+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_temperature_limit__1797348827__1797350627.json.gz",
+        "fetched": "2026-12-16T18:43:07.851374+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_temperature_limit__1797350627__1797352427.json.gz",
+        "fetched": "2026-12-16T18:43:07.851842+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_temperature_limit__1797352427__1797354227.json.gz",
+        "fetched": "2026-12-16T18:43:07.851842+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_temperature_limit__1797354227__1797356027.json.gz",
+        "fetched": "2026-12-16T18:43:07.908048+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_temperature_limit__1797356027__1797357827.json.gz",
+        "fetched": "2026-12-16T18:43:07.933005+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_temperature_limit__1797357827__1797359627.json.gz",
+        "fetched": "2026-12-16T18:43:07.945121+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_temperature_limit__1797359627__1797361068.json.gz",
+        "fetched": "2026-12-16T18:43:07.960746+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_power.gpu0_power__1797348827__1797350627.json.gz",
+        "fetched": "2026-12-16T18:43:07.182143+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__gpu_power.gpu0_power__1797350627__1797352427.json.gz",
+        "fetched": "2026-12-16T18:43:07.193282+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__gpu_power.gpu0_power__1797352427__1797354227.json.gz",
+        "fetched": "2026-12-16T18:43:07.469556+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__gpu_power.gpu0_power__1797354227__1797356027.json.gz",
+        "fetched": "2026-12-16T18:43:07.492265+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__gpu_power.gpu0_power__1797356027__1797357827.json.gz",
+        "fetched": "2026-12-16T18:43:07.539638+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__gpu_power.gpu0_power__1797357827__1797359627.json.gz",
+        "fetched": "2026-12-16T18:43:07.559103+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__gpu_power.gpu0_power__1797359627__1797361068.json.gz",
+        "fetched": "2026-12-16T18:43:07.565051+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_clocks__1797348827__1797350627.json.gz",
+        "fetched": "2026-12-16T18:43:04.936018+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_clocks__1797350627__1797352427.json.gz",
+        "fetched": "2026-12-16T18:43:05.119705+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_clocks__1797352427__1797354227.json.gz",
+        "fetched": "2026-12-16T18:43:05.040329+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_clocks__1797354227__1797356027.json.gz",
+        "fetched": "2026-12-16T18:43:06.371497+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_clocks__1797356027__1797357827.json.gz",
+        "fetched": "2026-12-16T18:43:05.976858+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_clocks__1797357827__1797359627.json.gz",
+        "fetched": "2026-12-16T18:43:06.371680+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_clocks__1797359627__1797361068.json.gz",
+        "fetched": "2026-12-16T18:43:05.661792+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_gpu_utilization__1797348827__1797350627.json.gz",
+        "fetched": "2026-12-16T18:43:05.984244+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_gpu_utilization__1797350627__1797352427.json.gz",
+        "fetched": "2026-12-16T18:43:06.373076+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_gpu_utilization__1797352427__1797354227.json.gz",
+        "fetched": "2026-12-16T18:43:06.551469+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_gpu_utilization__1797354227__1797356027.json.gz",
+        "fetched": "2026-12-16T18:43:06.561122+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_gpu_utilization__1797356027__1797357827.json.gz",
+        "fetched": "2026-12-16T18:43:07.164941+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_gpu_utilization__1797357827__1797359627.json.gz",
+        "fetched": "2026-12-16T18:43:07.070946+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_gpu_utilization__1797359627__1797361068.json.gz",
+        "fetched": "2026-12-16T18:43:06.986998+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_temperature__1797348827__1797350627.json.gz",
+        "fetched": "2026-12-16T18:43:04.010100+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_temperature__1797350627__1797352427.json.gz",
+        "fetched": "2026-12-16T18:43:04.011345+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_temperature__1797352427__1797354227.json.gz",
+        "fetched": "2026-12-16T18:43:04.033756+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_temperature__1797354227__1797356027.json.gz",
+        "fetched": "2026-12-16T18:43:04.322612+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_temperature__1797356027__1797357827.json.gz",
+        "fetched": "2026-12-16T18:43:04.315043+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_temperature__1797357827__1797359627.json.gz",
+        "fetched": "2026-12-16T18:43:04.852282+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_temperature__1797359627__1797361068.json.gz",
+        "fetched": "2026-12-16T18:43:04.851800+08:00",
+        "response": "json"
+      }
+    ]
+  },
+  {
+    "run": "batched-tokens-32768-20261216",
+    "node": "spark-189a",
+    "source": "../../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/batched-tokens-32768-20261216",
+    "script_start": "2026-12-16T03:25:35-05:00",
+    "test_end": "2026-12-16T03:50:19-05:00",
+    "work_exit": 1,
+    "start_epoch": 1797409535,
+    "end_epoch": 1797411019,
+    "metrics": {
+      "temp": {
+        "points": 1484,
+        "first": 1797409536,
+        "last": 1797411019,
+        "coverage": 1.0,
+        "maximum": 85
+      },
+      "sm": {
+        "points": 1484,
+        "first": 1797409536,
+        "last": 1797411019,
+        "coverage": 1.0,
+        "maximum": 2567
+      },
+      "utilization": {
+        "points": 1484,
+        "first": 1797409536,
+        "last": 1797411019,
+        "coverage": 1.0,
+        "maximum": 96
+      },
+      "power": {
+        "points": 742,
+        "first": 1797409536,
+        "last": 1797411018,
+        "coverage": 1.0,
+        "maximum": 92
+      }
+    },
+    "events": {
+      "first_entry": "2026-12-16T18:25:51+08:00",
+      "coverage": 0,
+      "verdict": "数据不足，无法判断",
+      "active": {
+        "sw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "sw_power_cap": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_slowdown": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_power_brake": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        }
+      },
+      "duration": {
+        "sw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "sw_power_cap": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_power_brake": {
+          "first": null,
+          "last": null,
+          "delta": null
+        }
+      },
+      "thermal_ranges": null,
+      "control_sm": null
+    },
+    "files": [
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_active__1797409235__1797411035.json.gz",
+        "fetched": "2026-12-16T18:43:09.108497+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_active__1797411035__1797411319.json.gz",
+        "fetched": "2026-12-16T18:43:09.199543+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_duration__1797409235__1797411035.json.gz",
+        "fetched": "2026-12-16T18:43:09.199543+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_duration__1797411035__1797411319.json.gz",
+        "fetched": "2026-12-16T18:43:09.201187+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_temperature_limit__1797409235__1797411035.json.gz",
+        "fetched": "2026-12-16T18:43:09.225052+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_clock_events.gpu0_temperature_limit__1797411035__1797411319.json.gz",
+        "fetched": "2026-12-16T18:43:09.225399+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797409235__1797411035.json.gz",
+        "fetched": "2026-12-16T18:43:09.109314+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797411035__1797411319.json.gz",
+        "fetched": "2026-12-16T18:43:09.062987+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797409235__1797411035.json.gz",
+        "fetched": "2026-12-16T18:43:08.985454+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797411035__1797411319.json.gz",
+        "fetched": "2026-12-16T18:43:08.919008+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797409235__1797411035.json.gz",
+        "fetched": "2026-12-16T18:43:09.063694+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797411035__1797411319.json.gz",
+        "fetched": "2026-12-16T18:43:08.889141+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797409235__1797411035.json.gz",
+        "fetched": "2026-12-16T18:43:08.617979+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797411035__1797411319.json.gz",
+        "fetched": "2026-12-16T18:43:08.513478+08:00",
+        "response": "json"
+      }
+    ]
+  },
+  {
+    "run": "batched-tokens-32768-20261216",
+    "node": "spark-b4fd",
+    "source": "../../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/batched-tokens-32768-20261216",
+    "script_start": "2026-12-16T03:25:35-05:00",
+    "test_end": "2026-12-16T03:50:19-05:00",
+    "work_exit": 1,
+    "start_epoch": 1797409535,
+    "end_epoch": 1797411019,
+    "metrics": {
+      "temp": {
+        "points": 1484,
+        "first": 1797409536,
+        "last": 1797411019,
+        "coverage": 1.0,
+        "maximum": 83
+      },
+      "sm": {
+        "points": 1484,
+        "first": 1797409536,
+        "last": 1797411019,
+        "coverage": 1.0,
+        "maximum": 2535
+      },
+      "utilization": {
+        "points": 1484,
+        "first": 1797409536,
+        "last": 1797411019,
+        "coverage": 1.0,
+        "maximum": 96
+      },
+      "power": {
+        "points": 742,
+        "first": 1797409536,
+        "last": 1797411018,
+        "coverage": 1.0,
+        "maximum": 98
+      }
+    },
+    "events": {
+      "first_entry": "2026-12-16T18:26:56+08:00",
+      "coverage": 0,
+      "verdict": "数据不足，无法判断",
+      "active": {
+        "sw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "sw_power_cap": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_slowdown": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_power_brake": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        }
+      },
+      "duration": {
+        "sw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "sw_power_cap": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_power_brake": {
+          "first": null,
+          "last": null,
+          "delta": null
+        }
+      },
+      "thermal_ranges": null,
+      "control_sm": null
+    },
+    "files": [
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_active__1797409235__1797411035.json.gz",
+        "fetched": "2026-12-16T18:43:09.906140+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_active__1797411035__1797411319.json.gz",
+        "fetched": "2026-12-16T18:43:09.905200+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_duration__1797409235__1797411035.json.gz",
+        "fetched": "2026-12-16T18:43:09.941950+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_duration__1797411035__1797411319.json.gz",
+        "fetched": "2026-12-16T18:43:09.965218+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_temperature_limit__1797409235__1797411035.json.gz",
+        "fetched": "2026-12-16T18:43:09.964774+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_clock_events.gpu0_temperature_limit__1797411035__1797411319.json.gz",
+        "fetched": "2026-12-16T18:43:09.964774+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-b4fd__gpu_power.gpu0_power__1797409235__1797411035.json.gz",
+        "fetched": "2026-12-16T18:43:09.906140+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__gpu_power.gpu0_power__1797411035__1797411319.json.gz",
+        "fetched": "2026-12-16T18:43:09.905200+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_clocks__1797409235__1797411035.json.gz",
+        "fetched": "2026-12-16T18:43:09.821122+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_clocks__1797411035__1797411319.json.gz",
+        "fetched": "2026-12-16T18:43:09.422505+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_gpu_utilization__1797409235__1797411035.json.gz",
+        "fetched": "2026-12-16T18:43:09.832761+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_gpu_utilization__1797411035__1797411319.json.gz",
+        "fetched": "2026-12-16T18:43:09.836889+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_temperature__1797409235__1797411035.json.gz",
+        "fetched": "2026-12-16T18:43:09.642866+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_temperature__1797411035__1797411319.json.gz",
+        "fetched": "2026-12-16T18:43:09.428039+08:00",
+        "response": "json"
+      }
+    ]
+  },
+  {
+    "run": "smoke-quick-20261215c",
+    "node": "spark-189a",
+    "source": "../../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-quick-20261215c",
+    "script_start": "2026-12-15T03:39:12-05:00",
+    "test_end": "2026-12-15T03:53:40-05:00",
+    "work_exit": 0,
+    "start_epoch": 1797323952,
+    "end_epoch": 1797324820,
+    "metrics": {
+      "temp": {
+        "points": 868,
+        "first": 1797323953,
+        "last": 1797324820,
+        "coverage": 1.0,
+        "maximum": 64
+      },
+      "sm": {
+        "points": 868,
+        "first": 1797323953,
+        "last": 1797324820,
+        "coverage": 1.0,
+        "maximum": 2574
+      },
+      "utilization": {
+        "points": 868,
+        "first": 1797323953,
+        "last": 1797324820,
+        "coverage": 1.0,
+        "maximum": 96
+      },
+      "power": {
+        "points": 434,
+        "first": 1797323954,
+        "last": 1797324820,
+        "coverage": 1.0,
+        "maximum": 69
+      }
+    },
+    "events": {
+      "first_entry": "2026-12-16T18:25:51+08:00",
+      "coverage": 0,
+      "verdict": "数据不足，无法判断",
+      "active": {
+        "sw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "sw_power_cap": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_slowdown": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_power_brake": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        }
+      },
+      "duration": {
+        "sw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "sw_power_cap": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_power_brake": {
+          "first": null,
+          "last": null,
+          "delta": null
+        }
+      },
+      "thermal_ranges": null,
+      "control_sm": null
+    },
+    "files": [
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797323652__1797325120.json.gz",
+        "fetched": "2026-12-16T18:43:10.579447+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797323652__1797325120.json.gz",
+        "fetched": "2026-12-16T18:43:10.566978+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797323652__1797325120.json.gz",
+        "fetched": "2026-12-16T18:43:10.736404+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797323652__1797325120.json.gz",
+        "fetched": "2026-12-16T18:43:10.264411+08:00",
+        "response": "json"
+      }
+    ]
+  },
+  {
+    "run": "smoke-quick-20261215c",
+    "node": "spark-b4fd",
+    "source": "../../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-quick-20261215c",
+    "script_start": "2026-12-15T03:39:12-05:00",
+    "test_end": "2026-12-15T03:53:40-05:00",
+    "work_exit": 0,
+    "start_epoch": 1797323952,
+    "end_epoch": 1797324820,
+    "metrics": {
+      "temp": {
+        "points": 868,
+        "first": 1797323953,
+        "last": 1797324820,
+        "coverage": 1.0,
+        "maximum": 71
+      },
+      "sm": {
+        "points": 868,
+        "first": 1797323953,
+        "last": 1797324820,
+        "coverage": 1.0,
+        "maximum": 2535
+      },
+      "utilization": {
+        "points": 868,
+        "first": 1797323953,
+        "last": 1797324820,
+        "coverage": 1.0,
+        "maximum": 96
+      },
+      "power": {
+        "points": 434,
+        "first": 1797323954,
+        "last": 1797324820,
+        "coverage": 1.0,
+        "maximum": 97
+      }
+    },
+    "events": {
+      "first_entry": "2026-12-16T18:26:56+08:00",
+      "coverage": 0,
+      "verdict": "数据不足，无法判断",
+      "active": {
+        "sw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "sw_power_cap": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_slowdown": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_power_brake": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        }
+      },
+      "duration": {
+        "sw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "sw_power_cap": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_power_brake": {
+          "first": null,
+          "last": null,
+          "delta": null
+        }
+      },
+      "thermal_ranges": null,
+      "control_sm": null
+    },
+    "files": [
+      {
+        "file": "spark-b4fd__gpu_power.gpu0_power__1797323652__1797325120.json.gz",
+        "fetched": "2026-12-16T18:43:10.971339+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_clocks__1797323652__1797325120.json.gz",
+        "fetched": "2026-12-16T18:43:10.775465+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_gpu_utilization__1797323652__1797325120.json.gz",
+        "fetched": "2026-12-16T18:43:10.985813+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-b4fd__nvidia_smi.gpu0_temperature__1797323652__1797325120.json.gz",
+        "fetched": "2026-12-16T18:43:10.753368+08:00",
+        "response": "json"
+      }
+    ]
+  },
+  {
+    "run": "peak-20261207",
+    "node": "spark-189a",
+    "source": "../../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/peak-20261207",
+    "script_start": "2026-12-07T05:12:56+08:00",
+    "test_end": "2026-12-07T07:32:15+08:00",
+    "work_exit": 1,
+    "start_epoch": 1796591576,
+    "end_epoch": 1796599935,
+    "metrics": {
+      "temp": {
+        "points": 8359,
+        "first": 1796591577,
+        "last": 1796599935,
+        "coverage": 1.0,
+        "maximum": 72.55
+      },
+      "sm": {
+        "points": 8359,
+        "first": 1796591577,
+        "last": 1796599935,
+        "coverage": 1.0,
+        "maximum": 2406.0833333
+      },
+      "utilization": {
+        "points": 8359,
+        "first": 1796591577,
+        "last": 1796599935,
+        "coverage": 1.0,
+        "maximum": 96
+      },
+      "power": {
+        "points": 0,
+        "first": null,
+        "last": null,
+        "coverage": 0.0,
+        "maximum": null
+      }
+    },
+    "events": {
+      "first_entry": "2026-12-16T18:25:51+08:00",
+      "coverage": 0,
+      "verdict": "数据不足，无法判断",
+      "active": {
+        "sw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "sw_power_cap": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_slowdown": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_power_brake": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        }
+      },
+      "duration": {
+        "sw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "sw_power_cap": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_power_brake": {
+          "first": null,
+          "last": null,
+          "delta": null
+        }
+      },
+      "thermal_ranges": null,
+      "control_sm": null
+    },
+    "files": [
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796591276__1796593076.json.gz",
+        "fetched": "2026-12-16T18:43:13.068987+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796593076__1796594876.json.gz",
+        "fetched": "2026-12-16T18:43:13.243869+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796594876__1796596676.json.gz",
+        "fetched": "2026-12-16T18:43:13.110497+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796596676__1796598476.json.gz",
+        "fetched": "2026-12-16T18:43:13.532224+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796598476__1796600235.json.gz",
+        "fetched": "2026-12-16T18:43:13.578351+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796591276__1796593076.json.gz",
+        "fetched": "2026-12-16T18:43:13.958446+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796593076__1796594876.json.gz",
+        "fetched": "2026-12-16T18:43:14.094692+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796594876__1796596676.json.gz",
+        "fetched": "2026-12-16T18:43:14.162006+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796596676__1796598476.json.gz",
+        "fetched": "2026-12-16T18:43:14.839219+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796598476__1796600235.json.gz",
+        "fetched": "2026-12-16T18:43:14.847779+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796591276__1796593076.json.gz",
+        "fetched": "2026-12-16T18:43:11.594417+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796593076__1796594876.json.gz",
+        "fetched": "2026-12-16T18:43:11.460167+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796594876__1796596676.json.gz",
+        "fetched": "2026-12-16T18:43:11.671511+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796596676__1796598476.json.gz",
+        "fetched": "2026-12-16T18:43:12.045295+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796598476__1796600235.json.gz",
+        "fetched": "2026-12-16T18:43:12.061424+08:00",
+        "response": "json"
+      }
+    ]
+  },
+  {
+    "run": "full-20261206",
+    "node": "spark-189a",
+    "source": "../../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/full-20261206",
+    "script_start": "2026-12-07T00:09:02+08:00",
+    "test_end": "2026-12-07T05:11:31+08:00",
+    "work_exit": 1,
+    "start_epoch": 1796573342,
+    "end_epoch": 1796591491,
+    "metrics": {
+      "temp": {
+        "points": 18149,
+        "first": 1796573343,
+        "last": 1796591491,
+        "coverage": 1.0,
+        "maximum": 80.75
+      },
+      "sm": {
+        "points": 18149,
+        "first": 1796573343,
+        "last": 1796591491,
+        "coverage": 1.0,
+        "maximum": 2410.5491667
+      },
+      "utilization": {
+        "points": 18149,
+        "first": 1796573343,
+        "last": 1796591491,
+        "coverage": 1.0,
+        "maximum": 96
+      },
+      "power": {
+        "points": 0,
+        "first": null,
+        "last": null,
+        "coverage": 0.0,
+        "maximum": null
+      }
+    },
+    "events": {
+      "first_entry": "2026-12-16T18:25:51+08:00",
+      "coverage": 0,
+      "verdict": "数据不足，无法判断",
+      "active": {
+        "sw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "sw_power_cap": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_slowdown": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_power_brake": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        }
+      },
+      "duration": {
+        "sw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "sw_power_cap": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_power_brake": {
+          "first": null,
+          "last": null,
+          "delta": null
+        }
+      },
+      "thermal_ranges": null,
+      "control_sm": null
+    },
+    "files": [
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796573042__1796574842.json.gz",
+        "fetched": "2026-12-16T18:43:17.543899+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796574842__1796576642.json.gz",
+        "fetched": "2026-12-16T18:43:17.558839+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796576642__1796578442.json.gz",
+        "fetched": "2026-12-16T18:43:18.424775+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796578442__1796580242.json.gz",
+        "fetched": "2026-12-16T18:43:18.386065+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796580242__1796582042.json.gz",
+        "fetched": "2026-12-16T18:43:18.821420+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796582042__1796583842.json.gz",
+        "fetched": "2026-12-16T18:43:19.543987+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796583842__1796585642.json.gz",
+        "fetched": "2026-12-16T18:43:19.561789+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796585642__1796587442.json.gz",
+        "fetched": "2026-12-16T18:43:20.339857+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796587442__1796589242.json.gz",
+        "fetched": "2026-12-16T18:43:21.058019+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796589242__1796591042.json.gz",
+        "fetched": "2026-12-16T18:43:21.121135+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796591042__1796591791.json.gz",
+        "fetched": "2026-12-16T18:43:21.112939+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796573042__1796574842.json.gz",
+        "fetched": "2026-12-16T18:43:21.126112+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796574842__1796576642.json.gz",
+        "fetched": "2026-12-16T18:43:21.435363+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796576642__1796578442.json.gz",
+        "fetched": "2026-12-16T18:43:22.055995+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796578442__1796580242.json.gz",
+        "fetched": "2026-12-16T18:43:22.086706+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796580242__1796582042.json.gz",
+        "fetched": "2026-12-16T18:43:22.099055+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796582042__1796583842.json.gz",
+        "fetched": "2026-12-16T18:43:22.262362+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796583842__1796585642.json.gz",
+        "fetched": "2026-12-16T18:43:22.575803+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796585642__1796587442.json.gz",
+        "fetched": "2026-12-16T18:43:23.352746+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796587442__1796589242.json.gz",
+        "fetched": "2026-12-16T18:43:23.416897+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796589242__1796591042.json.gz",
+        "fetched": "2026-12-16T18:43:23.390770+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796591042__1796591791.json.gz",
+        "fetched": "2026-12-16T18:43:23.368304+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796573042__1796574842.json.gz",
+        "fetched": "2026-12-16T18:43:15.283338+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796574842__1796576642.json.gz",
+        "fetched": "2026-12-16T18:43:15.305022+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796576642__1796578442.json.gz",
+        "fetched": "2026-12-16T18:43:15.265018+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796578442__1796580242.json.gz",
+        "fetched": "2026-12-16T18:43:15.692775+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796580242__1796582042.json.gz",
+        "fetched": "2026-12-16T18:43:15.713135+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796582042__1796583842.json.gz",
+        "fetched": "2026-12-16T18:43:16.199890+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796583842__1796585642.json.gz",
+        "fetched": "2026-12-16T18:43:16.223488+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796585642__1796587442.json.gz",
+        "fetched": "2026-12-16T18:43:16.243042+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796587442__1796589242.json.gz",
+        "fetched": "2026-12-16T18:43:16.458106+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796589242__1796591042.json.gz",
+        "fetched": "2026-12-16T18:43:16.649273+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796591042__1796591791.json.gz",
+        "fetched": "2026-12-16T18:43:16.800134+08:00",
+        "response": "json"
+      }
+    ]
+  },
+  {
+    "run": "baseline-nomtp-20261214",
+    "node": "spark-189a",
+    "source": "../../logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1/baseline-nomtp-20261214",
+    "script_start": "2026-12-14T17:41:41+08:00",
+    "test_end": "2026-12-14T18:45:46+08:00",
+    "work_exit": 130,
+    "start_epoch": 1797241301,
+    "end_epoch": 1797245146,
+    "metrics": {
+      "temp": {
+        "points": 3845,
+        "first": 1797241302,
+        "last": 1797245146,
+        "coverage": 1.0,
+        "maximum": 81
+      },
+      "sm": {
+        "points": 3845,
+        "first": 1797241302,
+        "last": 1797245146,
+        "coverage": 1.0,
+        "maximum": 2554
+      },
+      "utilization": {
+        "points": 3845,
+        "first": 1797241302,
+        "last": 1797245146,
+        "coverage": 1.0,
+        "maximum": 96
+      },
+      "power": {
+        "points": 1892,
+        "first": 1797241302,
+        "last": 1797245146,
+        "coverage": 0.9839,
+        "maximum": 97
+      }
+    },
+    "events": {
+      "first_entry": "2026-12-16T18:25:51+08:00",
+      "coverage": 0,
+      "verdict": "数据不足，无法判断",
+      "active": {
+        "sw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "sw_power_cap": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_slowdown": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_power_brake": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        }
+      },
+      "duration": {
+        "sw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "sw_power_cap": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_power_brake": {
+          "first": null,
+          "last": null,
+          "delta": null
+        }
+      },
+      "thermal_ranges": null,
+      "control_sm": null
+    },
+    "files": [
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797241001__1797242801.json.gz",
+        "fetched": "2026-12-16T18:43:25.901684+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797242801__1797244601.json.gz",
+        "fetched": "2026-12-16T18:43:25.922517+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1797244601__1797245446.json.gz",
+        "fetched": "2026-12-16T18:43:26.102902+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797241001__1797242801.json.gz",
+        "fetched": "2026-12-16T18:43:24.921826+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797242801__1797244601.json.gz",
+        "fetched": "2026-12-16T18:43:24.948382+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1797244601__1797245446.json.gz",
+        "fetched": "2026-12-16T18:43:25.067786+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797241001__1797242801.json.gz",
+        "fetched": "2026-12-16T18:43:25.874854+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797242801__1797244601.json.gz",
+        "fetched": "2026-12-16T18:43:25.890833+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1797244601__1797245446.json.gz",
+        "fetched": "2026-12-16T18:43:25.895108+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797241001__1797242801.json.gz",
+        "fetched": "2026-12-16T18:43:24.065164+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797242801__1797244601.json.gz",
+        "fetched": "2026-12-16T18:43:24.468726+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1797244601__1797245446.json.gz",
+        "fetched": "2026-12-16T18:43:24.130779+08:00",
+        "response": "json"
+      }
+    ]
+  },
+  {
+    "run": "full-20261207",
+    "node": "spark-189a",
+    "source": "../../logging/gb10-qwen4-35b-a3b-vllm-tp1-pp1/full-20261207",
+    "script_start": "2026-12-07T14:42:11+08:00",
+    "test_end": "2026-12-07T20:25:28+08:00",
+    "work_exit": 1,
+    "start_epoch": 1796625731,
+    "end_epoch": 1796646328,
+    "metrics": {
+      "temp": {
+        "points": 20597,
+        "first": 1796625732,
+        "last": 1796646328,
+        "coverage": 1.0,
+        "maximum": 68.0666667
+      },
+      "sm": {
+        "points": 20597,
+        "first": 1796625732,
+        "last": 1796646328,
+        "coverage": 1.0,
+        "maximum": 2411
+      },
+      "utilization": {
+        "points": 20597,
+        "first": 1796625732,
+        "last": 1796646328,
+        "coverage": 1.0,
+        "maximum": 96
+      },
+      "power": {
+        "points": 4424,
+        "first": 1796637482,
+        "last": 1796646328,
+        "coverage": 0.4296,
+        "maximum": 43.65
+      }
+    },
+    "events": {
+      "first_entry": "2026-12-16T18:25:51+08:00",
+      "coverage": 0,
+      "verdict": "数据不足，无法判断",
+      "active": {
+        "sw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_thermal": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "sw_power_cap": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_slowdown": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        },
+        "hw_power_brake": {
+          "segments": null,
+          "seconds": null,
+          "first": null
+        }
+      },
+      "duration": {
+        "sw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_thermal": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "sw_power_cap": {
+          "first": null,
+          "last": null,
+          "delta": null
+        },
+        "hw_power_brake": {
+          "first": null,
+          "last": null,
+          "delta": null
+        }
+      },
+      "thermal_ranges": null,
+      "control_sm": null
+    },
+    "files": [
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1796625431__1796627231.json.gz",
+        "fetched": "2026-12-16T18:43:42.394249+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1796627231__1796629031.json.gz",
+        "fetched": "2026-12-16T18:43:43.474501+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1796629031__1796630831.json.gz",
+        "fetched": "2026-12-16T18:43:43.555399+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1796630831__1796632631.json.gz",
+        "fetched": "2026-12-16T18:43:43.632001+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1796632631__1796634431.json.gz",
+        "fetched": "2026-12-16T18:43:43.717056+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1796634431__1796636231.json.gz",
+        "fetched": "2026-12-16T18:43:43.797960+08:00",
+        "response": "No metrics where matched to query."
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1796636231__1796638031.json.gz",
+        "fetched": "2026-12-16T18:43:44.518143+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1796638031__1796639831.json.gz",
+        "fetched": "2026-12-16T18:43:44.838508+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1796639831__1796641631.json.gz",
+        "fetched": "2026-12-16T18:43:44.803809+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1796641631__1796643431.json.gz",
+        "fetched": "2026-12-16T18:43:45.544833+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1796643431__1796645231.json.gz",
+        "fetched": "2026-12-16T18:43:45.946353+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__gpu_power.gpu0_power__1796645231__1796646628.json.gz",
+        "fetched": "2026-12-16T18:43:46.490427+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796625431__1796627231.json.gz",
+        "fetched": "2026-12-16T18:43:31.293166+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796627231__1796629031.json.gz",
+        "fetched": "2026-12-16T18:43:31.308536+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796629031__1796630831.json.gz",
+        "fetched": "2026-12-16T18:43:31.400105+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796630831__1796632631.json.gz",
+        "fetched": "2026-12-16T18:43:32.495838+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796632631__1796634431.json.gz",
+        "fetched": "2026-12-16T18:43:32.642718+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796634431__1796636231.json.gz",
+        "fetched": "2026-12-16T18:43:34.014084+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796636231__1796638031.json.gz",
+        "fetched": "2026-12-16T18:43:33.978117+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796638031__1796639831.json.gz",
+        "fetched": "2026-12-16T18:43:34.240900+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796639831__1796641631.json.gz",
+        "fetched": "2026-12-16T18:43:35.977541+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796641631__1796643431.json.gz",
+        "fetched": "2026-12-16T18:43:36.528238+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796643431__1796645231.json.gz",
+        "fetched": "2026-12-16T18:43:38.581541+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_clocks__1796645231__1796646628.json.gz",
+        "fetched": "2026-12-16T18:43:38.913743+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796625431__1796627231.json.gz",
+        "fetched": "2026-12-16T18:43:38.930476+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796627231__1796629031.json.gz",
+        "fetched": "2026-12-16T18:43:39.777462+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796629031__1796630831.json.gz",
+        "fetched": "2026-12-16T18:43:39.951198+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796630831__1796632631.json.gz",
+        "fetched": "2026-12-16T18:43:41.199358+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796632631__1796634431.json.gz",
+        "fetched": "2026-12-16T18:43:40.805818+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796634431__1796636231.json.gz",
+        "fetched": "2026-12-16T18:43:40.681943+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796636231__1796638031.json.gz",
+        "fetched": "2026-12-16T18:43:41.485825+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796638031__1796639831.json.gz",
+        "fetched": "2026-12-16T18:43:41.503546+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796639831__1796641631.json.gz",
+        "fetched": "2026-12-16T18:43:42.753054+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796641631__1796643431.json.gz",
+        "fetched": "2026-12-16T18:43:42.757280+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796643431__1796645231.json.gz",
+        "fetched": "2026-12-16T18:43:43.423676+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_gpu_utilization__1796645231__1796646628.json.gz",
+        "fetched": "2026-12-16T18:43:43.481733+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796625431__1796627231.json.gz",
+        "fetched": "2026-12-16T18:43:26.367513+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796627231__1796629031.json.gz",
+        "fetched": "2026-12-16T18:43:27.333798+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796629031__1796630831.json.gz",
+        "fetched": "2026-12-16T18:43:27.027055+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796630831__1796632631.json.gz",
+        "fetched": "2026-12-16T18:43:29.274383+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796632631__1796634431.json.gz",
+        "fetched": "2026-12-16T18:43:26.985247+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796634431__1796636231.json.gz",
+        "fetched": "2026-12-16T18:43:27.459244+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796636231__1796638031.json.gz",
+        "fetched": "2026-12-16T18:43:28.543184+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796638031__1796639831.json.gz",
+        "fetched": "2026-12-16T18:43:28.199671+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796639831__1796641631.json.gz",
+        "fetched": "2026-12-16T18:43:28.898597+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796641631__1796643431.json.gz",
+        "fetched": "2026-12-16T18:43:29.082819+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796643431__1796645231.json.gz",
+        "fetched": "2026-12-16T18:43:30.156184+08:00",
+        "response": "json"
+      },
+      {
+        "file": "spark-189a__nvidia_smi.gpu0_temperature__1796645231__1796646628.json.gz",
+        "fetched": "2026-12-16T18:43:30.440211+08:00",
+        "response": "json"
+      }
+    ]
+  }
+]
