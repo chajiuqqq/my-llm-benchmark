@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import summarize
 
@@ -218,8 +219,9 @@ class WorkflowTests(unittest.TestCase):
         def fake_chat(host, model, messages, max_tokens, timeout, tools=None, greedy=False,
                       seed=0, reasoning_effort="high"):
             requests.append({"max_tokens": max_tokens, "tools": tools, "reasoning_effort": reasoning_effort})
-            calls = [{"function": {"name": "get_weather", "arguments": "{}"}}] if tools else []
-            reasoning = "call get_weather" if tools else "391"
+            calls = [{"id": "call-1", "function": {"name": "get_weather",
+                      "arguments": '{"city":"Atlanta","unit":"fahrenheit"}'}}] if tools else []
+            reasoning = "" if tools else "391"
             return {"content": "" if tools else "OK", "reasoning": reasoning,
                     "tool_calls": calls, "completion_tokens": 2,
                     "degenerated": False}
@@ -231,10 +233,53 @@ class WorkflowTests(unittest.TestCase):
         finally:
             run.chat = original_chat
         self.assertEqual(result["status"], "ok")
+        self.assertTrue(result["cases"][2]["checks"]["nonempty"])
         self.assertEqual([request["reasoning_effort"] for request in requests], ["none", "high", "high"])
         self.assertEqual([request["max_tokens"] for request in requests], [8, 256, 128])
         self.assertIsNone(requests[0]["tools"])
         self.assertEqual(requests[2]["tools"][0]["function"]["name"], "get_weather")
+
+    def test_smoke_rejects_empty_or_malformed_tool_responses(self):
+        from types import SimpleNamespace
+        import run
+
+        args = SimpleNamespace(host="http://unused", model="test", max_tokens=512, request_timeout=1)
+        sample = dict(content="", reasoning="", tool_calls=[], completion_tokens=1, degenerated=False)
+        for name, arguments in [(None, None), ("unknown", '{"city":"Atlanta"}'),
+                                ("get_weather", "{"), ("get_weather", "[]"),
+                                ("get_weather", "{}"), ("get_weather", '{"city":42}')]:
+            calls = [{"id": "call-1", "function": {"name": name, "arguments": arguments}}] if name else []
+            replies = [dict(sample, content="OK"), dict(sample, content="391"), dict(sample, tool_calls=calls)]
+            with self.subTest(name=name, arguments=arguments), patch.object(run, "chat", side_effect=replies):
+                result = run.run_smoke(args)
+                self.assertEqual(result["status"], "failed")
+                checks = result["cases"][2]["checks"]
+                self.assertFalse(checks["nonempty"])
+                self.assertFalse(checks["expected_tool"])
+
+    def test_quick_agent_accepts_tool_only_output_but_not_empty_or_malformed_calls(self):
+        from types import SimpleNamespace
+        import run
+
+        args = SimpleNamespace(host="http://unused", model="test", max_tokens=512, request_timeout=1)
+        cell = run.quick_cells()[-4]
+        sample = dict(content="", reasoning="", tool_calls=[], prompt_tokens=10, completion_tokens=4,
+                      cached_tokens=0, uncached_prompt_tokens=10, decode_s=.03, ttft_s=.1, degenerated=False)
+        call = {"id": "call-1", "function": {"name": "git_diff", "arguments": "{}"}}
+        valid = dict(sample, tool_calls=[call])
+        malformed = dict(sample, tool_calls=[{"id": "bad", "function": {"name": "read_file", "arguments": "{"}}])
+        no_id = dict(sample, tool_calls=[{"function": call["function"]}])
+        for first, second, called, empty, status in [
+            (valid, valid, True, False, "ok"), (sample, valid, False, False, "ok"),
+            (no_id, sample, False, False, "ok"),
+            (sample, sample, False, True, "invalid"), (malformed, malformed, False, True, "invalid"),
+            (dict(valid, degenerated=True), valid, True, False, "invalid"),
+        ]:
+            with self.subTest(first=first, second=second), patch.object(run, "chat", side_effect=[first, second]):
+                row = run.run_quick_cell(args, cell, 1, 0)
+                self.assertEqual(row["status"], status)
+                self.assertEqual(row["tool_called"], called)
+                self.assertEqual(row["empty"], empty)
 
     def test_quick_job_runs_only_its_own_round(self):
         from types import SimpleNamespace

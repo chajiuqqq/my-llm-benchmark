@@ -148,6 +148,28 @@ def chat(host, model, messages, max_tokens, timeout, tools=None, greedy=False, s
             "content": text, "reasoning": thought, "degenerated": repeated(text) or repeated(thought)}
 
 
+def valid_tool_calls(sample, tools):
+    """Keep calls matching the benchmark's function schemas (string parameters)."""
+    schemas = {tool["function"]["name"]: tool["function"]["parameters"] for tool in tools or []}
+    valid = []
+    for call in sample.get("tool_calls") or []:
+        function = call.get("function") if isinstance(call, dict) else None
+        if not isinstance(function, dict) or not isinstance(function.get("name"), str):
+            continue
+        schema = schemas.get(function["name"])
+        if schema is None:
+            continue
+        try:
+            arguments = json.loads(function.get("arguments"))
+        except (TypeError, ValueError):
+            continue
+        if not isinstance(arguments, dict) or not set(schema["required"]).issubset(arguments):
+            continue
+        if all(isinstance(arguments[key], str) for key in arguments.keys() & schema["properties"].keys()):
+            valid.append(call)
+    return valid
+
+
 def run_smoke(args):
     weather_tool = [{"type": "function", "function": {"name": "get_weather", "description": "Get weather",
         "parameters": {"type": "object", "properties": {"city": {"type": "string"}, "unit": {"type": "string"}},
@@ -163,14 +185,15 @@ def run_smoke(args):
                           min(limit, args.max_tokens), args.request_timeout, tools=tools,
                           reasoning_effort=reasoning_effort)
             answer = result["content"] + result["reasoning"]
-            checks = {"nonempty": bool(answer.strip()), "usage": result["completion_tokens"] > 0,
+            calls = valid_tool_calls(result, tools)
+            checks = {"nonempty": bool(answer.strip() or calls), "usage": result["completion_tokens"] > 0,
                       "no_loop": not result["degenerated"]}
             if name == "text":
                 checks["expected_ok"] = result["content"].strip() == "OK"
             elif name == "arithmetic":
                 checks["expected_391"] = "391" in answer
             else:
-                checks["expected_tool"] = any(call["function"]["name"] == "get_weather" for call in result["tool_calls"])
+                checks["expected_tool"] = bool(calls)
             row.update(checks=checks, sample=result)
             row["status"] = "ok" if all(checks.values()) else "failed"
         except Exception as exc:
@@ -205,11 +228,13 @@ def run_quick_cell(args, cell, round_id, index):
                         {"role": "user", "content": cell["prompt"]}]
             first = chat(args.host, args.model, messages, args.max_tokens, args.request_timeout,
                          tools=AGENT_TOOLS, seed=1000 + index)
-            called_tool = bool(first["tool_calls"])
+            first_calls = valid_tool_calls(first, AGENT_TOOLS)
+            # Only a call with an ID can be paired with a tool result.
+            selected = next((call for call in first_calls if call.get("id")), None)
             assistant = {"role": "assistant", "content": first["content"]}
             result_message = None
-            if called_tool:
-                tool_call = {**first["tool_calls"][0], "type": "function"}
+            if selected is not None:
+                tool_call = {**selected, "type": "function"}
                 assistant["tool_calls"] = [tool_call]
                 result_message = {"role": "tool", "tool_call_id": tool_call["id"],
                                   "content": json.dumps(cell["result"])}
@@ -220,7 +245,7 @@ def run_quick_cell(args, cell, round_id, index):
             samples = [first, second]
             total_tokens = sum(sample["completion_tokens"] - 1 for sample in samples)
             total_decode = sum(sample["decode_s"] for sample in samples)
-            row.update(samples=samples, tool_called=called_tool,
+            row.update(samples=samples, tool_called=selected is not None,
                        aggregate_decode_tok_s=total_tokens / total_decode if total_decode > 0 else 0,
                        ttft_s=sum(sample["ttft_s"] for sample in samples),
                        prompt_tokens=sum(sample["prompt_tokens"] for sample in samples),
@@ -228,7 +253,8 @@ def run_quick_cell(args, cell, round_id, index):
                        uncached_prompt_tokens=sum(sample["uncached_prompt_tokens"] for sample in samples),
                        cached_tokens=sum(sample["cached_tokens"] for sample in samples),
                        degenerated=any(sample["degenerated"] for sample in samples),
-                       empty=not any((sample["content"] + sample["reasoning"]).strip() for sample in samples))
+                       empty=not (first_calls or valid_tool_calls(second, AGENT_TOOLS)
+                                  or any((sample["content"] + sample["reasoning"]).strip() for sample in samples)))
         else:
             sample = chat(args.host, args.model, cell["messages"], args.max_tokens, args.request_timeout,
                           greedy=cell["greedy"], seed=index)
