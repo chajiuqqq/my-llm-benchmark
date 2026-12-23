@@ -1,5 +1,15 @@
 # 模型运行 Profile 汇总
 
+[逐行注释示例](profile_example.json) 使用 JSONC 语法。程序读取配置时请使用标准 JSON 文件 [profiles.json](profiles.json)。
+
+[模型配置总表](profiles.json) 的顶层数组每项对应一个具体模型，`model_id` 包含量化版本，`vendor` 填写基础模型厂商，部署配置放在该项的 `profiles` 数组中。`image` 为镜像引用，`image_id` 为部署时记录的镜像 ID。`command` 默认为 `vllm serve /model`，`envs` 保存环境变量。
+
+模型和各个 profile 的 `description` 默认为空字符串。每个 profile 用 `hardware_name` 和 `engine_version` 记录硬件名称及推理引擎版本。`gpu_count` 为整组 GPU 卡数，取启动参数中的 TP × PP，存为整数。`total_vram_gb` 表示单卡标称容量（GB），GB10 按每台 128 GB 统一内存填写，双机不累加。`vram_gb` 保留部署占用估值。
+
+`args` 以完整选项名为键，参数值统一用字符串，包含数字和 JSON 文本。无值开关用布尔值 `true`，拼接命令时只追加选项名。例如 `"--no-enable-prefix-caching": true` 表示关闭前缀缓存。
+
+双机配置在同一层记录 leader，在 `worker` 中记录第二台机器的完整命令和环境变量，两端使用相同镜像。复用时需将权重挂载到 `/model`，并按实际网络调整地址和网卡。
+
 Profile 命名规则：`<backend>-<hardware>-<precision>-tp<N>-pp<M>`
 
 - `backend`：推理引擎（`vllm` / `sglang`）。
@@ -343,8 +353,9 @@ envs:
 
 ## Qwen3.6-35B-A3B-NVFP4
 
-[DGX Spark 实测配置 JSON](Qwen3.6-35B-A3B_nvfp4_profile.json) 按顺序收录 [单机 full](../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/full-20261206/deployment.md)、[双机 baseline](../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-baseline-20261215/deployment.md) 和 [双机 quick](../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-quick-20261215c/deployment.md)。同名 PP2 配置按上下文和并发区分。并发取服务槽位上限，KV 取引擎报告的整组 token 数。full 和 baseline 客户端退出码为 1，仅引用部署容量。
+[DGX Spark 实测配置 JSON](profiles.json) 按顺序收录 [单机 full](../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1/full-20261206/deployment.md)、[双机 baseline](../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-baseline-20261215/deployment.md) 和 [双机 quick](../logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-quick-20261215c/deployment.md)。同名 PP2 配置按上下文和并发区分。并发取服务槽位上限，KV 取引擎报告的整组 token 数。full 和 baseline 客户端退出码为 1，仅引用部署容量。
 
+- JSON 保留实测启动参数。三组实测均关闭前缀缓存，单机 CUDA Graph 捕获上限为 256。下方推荐配置开启前缀缓存，单机捕获上限为 64。
 - 模型大小按单机 server.log 的 checkpoint 21.82 GiB 换算为十进制 GB。实际权重来源为 ModelScope nv-community，HF 链接指向 NVIDIA 对应版本。
 - memory_gb 暂填 16。GB10 使用统一内存，nvidia-smi 无独立显存读数。vram_gb 沿用部署日志的 GiB 口径，按单卡（PP2 取 leader）启动时可用量减去预热后可用量，再加上 KV 扩容增量，四舍五入。该估值不宜与 memory_gb 直接相加。
 

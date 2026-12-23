@@ -41,6 +41,8 @@ LLM 推理性能基准仓库：部署脚本、测试脚本、测试日志与汇�
 
 ## Benchmark 流程
 
+准确率、代码执行和桌面任务见[能力评测运行与接入方案](EVALUATION.md)，其中包含现有 GPQA 和 MMLU-Pro 入口。
+
 以下流程根据已有测试报告与 `benchmark/README.md` 总结，完整口径以
 `benchmark/README.md` 为准。
 

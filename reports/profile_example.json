@@ -1,0 +1,240 @@
+[ // 模型列表
+  { // 模型信息
+    "model_id": "Qwen3.6-35B-A3B-NVFP4", // 包含量化版本的模型标识
+    "vendor": "Qwen", // 基础模型厂商
+    "description": "支持多轮对话、推理和工具调用，可在连续追问中结合前文作答，也可根据问题请求外部工具。", // 模型能力简介
+    "input_types": [ // 支持的输入类型
+      "text", // 文本输入
+      "image", // 图像输入
+      "video" // 视频输入
+    ], // 输入类型列表结束
+    "output_types": [ // 支持的输出类型
+      "text" // 文本输出
+    ], // 输出类型列表结束
+    "architecture": "MoE", // 模型架构，MoE 表示混合专家
+    "parameters_b": 35, // 总参数量，单位为十亿
+    "active_parameters_b": 3, // 每个 token 激活的参数量，单位为十亿
+    "max_context_length": 262144, // 模型原生上下文上限，单位为 token
+    "precision": "nvfp4", // 权重精度
+    "model_size_gb": 23.43, // 权重大小，单位为十进制 GB
+    "hf_repo_id": "nvidia/Qwen3.6-35B-A3B-NVFP4", // Hugging Face 仓库标识，格式为组织或用户名/模型仓库名
+    "hf_url": "https://huggingface.co/nvidia/Qwen3.6-35B-A3B-NVFP4", // Hugging Face 对应模型地址
+    "modelscope_repo_id": "nv-community/Qwen3.6-35B-A3B-NVFP4", // ModelScope 仓库标识，格式为组织或用户名/模型仓库名
+    "modelscope_url": "https://modelscope.cn/models/nv-community/Qwen3.6-35B-A3B-NVFP4", // ModelScope 实测权重来源
+    "profiles": [ // 部署配置列表
+      { // 部署配置
+        "profile_name": "vllm-gb10-nvfp4-tp1-pp1", // 配置名称，依次包含引擎、硬件、精度、TP 和 PP
+        "description": "适合日常办公，例如同时处理2个邮件起草或通知润色请求。", // 部署配置的适用场景
+        "hardware_name": "NVIDIA GB10", // 单卡型号
+        "gpu_count": 1, // 整组 GPU 卡数，取 TP × PP
+        "engine_version": "vLLM 0.34.0", // 引擎名称与版本
+        "total_vram_gb": 128, // 单卡标称容量，GB10 按统一内存填写，单位为 GB
+        "max_context_length": 262144, // 本次部署的上下文上限，单位为 token
+        "max_concurrency": 64, // 服务允许同时运行的序列数上限
+        "kv_cache_tokens": 1985248, // 引擎实测的整组 KV 缓存容量，单位为 token
+        "memory_gb": 16, // 主机内存暂定值，单位为 GB
+        "vram_gb": 71, // 单卡占用估值，按日志 GiB 取整，双机取主节点
+        "image": "vllm/vllm-openai:latest", // 容器镜像名称与标签
+        "image_id": "sha256:32e2f3115d88f8ffb6500dfa5f0cf3d1e6b8ee1d8495edd3f7137c32b680042e", // 实际部署的镜像 ID
+        "command": "vllm serve /model", // 容器内基础命令，/model 为权重挂载目录
+        "args": { // 启动参数映射，有值参数用字符串，无值开关用 true
+          "--served-model-name": "Qwen3.6-35B-A3B", // API 对外提供的模型名称
+          "--tensor-parallel-size": "1", // 张量并行度 TP
+          "--pipeline-parallel-size": "1", // 流水线并行度 PP
+          "--max-model-len": "262144", // 单请求输入和输出总长度上限，单位为 token
+          "--max-num-seqs": "64", // 同时调度的序列数上限
+          "--max-num-batched-tokens": "8192", // 每步调度的 token 数上限
+          "--gpu-memory-utilization": "0.6", // 引擎可用的单卡内存比例
+          "--no-enable-prefix-caching": true, // 关闭前缀缓存
+          "--max-cudagraph-capture-size": "256", // CUDA Graph 捕获的最大批次规模
+          "--speculative-config": "{\"method\":\"mtp\",\"num_speculative_tokens\":3}", // 推测解码配置，以 JSON 字符串传入，此处为 MTP 每步预测 3 个 token
+          "--trust-remote-code": true // 允许执行模型仓库自定义代码
+        }, // 启动参数结束
+        "envs": { // 容器环境变量，值均为字符串
+          "HF_HUB_OFFLINE": "1", // 启用 Hugging Face Hub 离线模式
+          "TRANSFORMERS_OFFLINE": "1" // 启用 Transformers 离线模式
+        } // 环境变量结束
+      }, // 部署配置结束
+      { // 部署配置
+        "profile_name": "vllm-gb10-nvfp4-tp1-pp2", // 配置名称，依次包含引擎、硬件、精度、TP 和 PP
+        "description": "", // 部署配置的适用场景
+        "hardware_name": "NVIDIA GB10", // 单卡型号
+        "gpu_count": 2, // 整组 GPU 卡数，取 TP × PP
+        "engine_version": "vLLM 0.34.0", // 引擎名称与版本
+        "total_vram_gb": 128, // 单卡标称容量，GB10 按统一内存填写，单位为 GB
+        "max_context_length": 135168, // 本次部署的上下文上限，单位为 token
+        "max_concurrency": 32, // 服务允许同时运行的序列数上限
+        "kv_cache_tokens": 4962144, // 引擎实测的整组 KV 缓存容量，单位为 token
+        "memory_gb": 16, // 主机内存暂定值，单位为 GB
+        "vram_gb": 66, // 单卡占用估值，按日志 GiB 取整，双机取主节点
+        "image": "vllm/vllm-openai:latest", // 容器镜像名称与标签
+        "image_id": "sha256:32e2f3115d88f8ffb6500dfa5f0cf3d1e6b8ee1d8495edd3f7137c32b680042e", // 实际部署的镜像 ID
+        "command": "vllm serve /model", // 容器内基础命令，/model 为权重挂载目录
+        "args": { // 启动参数映射，有值参数用字符串，无值开关用 true
+          "--served-model-name": "Qwen3.6-35B-A3B", // API 对外提供的模型名称
+          "--distributed-executor-backend": "mp", // 分布式执行后端，mp 表示多进程
+          "--nnodes": "2", // 参与推理的节点总数
+          "--node-rank": "0", // 当前节点编号，从 0 开始
+          "--master-addr": "10.100.32.1", // 分布式初始化的主节点地址
+          "--master-port": "29501", // 分布式初始化的主节点端口
+          "--tensor-parallel-size": "1", // 张量并行度 TP
+          "--pipeline-parallel-size": "2", // 流水线并行度 PP
+          "--gpu-memory-utilization": "0.55", // 引擎可用的单卡内存比例
+          "--max-model-len": "135168", // 单请求输入和输出总长度上限，单位为 token
+          "--max-num-batched-tokens": "8192", // 每步调度的 token 数上限
+          "--no-enable-prefix-caching": true, // 关闭前缀缓存
+          "--max-num-seqs": "32", // 同时调度的序列数上限
+          "--enforce-eager": true, // 强制即时执行，禁用 CUDA Graph
+          "--enable-auto-tool-choice": true, // 允许模型自动选择工具
+          "--tool-call-parser": "qwen3_xml", // 工具调用解析器
+          "--host": "127.0.0.1", // API 监听地址，127.0.0.1 仅限本机
+          "--port": "18000" // API 监听端口
+        }, // 启动参数结束
+        "envs": { // 容器环境变量，值均为字符串
+          "HF_HUB_OFFLINE": "1", // 启用 Hugging Face Hub 离线模式
+          "NCCL_NET": "IB", // NCCL 网络传输后端
+          "NCCL_IB_DISABLE": "0", // 是否禁用 IB/RoCE 传输，0 表示允许
+          "NCCL_IB_HCA": "=rocep1s0f0:1,roceP2p1s0f0:1", // RDMA 网卡及端口，前导等号表示精确匹配
+          "NCCL_IB_GID_INDEX": "3", // RoCE 通信的 GID 表索引
+          "NCCL_CROSS_NIC": "0", // 是否允许同一通信环或树跨网卡，0 表示禁用
+          "NCCL_IB_MERGE_NICS": "1", // 是否合并双端口网卡，1 表示启用
+          "NCCL_SOCKET_IFNAME": "=enp1s0f0np0", // NCCL 套接字网络接口
+          "GLOO_SOCKET_IFNAME": "enp1s0f0np0", // Gloo 通信网络接口
+          "NCCL_DEBUG": "INFO", // NCCL 日志级别
+          "PARALLEL_MODE": "pp2", // 部署脚本选择的并行模式，pp2 表示两级流水线
+          "VLLM_HOST_IP": "10.100.32.1", // 当前节点用于 vLLM 内部通信的 IP 地址
+          "LWS_GROUP_SIZE": "2", // LeaderWorkerSet 组内 Pod 总数，包含主节点
+          "LWS_WORKER_INDEX": "0" // 组内 Pod 编号，0 为主节点，1 为工作节点
+        }, // 环境变量结束
+        "worker": { // 双机的工作节点配置，沿用主节点镜像
+          "command": "vllm serve /model", // 容器内基础命令，/model 为权重挂载目录
+          "args": { // 启动参数映射，有值参数用字符串，无值开关用 true
+            "--served-model-name": "Qwen3.6-35B-A3B", // API 对外提供的模型名称
+            "--distributed-executor-backend": "mp", // 分布式执行后端，mp 表示多进程
+            "--nnodes": "2", // 参与推理的节点总数
+            "--node-rank": "1", // 当前节点编号，从 0 开始
+            "--master-addr": "10.100.32.1", // 分布式初始化的主节点地址
+            "--master-port": "29501", // 分布式初始化的主节点端口
+            "--tensor-parallel-size": "1", // 张量并行度 TP
+            "--pipeline-parallel-size": "2", // 流水线并行度 PP
+            "--gpu-memory-utilization": "0.55", // 引擎可用的单卡内存比例
+            "--max-model-len": "135168", // 单请求输入和输出总长度上限，单位为 token
+            "--max-num-batched-tokens": "8192", // 每步调度的 token 数上限
+            "--no-enable-prefix-caching": true, // 关闭前缀缓存
+            "--max-num-seqs": "32", // 同时调度的序列数上限
+            "--enforce-eager": true, // 强制即时执行，禁用 CUDA Graph
+            "--enable-auto-tool-choice": true, // 允许模型自动选择工具
+            "--tool-call-parser": "qwen3_xml", // 工具调用解析器
+            "--headless": true // 工作节点仅参与计算，不启动 API 服务
+          }, // 启动参数结束
+          "envs": { // 容器环境变量，值均为字符串
+            "HF_HUB_OFFLINE": "1", // 启用 Hugging Face Hub 离线模式
+            "NCCL_NET": "IB", // NCCL 网络传输后端
+            "NCCL_IB_DISABLE": "0", // 是否禁用 IB/RoCE 传输，0 表示允许
+            "NCCL_IB_HCA": "=rocep1s0f0:1,roceP2p1s0f0:1", // RDMA 网卡及端口，前导等号表示精确匹配
+            "NCCL_IB_GID_INDEX": "3", // RoCE 通信的 GID 表索引
+            "NCCL_CROSS_NIC": "0", // 是否允许同一通信环或树跨网卡，0 表示禁用
+            "NCCL_IB_MERGE_NICS": "1", // 是否合并双端口网卡，1 表示启用
+            "NCCL_SOCKET_IFNAME": "=enp1s0f0np0", // NCCL 套接字网络接口
+            "GLOO_SOCKET_IFNAME": "enp1s0f0np0", // Gloo 通信网络接口
+            "NCCL_DEBUG": "INFO", // NCCL 日志级别
+            "PARALLEL_MODE": "pp2", // 部署脚本选择的并行模式，pp2 表示两级流水线
+            "VLLM_HOST_IP": "10.100.32.2", // 当前节点用于 vLLM 内部通信的 IP 地址
+            "LWS_GROUP_SIZE": "2", // LeaderWorkerSet 组内 Pod 总数，包含主节点
+            "LWS_WORKER_INDEX": "1" // 组内 Pod 编号，0 为主节点，1 为工作节点
+          } // 环境变量结束
+        } // 工作节点配置结束
+      }, // 部署配置结束
+      { // 部署配置
+        "profile_name": "vllm-gb10-nvfp4-tp1-pp2", // 配置名称，依次包含引擎、硬件、精度、TP 和 PP
+        "description": "", // 部署配置的适用场景
+        "hardware_name": "NVIDIA GB10", // 单卡型号
+        "gpu_count": 2, // 整组 GPU 卡数，取 TP × PP
+        "engine_version": "vLLM 0.34.0", // 引擎名称与版本
+        "total_vram_gb": 128, // 单卡标称容量，GB10 按统一内存填写，单位为 GB
+        "max_context_length": 8192, // 本次部署的上下文上限，单位为 token
+        "max_concurrency": 2, // 服务允许同时运行的序列数上限
+        "kv_cache_tokens": 3516602, // 引擎实测的整组 KV 缓存容量，单位为 token
+        "memory_gb": 16, // 主机内存暂定值，单位为 GB
+        "vram_gb": 66, // 单卡占用估值，按日志 GiB 取整，双机取主节点
+        "image": "vllm/vllm-openai:latest", // 容器镜像名称与标签
+        "image_id": "sha256:32e2f3115d88f8ffb6500dfa5f0cf3d1e6b8ee1d8495edd3f7137c32b680042e", // 实际部署的镜像 ID
+        "command": "vllm serve /model", // 容器内基础命令，/model 为权重挂载目录
+        "args": { // 启动参数映射，有值参数用字符串，无值开关用 true
+          "--served-model-name": "Qwen3.6-35B-A3B", // API 对外提供的模型名称
+          "--distributed-executor-backend": "mp", // 分布式执行后端，mp 表示多进程
+          "--nnodes": "2", // 参与推理的节点总数
+          "--node-rank": "0", // 当前节点编号，从 0 开始
+          "--master-addr": "10.100.32.1", // 分布式初始化的主节点地址
+          "--master-port": "29501", // 分布式初始化的主节点端口
+          "--tensor-parallel-size": "1", // 张量并行度 TP
+          "--pipeline-parallel-size": "2", // 流水线并行度 PP
+          "--gpu-memory-utilization": "0.55", // 引擎可用的单卡内存比例
+          "--max-model-len": "8192", // 单请求输入和输出总长度上限，单位为 token
+          "--max-num-batched-tokens": "8192", // 每步调度的 token 数上限
+          "--no-enable-prefix-caching": true, // 关闭前缀缓存
+          "--max-num-seqs": "2", // 同时调度的序列数上限
+          "--enforce-eager": true, // 强制即时执行，禁用 CUDA Graph
+          "--enable-auto-tool-choice": true, // 允许模型自动选择工具
+          "--tool-call-parser": "qwen3_xml", // 工具调用解析器
+          "--host": "127.0.0.1", // API 监听地址，127.0.0.1 仅限本机
+          "--port": "18000" // API 监听端口
+        }, // 启动参数结束
+        "envs": { // 容器环境变量，值均为字符串
+          "HF_HUB_OFFLINE": "1", // 启用 Hugging Face Hub 离线模式
+          "NCCL_NET": "IB", // NCCL 网络传输后端
+          "NCCL_IB_DISABLE": "0", // 是否禁用 IB/RoCE 传输，0 表示允许
+          "NCCL_IB_HCA": "=rocep1s0f0:1,roceP2p1s0f0:1", // RDMA 网卡及端口，前导等号表示精确匹配
+          "NCCL_IB_GID_INDEX": "3", // RoCE 通信的 GID 表索引
+          "NCCL_CROSS_NIC": "0", // 是否允许同一通信环或树跨网卡，0 表示禁用
+          "NCCL_IB_MERGE_NICS": "1", // 是否合并双端口网卡，1 表示启用
+          "NCCL_SOCKET_IFNAME": "=enp1s0f0np0", // NCCL 套接字网络接口
+          "GLOO_SOCKET_IFNAME": "enp1s0f0np0", // Gloo 通信网络接口
+          "NCCL_DEBUG": "INFO", // NCCL 日志级别
+          "PARALLEL_MODE": "pp2", // 部署脚本选择的并行模式，pp2 表示两级流水线
+          "VLLM_HOST_IP": "10.100.32.1", // 当前节点用于 vLLM 内部通信的 IP 地址
+          "LWS_GROUP_SIZE": "2", // LeaderWorkerSet 组内 Pod 总数，包含主节点
+          "LWS_WORKER_INDEX": "0" // 组内 Pod 编号，0 为主节点，1 为工作节点
+        }, // 环境变量结束
+        "worker": { // 双机的工作节点配置，沿用主节点镜像
+          "command": "vllm serve /model", // 容器内基础命令，/model 为权重挂载目录
+          "args": { // 启动参数映射，有值参数用字符串，无值开关用 true
+            "--served-model-name": "Qwen3.6-35B-A3B", // API 对外提供的模型名称
+            "--distributed-executor-backend": "mp", // 分布式执行后端，mp 表示多进程
+            "--nnodes": "2", // 参与推理的节点总数
+            "--node-rank": "1", // 当前节点编号，从 0 开始
+            "--master-addr": "10.100.32.1", // 分布式初始化的主节点地址
+            "--master-port": "29501", // 分布式初始化的主节点端口
+            "--tensor-parallel-size": "1", // 张量并行度 TP
+            "--pipeline-parallel-size": "2", // 流水线并行度 PP
+            "--gpu-memory-utilization": "0.55", // 引擎可用的单卡内存比例
+            "--max-model-len": "8192", // 单请求输入和输出总长度上限，单位为 token
+            "--max-num-batched-tokens": "8192", // 每步调度的 token 数上限
+            "--no-enable-prefix-caching": true, // 关闭前缀缓存
+            "--max-num-seqs": "2", // 同时调度的序列数上限
+            "--enforce-eager": true, // 强制即时执行，禁用 CUDA Graph
+            "--enable-auto-tool-choice": true, // 允许模型自动选择工具
+            "--tool-call-parser": "qwen3_xml", // 工具调用解析器
+            "--headless": true // 工作节点仅参与计算，不启动 API 服务
+          }, // 启动参数结束
+          "envs": { // 容器环境变量，值均为字符串
+            "HF_HUB_OFFLINE": "1", // 启用 Hugging Face Hub 离线模式
+            "NCCL_NET": "IB", // NCCL 网络传输后端
+            "NCCL_IB_DISABLE": "0", // 是否禁用 IB/RoCE 传输，0 表示允许
+            "NCCL_IB_HCA": "=rocep1s0f0:1,roceP2p1s0f0:1", // RDMA 网卡及端口，前导等号表示精确匹配
+            "NCCL_IB_GID_INDEX": "3", // RoCE 通信的 GID 表索引
+            "NCCL_CROSS_NIC": "0", // 是否允许同一通信环或树跨网卡，0 表示禁用
+            "NCCL_IB_MERGE_NICS": "1", // 是否合并双端口网卡，1 表示启用
+            "NCCL_SOCKET_IFNAME": "=enp1s0f0np0", // NCCL 套接字网络接口
+            "GLOO_SOCKET_IFNAME": "enp1s0f0np0", // Gloo 通信网络接口
+            "NCCL_DEBUG": "INFO", // NCCL 日志级别
+            "PARALLEL_MODE": "pp2", // 部署脚本选择的并行模式，pp2 表示两级流水线
+            "VLLM_HOST_IP": "10.100.32.2", // 当前节点用于 vLLM 内部通信的 IP 地址
+            "LWS_GROUP_SIZE": "2", // LeaderWorkerSet 组内 Pod 总数，包含主节点
+            "LWS_WORKER_INDEX": "1" // 组内 Pod 编号，0 为主节点，1 为工作节点
+          } // 环境变量结束
+        } // 工作节点配置结束
+      } // 部署配置结束
+    ] // 部署配置列表结束
+  } // 模型信息结束
+] // 模型列表结束
