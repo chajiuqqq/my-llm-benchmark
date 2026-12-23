@@ -1,0 +1,99 @@
+{
+  "record": "gb300-glm5.3-nvfp4-vllm-tp1-pp1",
+  "round_dir": "smoke-quick-20261221",
+  "status": "incomplete",
+  "test_start_time": "2026-12-21T17:43:53+08:00",
+  "test_end_time": "2026-12-21T18:08:54+08:00",
+  "exit_code": 130,
+  "deployment": {
+    "method": "docker run",
+    "container": "glm53-nvfp4-gb300-tp1",
+    "image": "docker.1ms.run/vllm/vllm-openai:latest",
+    "image_id": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "base_image": "docker.1ms.run/vllm/vllm-openai:latest",
+    "base_image_digest": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "vllm_version": "0.34.0",
+    "network": "host",
+    "port": 8000,
+    "api": "http://127.0.0.1:8000",
+    "start_script": "deployment/glm53-nvfp4-gb300-tp1-start.sh"
+  },
+  "host": {
+    "hostname": "gb3admin",
+    "ip": "172.200.9.163",
+    "arch": "aarch64",
+    "gpus": "1 x NVIDIA GB300 (256703 MiB)",
+    "driver": "595.58.03",
+    "nvlink": false
+  },
+  "weights": {
+    "path": "/data/GLM-5.3-NVFP4",
+    "repo": "nvidia/GLM-5.3-NVFP4",
+    "architecture": "GlmMoeDsaForCausalLM (glm_moe_dsa)",
+    "mount": "bind, read-only",
+    "hf_hub_offline": true,
+    "shards": 50,
+    "size_gib": 432.3,
+    "quantization": "ModelOpt mixed: FP8 dense (layers 0-2 + gate_up_proj) + NVFP4 routed experts (group_size 16); exclude model.layers.78*",
+    "kv_cache_scheme": "fp8_e4m3"
+  },
+  "startup_args": {
+    "tensor_parallel_size": "1",
+    "pipeline_parallel_size": "1",
+    "max_model_len": "131072",
+    "max_num_seqs": "16",
+    "max_num_batched_tokens": "8192",
+    "gpu_memory_utilization": "0.88",
+    "cpu_offload_gb": "245.0",
+    "offload_backend": "uva",
+    "kv_cache_dtype": "fp8_e4m3",
+    "enable_prefix_caching": "False",
+    "attention_backend": "FLASHINFER_MLA_SPARSE",
+    "moe_backend": "flashinfer_trtllm"
+  },
+  "speculative_decoding": {
+    "enabled": false,
+    "note": "单卡 TP1，无 DFlash2 草稿；社区配方需要 PP2 双机"
+  },
+  "readiness": {
+    "startup_to_ready_seconds": null,
+    "models_check": false,
+    "smoke_check": false,
+    "kv_cache_tokens": null,
+    "max_model_len_reported": 131072
+  },
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "after_ready",
+      "during_test",
+      "after_cleanup"
+    ]
+  },
+  "benchmark": {
+    "modes": [
+      "smoke",
+      "quick"
+    ],
+    "rounds": 3,
+    "max_tokens": 512,
+    "model_context_limit": 131072,
+    "smoke_result_dir": "results",
+    "quick_result_dir": "results-quick",
+    "client_exit_code": null
+  },
+  "maintenance": {
+    "evicted": [],
+    "note": "本轮开始时 GPU 空闲、无容器运行，未做腾退；容器由外层流程启停",
+    "log": "maintenance.log"
+  },
+  "sources": [
+    "results/manifest.json",
+    "results-quick/manifest.json",
+    "evidence/server.log",
+    "gpu-memory.log",
+    "evidence/models.json",
+    "evidence/smoke-text.json"
+  ]
+}

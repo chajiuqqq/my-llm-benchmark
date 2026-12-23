@@ -1,0 +1,22 @@
+### GLM-5.3-NVFP4 quick 轮 / gb300-glm5.3-nvfp4-vllm-tp1-pp1 / quick-20261221
+# 腾退与恢复记录。本轮开始时服务容器 glm53-nvfp4-gb300-tp1 已在运行（由
+# deployment/glm53-nvfp4-gb300-tp1-start.sh 启动），未停用或缩容任何其他 deployment。
+#
+# 时点记录：
+# - 测试前：容器运行中，GPU 216346 MiB（服务占用），无其他容器。
+# - 测试：bench.sh smoke → quick（ALLOW_QUICK_WITHOUT_SMOKE=1）。
+# - 清理：docker stop/rm glm53-nvfp4-gb300-tp1。
+
+### 2026-12-21T18:35:21+08:00 清理与恢复 ###
+容器停止并移除：
+glm53-nvfp4-gb300-tp1
+stop exit=0
+glm53-nvfp4-gb300-tp1
+rm exit=0
+残留容器：无（`docker ps -a` 为空）
+
+清理后 GPU 占用 28256 MiB，无进程持有（`nvidia-smi --query-compute-apps` 为空）。
+本轮部署前该卡为空闲 ~1 GiB，因此这约 27 GiB 是失败容器退出后未被驱动回收的显存泄漏，
+与 logging/gb300-deepseek-v4-flash-0731-nvfp4-vllm-tp1-pp1/README.md 记录的
+「桌面环境占约 9.7 GiB 拿不回来（驱动泄漏）」同源。未执行 `nvidia-smi --gpu-reset`，
+恢复操作留给用户。after_cleanup 时点已写入 gpu-memory.log。

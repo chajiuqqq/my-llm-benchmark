@@ -1,0 +1,8 @@
+### GLM-5.3-NVFP4 smoke+quick / gb300-glm5.3-nvfp4-vllm-tp1-pp1 / smoke-quick-20261221
+# 腾退与恢复记录。本轮部署前 GPU 空闲、无运行容器，未停用或缩容任何 deployment。
+#
+# 时点记录：
+# - 部署前：`sg docker -c 'docker ps'` 无运行容器；nvidia-smi 仅 ~1 GiB 占用（空闲）。
+# - 部署：deployment/glm53-nvfp4-gb300-tp1-start.sh 启动 glm53-nvfp4-gb300-tp1。
+# - 测试：bench.sh smoke → quick。
+# - 清理：docker stop/rm glm53-nvfp4-gb300-tp1，恢复空闲。

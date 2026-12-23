@@ -1,0 +1,95 @@
+{
+  "mode": "smoke",
+  "model": "GLM-5.3-NVFP4",
+  "rounds": 1,
+  "max_tokens": 512,
+  "cases": [
+    {
+      "name": "text",
+      "status": "failed",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_ok": false
+      },
+      "sample": {
+        "prompt_tokens": 20,
+        "completion_tokens": 8,
+        "cached_tokens": 0,
+        "ttft_s": 3.2777486611157656,
+        "uncached_prompt_tokens": 20,
+        "prefill_tok_s": 6.101749117393241,
+        "decode_tok_s": 11.812738685491015,
+        "decode_s": 0.592580618802458,
+        "wall_s": 3.8704916490241885,
+        "finish_reason": "length",
+        "tool_calls": [],
+        "content": "",
+        "reasoning": "The user wants me to reply with exactly",
+        "degenerated": false
+      }
+    },
+    {
+      "name": "arithmetic",
+      "status": "ok",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_391": true
+      },
+      "sample": {
+        "prompt_tokens": 23,
+        "completion_tokens": 11,
+        "cached_tokens": 0,
+        "ttft_s": 0.35014406219124794,
+        "uncached_prompt_tokens": 23,
+        "prefill_tok_s": 65.68724843158256,
+        "decode_tok_s": 13.082827835212814,
+        "decode_s": 0.7643607426434755,
+        "wall_s": 1.1996836331672966,
+        "finish_reason": "stop",
+        "tool_calls": [],
+        "content": "391",
+        "reasoning": "17*23 = 391",
+        "degenerated": false
+      }
+    },
+    {
+      "name": "tool",
+      "status": "failed",
+      "checks": {
+        "nonempty": false,
+        "usage": true,
+        "no_loop": true,
+        "expected_tool": true
+      },
+      "sample": {
+        "prompt_tokens": 169,
+        "completion_tokens": 19,
+        "cached_tokens": 0,
+        "ttft_s": 1.7070774920284748,
+        "uncached_prompt_tokens": 169,
+        "prefill_tok_s": 98.9996065141611,
+        "decode_tok_s": 16.285875010350804,
+        "decode_s": 1.105252250097692,
+        "wall_s": 2.8976746178232133,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-9e8b1dbb1a352132",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"city\": \"Atlanta\", \"unit\": \"fahrenheit\"}"
+            }
+          }
+        ],
+        "content": "",
+        "reasoning": "",
+        "degenerated": false
+      }
+    }
+  ],
+  "status": "failed"
+}
