@@ -10,7 +10,7 @@ import statistics
 from run import parse_context
 
 
-FLAGS = ("num_errors", "capacity_limited", "underfilled", "warmup_timed_out", "loop_detected", "failure_reason")
+FLAGS = ("num_errors", "warmup_timed_out", "loop_detected", "failure_reason")
 METRICS = {"aggregate_tps": "aggregate_tps", "per_user_tps": "output_tps_per_user_avg",
            "tpot_avg_ms": "inter_token_latency_avg", "tpot_p50_ms": "inter_token_latency_p50",
            "tpot_p90_ms": "inter_token_latency_p90", "ttft_p50_ms": "ttft_p50",
@@ -77,12 +77,8 @@ def collect(root):
                            if number(sample.get("ttft")) and sample["ttft"] > 0
                            and sample.get("input_tokens", 0) > sample.get("cached_tokens", 0)]
                 row["prefill_tok_s"] = statistics.median(prefill) if prefill else None
-            for key in ("aggregate_tps", "per_user_tps", "tpot_avg_ms", "tpot_p50_ms", "tpot_p90_ms",
-                        "input_tokens", "effective_concurrency"):
-                if not number(row[key]) or row[key] <= 0:
-                    problems.append(f"missing/nonpositive {key}")
-            if number(row["effective_concurrency"]) and concurrency and row["effective_concurrency"] < concurrency * .95:
-                problems.append("effective concurrency <95% of target")
+            if not number(row["input_tokens"]) or row["input_tokens"] <= 0:
+                problems.append("missing/nonpositive input_tokens")
             if manifest and number(row["input_tokens"]):
                 settings = manifest["settings"]
                 if row["input_tokens"] + settings["max_tokens"] > settings["model_context_limit"]:
@@ -92,7 +88,32 @@ def collect(root):
             if (job["file"].startswith(("baseline", "peak"))
                     and number(row["cached_tokens"]) and row["cached_tokens"] > 0):
                 problems.append("unique-prefix baseline reused cached prompt tokens")
+
+            # TTFT describes requests that produced tokens, even if the
+            # scheduler could not maintain the requested decode concurrency.
+            ttft_problems = problems.copy()
+            if not number(row["ttft_p50_ms"]) or row["ttft_p50_ms"] <= 0:
+                ttft_problems.append("missing/nonpositive ttft_p50_ms")
+            if cell.get("request_count") == 0:
+                ttft_problems.append("no generated requests")
+                problems.append("no generated requests")
+
+            problems += [f"{flag}={cell[flag]}" for flag in ("capacity_limited", "underfilled")
+                         if cell.get(flag)]
+            for key in ("aggregate_tps", "per_user_tps", "tpot_avg_ms", "tpot_p50_ms", "tpot_p90_ms",
+                        "effective_concurrency"):
+                if not number(row[key]) or row[key] <= 0:
+                    problems.append(f"missing/nonpositive {key}")
+            # At C1 a scheduler scrape can fall between consecutive requests.
+            if concurrency == 1:
+                if any(number(cell.get(k)) and cell[k] > 0
+                       for k in ("avg_queue_reqs", "max_queue_reqs", "queue_fraction")):
+                    problems.append("queued requests at C1")
+            elif (concurrency and concurrency > 1 and number(row["effective_concurrency"])
+                  and row["effective_concurrency"] < concurrency * .95):
+                problems.append("effective concurrency <95% of target")
             row["status"] = "; ".join(problems) if problems else "ok"
+            row["ttft_status"] = "; ".join(ttft_problems) if ttft_problems else "ok"
             rows.append(row)
     return rows
 
@@ -136,11 +157,12 @@ def collect_quick(root):
     return rows
 
 
-def smoke_errors(root):
+def smoke_report(root):
     manifest_path = root / "manifest.json"
     if not manifest_path.exists():
-        return []
+        return "", []
     errors = []
+    lines = []
     for job in json.loads(manifest_path.read_text())["jobs"]:
         if job.get("mode") != "smoke":
             continue
@@ -148,12 +170,15 @@ def smoke_errors(root):
             errors.append(f"{job['file']}: {job.get('error') or 'smoke failed'}")
         try:
             data = json.loads((root / job["file"]).read_text())
+            if not data["cases"] or data.get("status", "ok") != "ok":
+                errors.append(f"{job['file']}: smoke failed or missing cases")
             for case in data["cases"]:
+                lines.append(f"- {case['name']}: {case.get('status', 'missing')}")
                 if case.get("status") != "ok":
                     errors.append(f"{job['file']} / {case['name']}: {case.get('error') or case.get('checks')}")
         except (OSError, ValueError, KeyError, TypeError) as exc:
             errors.append(f"{job['file']}: {exc}")
-    return errors
+    return ("## Smoke\n\n" + "\n".join(lines) + "\n\n" if lines else ""), errors
 
 
 def quick_report(rows):
@@ -232,7 +257,7 @@ def report(rows):
         if all(s["status"] == "ok" for s in samples):
             medians[key] = {metric: statistics.median([s[metric] for s in samples if number(s[metric])])
                             for metric in METRICS if any(number(s[metric]) for s in samples)}
-    lines = ["# Decode 上下文基准", "", "每格为各轮统计值的中位数；任一轮无效则整格标记 INVALID，原始值保留在 samples.csv。",
+    lines = ["# Decode 上下文基准", "", "Decode 与 TTFT 分别取各轮中位数，各自要求全部轮次有效。C1 不应用 95% 并发门槛。原始值见 samples.csv。",
              "TPOT 来自 inter_token_latency（排除 TTFT），单请求 TPS 来自 output_tps_per_user；合计 TPS 使用稳态窗口。",
              "Prefill tok/s 为请求未缓存输入 tokens / TTFT 的中位数，包含排队与网络开销，不是纯服务端 prefill 内核速率。",
              "TPOT p50/p90 是请求平均 TPOT 的分位数，再跨轮取中位数；不是所有 token 间隔的分位数。", "",
@@ -252,6 +277,17 @@ def report(rows):
                                                 "per_user_tps", "tpot_avg_ms", "tpot_p50_ms", "tpot_p90_ms")]
         lines.append(f"| {label} | {context} | {concurrency} | {len(samples)} | " + " | ".join(metrics)
                      + f" | {tps_delta} | {tpot_delta} | {'ok' if values else 'INVALID'} |")
+    lines += ["", "## 首字延迟", "",
+              "TTFT 统计已生成 token 的请求，包含排队时间。Decode 未通过时，仅供观察，不能代表目标并发下的稳态表现。", "",
+              "| 场景 | 目标输入 | 并发 | 有效轮次 | TTFT p50 ms | TTFT 状态 | Decode 状态 |",
+              "|---|---:|---:|---:|---:|---|---|"]
+    for key, samples in groups.items():
+        label, context, concurrency = key
+        times = [s["ttft_p50_ms"] for s in samples if s["ttft_status"] == "ok"]
+        valid = len(times) == len(samples)
+        value = fmt(statistics.median(times)) if valid else "—"
+        lines.append(f"| {label} | {context} | {concurrency} | {len(times)}/{len(samples)} | {value} | "
+                     f"{'ok' if valid else '缺失或无效'} | {'ok' if key in medians else 'INVALID'} |")
     invalid = [row for row in rows if row["status"] != "ok"]
     reduced = []
     for label, ctx in sorted({(row["label"], row["context_tokens"]) for row in rows
@@ -272,19 +308,22 @@ def report(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--output-dir", type=Path, help="Write samples.csv and summary.md here instead of the input directory")
     args = parser.parse_args()
+    output = args.output_dir or args.directory
     rows = collect(args.directory)
     quick_rows = collect_quick(args.directory)
-    smoke_failures = smoke_errors(args.directory)
-    if not rows and not quick_rows and not smoke_failures:
+    smoke_summary, smoke_failures = smoke_report(args.directory)
+    if not rows and not quick_rows and not smoke_summary and not smoke_failures:
         parser.error("no decode results found")
     all_rows = rows + quick_rows
     fieldnames = list(dict.fromkeys(key for row in all_rows for key in row))
-    with (args.directory / "samples.csv").open("w", newline="") as handle:
+    output.mkdir(parents=True, exist_ok=True)
+    with (output / "samples.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(all_rows)
-    summary = report(rows)
+    summary = smoke_summary + (report(rows) if rows else "")
     summary += quick_report(quick_rows)
     errors = prefill_errors(args.directory)
     errors += smoke_failures
@@ -292,7 +331,7 @@ def main():
                for row in quick_rows if row["status"] != "ok"]
     if errors:
         summary += "\n## 无效／缺失样本\n\n" + "\n".join(f"- {error}" for error in errors) + "\n"
-    (args.directory / "summary.md").write_text(summary)
+    (output / "summary.md").write_text(summary)
     print(summary)
     if errors or any(row["status"] != "ok" for row in all_rows):
         raise SystemExit(1)

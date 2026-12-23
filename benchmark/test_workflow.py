@@ -209,6 +209,19 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual({cell["workload"] for cell in cells}, {"prose", "code", "image", "agent"})
         self.assertEqual(sum(cell["agent"] for cell in cells), 4)
 
+    def test_smoke_only_summary_needs_no_decode_samples(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            job = {"mode": "smoke", "file": "smoke.json", "exit_code": 0}
+            (root / "manifest.json").write_text(json.dumps({"jobs": [job]}))
+            for status, code in [("ok", 0), ("failed", 1)]:
+                data = {"status": status, "cases": [{"name": "tool", "status": status}]}
+                (root / "smoke.json").write_text(json.dumps(data))
+                result = subprocess.run([sys.executable, str(ROOT / "summarize.py"), str(root)],
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode, code, result.stderr)
+                self.assertIn(f"tool: {status}", (root / "summary.md").read_text())
+
     def test_smoke_text_check_disables_reasoning(self):
         from types import SimpleNamespace
         import run
@@ -354,6 +367,56 @@ class WorkflowTests(unittest.TestCase):
             result = subprocess.run(command, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("Quick（C1，有限请求）", result.stdout)
+
+    def test_decode_and_ttft_validity(self):
+        base = dict(context_tokens=8192, concurrency=1, effective_concurrency=.9,
+                    aggregate_tps=42, output_tps_per_user_avg=45, input_seq_len_avg=8227,
+                    inter_token_latency_avg=.022, inter_token_latency_p50=.021,
+                    inter_token_latency_p90=.023, ttft_p50=1.002, request_count=3)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+
+            def collect(**overrides):
+                cell = dict(base, **overrides)
+                (root / "decode.json").write_text(json.dumps({"results": [cell]}))
+                return summarize.collect(root)[0]
+
+            row = collect()
+            self.assertEqual(row["status"], "ok")
+            self.assertEqual(row["effective_concurrency"], .9)
+            self.assertEqual(collect(concurrency=2, effective_concurrency=1.9)["status"], "ok")
+            for changes in (dict(concurrency=2, effective_concurrency=1.89),
+                            dict(avg_queue_reqs=.1), dict(capacity_limited=True),
+                            dict(underfilled=True), dict(aggregate_tps=0)):
+                with self.subTest(changes=changes):
+                    sample = collect(**changes)
+                    self.assertNotEqual(sample["status"], "ok")
+                    self.assertEqual(sample["ttft_status"], "ok")
+                    self.assertIn("| 1002.00 | ok | INVALID |", summarize.report([sample]))
+            for changes in (dict(num_errors=1), dict(warmup_timed_out=True),
+                            dict(request_count=0), dict(input_seq_len_avg=0)):
+                with self.subTest(changes=changes):
+                    sample = collect(**changes)
+                    self.assertNotEqual(sample["status"], "ok")
+                    self.assertNotEqual(sample["ttft_status"], "ok")
+            bad_time = collect(ttft_p50=0)
+            self.assertEqual(bad_time["status"], "ok")
+            self.assertNotEqual(bad_time["ttft_status"], "ok")
+            self.assertIn("| 1/2 | — | 缺失或无效 | ok |", summarize.report([row, bad_time]))
+
+    def test_separate_summary_output(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "decode.json").write_text('{"results": []}')
+            (root / "summary.md").write_text("original")
+            output = root / "revised"
+            result = subprocess.run([sys.executable, str(ROOT / "summarize.py"), str(root),
+                                     "--output-dir", str(output)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertEqual((root / "summary.md").read_text(), "original")
+            self.assertFalse((root / "samples.csv").exists())
+            self.assertIn("missing cell", (output / "summary.md").read_text())
+            self.assertIn("ttft_status", (output / "samples.csv").read_text())
 
     def test_real_result_tpot_and_invalid_round(self):
         # First C1 cell from ds41-flash-pro5000-tp8/decode.json, reduced to the fields used here.
