@@ -1,0 +1,96 @@
+{
+  "start": "2026-12-22T15:34:29+08:00",
+  "end": "2026-12-22T15:35:30+08:00",
+  "host": "spark-189a",
+  "ip": "10.10.10.13",
+  "driver": "580.196.07",
+  "commit": "a1798caa4710c4e0a59bdad63f2e8aae69e1b65f",
+  "HF_HUB_OFFLINE": "1",
+  "pid": "3690134",
+  "ready_seconds": "58",
+  "models_ok": "yes",
+  "rc": "0",
+  "method": "native llama-server, no container/image, local weights",
+  "gpu": "1 x NVIDIA GB10, single device, no NVLink",
+  "argv": [
+    "/home/devv/qwen38-nomtp/llama.cpp/build/bin/llama-server",
+    "-m",
+    "/home/devv/models/Qwen3.8-Flash-Next-GGUF/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf",
+    "-a",
+    "qwen38-flash-next-iq3",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18080",
+    "-ngl",
+    "999",
+    "--split-mode",
+    "none",
+    "--fit",
+    "off",
+    "--load-mode",
+    "none",
+    "--lazy-mode",
+    "off",
+    "-c",
+    "8192",
+    "-np",
+    "1",
+    "-b",
+    "512",
+    "-ub",
+    "256",
+    "-ctk",
+    "f16",
+    "-ctv",
+    "f16",
+    "--spec-type",
+    "none",
+    "--reasoning",
+    "off"
+  ],
+  "parallel": "single GPU TP1 PP1",
+  "mtp": false,
+  "ple": "native model, lazy off",
+  "memory_fraction": null,
+  "kv": [],
+  "maintenance": "no eviction or restoration needed",
+  "cleanup": "see gpu-memory.log, service retained after successful smoke",
+  "samples": "### 2026-12-22T15:34:29+08:00 pre_start\nindex, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]\n0, NVIDIA GB10, [N/A], [N/A], 0 %, 51, 4.59 W\nMemTotal:       127598704 kB\nMemAvailable:   118769348 kB\n### 2026-12-22T15:35:27+08:00 ready\nindex, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]\n0, NVIDIA GB10, [N/A], [N/A], 0 %, 47, 13.89 W\nMemTotal:       127598704 kB\nMemAvailable:   37644544 kB\n### 2026-12-22T15:35:29+08:00 inference\nindex, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]\n0, NVIDIA GB10, [N/A], [N/A], 6 %, 51, 28.64 W\nMemTotal:       127598704 kB\nMemAvailable:   37127708 kB\n### 2026-12-22T15:35:30+08:00 smoke_end\nindex, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]\n0, NVIDIA GB10, [N/A], [N/A], 95 %, 51, 38.80 W\nMemTotal:       127598704 kB\nMemAvailable:   37057280 kB\n",
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "太阳光进入大气层时，波长较短的蓝光比红光更容易被空气分子散射，这种现象被称为瑞利散射。因此，当我们仰望天空时，看到的是被散射到各个方向的蓝光，使天空呈现出蓝色。"
+        }
+      }
+    ],
+    "created": 1797924930,
+    "model": "qwen38-flash-next-iq3",
+    "system_fingerprint": "b1-a1798ca",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 46,
+      "prompt_tokens": 27,
+      "total_tokens": 73,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-IsaEc3B5kHEHSYU4Bn0jGbB5fAalYaLS",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 27,
+      "prompt_ms": 561.392,
+      "prompt_per_token_ms": 20.7922962962963,
+      "prompt_per_second": 48.094735942086814,
+      "predicted_n": 46,
+      "predicted_ms": 1630.128,
+      "predicted_per_token_ms": 36.22506666666666,
+      "predicted_per_second": 27.60519419333942
+    }
+  }
+}

@@ -1,0 +1,12 @@
+2026-12-22T15:50:07+08:00 spark-189a 10.10.10.13 580.196.07 version: 1.2.0-dev (build 13597, commit cbaade73f)
+built with GNU 14.2.0 for Linux aarch64 HF_HUB_OFFLINE=1
+docker run -d --name qwen38-iq3-nomtp --gpus all -p 127.0.0.1:18080:8080 --health-start-period=5m --health-interval=10s -v /home/devv/qwen38-nomtp/cuda-cache:/root/.nv/ComputeCache -e HF_HUB_OFFLINE=1 -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/UD-IQ3_XXS:/models:ro ghcr.io/ggml-org/llama.cpp@sha256:6d5152a83933fc808dc5e89f34839ad3fb3da41372d764382dafd2cb2e23565f -lv 4 -m /models/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf -a qwen38-flash-next-iq3 --host 0.0.0.0 --port 8080 -ngl 999 --split-mode none --fit off --load-mode none --lazy-mode off -c 8192 -np 1 -b 512 -ub 256 -ctk f16 -ctv f16 --spec-type none --reasoning off 
+2026-12-22T15:50:04+08:00 stopping e765d05c0d1f5758701c8d18ccb498e2650ea2291cd30c6e0d4e24a6378fca90 for port correction
+e765d05c0d1f5758701c8d18ccb498e2650ea2291cd30c6e0d4e24a6378fca90
+2026-12-22T15:50:06+08:00 docker stop rc=0
+2026-12-22T15:50:06+08:00 starting corrected service
+container=0ac331a0b2d9ec1226b8995a5f4f3f8d7ea4e83687b1f83941ae009f54bdba52 pid=3723318
+2026-12-22T15:51:25+08:00 ready 78
+b13597-cbaade73f
+{'finish_reason': 'stop', 'index': 0, 'message': {'role': 'assistant', 'content': '太阳光进入大气层时，波长较短的蓝光比红光更容易被空气分子散射，这种现象被称为瑞利散射。因此，当我们仰望天空时，看到的正是这些被散射到各个方向的蓝光。'}}
+2026-12-22T15:51:27+08:00 smoke exit=0

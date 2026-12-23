@@ -1,0 +1,18 @@
+0.00.332.762 I srv  llama_server: initializing ...
+0.00.332.773 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.333.219 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.335.473 I srv    load_model: loading model '/home/devv/models/Qwen3.8-Flash-Next-GGUF/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf'
+0.57.282.333 I cmn          init: llama threadpool init, n_threads = 20
+0.57.470.670 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.57.470.685 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.57.474.342 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.57.474.377 I srv  server_run_i: model loaded
+0.57.474.696 I srv  server_on_li: listening on http://localhost:18080
+0.58.181.031 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.58.181.103 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+1.00.372.647 I slot print_timing: id  0 | task 0 | prompt eval time =     561.39 ms /    27 tokens (   20.79 ms per token,    48.09 tokens per second)
+1.00.372.653 I slot print_timing: id  0 | task 0 |        eval time =    1630.13 ms /    46 tokens (   36.23 ms per token,    27.61 tokens per second)
+1.00.372.654 I slot print_timing: id  0 | task 0 |       total time =    2191.52 ms /    73 tokens
+1.00.372.657 I slot print_timing: id  0 | task 0 |    graphs reused =         45
+1.00.372.658 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.00.372.686 I slot      release: id  0 | task 0 | stop processing: n_tokens = 72, truncated = 0

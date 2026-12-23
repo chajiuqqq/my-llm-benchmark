@@ -1,0 +1,38 @@
+{
+  "choices": [
+    {
+      "finish_reason": "length",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "The autumn storm had not merely passed; it had raged with the fury of a wounded god, tearing the sky open and spilling its gray tears across the churning Atlantic. For three days, Elias had watched the world dissolve into a chaotic swirl of rain and wind, his lighthouse beam cutting through the gloom like a solitary sword. Now, silence had returned, heavy and damp, settling over the jagged cliffs of Blackwood Point.\n\nElias stepped out onto the gallery, the iron railing cold against his calloused palms. The air smelled of ozone, salt, and the metallic tang of broken things. Below, the"
+      }
+    }
+  ],
+  "created": 1797927436,
+  "model": "qwen38-flash-next-iq3",
+  "system_fingerprint": "b13597-cbaade73f",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 43,
+    "total_tokens": 171,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-SQFC8rYfwDjark0WL6pbrL0ObzkCsZ2K",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 43,
+    "prompt_ms": 261.137,
+    "prompt_per_token_ms": 6.072953488372093,
+    "prompt_per_second": 164.6645247513757,
+    "predicted_n": 128,
+    "predicted_ms": 3636.792,
+    "predicted_per_token_ms": 28.63615748031496,
+    "predicted_per_second": 34.92088631959155,
+    "draft_n": 181,
+    "draft_n_accepted": 66
+  }
+}

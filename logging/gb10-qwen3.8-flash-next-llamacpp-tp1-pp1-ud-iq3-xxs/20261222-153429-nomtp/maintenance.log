@@ -1,0 +1,5 @@
+2026-12-22T15:34:29+08:00 spark-189a 10.10.10.13 580.196.07 a1798caa4710c4e0a59bdad63f2e8aae69e1b65f HF_HUB_OFFLINE=1
+/home/devv/qwen38-nomtp/llama.cpp/build/bin/llama-server -m /home/devv/models/Qwen3.8-Flash-Next-GGUF/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf -a qwen38-flash-next-iq3 --host 127.0.0.1 --port 18080 -ngl 999 --split-mode none --fit off --load-mode none --lazy-mode off -c 8192 -np 1 -b 512 -ub 256 -ctk f16 -ctv f16 --spec-type none --reasoning off 
+2026-12-22T15:35:27+08:00 ready 58
+{'finish_reason': 'stop', 'index': 0, 'message': {'role': 'assistant', 'content': '太阳光进入大气层时，波长较短的蓝光比红光更容易被空气分子散射，这种现象被称为瑞利散射。因此，当我们仰望天空时，看到的是被散射到各个方向的蓝光，使天空呈现出蓝色。'}}
+2026-12-22T15:35:30+08:00 smoke exit=0

@@ -1,0 +1,10 @@
+2026-12-22T16:11:49+08:00 spark-189a 10.10.10.13 580.196.07 version: 1.2.0-dev (build 13597, commit cbaade73f)
+built with GNU 14.2.0 for Linux aarch64 HF_HUB_OFFLINE=1
+docker run -d --name qwen38-iq3-mtp3 --gpus all -p 127.0.0.1:18080:8080 --health-start-period=5m --health-interval=10s -v /home/devv/qwen38-nomtp/cuda-cache:/root/.nv/ComputeCache -e HF_HUB_OFFLINE=1 -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/UD-IQ3_XXS:/models:ro -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/mmproj-F16.gguf:/mmproj.gguf:ro -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q4_K_M.gguf:/mtp.gguf:ro ghcr.io/ggml-org/llama.cpp@sha256:6d5152a83933fc808dc5e89f34839ad3fb3da41372d764382dafd2cb2e23565f --mmproj /mmproj.gguf -lv 4 -m /models/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf -a qwen38-flash-next-iq3 --host 0.0.0.0 --port 8080 -ngl 999 --split-mode none --fit off --load-mode none --lazy-mode off -c 8192 -np 1 -b 512 -ub 256 -ctk f16 -ctv f16 --spec-type draft-mtp --spec-draft-model /mtp.gguf --spec-draft-ngl 999 --spec-draft-n-max 3 --reasoning off 
+1f7b7f0b984cf065c604360c29c8098362ed61b290db0ff12c6f360bb1a8a980  /home/devv/models/Qwen3.8-Flash-Next-GGUF/mmproj-F16.gguf
+2026-12-22T16:11:50+08:00 stopping 14a781a7fcc7b3a8dbdf5ca4309d6276fa496c0cbcad205c244f8fd88ff6671e
+14a781a7fcc7b3a8dbdf5ca4309d6276fa496c0cbcad205c244f8fd88ff6671e
+2026-12-22T16:11:52+08:00 stop rc=0
+container=ddd2ae360c76d44b8e614441e4768ae7d2663c36cd99969454a58551fcd01038 pid=3768368
+1
+2026-12-22T16:13:11+08:00 smoke exit=1

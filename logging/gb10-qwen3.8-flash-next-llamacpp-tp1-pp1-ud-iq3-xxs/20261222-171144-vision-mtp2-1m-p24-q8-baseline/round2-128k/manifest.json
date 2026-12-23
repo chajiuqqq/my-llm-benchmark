@@ -1,0 +1,98 @@
+{
+  "created_utc": "20261222T091305.958191Z",
+  "mode": "baseline",
+  "suite": null,
+  "modes": [
+    "baseline"
+  ],
+  "rounds": 1,
+  "settings": {
+    "result_dir": "round2-128k",
+    "model": "qwen38-flash-next-iq3",
+    "host": "http://127.0.0.1:18080",
+    "python": "/home/devv/qwen38-nomtp/bench-env/bin/python3",
+    "bench": "/home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171144-vision-mtp2-1m-p24-q8-baseline/adapter.py",
+    "kv_budget": 1048576,
+    "model_context_limit": 262144,
+    "max_tokens": 512,
+    "context_margin": 1024,
+    "concurrency": "1,2,4",
+    "contexts": "128k",
+    "prefill_contexts": "8k,32k",
+    "prefill_duration": null,
+    "rounds": 1,
+    "duration": 30.0,
+    "warmup": 15.0,
+    "cell_warmup_timeout": 3600.0,
+    "request_timeout": 3600.0,
+    "mode": "baseline",
+    "include_peak": false,
+    "suite": null,
+    "local_dir": "/home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171144-vision-mtp2-1m-p24-q8-baseline/round2-128k",
+    "phase_file": "phase",
+    "strict_contexts": false,
+    "dry_run": false
+  },
+  "contexts": {
+    "baseline": {
+      "128k": 131072
+    }
+  },
+  "jobs": [
+    {
+      "mode": "baseline",
+      "file": "baseline-128k.json",
+      "round": 1,
+      "label": "128k",
+      "context_tokens": 131072,
+      "concurrency": [
+        1,
+        2,
+        4
+      ],
+      "command": [
+        "/home/devv/qwen38-nomtp/bench-env/bin/python3",
+        "/home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171144-vision-mtp2-1m-p24-q8-baseline/adapter.py",
+        "--host",
+        "http://127.0.0.1:18080",
+        "--model",
+        "qwen38-flash-next-iq3",
+        "--display-mode",
+        "plain",
+        "--no-hw-monitor",
+        "--no-resume",
+        "--respect-eos",
+        "--temperature",
+        "1",
+        "--token-targeting",
+        "exact",
+        "--max-tokens",
+        "512",
+        "--decode-warmup-seconds",
+        "15.0",
+        "--kv-budget",
+        "1048576",
+        "--cell-warmup-timeout-seconds",
+        "3600.0",
+        "--stream-read-timeout-seconds",
+        "3600.0",
+        "--unique-request-prefix",
+        "--skip-prefill",
+        "--concurrency",
+        "1,2,4",
+        "--contexts",
+        "131072",
+        "--duration",
+        "30.0",
+        "--output",
+        "/home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171144-vision-mtp2-1m-p24-q8-baseline/round2-128k/baseline-128k.json"
+      ],
+      "exit_code": 1,
+      "error": "Benchmark exited with code 1"
+    }
+  ],
+  "benchmark": {
+    "local_path": "/home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171144-vision-mtp2-1m-p24-q8-baseline/adapter.py",
+    "sha256": "b9df3b1fc88ecc7ca98d12cb5bdcfa7f38b37919c041332431419fd96be41d54"
+  }
+}

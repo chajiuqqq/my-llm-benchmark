@@ -1,0 +1,20 @@
+2026-12-22T16:17:18+08:00 spark-189a 10.10.10.13 580.196.07 version: 1.2.0-dev (build 13597, commit cbaade73f)
+built with GNU 14.2.0 for Linux aarch64 HF_HUB_OFFLINE=1
+docker run -d --name qwen38-iq3-mtp1-scan --gpus all -p 127.0.0.1:18080:8080 --health-start-period=5m --health-interval=10s -v /home/devv/qwen38-nomtp/cuda-cache:/root/.nv/ComputeCache -e HF_HUB_OFFLINE=1 -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/UD-IQ3_XXS:/models:ro -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/mmproj-F16.gguf:/mmproj.gguf:ro -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-Q4_K_M.gguf:/mtp.gguf:ro ghcr.io/ggml-org/llama.cpp@sha256:6d5152a83933fc808dc5e89f34839ad3fb3da41372d764382dafd2cb2e23565f --mmproj /mmproj.gguf -lv 4 -m /models/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf -a qwen38-flash-next-iq3 --host 0.0.0.0 --port 8080 -ngl 999 --split-mode none --fit off --load-mode none --lazy-mode off -c 8192 -np 1 -b 512 -ub 256 -ctk f16 -ctv f16 --spec-type draft-mtp --spec-draft-model /mtp.gguf --spec-draft-ngl 999 --spec-draft-n-max 1 --reasoning off 
+1f7b7f0b984cf065c604360c29c8098362ed61b290db0ff12c6f360bb1a8a980  /home/devv/models/Qwen3.8-Flash-Next-GGUF/mmproj-F16.gguf
+2026-12-22T16:17:19+08:00 stopping 2d4a6c6ac41ea1e039125b550589b0aab0accb55c7e32f53611511038f5fcccc
+2d4a6c6ac41ea1e039125b550589b0aab0accb55c7e32f53611511038f5fcccc
+2026-12-22T16:17:22+08:00 stop rc=0
+container=e8df75cdb3ed4fe94c93452e9207caf0368017566b7b3b56e978c86be4a3f58e pid=3783739
+2026-12-22T16:18:44+08:00 ready 82
+b13597-cbaade73f
+{'vision': True, 'video': True, 'audio': False}
+{'finish_reason': 'stop', 'index': 0, 'message': {'role': 'assistant', 'content': '左边是红色，右边是蓝色。'}}
+0 warmup {'cache_n': 0, 'prompt_n': 22, 'prompt_ms': 214.172, 'prompt_per_token_ms': 9.735090909090909, 'prompt_per_second': 102.72117737145845, 'predicted_n': 48, 'predicted_ms': 975.017, 'predicted_per_token_ms': 20.74504255319149, 'predicted_per_second': 48.204287720111545, 'draft_n': 23, 'draft_n_accepted': 23}
+1 prose {'cache_n': 0, 'prompt_n': 43, 'prompt_ms': 251.193, 'prompt_per_token_ms': 5.841697674418605, 'prompt_per_second': 171.18311417913716, 'predicted_n': 128, 'predicted_ms': 3170.126, 'predicted_per_token_ms': 24.961622047244095, 'predicted_per_second': 40.06149913284203, 'draft_n': 76, 'draft_n_accepted': 50}
+2 code {'cache_n': 0, 'prompt_n': 53, 'prompt_ms': 270.596, 'prompt_per_token_ms': 5.105584905660377, 'prompt_per_second': 195.86394477375865, 'predicted_n': 128, 'predicted_ms': 2719.755, 'predicted_per_token_ms': 21.4153937007874, 'predicted_per_second': 46.6953824884962, 'draft_n': 68, 'draft_n_accepted': 59}
+3 code {'cache_n': 0, 'prompt_n': 53, 'prompt_ms': 258.628, 'prompt_per_token_ms': 4.87977358490566, 'prompt_per_second': 204.92754071484916, 'predicted_n': 128, 'predicted_ms': 2722.671, 'predicted_per_token_ms': 21.43835433070866, 'predicted_per_second': 46.64537140183298, 'draft_n': 68, 'draft_n_accepted': 59}
+4 prose {'cache_n': 0, 'prompt_n': 43, 'prompt_ms': 255.488, 'prompt_per_token_ms': 5.9415813953488374, 'prompt_per_second': 168.3053607214429, 'predicted_n': 128, 'predicted_ms': 3061.901, 'predicted_per_token_ms': 24.109456692913383, 'predicted_per_second': 41.47750041559149, 'draft_n': 76, 'draft_n_accepted': 50}
+score 43.51381602204403
+2026-12-22T16:19:00+08:00 smoke exit=0
+0

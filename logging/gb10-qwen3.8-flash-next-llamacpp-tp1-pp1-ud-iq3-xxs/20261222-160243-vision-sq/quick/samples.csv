@@ -1,0 +1,11 @@
+file,round,label,context_tokens,concurrency,aggregate_source,aggregate_tps,per_user_tps,ttft_p50_ms,input_tokens,output_tokens,uncached_input_tokens,cached_tokens,prefill_tok_s,tool_called,status
+quick.json,1,prose_t0,,1,quick_finite_requests,32.977109421678364,32.977109421678364,281.45517804659903,43,512,43,0,152.77743439802953,,invalid: Benchmark exited with code 1
+quick.json,1,prose_t1,,1,quick_finite_requests,32.973461960981346,32.973461960981346,103.4044330008328,43,512,4,39,38.68306110210754,,invalid: Benchmark exited with code 1
+quick.json,1,code_t0,,1,quick_finite_requests,32.922216283542255,32.922216283542255,284.4563740072772,53,512,53,0,186.32031075051287,,invalid: Benchmark exited with code 1
+quick.json,1,code_t1,,1,quick_finite_requests,32.95000390669267,32.95000390669267,115.10660103522241,53,512,4,49,34.75039627637,,invalid: Benchmark exited with code 1
+quick.json,1,image_t0,,1,quick_finite_requests,33.05094133050656,33.05094133050656,787.0105939218774,295,210,295,0,374.8361232724183,,invalid: Benchmark exited with code 1
+quick.json,1,image_t1,,1,quick_finite_requests,32.92283364897619,32.92283364897619,88.08989298995584,295,243,4,291,45.40816050776775,,invalid: Benchmark exited with code 1
+quick.json,1,agent_retry_bug,,1,quick_finite_requests,36.50226773202372,36.50226773202372,2202.573338174261,1359,138,736,623,286.34550861841376,True,invalid: Benchmark exited with code 1
+quick.json,1,agent_kv_allocator,,1,quick_finite_requests,37.66272108111435,37.66272108111435,1158.5061199730262,1327,116,148,1179,118.98544259103345,True,invalid: Benchmark exited with code 1
+quick.json,1,agent_sql_migration,,1,quick_finite_requests,33.099281142842486,33.099281142842486,755.3809811361134,1369,257,131,1238,169.3765676232917,True,invalid: Benchmark exited with code 1
+quick.json,1,agent_cuda_align,,1,quick_finite_requests,33.60740860728246,33.60740860728246,794.4455009419471,1372,110,142,1230,171.76954356124656,True,invalid: Benchmark exited with code 1

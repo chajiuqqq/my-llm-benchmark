@@ -1,0 +1,1057 @@
+2026-12-22T08:01:15.375148875Z warn: LLAMA_ARG_HOST environment variable is set, but will be overwritten by command line argument --host
+2026-12-22T08:01:15.375172843Z warn: LLAMA_ARG_PORT environment variable is set, but will be overwritten by command line argument --port
+2026-12-22T08:01:15.514555611Z 0.00.139.480 I ggml_cuda_init: found 1 CUDA devices (Total VRAM: 124608 MiB):
+2026-12-22T08:01:15.514577306Z 0.00.139.486 I ggml_cuda_init: driver 13.0, runtime 12.8
+2026-12-22T08:01:15.521243181Z 0.00.146.321 I   Device 0: NVIDIA GB10, compute capability 12.1, VMM: yes, VRAM: 124608 MiB
+2026-12-22T08:01:15.696578642Z 0.00.321.434 I load_backend: loaded CUDA backend from /app/libggml-cuda.so
+2026-12-22T08:01:15.711337451Z 0.00.336.115 I load_backend: loaded CPU backend from /app/libggml-cpu-armv8.6_2.so
+2026-12-22T08:01:15.711926965Z 0.00.336.523 I srv  llama_server: initializing ...
+2026-12-22T08:01:15.711938597Z 0.00.336.538 I cmn  common_param: common_params_print_info: build 13597 (cbaade73f) with GNU 14.2.0 for Linux aarch64
+2026-12-22T08:01:15.711939813Z 0.00.336.538 I cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+2026-12-22T08:01:15.711940693Z 0.00.336.539 I cmn  common_param: device_info:
+2026-12-22T08:01:15.714770875Z 0.00.339.680 I cmn  common_param:   - CUDA0   : NVIDIA GB10 (124608 MiB, 117034 MiB free)
+2026-12-22T08:01:15.714787915Z 0.00.339.683 I cmn  common_param:   - CPU     : CPU (124608 MiB, 124608 MiB free)
+2026-12-22T08:01:15.714789163Z 0.00.339.717 I cmn  common_param: system_info: n_threads = 20 (n_threads_batch = 20) / 20 | CUDA : ARCHS = 500,610,700,750,800,860,890,900,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | NATIVE_FP8 = 1 | BLACKWELL_NATIVE_FP4 = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | SVE = 1 | DOTPROD = 1 | SVE_CNT = 16 | OPENMP = 1 | REPACK = 1 | 
+2026-12-22T08:01:15.714790811Z 0.00.339.755 I srv  init_listene: running without SSL
+2026-12-22T08:01:15.715414901Z 0.00.340.466 I srv          init: using 19 threads for HTTP server
+2026-12-22T08:01:15.715431765Z 0.00.340.505 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+2026-12-22T08:01:15.717229605Z 0.00.342.340 I mtmd_model_loader: model name:   Qwen3.8-Flash-Next
+2026-12-22T08:01:15.717246485Z 0.00.342.342 I mtmd_model_loader: description:  
+2026-12-22T08:01:15.717247540Z 0.00.342.343 I mtmd_model_loader: GGUF version: 3
+2026-12-22T08:01:15.717248484Z 0.00.342.344 I mtmd_model_loader: alignment:    32
+2026-12-22T08:01:15.717249380Z 0.00.342.344 I mtmd_model_loader: n_tensors:    334
+2026-12-22T08:01:15.717250276Z 0.00.342.345 I mtmd_model_loader: n_kv:         31
+2026-12-22T08:01:15.717251092Z 0.00.342.345 I 
+2026-12-22T08:01:15.717251860Z 0.00.342.347 I mtmd_model_loader: has vision encoder
+2026-12-22T08:01:15.717252740Z 0.00.342.369 I srv    load_model: loading model '/models/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf'
+2026-12-22T08:01:15.717260644Z 0.00.342.369 I srv    load_model: local path '/models/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf'
+2026-12-22T08:01:15.840049580Z 0.00.464.865 I llama_model_loader: additional 3 GGUFs metadata loaded.
+2026-12-22T08:01:15.840072348Z 0.00.464.879 I llama_model_loader: loaded meta data with 67 key-value pairs and 1224 tensors from /models/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf (version GGUF V3 (latest))
+2026-12-22T08:01:15.840073564Z 0.00.464.905 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+2026-12-22T08:01:15.840074588Z 0.00.464.912 I llama_model_loader: - kv   0:                       general.architecture str              = qwen4exp
+2026-12-22T08:01:15.840075436Z 0.00.464.913 I llama_model_loader: - kv   1:                               general.type str              = model
+2026-12-22T08:01:15.840076380Z 0.00.464.914 I llama_model_loader: - kv   2:                     general.sampling.top_k i32              = 20
+2026-12-22T08:01:15.840077180Z 0.00.464.924 I llama_model_loader: - kv   3:                     general.sampling.top_p f32              = 0.950000
+2026-12-22T08:01:15.840078108Z 0.00.464.924 I llama_model_loader: - kv   4:                      general.sampling.temp f32              = 1.000000
+2026-12-22T08:01:15.840079004Z 0.00.464.925 I llama_model_loader: - kv   5:                               general.name str              = Qwen3.8 Flash Next
+2026-12-22T08:01:15.840080012Z 0.00.464.926 I llama_model_loader: - kv   6:                        general.description str              = A Preview of the Qwen4 Architecture
+2026-12-22T08:01:15.840080972Z 0.00.464.926 I llama_model_loader: - kv   7:                         general.size_label str              = 512x56B
+2026-12-22T08:01:15.840081932Z 0.00.464.926 I llama_model_loader: - kv   8:                       qwen4exp.block_count u32              = 48
+2026-12-22T08:01:15.840082684Z 0.00.464.927 I llama_model_loader: - kv   9:                    qwen4exp.context_length u32              = 262144
+2026-12-22T08:01:15.840083580Z 0.00.464.927 I llama_model_loader: - kv  10:                  qwen4exp.embedding_length u32              = 2560
+2026-12-22T08:01:15.840084364Z 0.00.464.928 I llama_model_loader: - kv  11:              qwen4exp.attention.head_count u32              = 24
+2026-12-22T08:01:15.840085276Z 0.00.464.928 I llama_model_loader: - kv  12:           qwen4exp.attention.head_count_kv u32              = 2
+2026-12-22T08:01:15.840086076Z 0.00.464.931 I llama_model_loader: - kv  13:           qwen4exp.rope.dimension_sections arr[i32,4]       = [11, 11, 10, 0]
+2026-12-22T08:01:15.840087692Z 0.00.464.932 I llama_model_loader: - kv  14:                    qwen4exp.rope.freq_base f32              = 10000000.000000
+2026-12-22T08:01:15.840088668Z 0.00.464.933 I llama_model_loader: - kv  15:  qwen4exp.attention.layer_norm_rms_epsilon f32              = 0.000001
+2026-12-22T08:01:15.840089708Z 0.00.464.933 I llama_model_loader: - kv  16:                      qwen4exp.expert_count u32              = 512
+2026-12-22T08:01:15.840090588Z 0.00.464.934 I llama_model_loader: - kv  17:                 qwen4exp.expert_used_count u32              = 10
+2026-12-22T08:01:15.840093004Z 0.00.464.934 I llama_model_loader: - kv  18:              qwen4exp.attention.key_length u32              = 256
+2026-12-22T08:01:15.840109004Z 0.00.464.934 I llama_model_loader: - kv  19:            qwen4exp.attention.value_length u32              = 256
+2026-12-22T08:01:15.840109932Z 0.00.464.935 I llama_model_loader: - kv  20:        qwen4exp.expert_feed_forward_length u32              = 640
+2026-12-22T08:01:15.840110732Z 0.00.464.935 I llama_model_loader: - kv  21: qwen4exp.expert_shared_feed_forward_length u32              = 640
+2026-12-22T08:01:15.840111612Z 0.00.464.935 I llama_model_loader: - kv  22:                   qwen4exp.ssm.conv_kernel u32              = 4
+2026-12-22T08:01:15.840112460Z 0.00.464.936 I llama_model_loader: - kv  23:                    qwen4exp.ssm.state_size u32              = 128
+2026-12-22T08:01:15.840113356Z 0.00.464.936 I llama_model_loader: - kv  24:                   qwen4exp.ssm.group_count u32              = 16
+2026-12-22T08:01:15.840114124Z 0.00.464.936 I llama_model_loader: - kv  25:                qwen4exp.ssm.time_step_rank u32              = 48
+2026-12-22T08:01:15.840115036Z 0.00.464.937 I llama_model_loader: - kv  26:                    qwen4exp.ssm.inner_size u32              = 6144
+2026-12-22T08:01:15.840115916Z 0.00.464.937 I llama_model_loader: - kv  27:           qwen4exp.full_attention_interval u32              = 4
+2026-12-22T08:01:15.840116812Z 0.00.464.937 I llama_model_loader: - kv  28:              qwen4exp.rope.dimension_count u32              = 64
+2026-12-22T08:01:15.840117708Z 0.00.464.938 I llama_model_loader: - kv  29:            qwen4exp.hyper_connection.count u32              = 4
+2026-12-22T08:01:15.840118604Z 0.00.464.938 I llama_model_loader: - kv  30:         qwen4exp.hyper_connection.low_rank u32              = 320
+2026-12-22T08:01:15.840119484Z 0.00.464.938 I llama_model_loader: - kv  31:      qwen4exp.attention.indexer.head_count u32              = 4
+2026-12-22T08:01:15.840120524Z 0.00.464.939 I llama_model_loader: - kv  32:      qwen4exp.attention.indexer.key_length u32              = 128
+2026-12-22T08:01:15.840121420Z 0.00.464.939 I llama_model_loader: - kv  33:           qwen4exp.attention.indexer.top_k u32              = 2048
+2026-12-22T08:01:15.840122268Z 0.00.464.941 I llama_model_loader: - kv  34:         qwen4exp.attention.compress_ratios arr[i32,48]      = [0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, ...
+2026-12-22T08:01:15.840123260Z 0.00.464.941 I llama_model_loader: - kv  35:                        qwen4exp.ple.layers arr[i32,1]       = [1]
+2026-12-22T08:01:15.840124156Z 0.00.464.941 I llama_model_loader: - kv  36:                    qwen4exp.ple.ngram_size u32              = 3
+2026-12-22T08:01:15.840124940Z 0.00.464.942 I llama_model_loader: - kv  37:               qwen4exp.ple.heads_per_ngram u32              = 8
+2026-12-22T08:01:15.840125868Z 0.00.464.942 I llama_model_loader: - kv  38:                   qwen4exp.ple.conv_kernel u32              = 4
+2026-12-22T08:01:15.840126636Z 0.00.464.942 I llama_model_loader: - kv  39:                  qwen4exp.ple.eos_token_id u32              = 248044
+2026-12-22T08:01:15.840127532Z 0.00.464.943 I llama_model_loader: - kv  40:  qwen4exp.embedding_length_per_layer_input u32              = 160
+2026-12-22T08:01:15.840130828Z 0.00.464.944 I llama_model_loader: - kv  41:             qwen4exp.ple.layer_multipliers arr[u64,3]       = [23703573157769, 20109073645365, 8052...
+2026-12-22T08:01:15.840131804Z 0.00.464.945 I llama_model_loader: - kv  42:                  qwen4exp.ple.head_offsets arr[u64,16]      = [0, 20000003, 40000026, 60000059, 800...
+2026-12-22T08:01:15.840132652Z 0.00.464.946 I llama_model_loader: - kv  43:              qwen4exp.ple.head_vocab_sizes arr[u64,16]      = [20000003, 20000023, 20000033, 200000...
+2026-12-22T08:01:15.840133596Z 0.00.464.946 I llama_model_loader: - kv  44:                       tokenizer.ggml.model str              = gpt2
+2026-12-22T08:01:15.840134348Z 0.00.464.946 I llama_model_loader: - kv  45:                         tokenizer.ggml.pre str              = qwen35
+2026-12-22T08:01:15.840135244Z 0.00.464.948 I llama_model_loader: - kv  46:                      tokenizer.ggml.tokens arr[str,248320]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+2026-12-22T08:01:15.840136444Z 0.00.464.949 I llama_model_loader: - kv  47:                  tokenizer.ggml.token_type arr[i32,248320]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+2026-12-22T08:01:15.840137516Z 0.00.464.950 I llama_model_loader: - kv  48:                      tokenizer.ggml.merges arr[str,247587]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+2026-12-22T08:01:15.840138988Z 0.00.464.951 I llama_model_loader: - kv  49:                tokenizer.ggml.eos_token_id u32              = 248046
+2026-12-22T08:01:15.840139900Z 0.00.464.951 I llama_model_loader: - kv  50:            tokenizer.ggml.padding_token_id u32              = 248044
+2026-12-22T08:01:15.840140732Z 0.00.464.951 I llama_model_loader: - kv  51:                tokenizer.ggml.bos_token_id u32              = 248044
+2026-12-22T08:01:15.840141644Z 0.00.464.952 I llama_model_loader: - kv  52:               tokenizer.ggml.add_bos_token bool             = false
+2026-12-22T08:01:15.840142460Z 0.00.464.953 I llama_model_loader: - kv  53:                    tokenizer.chat_template str              = {%- set image_count = namespace(value...
+2026-12-22T08:01:15.840143404Z 0.00.464.953 I llama_model_loader: - kv  54:                qwen4exp.ple.image_token_id u32              = 248056
+2026-12-22T08:01:15.840144156Z 0.00.464.953 I llama_model_loader: - kv  55:                       general.quantized_by str              = Unsloth
+2026-12-22T08:01:15.840145020Z 0.00.464.954 I llama_model_loader: - kv  56:                           general.repo_url str              = https://huggingface.co/unsloth
+2026-12-22T08:01:15.840145884Z 0.00.464.954 I llama_model_loader: - kv  57:                               general.tags arr[str,1]       = ["unsloth"]
+2026-12-22T08:01:15.840146828Z 0.00.464.954 I llama_model_loader: - kv  58:               general.quantization_version u32              = 2
+2026-12-22T08:01:15.840147660Z 0.00.464.955 I llama_model_loader: - kv  59:                          general.file_type u32              = 23
+2026-12-22T08:01:15.840148588Z 0.00.464.955 I llama_model_loader: - kv  60:                      quantize.imatrix.file str              = Qwen3.8-Flash-Next-GGUF/imatrix_unslo...
+2026-12-22T08:01:15.840149404Z 0.00.464.956 I llama_model_loader: - kv  61:                   quantize.imatrix.dataset str              = unsloth_calibration_Qwen3.8-Flash-Nex...
+2026-12-22T08:01:15.840152267Z 0.00.464.956 I llama_model_loader: - kv  62:             quantize.imatrix.entries_count u32              = 926
+2026-12-22T08:01:15.840153099Z 0.00.464.957 I llama_model_loader: - kv  63:              quantize.imatrix.chunks_count u32              = 45
+2026-12-22T08:01:15.840153899Z 0.00.464.957 I llama_model_loader: - kv  64:                                   split.no u16              = 0
+2026-12-22T08:01:15.840154747Z 0.00.464.957 I llama_model_loader: - kv  65:                        split.tensors.count i32              = 1224
+2026-12-22T08:01:15.840155547Z 0.00.464.958 I llama_model_loader: - kv  66:                                split.count u16              = 4
+2026-12-22T08:01:15.840156363Z 0.00.464.959 I llama_model_loader: - type  f32:  557 tensors
+2026-12-22T08:01:15.840157131Z 0.00.464.959 I llama_model_loader: - type q8_0:  248 tensors
+2026-12-22T08:01:15.840157947Z 0.00.464.960 I llama_model_loader: - type q6_K:  250 tensors
+2026-12-22T08:01:15.840158683Z 0.00.464.960 I llama_model_loader: - type iq3_xxs:   42 tensors
+2026-12-22T08:01:15.840159451Z 0.00.464.960 I llama_model_loader: - type iq4_nl:   46 tensors
+2026-12-22T08:01:15.840160235Z 0.00.464.960 I llama_model_loader: - type iq2_s:   52 tensors
+2026-12-22T08:01:15.840161019Z 0.00.464.961 I llama_model_loader: - type iq4_xs:    2 tensors
+2026-12-22T08:01:15.840161803Z 0.00.464.961 I llama_model_loader: - type bf16:   24 tensors
+2026-12-22T08:01:15.840162667Z 0.00.464.961 I llama_model_loader: - type q2_0:    3 tensors
+2026-12-22T08:01:15.840163515Z 0.00.464.962 I print_info: file format = GGUF V3 (latest)
+2026-12-22T08:01:15.840164251Z 0.00.464.963 I print_info: file type   = IQ3_XXS - 3.0625 bpw
+2026-12-22T08:01:15.840165147Z 0.00.464.964 I print_info: file size   = 77.87 GiB (3.78 BPW) 
+2026-12-22T08:01:15.843568892Z 0.00.468.174 I llama_prepare_model_devices: using device CUDA0 (NVIDIA GB10) (000f:01:00.0) - 116971 MiB free
+2026-12-22T08:01:15.916679772Z 0.00.541.537 I load: 0 unused tokens
+2026-12-22T08:01:15.934946309Z 0.00.559.800 I load: printing all EOG tokens:
+2026-12-22T08:01:15.934968132Z 0.00.559.803 I load:   - 248044 ('<|endoftext|>')
+2026-12-22T08:01:15.934969476Z 0.00.559.804 I load:   - 248046 ('<|im_end|>')
+2026-12-22T08:01:15.934970468Z 0.00.559.804 I load:   - 248063 ('<|fim_pad|>')
+2026-12-22T08:01:15.934971396Z 0.00.559.804 I load:   - 248064 ('<|repo_name|>')
+2026-12-22T08:01:15.934972180Z 0.00.559.805 I load:   - 248065 ('<|file_sep|>')
+2026-12-22T08:01:15.934973076Z 0.00.560.123 I load: special tokens cache size = 33
+2026-12-22T08:01:15.954485937Z 0.00.579.560 I load: token to piece cache size = 1.7581 MB
+2026-12-22T08:01:15.954507425Z 0.00.579.576 I print_info: arch                  = qwen4exp
+2026-12-22T08:01:15.954521873Z 0.00.579.577 I print_info: vocab_only            = 0
+2026-12-22T08:01:15.954522865Z 0.00.579.578 I print_info: no_alloc              = 0
+2026-12-22T08:01:15.954523633Z 0.00.579.578 I print_info: n_ctx_train           = 262144
+2026-12-22T08:01:15.954524497Z 0.00.579.579 I print_info: n_embd_inp            = 2560
+2026-12-22T08:01:15.954525249Z 0.00.579.579 I print_info: n_embd                = 2560
+2026-12-22T08:01:15.954526129Z 0.00.579.580 I print_info: n_embd_out            = 2560
+2026-12-22T08:01:15.954526849Z 0.00.579.581 I print_info: n_layer               = 48
+2026-12-22T08:01:15.954527697Z 0.00.579.581 I print_info: n_layer_all           = 48
+2026-12-22T08:01:15.954528433Z 0.00.579.595 I print_info: n_head                = 24
+2026-12-22T08:01:15.954529249Z 0.00.579.596 I print_info: n_head_kv             = 2
+2026-12-22T08:01:15.954530113Z 0.00.579.596 I print_info: n_rot                 = 64
+2026-12-22T08:01:15.954530961Z 0.00.579.596 I print_info: n_swa                 = 0
+2026-12-22T08:01:15.954531713Z 0.00.579.598 I print_info: is_swa_any            = 0
+2026-12-22T08:01:15.954532561Z 0.00.579.598 I print_info: non_causal_type       = 0
+2026-12-22T08:01:15.954533313Z 0.00.579.598 I print_info: n_embd_head_k         = 256
+2026-12-22T08:01:15.954534177Z 0.00.579.598 I print_info: n_embd_head_v         = 256
+2026-12-22T08:01:15.954534929Z 0.00.579.600 I print_info: n_gqa                 = 12
+2026-12-22T08:01:15.954535777Z 0.00.579.604 I print_info: n_embd_k_gqa          = 512
+2026-12-22T08:01:15.954536705Z 0.00.579.606 I print_info: n_embd_v_gqa          = 512
+2026-12-22T08:01:15.954537553Z 0.00.579.606 I print_info: f_norm_eps            = 0.0e+00
+2026-12-22T08:01:15.954538321Z 0.00.579.608 I print_info: f_norm_rms_eps        = 1.0e-06
+2026-12-22T08:01:15.954539169Z 0.00.579.608 I print_info: f_clamp_kqv           = 0.0e+00
+2026-12-22T08:01:15.954539921Z 0.00.579.608 I print_info: f_max_alibi_bias      = 0.0e+00
+2026-12-22T08:01:15.954540753Z 0.00.579.608 I print_info: f_logit_scale         = 0.0e+00
+2026-12-22T08:01:15.954541505Z 0.00.579.609 I print_info: f_attn_scale          = 0.0e+00
+2026-12-22T08:01:15.954543473Z 0.00.579.609 I print_info: f_attn_value_scale    = 0.0000
+2026-12-22T08:01:15.954544289Z 0.00.579.610 I print_info: n_ff                  = 0
+2026-12-22T08:01:15.954545137Z 0.00.579.611 I print_info: n_expert              = 512
+2026-12-22T08:01:15.954546064Z 0.00.579.611 I print_info: n_expert_used         = 10
+2026-12-22T08:01:15.954546928Z 0.00.579.611 I print_info: n_expert_groups       = 0
+2026-12-22T08:01:15.954547664Z 0.00.579.611 I print_info: n_group_used          = 0
+2026-12-22T08:01:15.954548496Z 0.00.579.612 I print_info: causal attn           = 1
+2026-12-22T08:01:15.954549344Z 0.00.579.612 I print_info: pooling type          = -1
+2026-12-22T08:01:15.954552336Z 0.00.579.612 I print_info: rope type             = 40
+2026-12-22T08:01:15.954553776Z 0.00.579.612 I print_info: rope scaling          = linear
+2026-12-22T08:01:15.954554688Z 0.00.579.613 I print_info: freq_base_train       = 10000000.0
+2026-12-22T08:01:15.954555424Z 0.00.579.614 I print_info: freq_scale_train      = 1
+2026-12-22T08:01:15.954556288Z 0.00.579.614 I print_info: n_ctx_orig_yarn       = 262144
+2026-12-22T08:01:15.954557024Z 0.00.579.614 I print_info: rope_yarn_log_mul     = 0.0000
+2026-12-22T08:01:15.954557888Z 0.00.579.615 I print_info: rope_finetuned        = unknown
+2026-12-22T08:01:15.954558656Z 0.00.579.615 I print_info: mrope sections        = [11, 11, 10, 0]
+2026-12-22T08:01:15.954559552Z 0.00.579.616 I print_info: model type            = A3B
+2026-12-22T08:01:15.954560272Z 0.00.579.616 I print_info: model params          = 176.94 B
+2026-12-22T08:01:15.954561136Z 0.00.579.617 I print_info: general.name          = Qwen3.8 Flash Next
+2026-12-22T08:01:15.954561920Z 0.00.579.620 I print_info: vocab type            = BPE
+2026-12-22T08:01:15.954562816Z 0.00.579.621 I print_info: n_vocab               = 248320
+2026-12-22T08:01:15.954563552Z 0.00.579.621 I print_info: n_merges              = 247587
+2026-12-22T08:01:15.954564400Z 0.00.579.621 I print_info: BOS token             = 248044 '<|endoftext|>'
+2026-12-22T08:01:15.954565360Z 0.00.579.622 I print_info: EOS token             = 248046 '<|im_end|>'
+2026-12-22T08:01:15.954566288Z 0.00.579.622 I print_info: EOT token             = 248046 '<|im_end|>'
+2026-12-22T08:01:15.954567072Z 0.00.579.622 I print_info: PAD token             = 248044 '<|endoftext|>'
+2026-12-22T08:01:15.954567984Z 0.00.579.622 I print_info: LF token              = 198 'Ċ'
+2026-12-22T08:01:15.954569104Z 0.00.579.623 I print_info: FIM PRE token         = 248060 '<|fim_prefix|>'
+2026-12-22T08:01:15.954569984Z 0.00.579.623 I print_info: FIM SUF token         = 248062 '<|fim_suffix|>'
+2026-12-22T08:01:15.954570752Z 0.00.579.623 I print_info: FIM MID token         = 248061 '<|fim_middle|>'
+2026-12-22T08:01:15.954571616Z 0.00.579.623 I print_info: FIM PAD token         = 248063 '<|fim_pad|>'
+2026-12-22T08:01:15.954572384Z 0.00.579.624 I print_info: FIM REP token         = 248064 '<|repo_name|>'
+2026-12-22T08:01:15.954573248Z 0.00.579.624 I print_info: FIM SEP token         = 248065 '<|file_sep|>'
+2026-12-22T08:01:15.954574016Z 0.00.579.624 I print_info: EOG token             = 248044 '<|endoftext|>'
+2026-12-22T08:01:15.954574896Z 0.00.579.624 I print_info: EOG token             = 248046 '<|im_end|>'
+2026-12-22T08:01:15.954575680Z 0.00.579.625 I print_info: EOG token             = 248063 '<|fim_pad|>'
+2026-12-22T08:01:15.954576560Z 0.00.579.625 I print_info: EOG token             = 248064 '<|repo_name|>'
+2026-12-22T08:01:15.954579072Z 0.00.579.625 I print_info: EOG token             = 248065 '<|file_sep|>'
+2026-12-22T08:01:15.954580016Z 0.00.579.625 I print_info: max token length      = 256
+2026-12-22T08:01:15.954580768Z 0.00.579.628 I load_tensors: loading model tensors, this can take a while... (load_mode = none)
+2026-12-22T08:01:17.748059574Z 0.02.373.017 I load_tensors: offloading output layer to GPU
+2026-12-22T08:01:17.748101749Z 0.02.373.024 I load_tensors: offloading 47 repeating layers to GPU
+2026-12-22T08:01:17.748102917Z 0.02.373.024 I load_tensors: offloaded 49/49 layers to GPU
+2026-12-22T08:01:17.748104037Z 0.02.373.032 I load_tensors:          CPU model buffer size = 27465.95 MiB
+2026-12-22T08:01:17.748105093Z 0.02.373.033 I load_tensors:        CUDA0 model buffer size = 51778.67 MiB
+2026-12-22T08:01:17.748105909Z 0.02.373.034 I load_tensors:    CUDA_Host model buffer size =   497.31 MiB
+2026-12-22T08:02:30.025853940Z 1.14.650.931 I cmn  common_init_: added <|endoftext|> logit bias = -inf
+2026-12-22T08:02:30.025882308Z 1.14.650.947 I cmn  common_init_: added <|im_end|> logit bias = -inf
+2026-12-22T08:02:30.025883892Z 1.14.650.948 I cmn  common_init_: added <|fim_pad|> logit bias = -inf
+2026-12-22T08:02:30.025885124Z 1.14.650.949 I cmn  common_init_: added <|repo_name|> logit bias = -inf
+2026-12-22T08:02:30.025886372Z 1.14.650.950 I cmn  common_init_: added <|file_sep|> logit bias = -inf
+2026-12-22T08:02:30.028369683Z 1.14.653.465 I llama_context: constructing llama_context
+2026-12-22T08:02:30.028388211Z 1.14.653.512 I llama_context: n_seq_max             = 1
+2026-12-22T08:02:30.028389667Z 1.14.653.513 I llama_context: n_ctx                 = 8192
+2026-12-22T08:02:30.028390931Z 1.14.653.513 I llama_context: n_ctx_seq             = 8192
+2026-12-22T08:02:30.028392083Z 1.14.653.513 I llama_context: n_batch               = 512
+2026-12-22T08:02:30.028393219Z 1.14.653.514 I llama_context: n_ubatch              = 256
+2026-12-22T08:02:30.028394371Z 1.14.653.514 I llama_context: causal_attn           = 1
+2026-12-22T08:02:30.028395427Z 1.14.653.516 I llama_context: flash_attn            = auto
+2026-12-22T08:02:30.028396627Z 1.14.653.516 I llama_context: kv_unified            = false
+2026-12-22T08:02:30.028397811Z 1.14.653.519 I llama_context: freq_base             = 10000000.0
+2026-12-22T08:02:30.028399107Z 1.14.653.520 I llama_context: freq_scale            = 1
+2026-12-22T08:02:30.028400291Z 1.14.653.520 I llama_context: n_rs_seq              = 0
+2026-12-22T08:02:30.028401587Z 1.14.653.521 I llama_context: rs_replay             = false
+2026-12-22T08:02:30.028402787Z 1.14.653.521 I llama_context: n_outputs_max         = 1
+2026-12-22T08:02:30.028404051Z 1.14.653.521 I llama_context: n_outputs_max_per_seq = 1
+2026-12-22T08:02:30.028405251Z 1.14.653.522 I llama_context: n_ctx_seq (8192) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+2026-12-22T08:02:30.031206911Z 1.14.656.304 I llama_context:  CUDA_Host  output buffer size =     0.95 MiB
+2026-12-22T08:02:30.045990425Z 1.14.671.073 I llama_kv_cache:      CUDA0 KV buffer size =   192.00 MiB
+2026-12-22T08:02:30.046011049Z 1.14.671.122 I llama_kv_cache: size =  192.00 MiB (  8192 cells,  12 layers,  1/1 seqs), K (f16):   96.00 MiB, V (f16):   96.00 MiB
+2026-12-22T08:02:30.046012265Z 1.14.671.125 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 256
+2026-12-22T08:02:30.046013129Z 1.14.671.126 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 256
+2026-12-22T08:02:30.055192010Z 1.14.680.262 I llama_memory_recurrent:      CUDA0 RS buffer size =   112.57 MiB
+2026-12-22T08:02:30.055212378Z 1.14.680.286 I llama_memory_recurrent: size =  112.57 MiB (     1 cells,  48 layers,  1 seqs  0 rs_seq), R (f32):    4.22 MiB, S (f32):  108.00 MiB, P (f32):    0.35 MiB
+2026-12-22T08:02:30.055213658Z 1.14.680.291 I operator(): creating indexer KV cache, size = 8192 cells
+2026-12-22T08:02:30.065432419Z 1.14.690.648 I llama_kv_cache:      CUDA0 KV buffer size =    48.00 MiB
+2026-12-22T08:02:30.065455219Z 1.14.690.661 I llama_kv_cache: size =   48.00 MiB (  8192 cells,  12 layers,  1/1 seqs), K (f16):   48.00 MiB, V (f16):    0.00 MiB
+2026-12-22T08:02:30.065456451Z 1.14.690.664 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 256
+2026-12-22T08:02:30.065457331Z 1.14.690.665 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 0
+2026-12-22T08:02:30.066055855Z 1.14.691.163 I sched_reserve: reserving ...
+2026-12-22T08:02:30.083341687Z 1.14.708.522 I resolve_fused_ops: Flash Attention enabled
+2026-12-22T08:02:30.086709200Z 1.14.711.919 I resolve_fused_ops: Flash Attention over K/V rows enabled
+2026-12-22T08:02:30.086711968Z 1.14.711.929 I resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+2026-12-22T08:02:30.089495709Z 1.14.714.693 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+2026-12-22T08:02:30.092250202Z 1.14.717.460 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+2026-12-22T08:02:30.094995239Z 1.14.720.212 I resolve_fused_ops: fused DeepSeek V4 HC post enabled
+2026-12-22T08:02:30.094996583Z 1.14.720.220 I resolve_fused_ops: resolving fused top-k mask support:
+2026-12-22T08:02:30.097722548Z 1.14.722.944 I resolve_fused_ops: fused top-k mask enabled
+2026-12-22T08:02:30.100489809Z 1.14.725.709 I resolve_fused_ops: direct depthwise conv enabled
+2026-12-22T08:02:30.132637187Z 1.14.757.794 I sched_reserve:      CUDA0 compute buffer size =    97.98 MiB
+2026-12-22T08:02:30.132658243Z 1.14.757.803 I sched_reserve:  CUDA_Host compute buffer size =    16.18 MiB
+2026-12-22T08:02:30.132659347Z 1.14.757.805 I sched_reserve: graph: nodes = 6713, splits = 2, input objects = 6, input tensors = 18
+2026-12-22T08:02:30.132660243Z 1.14.757.807 I sched_reserve: reserve took 66.63 ms, sched copies = 1
+2026-12-22T08:02:30.132661043Z 1.14.757.882 I cmn          init: llama threadpool init, n_threads = 20
+2026-12-22T08:02:30.132662067Z 1.14.757.905 I cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+2026-12-22T08:02:30.559313699Z 1.15.184.371 I mtmd_model_loader: model name:   Qwen3.8-Flash-Next
+2026-12-22T08:02:30.559332483Z 1.15.184.377 I mtmd_model_loader: description:  
+2026-12-22T08:02:30.559333603Z 1.15.184.378 I mtmd_model_loader: GGUF version: 3
+2026-12-22T08:02:30.559334467Z 1.15.184.379 I mtmd_model_loader: alignment:    32
+2026-12-22T08:02:30.559335475Z 1.15.184.379 I mtmd_model_loader: n_tensors:    334
+2026-12-22T08:02:30.559336227Z 1.15.184.380 I mtmd_model_loader: n_kv:         31
+2026-12-22T08:02:30.559337091Z 1.15.184.380 I 
+2026-12-22T08:02:30.559337827Z 1.15.184.381 I mtmd_model_loader: has vision encoder
+2026-12-22T08:02:30.559519778Z 1.15.184.624 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+2026-12-22T08:02:30.559531073Z 1.15.184.625 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+2026-12-22T08:02:30.559532161Z 1.15.184.625 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+2026-12-22T08:02:30.559533121Z 
+2026-12-22T08:02:30.559533889Z 1.15.184.625 I load_hparams: projector:          qwen3vl_merger
+2026-12-22T08:02:30.559534753Z 1.15.184.626 I load_hparams: n_embd:             1152
+2026-12-22T08:02:30.559535553Z 1.15.184.626 I load_hparams: n_head:             16
+2026-12-22T08:02:30.559536465Z 1.15.184.626 I load_hparams: n_ff:               4304
+2026-12-22T08:02:30.559537409Z 1.15.184.626 I load_hparams: n_layer:            27
+2026-12-22T08:02:30.559538241Z 1.15.184.627 I load_hparams: ffn_op:             gelu
+2026-12-22T08:02:30.559539009Z 1.15.184.627 I load_hparams: projection_dim:     2560
+2026-12-22T08:02:30.559539937Z 1.15.184.627 I 
+2026-12-22T08:02:30.559540849Z --- vision hparams ---
+2026-12-22T08:02:30.559541777Z 1.15.184.628 I load_hparams: image_size:         768
+2026-12-22T08:02:30.559542657Z 1.15.184.628 I load_hparams: patch_size:         16
+2026-12-22T08:02:30.559543585Z 1.15.184.628 I load_hparams: has_llava_proj:     0
+2026-12-22T08:02:30.559544449Z 1.15.184.628 I load_hparams: minicpmv_version:   0
+2026-12-22T08:02:30.559545393Z 1.15.184.629 I load_hparams: n_merge:            2
+2026-12-22T08:02:30.559546209Z 1.15.184.629 I load_hparams: n_wa_pattern: 0
+2026-12-22T08:02:30.559794992Z 1.15.184.984 I load_hparams: image_min_pixels:   8192
+2026-12-22T08:02:30.559806384Z 1.15.184.990 I load_hparams: image_max_pixels:   2166784
+2026-12-22T08:02:30.559807504Z 1.15.184.991 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096
+2026-12-22T08:02:30.559808432Z 1.15.184.991 W load_hparams: use --image-max-tokens to raise it, this needs more memory
+2026-12-22T08:02:30.559809343Z 1.15.184.992 I 
+2026-12-22T08:02:30.559820815Z 1.15.184.996 I load_hparams: model size:         862.11 MiB
+2026-12-22T08:02:30.559821711Z 1.15.184.997 I load_hparams: metadata size:      0.12 MiB
+2026-12-22T08:02:31.484672527Z 1.16.109.746 I mtmd_backends: using CUDA0 backend
+2026-12-22T08:02:31.492252363Z 1.16.117.346 I get_dummy_batch: warmup with image size = 1472 x 1472
+2026-12-22T08:02:31.514019925Z 1.16.139.068 I reserve_compute_meta: graph splits = 1, nodes = 823
+2026-12-22T08:02:31.514040213Z 1.16.139.121 I warmup: flash attention is enabled
+2026-12-22T08:02:31.514041429Z 1.16.139.130 I mtmd_context:      CUDA0 compute buffer size =   248.10 MiB
+2026-12-22T08:02:31.514042373Z 1.16.139.132 I mtmd_context:        CPU compute buffer size =    24.93 MiB
+2026-12-22T08:02:31.515239757Z 1.16.140.309 I reserve_output:      CUDA0 output buffer size =    20.66 MiB
+2026-12-22T08:02:31.515265901Z 1.16.140.319 I srv    load_model: loaded multimodal model, '/mmproj.gguf'
+2026-12-22T08:02:31.542008853Z 1.16.166.976 I cmn  common_conte: the context does not support partial sequence removal
+2026-12-22T08:02:31.562700567Z 1.16.187.766 I srv    load_model: speculative decoding will use checkpoints
+2026-12-22T08:02:31.562719430Z 1.16.187.774 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+2026-12-22T08:02:31.562720614Z 1.16.187.819 I spec common_specu: no implementations specified for speculative decoding
+2026-12-22T08:02:31.562721590Z 1.16.187.820 I srv    load_model: prompt sharing between slots is disabled: single slot
+2026-12-22T08:02:31.562722422Z 1.16.187.822 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 8192
+2026-12-22T08:02:31.562723350Z 1.16.187.841 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+2026-12-22T08:02:31.562724166Z 1.16.187.841 I srv    load_model: use `--cache-ram 0` to disable the prompt cache
+2026-12-22T08:02:31.562725078Z 1.16.187.842 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+2026-12-22T08:02:31.562725990Z 1.16.187.842 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+2026-12-22T08:02:31.562727030Z 1.16.187.855 I srv          init: idle slots will be saved to prompt cache upon starting a new task
+2026-12-22T08:02:31.573949193Z 1.16.199.053 I srv          init: init: chat template, example_format: '<|im_start|>system
+2026-12-22T08:02:31.573967209Z You are a helpful assistant<|im_end|>
+2026-12-22T08:02:31.573968441Z <|im_start|>user
+2026-12-22T08:02:31.573969289Z Hello<|im_end|>
+2026-12-22T08:02:31.573970169Z <|im_start|>assistant
+2026-12-22T08:02:31.573970985Z <think>
+2026-12-22T08:02:31.573971865Z 
+2026-12-22T08:02:31.573972601Z </think>
+2026-12-22T08:02:31.573973465Z 
+2026-12-22T08:02:31.573974121Z Hi there<|im_end|>
+2026-12-22T08:02:31.573991273Z <|im_start|>user
+2026-12-22T08:02:31.573992105Z How are you?<|im_end|>
+2026-12-22T08:02:31.573992985Z <|im_start|>assistant
+2026-12-22T08:02:31.573993769Z <think>
+2026-12-22T08:02:31.573994585Z 
+2026-12-22T08:02:31.573995289Z </think>
+2026-12-22T08:02:31.573996153Z 
+2026-12-22T08:02:31.573996857Z '
+2026-12-22T08:02:31.574177864Z 1.16.199.457 I srv          init: init: chat template, thinking = 0
+2026-12-22T08:02:31.574190584Z 1.16.199.469 I srv          init: preserve_reasoning kwarg: true
+2026-12-22T08:02:31.574191880Z 1.16.199.469 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+2026-12-22T08:02:31.574193016Z 1.16.199.547 I srv  server_run_i: model loaded
+2026-12-22T08:02:31.578244492Z 1.16.203.327 I srv  server_on_li: listening on http://0.0.0.0:8080
+2026-12-22T08:02:31.578469690Z 1.16.203.558 I srv  update_slots: all slots are idle
+2026-12-22T08:02:31.947238388Z 1.16.572.528 I srv  update_slots: all slots are idle
+2026-12-22T08:02:32.030846182Z 1.16.656.123 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:02:32.036073666Z 1.16.661.286 I slot       select: id  0 | task -1 |  - skipping, slot is empty
+2026-12-22T08:02:32.036085250Z 1.16.661.296 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2026-12-22T08:02:32.036086530Z 1.16.661.298 I srv  update_promp: updating prompt cache
+2026-12-22T08:02:32.036087442Z 1.16.661.304 I srv   find_better:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+2026-12-22T08:02:32.036088402Z 1.16.661.309 I srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 8192 tokens, 8589934592 est)
+2026-12-22T08:02:32.036089282Z 1.16.661.311 I srv  update_promp: prompt cache update took 0.01 ms
+2026-12-22T08:02:32.036090194Z 1.16.661.383 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+2026-12-22T08:02:32.036092226Z 1.16.661.394 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:02:32.036093122Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:02:32.036094002Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:02:32.036094914Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+2026-12-22T08:02:32.036096162Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:02:32.036097202Z 1.16.661.396 I slot launch_slot_: id  0 | task 1 | processing task, is_child = 0
+2026-12-22T08:02:32.036110930Z 1.16.661.409 I slot   operator(): id  0 | task 1 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 296
+2026-12-22T08:02:32.036111922Z 1.16.661.417 I slot   operator(): id  0 | task 1 | cached n_tokens = 0, memory_seq_rm [0, end)
+2026-12-22T08:02:32.127947630Z 1.16.752.890 I slot   operator(): id  0 | task 1 | cached n_tokens = 4, memory_seq_rm [4, end)
+2026-12-22T08:02:32.127993613Z 1.16.752.961 I slot encode_mtmd_: id  0 | task 1 | encoding mtmd batch from idx = 4, n_chunks = 1
+2026-12-22T08:02:42.867828746Z 1.27.492.876 I decoding image batch 1/1, n_tokens_batch = 256
+2026-12-22T08:02:43.281039689Z 1.27.905.907 I image decoded (batch 1/1) in 413 ms
+2026-12-22T08:02:43.490362097Z 1.28.115.361 I slot print_timing: id  0 | task 1 | prompt processing, n_tokens =    292, progress = 0.99, t =  11.45 s / 25.49 tokens per second
+2026-12-22T08:02:43.490406976Z 1.28.115.373 I slot   operator(): id  0 | task 1 | cached n_tokens = 292, memory_seq_rm [52, end)
+2026-12-22T08:02:43.490409808Z 1.28.115.455 I slot init_sampler: id  0 | task 1 | init sampler, took 0.03 ms, tokens: text = 40, total = 296
+2026-12-22T08:02:43.553710802Z 1.28.178.878 I slot create_check: id  0 | task 1 | created context checkpoint 1 of 32 (pos_min = 51, pos_max = 51, n_tokens = 292, size = 112.571 MiB)
+2026-12-22T08:02:43.851499800Z 1.28.476.556 I slot print_timing: id  0 | task 1 | prompt eval time =   11568.73 ms /   296 tokens (   39.08 ms per token,    25.59 tokens per second)
+2026-12-22T08:02:43.851527399Z 1.28.476.559 I slot print_timing: id  0 | task 1 |        eval time =     246.40 ms /     9 tokens (   30.80 ms per token,    32.47 tokens per second)
+2026-12-22T08:02:43.851529975Z 1.28.476.560 I slot print_timing: id  0 | task 1 |       total time =   11815.13 ms /   305 tokens
+2026-12-22T08:02:43.851531911Z 1.28.476.564 I slot print_timing: id  0 | task 1 |    graphs reused =          8
+2026-12-22T08:02:43.851533591Z 1.28.476.564 I slot print_timing: id  0 | task 1 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:02:43.851535255Z 1.28.476.591 I slot      release: id  0 | task 1 | stop processing: n_tokens = 304, truncated = 0
+2026-12-22T08:02:43.851536919Z 1.28.476.600 I srv  update_slots: all slots are idle
+2026-12-22T08:02:44.073918140Z 1.28.699.292 I srv  update_slots: all slots are idle
+2026-12-22T08:02:44.152763578Z 1.28.777.825 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:02:44.152903609Z 1.28.778.107 I slot       select: id  0 | task -1 |  - checking sim = 0.150 (3/20) > 0.100
+2026-12-22T08:02:44.152917721Z 1.28.778.111 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.150 (> 0.100 thold), f_keep = 0.010
+2026-12-22T08:02:44.152920281Z 1.28.778.112 I srv  update_promp: updating prompt cache
+2026-12-22T08:02:44.152929369Z 1.28.778.157 I srv   prompt_save:  - saving prompt with length 304, total state size = 121.492 MiB (draft: 0.000 MiB)
+2026-12-22T08:02:44.174338830Z 1.28.799.516 I slot  prompt_save: id  0 | task -1 | prompt cache save took 21.40 ms
+2026-12-22T08:02:44.174369806Z 1.28.799.525 I srv   find_better:  - looking for better prompt, base f_keep = 0.010, f_sim = 0.150
+2026-12-22T08:02:44.174371086Z 1.28.799.526 I srv   find_better:    - prompt with length     304, lcp =       3, f_keep = 0.010, f_sim = 0.150
+2026-12-22T08:02:44.174372030Z 1.28.799.528 I srv        update:  - cache state: 1 prompts, 234.063 MiB (limits: 8192.000 MiB, 8192 tokens, 10639 est)
+2026-12-22T08:02:44.174372990Z 1.28.799.529 I srv        update:    - prompt 0xc48ea1ac6cb0:     304 tokens, checkpoints:  1,   234.063 MiB
+2026-12-22T08:02:44.174373806Z 1.28.799.530 I srv  update_promp: prompt cache update took 21.42 ms
+2026-12-22T08:02:44.174374734Z 1.28.799.598 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+2026-12-22T08:02:44.174376830Z 1.28.799.603 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:02:44.174377742Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:02:44.174378670Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:02:44.174379550Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+2026-12-22T08:02:44.174380446Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:02:44.174381358Z 1.28.799.607 I slot launch_slot_: id  0 | task 14 | processing task, is_child = 0
+2026-12-22T08:02:44.174382142Z 1.28.799.617 I slot   operator(): id  0 | task 14 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 20
+2026-12-22T08:02:44.174383086Z 1.28.799.622 I srv    operator(): checking checkpoint with [51, 51] against 3...
+2026-12-22T08:02:44.174383870Z 1.28.799.623 I slot   operator(): id  0 | task 14 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+2026-12-22T08:02:44.174384862Z 1.28.799.624 I slot   operator(): id  0 | task 14 | erased invalidated context checkpoint (pos_min = 51, pos_max = 51, n_tokens = 292, n_swa = 0, pos_next = 0, size = 112.571 MiB)
+2026-12-22T08:02:44.174386269Z 1.28.799.633 I slot   operator(): id  0 | task 14 | cached n_tokens = 0, memory_seq_rm [0, end)
+2026-12-22T08:02:44.261143369Z 1.28.886.143 I slot   operator(): id  0 | task 14 | cached n_tokens = 16, memory_seq_rm [16, end)
+2026-12-22T08:02:44.261167849Z 1.28.886.183 I slot init_sampler: id  0 | task 14 | init sampler, took 0.00 ms, tokens: text = 20, total = 20
+2026-12-22T08:02:44.313487860Z 1.28.938.858 I slot create_check: id  0 | task 14 | created context checkpoint 1 of 32 (pos_min = 15, pos_max = 15, n_tokens = 16, size = 112.571 MiB)
+2026-12-22T08:02:44.399142006Z 1.29.024.334 I slot print_timing: id  0 | task 14 | prompt eval time =     190.73 ms /    20 tokens (    9.54 ms per token,   104.86 tokens per second)
+2026-12-22T08:02:44.399162038Z 1.29.024.337 I slot print_timing: id  0 | task 14 |        eval time =      33.97 ms /     2 tokens (   33.97 ms per token,    29.44 tokens per second)
+2026-12-22T08:02:44.399179174Z 1.29.024.337 I slot print_timing: id  0 | task 14 |       total time =     224.69 ms /    22 tokens
+2026-12-22T08:02:44.399180134Z 1.29.024.338 I slot print_timing: id  0 | task 14 |    graphs reused =          8
+2026-12-22T08:02:44.399181046Z 1.29.024.338 I slot print_timing: id  0 | task 14 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:02:44.399181926Z 1.29.024.350 I slot      release: id  0 | task 14 | stop processing: n_tokens = 21, truncated = 0
+2026-12-22T08:02:44.399182838Z 1.29.024.364 I srv  update_slots: all slots are idle
+2026-12-22T08:02:44.400824139Z 1.29.026.143 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:02:44.401028986Z 1.29.026.362 I slot       select: id  0 | task -1 |  - checking sim = 0.120 (3/25) > 0.100
+2026-12-22T08:02:44.401039914Z 1.29.026.366 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.120 (> 0.100 thold), f_keep = 0.143
+2026-12-22T08:02:44.401041066Z 1.29.026.367 I srv  update_promp: updating prompt cache
+2026-12-22T08:02:44.401042074Z 1.29.026.393 I srv   prompt_save:  - saving prompt with length 21, total state size = 113.188 MiB (draft: 0.000 MiB)
+2026-12-22T08:02:44.420583195Z 1.29.045.729 I slot  prompt_save: id  0 | task -1 | prompt cache save took 19.36 ms
+2026-12-22T08:02:44.420607579Z 1.29.045.737 I srv   find_better:  - looking for better prompt, base f_keep = 0.143, f_sim = 0.120
+2026-12-22T08:02:44.420608763Z 1.29.045.740 I srv   find_better:    - prompt with length     304, lcp =       3, f_keep = 0.010, f_sim = 0.120
+2026-12-22T08:02:44.420609643Z 1.29.045.740 I srv   find_better:    - prompt with length      21, lcp =       3, f_keep = 0.143, f_sim = 0.120
+2026-12-22T08:02:44.420610555Z 1.29.045.742 I srv        update:  - cache state: 2 prompts, 459.822 MiB (limits: 8192.000 MiB, 8192 tokens, 8192 est)
+2026-12-22T08:02:44.420611355Z 1.29.045.743 I srv        update:    - prompt 0xc48ea1ac6cb0:     304 tokens, checkpoints:  1,   234.063 MiB
+2026-12-22T08:02:44.420612331Z 1.29.045.744 I srv        update:    - prompt 0xc48eab5a0c60:      21 tokens, checkpoints:  1,   225.759 MiB
+2026-12-22T08:02:44.420613515Z 1.29.045.744 I srv  update_promp: prompt cache update took 19.38 ms
+2026-12-22T08:02:44.420618427Z 1.29.045.811 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+2026-12-22T08:02:44.420619835Z 1.29.045.816 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:02:44.420620699Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:02:44.420621515Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:02:44.420622459Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+2026-12-22T08:02:44.420637978Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:02:44.420638938Z 1.29.045.820 I slot launch_slot_: id  0 | task 18 | processing task, is_child = 0
+2026-12-22T08:02:44.420639706Z 1.29.045.831 I slot   operator(): id  0 | task 18 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 25
+2026-12-22T08:02:44.420640650Z 1.29.045.835 I srv    operator(): checking checkpoint with [15, 15] against 3...
+2026-12-22T08:02:44.420641498Z 1.29.045.835 I slot   operator(): id  0 | task 18 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+2026-12-22T08:02:44.420642522Z 1.29.045.836 I slot   operator(): id  0 | task 18 | erased invalidated context checkpoint (pos_min = 15, pos_max = 15, n_tokens = 16, n_swa = 0, pos_next = 0, size = 112.571 MiB)
+2026-12-22T08:02:44.420643402Z 1.29.045.840 I slot   operator(): id  0 | task 18 | cached n_tokens = 0, memory_seq_rm [0, end)
+2026-12-22T08:02:44.521132460Z 1.29.145.863 I slot   operator(): id  0 | task 18 | cached n_tokens = 21, memory_seq_rm [21, end)
+2026-12-22T08:02:44.521189036Z 1.29.145.912 I slot init_sampler: id  0 | task 18 | init sampler, took 0.01 ms, tokens: text = 25, total = 25
+2026-12-22T08:02:44.580439242Z 1.29.205.510 I slot create_check: id  0 | task 18 | created context checkpoint 1 of 32 (pos_min = 20, pos_max = 20, n_tokens = 21, size = 112.571 MiB)
+2026-12-22T08:02:44.726007639Z 1.29.351.093 I slot print_timing: id  0 | task 18 | prompt eval time =     211.10 ms /    25 tokens (    8.44 ms per token,   118.43 tokens per second)
+2026-12-22T08:02:44.726038070Z 1.29.351.096 I slot print_timing: id  0 | task 18 |        eval time =      94.15 ms /     4 tokens (   31.38 ms per token,    31.86 tokens per second)
+2026-12-22T08:02:44.726040582Z 1.29.351.096 I slot print_timing: id  0 | task 18 |       total time =     305.25 ms /    29 tokens
+2026-12-22T08:02:44.726042422Z 1.29.351.097 I slot print_timing: id  0 | task 18 |    graphs reused =         10
+2026-12-22T08:02:44.726044118Z 1.29.351.097 I slot print_timing: id  0 | task 18 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:02:44.726045862Z 1.29.351.108 I slot      release: id  0 | task 18 | stop processing: n_tokens = 28, truncated = 0
+2026-12-22T08:02:44.726047494Z 1.29.351.116 I srv  update_slots: all slots are idle
+2026-12-22T08:02:44.728540662Z 1.29.353.648 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:02:44.729284177Z 1.29.354.524 I slot       select: id  0 | task -1 |  - checking sim = 0.004 (1/284) > 0.100
+2026-12-22T08:02:44.729289569Z 1.29.354.529 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 28, t_last = 711364186375
+2026-12-22T08:02:44.729291697Z 1.29.354.530 I srv  update_promp: updating prompt cache
+2026-12-22T08:02:44.729293409Z 1.29.354.555 I srv   prompt_save:  - saving prompt with length 28, total state size = 113.393 MiB (draft: 0.000 MiB)
+2026-12-22T08:02:44.750441144Z 1.29.375.486 I slot  prompt_save: id  0 | task -1 | prompt cache save took 20.95 ms
+2026-12-22T08:02:44.750481159Z 1.29.375.491 I srv   find_better:  - looking for better prompt, base f_keep = 0.036, f_sim = 0.004
+2026-12-22T08:02:44.750484055Z 1.29.375.492 I srv   find_better:    - prompt with length     304, lcp =       1, f_keep = 0.003, f_sim = 0.004
+2026-12-22T08:02:44.750485863Z 1.29.375.492 I srv   find_better:    - prompt with length      21, lcp =       1, f_keep = 0.048, f_sim = 0.004
+2026-12-22T08:02:44.750487591Z 1.29.375.493 I srv   find_better:    - prompt with length      28, lcp =       1, f_keep = 0.036, f_sim = 0.004
+2026-12-22T08:02:44.750489127Z 1.29.375.495 I srv        update:  - cache state: 3 prompts, 685.786 MiB (limits: 8192.000 MiB, 8192 tokens, 8192 est)
+2026-12-22T08:02:44.750490663Z 1.29.375.496 I srv        update:    - prompt 0xc48ea1ac6cb0:     304 tokens, checkpoints:  1,   234.063 MiB
+2026-12-22T08:02:44.750492151Z 1.29.375.496 I srv        update:    - prompt 0xc48eab5a0c60:      21 tokens, checkpoints:  1,   225.759 MiB
+2026-12-22T08:02:44.750493639Z 1.29.375.497 I srv        update:    - prompt 0xc48eab966850:      28 tokens, checkpoints:  1,   225.964 MiB
+2026-12-22T08:02:44.750495159Z 1.29.375.497 I srv  update_promp: prompt cache update took 20.97 ms
+2026-12-22T08:02:44.751367505Z 1.29.376.517 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+2026-12-22T08:02:44.751387585Z 1.29.376.527 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:02:44.751389953Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:02:44.751391745Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:02:44.751393457Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+2026-12-22T08:02:44.751395249Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:02:44.751396785Z 1.29.376.531 I slot launch_slot_: id  0 | task 24 | processing task, is_child = 0
+2026-12-22T08:02:44.751398209Z 1.29.376.543 I slot   operator(): id  0 | task 24 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 284
+2026-12-22T08:02:44.751399777Z 1.29.376.547 I srv    operator(): checking checkpoint with [20, 20] against 1...
+2026-12-22T08:02:44.751401249Z 1.29.376.548 I slot   operator(): id  0 | task 24 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+2026-12-22T08:02:44.751402993Z 1.29.376.549 I slot   operator(): id  0 | task 24 | erased invalidated context checkpoint (pos_min = 20, pos_max = 20, n_tokens = 21, n_swa = 0, pos_next = 0, size = 112.571 MiB)
+2026-12-22T08:02:44.751404625Z 1.29.376.553 I slot   operator(): id  0 | task 24 | cached n_tokens = 0, memory_seq_rm [0, end)
+2026-12-22T08:02:44.852547935Z 1.29.477.265 I slot   operator(): id  0 | task 24 | cached n_tokens = 24, memory_seq_rm [24, end)
+2026-12-22T08:02:44.906878061Z 1.29.531.940 I slot create_check: id  0 | task 24 | created context checkpoint 1 of 32 (pos_min = 23, pos_max = 23, n_tokens = 24, size = 112.571 MiB)
+2026-12-22T08:02:45.195056830Z 1.29.819.596 I slot   operator(): id  0 | task 24 | cached n_tokens = 263, memory_seq_rm [263, end)
+2026-12-22T08:02:45.320560321Z 1.29.945.947 I slot create_check: id  0 | task 24 | created context checkpoint 2 of 32 (pos_min = 262, pos_max = 262, n_tokens = 263, size = 112.571 MiB)
+2026-12-22T08:02:45.417387277Z 1.30.042.272 I slot   operator(): id  0 | task 24 | cached n_tokens = 280, memory_seq_rm [280, end)
+2026-12-22T08:02:45.417431933Z 1.30.042.333 I slot init_sampler: id  0 | task 24 | init sampler, took 0.04 ms, tokens: text = 284, total = 284
+2026-12-22T08:02:45.474482395Z 1.30.099.550 I slot create_check: id  0 | task 24 | created context checkpoint 3 of 32 (pos_min = 279, pos_max = 279, n_tokens = 280, size = 112.571 MiB)
+2026-12-22T08:02:46.687018954Z 1.31.312.104 I slot print_timing: id  0 | task 24 | prompt eval time =     773.93 ms /   284 tokens (    2.73 ms per token,   366.96 tokens per second)
+2026-12-22T08:02:46.687038426Z 1.31.312.107 I slot print_timing: id  0 | task 24 |        eval time =    1161.62 ms /    39 tokens (   30.57 ms per token,    32.71 tokens per second)
+2026-12-22T08:02:46.687039562Z 1.31.312.107 I slot print_timing: id  0 | task 24 |       total time =    1935.55 ms /   323 tokens
+2026-12-22T08:02:46.687040474Z 1.31.312.109 I slot print_timing: id  0 | task 24 |    graphs reused =         47
+2026-12-22T08:02:46.687041338Z 1.31.312.109 I slot print_timing: id  0 | task 24 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:02:46.687042202Z 1.31.312.132 I slot      release: id  0 | task 24 | stop processing: n_tokens = 322, truncated = 0
+2026-12-22T08:02:46.687043002Z 1.31.312.141 I srv  update_slots: all slots are idle
+2026-12-22T08:02:46.853770357Z 1.31.478.862 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:02:46.854031876Z 1.31.479.141 I slot       select: id  0 | task -1 |  - checking sim = 0.023 (1/43) > 0.100
+2026-12-22T08:02:46.854043364Z 1.31.479.145 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 322, t_last = 711366147399
+2026-12-22T08:02:46.854044436Z 1.31.479.146 I srv  update_promp: updating prompt cache
+2026-12-22T08:02:46.854045316Z 1.31.479.186 I srv   prompt_save:  - saving prompt with length 322, total state size = 122.020 MiB (draft: 0.000 MiB)
+2026-12-22T08:02:46.876007942Z 1.31.500.481 I slot  prompt_save: id  0 | task -1 | prompt cache save took 21.33 ms
+2026-12-22T08:02:46.876045734Z 1.31.500.487 I srv   find_better:  - looking for better prompt, base f_keep = 0.003, f_sim = 0.023
+2026-12-22T08:02:46.876046886Z 1.31.500.488 I srv   find_better:    - prompt with length     304, lcp =       3, f_keep = 0.010, f_sim = 0.070
+2026-12-22T08:02:46.876048389Z 1.31.500.489 I srv   find_better:    - prompt with length      21, lcp =       3, f_keep = 0.143, f_sim = 0.070
+2026-12-22T08:02:46.876049301Z 1.31.500.489 I srv   find_better:    - prompt with length      28, lcp =       3, f_keep = 0.107, f_sim = 0.070
+2026-12-22T08:02:46.876082453Z 1.31.500.490 I srv   find_better:    - prompt with length     322, lcp =       1, f_keep = 0.003, f_sim = 0.023
+2026-12-22T08:02:46.876083429Z 1.31.500.493 I srv        update:  - cache state: 4 prompts, 1145.520 MiB (limits: 8192.000 MiB, 8192 tokens, 8192 est)
+2026-12-22T08:02:46.876084485Z 1.31.500.493 I srv        update:    - prompt 0xc48ea1ac6cb0:     304 tokens, checkpoints:  1,   234.063 MiB
+2026-12-22T08:02:46.876085333Z 1.31.500.494 I srv        update:    - prompt 0xc48eab5a0c60:      21 tokens, checkpoints:  1,   225.759 MiB
+2026-12-22T08:02:46.876086437Z 1.31.500.494 I srv        update:    - prompt 0xc48eab966850:      28 tokens, checkpoints:  1,   225.964 MiB
+2026-12-22T08:02:46.876087285Z 1.31.500.495 I srv        update:    - prompt 0xc48ea1add0a0:     322 tokens, checkpoints:  3,   459.733 MiB
+2026-12-22T08:02:46.876088309Z 1.31.500.495 I srv  update_promp: prompt cache update took 21.35 ms
+2026-12-22T08:02:46.876089189Z 1.31.500.576 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+2026-12-22T08:02:46.876092037Z 1.31.500.582 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:02:46.876092885Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:02:46.876093973Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:02:46.876094869Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+2026-12-22T08:02:46.876095973Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:02:46.876097077Z 1.31.500.586 I slot launch_slot_: id  0 | task 67 | processing task, is_child = 0
+2026-12-22T08:02:46.876099205Z 1.31.500.598 I slot   operator(): id  0 | task 67 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 43
+2026-12-22T08:02:46.876100101Z 1.31.500.602 I srv    operator(): checking checkpoint with [279, 279] against 1...
+2026-12-22T08:02:46.876101029Z 1.31.500.603 I srv    operator(): checking checkpoint with [262, 262] against 1...
+2026-12-22T08:02:46.876101813Z 1.31.500.603 I srv    operator(): checking checkpoint with [23, 23] against 1...
+2026-12-22T08:02:46.876102741Z 1.31.500.604 I slot   operator(): id  0 | task 67 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+2026-12-22T08:02:46.876103653Z 1.31.500.605 I slot   operator(): id  0 | task 67 | erased invalidated context checkpoint (pos_min = 23, pos_max = 23, n_tokens = 24, n_swa = 0, pos_next = 0, size = 112.571 MiB)
+2026-12-22T08:02:46.876104597Z 1.31.500.606 I slot   operator(): id  0 | task 67 | erased invalidated context checkpoint (pos_min = 262, pos_max = 262, n_tokens = 263, n_swa = 0, pos_next = 0, size = 112.571 MiB)
+2026-12-22T08:02:46.876107381Z 1.31.500.606 I slot   operator(): id  0 | task 67 | erased invalidated context checkpoint (pos_min = 279, pos_max = 279, n_tokens = 280, n_swa = 0, pos_next = 0, size = 112.571 MiB)
+2026-12-22T08:02:46.876108389Z 1.31.500.610 I slot   operator(): id  0 | task 67 | cached n_tokens = 0, memory_seq_rm [0, end)
+2026-12-22T08:02:46.998443711Z 1.31.623.399 I slot   operator(): id  0 | task 67 | cached n_tokens = 39, memory_seq_rm [39, end)
+2026-12-22T08:02:46.998473663Z 1.31.623.424 I slot init_sampler: id  0 | task 67 | init sampler, took 0.01 ms, tokens: text = 43, total = 43
+2026-12-22T08:02:47.068372894Z 1.31.693.710 I slot create_check: id  0 | task 67 | created context checkpoint 1 of 32 (pos_min = 38, pos_max = 38, n_tokens = 39, size = 112.571 MiB)
+2026-12-22T08:02:50.129446527Z 1.34.754.683 I slot print_timing: id  0 | task 67 | n_gen =    100, tg =  32.91 t/s, tg_3s =  33.24 t/s
+2026-12-22T08:02:53.153132698Z 1.37.778.149 I slot print_timing: id  0 | task 67 | n_gen =    200, tg =  32.99 t/s, tg_3s =  33.07 t/s
+2026-12-22T08:02:56.156233500Z 1.40.781.332 I slot print_timing: id  0 | task 67 | n_gen =    299, tg =  32.98 t/s, tg_3s =  32.97 t/s
+2026-12-22T08:02:59.158817651Z 1.43.783.465 I slot print_timing: id  0 | task 67 | n_gen =    398, tg =  32.98 t/s, tg_3s =  32.98 t/s
+2026-12-22T08:03:02.161826009Z 1.46.786.722 I slot print_timing: id  0 | task 67 | n_gen =    497, tg =  32.98 t/s, tg_3s =  32.96 t/s
+2026-12-22T08:03:02.616758069Z 1.47.241.777 I slot print_timing: id  0 | task 67 | prompt eval time =     245.84 ms /    43 tokens (    5.72 ms per token,   174.91 tokens per second)
+2026-12-22T08:03:02.616786885Z 1.47.241.779 I slot print_timing: id  0 | task 67 |        eval time =   15495.34 ms /   512 tokens (   30.32 ms per token,    32.98 tokens per second)
+2026-12-22T08:03:02.616789365Z 1.47.241.780 I slot print_timing: id  0 | task 67 |       total time =   15741.17 ms /   555 tokens
+2026-12-22T08:03:02.616791253Z 1.47.241.781 I slot print_timing: id  0 | task 67 |    graphs reused =        553
+2026-12-22T08:03:02.616792917Z 1.47.241.782 I slot print_timing: id  0 | task 67 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:03:02.616794597Z 1.47.241.795 I slot      release: id  0 | task 67 | stop processing: n_tokens = 554, truncated = 0
+2026-12-22T08:03:02.616796245Z 1.47.241.805 I srv  update_slots: all slots are idle
+2026-12-22T08:03:02.618595978Z 1.47.243.905 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:03:02.618903560Z 1.47.244.248 I slot       select: id  0 | task -1 |  - checking sim = 1.000 (43/43) > 0.100
+2026-12-22T08:03:02.618905304Z 1.47.244.253 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.078
+2026-12-22T08:03:02.618906376Z 1.47.244.254 I srv  update_promp: updating prompt cache
+2026-12-22T08:03:02.618907336Z 1.47.244.300 I srv   prompt_save:  - saving prompt with length 554, total state size = 128.827 MiB (draft: 0.000 MiB)
+2026-12-22T08:03:02.641958781Z 1.47.267.259 I slot  prompt_save: id  0 | task -1 | prompt cache save took 23.00 ms
+2026-12-22T08:03:02.641987053Z 1.47.267.264 I srv   find_better:  - looking for better prompt, base f_keep = 0.078, f_sim = 1.000
+2026-12-22T08:03:02.641988381Z 1.47.267.266 I srv   find_better:    - prompt with length     304, lcp =       3, f_keep = 0.010, f_sim = 0.070
+2026-12-22T08:03:02.641989293Z 1.47.267.266 I srv   find_better:    - prompt with length      21, lcp =       3, f_keep = 0.143, f_sim = 0.070
+2026-12-22T08:03:02.641990109Z 1.47.267.267 I srv   find_better:    - prompt with length      28, lcp =       3, f_keep = 0.107, f_sim = 0.070
+2026-12-22T08:03:02.641990925Z 1.47.267.268 I srv   find_better:    - prompt with length     322, lcp =       1, f_keep = 0.003, f_sim = 0.023
+2026-12-22T08:03:02.641991885Z 1.47.267.268 I srv   find_better:    - prompt with length     554, lcp =      43, f_keep = 0.078, f_sim = 1.000
+2026-12-22T08:03:02.641992669Z 1.47.267.271 I srv        update:  - cache state: 5 prompts, 1386.918 MiB (limits: 8192.000 MiB, 8192 tokens, 8192 est)
+2026-12-22T08:03:02.641993565Z 1.47.267.272 I srv        update:    - prompt 0xc48ea1ac6cb0:     304 tokens, checkpoints:  1,   234.063 MiB
+2026-12-22T08:03:02.641994333Z 1.47.267.272 I srv        update:    - prompt 0xc48eab5a0c60:      21 tokens, checkpoints:  1,   225.759 MiB
+2026-12-22T08:03:02.641995277Z 1.47.267.273 I srv        update:    - prompt 0xc48eab966850:      28 tokens, checkpoints:  1,   225.964 MiB
+2026-12-22T08:03:02.641996077Z 1.47.267.273 I srv        update:    - prompt 0xc48ea1add0a0:     322 tokens, checkpoints:  3,   459.733 MiB
+2026-12-22T08:03:02.641996957Z 1.47.267.274 I srv        update:    - prompt 0xc48eab6f1fa0:     554 tokens, checkpoints:  1,   241.399 MiB
+2026-12-22T08:03:02.641997741Z 1.47.267.274 I srv  update_promp: prompt cache update took 23.02 ms
+2026-12-22T08:03:02.641998669Z 1.47.267.336 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+2026-12-22T08:03:02.641999837Z 1.47.267.343 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:03:02.642000701Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:03:02.642001533Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:03:02.642003213Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+2026-12-22T08:03:02.642004125Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:03:02.642004925Z 1.47.267.348 I slot launch_slot_: id  0 | task 581 | processing task, is_child = 0
+2026-12-22T08:03:02.642005709Z 1.47.267.360 I slot   operator(): id  0 | task 581 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 43
+2026-12-22T08:03:02.642006493Z 1.47.267.367 I srv    operator(): checking checkpoint with [38, 38] against 42...
+2026-12-22T08:03:02.648835988Z 1.47.274.174 I slot   operator(): id  0 | task 581 | restored context checkpoint (pos_min = 38, pos_max = 38, n_tokens = 39, n_past = 39, size = 112.571 MiB)
+2026-12-22T08:03:02.648840868Z 1.47.274.182 I slot   operator(): id  0 | task 581 | cached n_tokens = 39, memory_seq_rm [39, end)
+2026-12-22T08:03:02.648841748Z 1.47.274.287 I slot init_sampler: id  0 | task 581 | init sampler, took 0.01 ms, tokens: text = 43, total = 43
+2026-12-22T08:03:02.648842580Z 1.47.274.289 I slot create_check: id  0 | task 581 | superseding context checkpoint at n_tokens = 39
+2026-12-22T08:03:02.669276889Z 1.47.294.309 I slot create_check: id  0 | task 581 | created context checkpoint 1 of 32 (pos_min = 38, pos_max = 38, n_tokens = 39, size = 112.571 MiB)
+2026-12-22T08:03:05.749032447Z 1.50.373.931 I slot print_timing: id  0 | task 581 | n_gen =    101, tg =  33.02 t/s, tg_3s =  33.35 t/s
+2026-12-22T08:03:08.775206153Z 1.53.400.137 I slot print_timing: id  0 | task 581 | n_gen =    201, tg =  33.03 t/s, tg_3s =  33.04 t/s
+2026-12-22T08:03:11.789350714Z 1.56.414.289 I slot print_timing: id  0 | task 581 | n_gen =    301, tg =  33.08 t/s, tg_3s =  33.18 t/s
+2026-12-22T08:03:14.801264213Z 1.59.426.108 I slot print_timing: id  0 | task 581 | n_gen =    400, tg =  33.03 t/s, tg_3s =  32.87 t/s
+2026-12-22T08:03:17.819807030Z 2.02.444.702 I slot print_timing: id  0 | task 581 | n_gen =    499, tg =  32.98 t/s, tg_3s =  32.80 t/s
+2026-12-22T08:03:18.217842522Z 2.02.842.914 I slot print_timing: id  0 | task 581 | prompt eval time =      77.99 ms /     4 tokens (   19.50 ms per token,    51.29 tokens per second)
+2026-12-22T08:03:18.217866826Z 2.02.842.920 I slot print_timing: id  0 | task 581 |        eval time =   15497.54 ms /   512 tokens (   30.33 ms per token,    32.97 tokens per second)
+2026-12-22T08:03:18.217870058Z 2.02.842.920 I slot print_timing: id  0 | task 581 |       total time =   15575.53 ms /   516 tokens
+2026-12-22T08:03:18.217872586Z 2.02.842.922 I slot print_timing: id  0 | task 581 |    graphs reused =       1059
+2026-12-22T08:03:18.217874842Z 2.02.842.922 I slot print_timing: id  0 | task 581 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:03:18.217877066Z 2.02.842.935 I slot      release: id  0 | task 581 | stop processing: n_tokens = 554, truncated = 0
+2026-12-22T08:03:18.217879098Z 2.02.842.947 I srv  update_slots: all slots are idle
+2026-12-22T08:03:18.219187363Z 2.02.844.495 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:03:18.219473105Z 2.02.844.811 I slot       select: id  0 | task -1 |  - checking sim = 0.094 (5/53) > 0.100
+2026-12-22T08:03:18.219479473Z 2.02.844.816 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 554, t_last = 711397678202
+2026-12-22T08:03:18.219482257Z 2.02.844.817 I srv  update_promp: updating prompt cache
+2026-12-22T08:03:18.219484369Z 2.02.844.865 I srv   prompt_save:  - saving prompt with length 554, total state size = 128.827 MiB (draft: 0.000 MiB)
+2026-12-22T08:03:18.241641813Z 2.02.866.750 I slot  prompt_save: id  0 | task -1 | prompt cache save took 21.93 ms
+2026-12-22T08:03:18.241652437Z 2.02.866.756 I srv   find_better:  - looking for better prompt, base f_keep = 0.009, f_sim = 0.094
+2026-12-22T08:03:18.241667253Z 2.02.866.757 I srv   find_better:    - prompt with length     304, lcp =       3, f_keep = 0.010, f_sim = 0.057
+2026-12-22T08:03:18.241668261Z 2.02.866.758 I srv   find_better:    - prompt with length      21, lcp =       3, f_keep = 0.143, f_sim = 0.057
+2026-12-22T08:03:18.241669237Z 2.02.866.758 I srv   find_better:    - prompt with length      28, lcp =       3, f_keep = 0.107, f_sim = 0.057
+2026-12-22T08:03:18.241670133Z 2.02.866.759 I srv   find_better:    - prompt with length     322, lcp =       1, f_keep = 0.003, f_sim = 0.019
+2026-12-22T08:03:18.241670949Z 2.02.866.759 I srv   find_better:    - prompt with length     554, lcp =       5, f_keep = 0.009, f_sim = 0.094
+2026-12-22T08:03:18.241671861Z 2.02.866.760 I srv   find_better:    - prompt with length     554, lcp =       5, f_keep = 0.009, f_sim = 0.094
+2026-12-22T08:03:18.241672789Z 2.02.866.763 I srv        update:  - cache state: 6 prompts, 1628.317 MiB (limits: 8192.000 MiB, 8192 tokens, 8970 est)
+2026-12-22T08:03:18.241673717Z 2.02.866.764 I srv        update:    - prompt 0xc48ea1ac6cb0:     304 tokens, checkpoints:  1,   234.063 MiB
+2026-12-22T08:03:18.241674533Z 2.02.866.764 I srv        update:    - prompt 0xc48eab5a0c60:      21 tokens, checkpoints:  1,   225.759 MiB
+2026-12-22T08:03:18.241675429Z 2.02.866.765 I srv        update:    - prompt 0xc48eab966850:      28 tokens, checkpoints:  1,   225.964 MiB
+2026-12-22T08:03:18.241676357Z 2.02.866.765 I srv        update:    - prompt 0xc48ea1add0a0:     322 tokens, checkpoints:  3,   459.733 MiB
+2026-12-22T08:03:18.241677269Z 2.02.866.765 I srv        update:    - prompt 0xc48eab6f1fa0:     554 tokens, checkpoints:  1,   241.399 MiB
+2026-12-22T08:03:18.241678149Z 2.02.866.766 I srv        update:    - prompt 0xc48eab5a00c0:     554 tokens, checkpoints:  1,   241.399 MiB
+2026-12-22T08:03:18.241679061Z 2.02.866.766 I srv  update_promp: prompt cache update took 21.95 ms
+2026-12-22T08:03:18.241679973Z 2.02.866.831 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+2026-12-22T08:03:18.241681221Z 2.02.866.835 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:03:18.241681973Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:03:18.241683237Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:03:18.241684101Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+2026-12-22T08:03:18.241684981Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:03:18.241685781Z 2.02.866.839 I slot launch_slot_: id  0 | task 1094 | processing task, is_child = 0
+2026-12-22T08:03:18.241686677Z 2.02.866.850 I slot   operator(): id  0 | task 1094 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 53
+2026-12-22T08:03:18.241687477Z 2.02.866.855 I srv    operator(): checking checkpoint with [38, 38] against 5...
+2026-12-22T08:03:18.241689637Z 2.02.866.855 I slot   operator(): id  0 | task 1094 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+2026-12-22T08:03:18.241690709Z 2.02.866.856 I slot   operator(): id  0 | task 1094 | erased invalidated context checkpoint (pos_min = 38, pos_max = 38, n_tokens = 39, n_swa = 0, pos_next = 0, size = 112.571 MiB)
+2026-12-22T08:03:18.241691685Z 2.02.866.861 I slot   operator(): id  0 | task 1094 | cached n_tokens = 0, memory_seq_rm [0, end)
+2026-12-22T08:03:18.378410150Z 2.03.003.435 I slot   operator(): id  0 | task 1094 | cached n_tokens = 49, memory_seq_rm [49, end)
+2026-12-22T08:03:18.378448582Z 2.03.003.472 I slot init_sampler: id  0 | task 1094 | init sampler, took 0.01 ms, tokens: text = 53, total = 53
+2026-12-22T08:03:18.450645506Z 2.03.075.707 I slot create_check: id  0 | task 1094 | created context checkpoint 1 of 32 (pos_min = 48, pos_max = 48, n_tokens = 49, size = 112.571 MiB)
+2026-12-22T08:03:21.526034148Z 2.06.150.766 I slot print_timing: id  0 | task 1094 | n_gen =    101, tg =  33.07 t/s, tg_3s =  33.41 t/s
+2026-12-22T08:03:24.528756149Z 2.09.153.617 I slot print_timing: id  0 | task 1094 | n_gen =    200, tg =  33.02 t/s, tg_3s =  32.97 t/s
+2026-12-22T08:03:27.548000435Z 2.12.173.048 I slot print_timing: id  0 | task 1094 | n_gen =    299, tg =  32.94 t/s, tg_3s =  32.79 t/s
+2026-12-22T08:03:30.550601776Z 2.15.175.746 I slot print_timing: id  0 | task 1094 | n_gen =    398, tg =  32.95 t/s, tg_3s =  32.97 t/s
+2026-12-22T08:03:33.575652762Z 2.18.200.612 I slot print_timing: id  0 | task 1094 | n_gen =    497, tg =  32.91 t/s, tg_3s =  32.73 t/s
+2026-12-22T08:03:34.023770406Z 2.18.648.861 I slot print_timing: id  0 | task 1094 | prompt eval time =     260.47 ms /    53 tokens (    4.91 ms per token,   203.48 tokens per second)
+2026-12-22T08:03:34.023791878Z 2.18.648.864 I slot print_timing: id  0 | task 1094 |        eval time =   15521.53 ms /   512 tokens (   30.37 ms per token,    32.92 tokens per second)
+2026-12-22T08:03:34.023793142Z 2.18.648.864 I slot print_timing: id  0 | task 1094 |       total time =   15782.00 ms /   565 tokens
+2026-12-22T08:03:34.023794102Z 2.18.648.865 I slot print_timing: id  0 | task 1094 |    graphs reused =       1565
+2026-12-22T08:03:34.023795046Z 2.18.648.866 I slot print_timing: id  0 | task 1094 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:03:34.023795878Z 2.18.648.881 I slot      release: id  0 | task 1094 | stop processing: n_tokens = 564, truncated = 0
+2026-12-22T08:03:34.023796918Z 2.18.648.893 I srv  update_slots: all slots are idle
+2026-12-22T08:03:34.025470909Z 2.18.650.667 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:03:34.025489005Z 2.18.650.899 I slot       select: id  0 | task -1 |  - checking sim = 1.000 (53/53) > 0.100
+2026-12-22T08:03:34.025490445Z 2.18.650.903 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.094
+2026-12-22T08:03:34.025491501Z 2.18.650.904 I srv  update_promp: updating prompt cache
+2026-12-22T08:03:34.025595245Z 2.18.650.948 I srv   prompt_save:  - saving prompt with length 564, total state size = 129.121 MiB (draft: 0.000 MiB)
+2026-12-22T08:03:34.048050968Z 2.18.673.321 I slot  prompt_save: id  0 | task -1 | prompt cache save took 22.41 ms
+2026-12-22T08:03:34.048074232Z 2.18.673.327 I srv   find_better:  - looking for better prompt, base f_keep = 0.094, f_sim = 1.000
+2026-12-22T08:03:34.048076712Z 2.18.673.328 I srv   find_better:    - prompt with length     304, lcp =       3, f_keep = 0.010, f_sim = 0.057
+2026-12-22T08:03:34.048078632Z 2.18.673.328 I srv   find_better:    - prompt with length      21, lcp =       3, f_keep = 0.143, f_sim = 0.057
+2026-12-22T08:03:34.048080376Z 2.18.673.329 I srv   find_better:    - prompt with length      28, lcp =       3, f_keep = 0.107, f_sim = 0.057
+2026-12-22T08:03:34.048082056Z 2.18.673.329 I srv   find_better:    - prompt with length     322, lcp =       1, f_keep = 0.003, f_sim = 0.019
+2026-12-22T08:03:34.048083672Z 2.18.673.330 I srv   find_better:    - prompt with length     554, lcp =       5, f_keep = 0.009, f_sim = 0.094
+2026-12-22T08:03:34.048085176Z 2.18.673.330 I srv   find_better:    - prompt with length     554, lcp =       5, f_keep = 0.009, f_sim = 0.094
+2026-12-22T08:03:34.048086712Z 2.18.673.330 I srv   find_better:    - prompt with length     564, lcp =      53, f_keep = 0.094, f_sim = 1.000
+2026-12-22T08:03:34.048088408Z 2.18.673.333 I srv        update:  - cache state: 7 prompts, 1870.009 MiB (limits: 8192.000 MiB, 8192 tokens, 10281 est)
+2026-12-22T08:03:34.048089992Z 2.18.673.337 I srv        update:    - prompt 0xc48ea1ac6cb0:     304 tokens, checkpoints:  1,   234.063 MiB
+2026-12-22T08:03:34.048091528Z 2.18.673.337 I srv        update:    - prompt 0xc48eab5a0c60:      21 tokens, checkpoints:  1,   225.759 MiB
+2026-12-22T08:03:34.048093048Z 2.18.673.338 I srv        update:    - prompt 0xc48eab966850:      28 tokens, checkpoints:  1,   225.964 MiB
+2026-12-22T08:03:34.048094584Z 2.18.673.338 I srv        update:    - prompt 0xc48ea1add0a0:     322 tokens, checkpoints:  3,   459.733 MiB
+2026-12-22T08:03:34.048096056Z 2.18.673.338 I srv        update:    - prompt 0xc48eab6f1fa0:     554 tokens, checkpoints:  1,   241.399 MiB
+2026-12-22T08:03:34.048097704Z 2.18.673.339 I srv        update:    - prompt 0xc48eab5a00c0:     554 tokens, checkpoints:  1,   241.399 MiB
+2026-12-22T08:03:34.048099256Z 2.18.673.339 I srv        update:    - prompt 0xc48e7f172660:     564 tokens, checkpoints:  1,   241.692 MiB
+2026-12-22T08:03:34.048100824Z 2.18.673.341 I srv  update_promp: prompt cache update took 22.43 ms
+2026-12-22T08:03:34.048103032Z 2.18.673.410 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+2026-12-22T08:03:34.048105320Z 2.18.673.416 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:03:34.048106776Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:03:34.048108232Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:03:34.048120520Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+2026-12-22T08:03:34.048122424Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:03:34.048123912Z 2.18.673.420 I slot launch_slot_: id  0 | task 1608 | processing task, is_child = 0
+2026-12-22T08:03:34.048125320Z 2.18.673.432 I slot   operator(): id  0 | task 1608 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 53
+2026-12-22T08:03:34.048126792Z 2.18.673.439 I srv    operator(): checking checkpoint with [48, 48] against 52...
+2026-12-22T08:03:34.055989055Z 2.18.681.217 I slot   operator(): id  0 | task 1608 | restored context checkpoint (pos_min = 48, pos_max = 48, n_tokens = 49, n_past = 49, size = 112.571 MiB)
+2026-12-22T08:03:34.056003711Z 2.18.681.224 I slot   operator(): id  0 | task 1608 | cached n_tokens = 49, memory_seq_rm [49, end)
+2026-12-22T08:03:34.056008607Z 2.18.681.346 I slot init_sampler: id  0 | task 1608 | init sampler, took 0.01 ms, tokens: text = 53, total = 53
+2026-12-22T08:03:34.056009823Z 2.18.681.348 I slot create_check: id  0 | task 1608 | superseding context checkpoint at n_tokens = 49
+2026-12-22T08:03:34.078312411Z 2.18.703.629 I slot create_check: id  0 | task 1608 | created context checkpoint 1 of 32 (pos_min = 48, pos_max = 48, n_tokens = 49, size = 112.571 MiB)
+2026-12-22T08:03:37.155664532Z 2.21.780.549 I slot print_timing: id  0 | task 1608 | n_gen =    101, tg =  33.15 t/s, tg_3s =  33.48 t/s
+2026-12-22T08:03:40.161524882Z 2.24.786.422 I slot print_timing: id  0 | task 1608 | n_gen =    200, tg =  33.04 t/s, tg_3s =  32.94 t/s
+2026-12-22T08:03:43.175159272Z 2.27.800.073 I slot print_timing: id  0 | task 1608 | n_gen =    299, tg =  32.98 t/s, tg_3s =  32.85 t/s
+2026-12-22T08:03:46.178074193Z 2.30.803.128 I slot print_timing: id  0 | task 1608 | n_gen =    398, tg =  32.98 t/s, tg_3s =  32.97 t/s
+2026-12-22T08:03:49.197718214Z 2.33.822.926 I slot print_timing: id  0 | task 1608 | n_gen =    497, tg =  32.94 t/s, tg_3s =  32.78 t/s
+2026-12-22T08:03:49.647560282Z 2.34.272.646 I slot print_timing: id  0 | task 1608 | prompt eval time =      90.82 ms /     4 tokens (   22.71 ms per token,    44.04 tokens per second)
+2026-12-22T08:03:49.647592074Z 2.34.272.650 I slot print_timing: id  0 | task 1608 |        eval time =   15508.39 ms /   512 tokens (   30.35 ms per token,    32.95 tokens per second)
+2026-12-22T08:03:49.647595130Z 2.34.272.650 I slot print_timing: id  0 | task 1608 |       total time =   15599.21 ms /   516 tokens
+2026-12-22T08:03:49.647597530Z 2.34.272.651 I slot print_timing: id  0 | task 1608 |    graphs reused =       2071
+2026-12-22T08:03:49.647599770Z 2.34.272.651 I slot print_timing: id  0 | task 1608 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:03:49.647601978Z 2.34.272.665 I slot      release: id  0 | task 1608 | stop processing: n_tokens = 564, truncated = 0
+2026-12-22T08:03:49.647604042Z 2.34.272.674 I srv  update_slots: all slots are idle
+2026-12-22T08:03:49.649512816Z 2.34.274.827 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:03:49.652514994Z 2.34.277.692 I slot       select: id  0 | task -1 |  - checking sim = 0.010 (3/295) > 0.100
+2026-12-22T08:03:49.652542754Z 2.34.277.695 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 564, t_last = 711429107932
+2026-12-22T08:03:49.652545346Z 2.34.277.696 I srv  update_promp: updating prompt cache
+2026-12-22T08:03:49.652547122Z 2.34.277.752 I srv   prompt_save:  - saving prompt with length 564, total state size = 129.121 MiB (draft: 0.000 MiB)
+2026-12-22T08:03:49.675093877Z 2.34.300.159 I slot  prompt_save: id  0 | task -1 | prompt cache save took 22.46 ms
+2026-12-22T08:03:49.675124037Z 2.34.300.164 I srv   find_better:  - looking for better prompt, base f_keep = 0.005, f_sim = 0.010
+2026-12-22T08:03:49.675126725Z 2.34.300.171 I srv   find_better:    - prompt with length     304, lcp =     261, f_keep = 0.859, f_sim = 0.885
+2026-12-22T08:03:49.675128853Z 2.34.300.172 I srv   find_better:    - prompt with length      21, lcp =       3, f_keep = 0.143, f_sim = 0.010
+2026-12-22T08:03:49.675130597Z 2.34.300.173 I srv   find_better:    - prompt with length      28, lcp =       3, f_keep = 0.107, f_sim = 0.010
+2026-12-22T08:03:49.675132229Z 2.34.300.173 I srv   find_better:    - prompt with length     322, lcp =       1, f_keep = 0.003, f_sim = 0.003
+2026-12-22T08:03:49.675133845Z 2.34.300.174 I srv   find_better:    - prompt with length     554, lcp =       3, f_keep = 0.005, f_sim = 0.010
+2026-12-22T08:03:49.675135509Z 2.34.300.174 I srv   find_better:    - prompt with length     554, lcp =       3, f_keep = 0.005, f_sim = 0.010
+2026-12-22T08:03:49.675137189Z 2.34.300.175 I srv   find_better:    - prompt with length     564, lcp =       3, f_keep = 0.005, f_sim = 0.010
+2026-12-22T08:03:49.675138757Z 2.34.300.175 I srv   find_better:    - prompt with length     564, lcp =       3, f_keep = 0.005, f_sim = 0.010
+2026-12-22T08:03:49.675140357Z 2.34.300.175 I srv   find_better:  - found better prompt with f_keep = 0.859, f_sim = 0.885
+2026-12-22T08:03:49.688032582Z 2.34.313.109 I srv          load: slot 0: prompt cache restore took 12.93 ms
+2026-12-22T08:03:49.688056086Z 2.34.313.114 I srv        update:  - cache state: 7 prompts, 1877.638 MiB (limits: 8192.000 MiB, 8192 tokens, 11374 est)
+2026-12-22T08:03:49.688058662Z 2.34.313.115 I srv        update:    - prompt 0xc48eab5a0c60:      21 tokens, checkpoints:  1,   225.759 MiB
+2026-12-22T08:03:49.688060566Z 2.34.313.115 I srv        update:    - prompt 0xc48eab966850:      28 tokens, checkpoints:  1,   225.964 MiB
+2026-12-22T08:03:49.688062342Z 2.34.313.115 I srv        update:    - prompt 0xc48ea1add0a0:     322 tokens, checkpoints:  3,   459.733 MiB
+2026-12-22T08:03:49.688064022Z 2.34.313.116 I srv        update:    - prompt 0xc48eab6f1fa0:     554 tokens, checkpoints:  1,   241.399 MiB
+2026-12-22T08:03:49.688065622Z 2.34.313.116 I srv        update:    - prompt 0xc48eab5a00c0:     554 tokens, checkpoints:  1,   241.399 MiB
+2026-12-22T08:03:49.688067270Z 2.34.313.116 I srv        update:    - prompt 0xc48e7f172660:     564 tokens, checkpoints:  1,   241.692 MiB
+2026-12-22T08:03:49.688083414Z 2.34.313.117 I srv        update:    - prompt 0xc48eab967920:     564 tokens, checkpoints:  1,   241.692 MiB
+2026-12-22T08:03:49.688085382Z 2.34.313.117 I srv  update_promp: prompt cache update took 35.42 ms
+2026-12-22T08:03:49.688086854Z 2.34.313.178 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+2026-12-22T08:03:49.688090358Z 2.34.313.182 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:03:49.688091878Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:03:49.688093366Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:03:49.688094918Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+2026-12-22T08:03:49.688096502Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:03:49.688097974Z 2.34.313.186 I slot launch_slot_: id  0 | task 2121 | processing task, is_child = 0
+2026-12-22T08:03:49.688099430Z 2.34.313.197 I slot   operator(): id  0 | task 2121 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 295
+2026-12-22T08:03:49.688100950Z 2.34.313.201 I srv    operator(): checking checkpoint with [51, 51] against 21...
+2026-12-22T08:03:49.688103366Z 2.34.313.201 I slot   operator(): id  0 | task 2121 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+2026-12-22T08:03:49.688105190Z 2.34.313.202 I slot   operator(): id  0 | task 2121 | erased invalidated context checkpoint (pos_min = 51, pos_max = 51, n_tokens = 292, n_swa = 0, pos_next = 0, size = 112.571 MiB)
+2026-12-22T08:03:49.692685584Z 2.34.317.774 I slot   operator(): id  0 | task 2121 | cached n_tokens = 0, memory_seq_rm [0, end)
+2026-12-22T08:03:49.729237519Z 2.34.354.236 I slot   operator(): id  0 | task 2121 | cached n_tokens = 4, memory_seq_rm [4, end)
+2026-12-22T08:03:49.729303103Z 2.34.354.274 I slot encode_mtmd_: id  0 | task 2121 | encoding mtmd batch from idx = 4, n_chunks = 1
+2026-12-22T08:03:49.818138498Z 2.34.443.188 I decoding image batch 1/1, n_tokens_batch = 256
+2026-12-22T08:03:50.105162299Z 2.34.730.229 I image decoded (batch 1/1) in 287 ms
+2026-12-22T08:03:50.317432511Z 2.34.942.520 I slot   operator(): id  0 | task 2121 | cached n_tokens = 291, memory_seq_rm [51, end)
+2026-12-22T08:03:50.317483214Z 2.34.942.580 I slot init_sampler: id  0 | task 2121 | init sampler, took 0.01 ms, tokens: text = 39, total = 295
+2026-12-22T08:03:50.382935572Z 2.35.008.105 I slot create_check: id  0 | task 2121 | created context checkpoint 1 of 32 (pos_min = 50, pos_max = 50, n_tokens = 291, size = 112.571 MiB)
+2026-12-22T08:03:53.452875966Z 2.38.077.932 I slot print_timing: id  0 | task 2121 | n_gen =    100, tg =  32.80 t/s, tg_3s =  33.13 t/s
+2026-12-22T08:03:56.460317583Z 2.41.085.381 I slot print_timing: id  0 | task 2121 | n_gen =    199, tg =  32.86 t/s, tg_3s =  32.92 t/s
+2026-12-22T08:03:56.789019507Z 2.41.414.120 I slot print_timing: id  0 | task 2121 | prompt eval time =     746.66 ms /   295 tokens (    2.53 ms per token,   395.09 tokens per second)
+2026-12-22T08:03:56.789044227Z 2.41.414.123 I slot print_timing: id  0 | task 2121 |        eval time =    6354.25 ms /   210 tokens (   30.40 ms per token,    32.89 tokens per second)
+2026-12-22T08:03:56.789046883Z 2.41.414.124 I slot print_timing: id  0 | task 2121 |       total time =    7100.92 ms /   505 tokens
+2026-12-22T08:03:56.789048883Z 2.41.414.125 I slot print_timing: id  0 | task 2121 |    graphs reused =       2279
+2026-12-22T08:03:56.789050579Z 2.41.414.125 I slot print_timing: id  0 | task 2121 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:03:56.789052323Z 2.41.414.138 I slot      release: id  0 | task 2121 | stop processing: n_tokens = 504, truncated = 0
+2026-12-22T08:03:56.789053939Z 2.41.414.147 I srv  update_slots: all slots are idle
+2026-12-22T08:03:56.790806634Z 2.41.416.105 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:03:56.793616637Z 2.41.418.943 I slot       select: id  0 | task -1 |  - checking sim = 1.000 (295/295) > 0.100
+2026-12-22T08:03:56.793638509Z 2.41.418.947 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.585
+2026-12-22T08:03:56.793641261Z 2.41.418.950 I srv   find_better:  - looking for better prompt, base f_keep = 0.585, f_sim = 1.000
+2026-12-22T08:03:56.793643133Z 2.41.418.952 I srv   find_better:    - prompt with length      21, lcp =       3, f_keep = 0.143, f_sim = 0.010
+2026-12-22T08:03:56.793644941Z 2.41.418.952 I srv   find_better:    - prompt with length      28, lcp =       3, f_keep = 0.107, f_sim = 0.010
+2026-12-22T08:03:56.793646589Z 2.41.418.953 I srv   find_better:    - prompt with length     322, lcp =       1, f_keep = 0.003, f_sim = 0.003
+2026-12-22T08:03:56.793648253Z 2.41.418.954 I srv   find_better:    - prompt with length     554, lcp =       3, f_keep = 0.005, f_sim = 0.010
+2026-12-22T08:03:56.793649741Z 2.41.418.954 I srv   find_better:    - prompt with length     554, lcp =       3, f_keep = 0.005, f_sim = 0.010
+2026-12-22T08:03:56.793651389Z 2.41.418.955 I srv   find_better:    - prompt with length     564, lcp =       3, f_keep = 0.005, f_sim = 0.010
+2026-12-22T08:03:56.793653005Z 2.41.418.956 I srv   find_better:    - prompt with length     564, lcp =       3, f_keep = 0.005, f_sim = 0.010
+2026-12-22T08:03:56.793654717Z 2.41.419.013 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+2026-12-22T08:03:56.793657821Z 2.41.419.020 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:03:56.793659389Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:03:56.793660877Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:03:56.793677677Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+2026-12-22T08:03:56.793679757Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:03:56.793681277Z 2.41.419.022 I slot launch_slot_: id  0 | task 2334 | processing task, is_child = 0
+2026-12-22T08:03:56.793682797Z 2.41.419.030 I slot   operator(): id  0 | task 2334 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 295
+2026-12-22T08:03:56.793685133Z 2.41.419.035 I srv    operator(): checking checkpoint with [50, 50] against 54...
+2026-12-22T08:03:56.800704060Z 2.41.426.035 I slot   operator(): id  0 | task 2334 | restored context checkpoint (pos_min = 50, pos_max = 50, n_tokens = 291, n_past = 291, size = 112.571 MiB)
+2026-12-22T08:03:56.800725356Z 2.41.426.041 I slot   operator(): id  0 | task 2334 | cached n_tokens = 291, memory_seq_rm [51, end)
+2026-12-22T08:03:56.800727820Z 2.41.426.113 I slot init_sampler: id  0 | task 2334 | init sampler, took 0.01 ms, tokens: text = 39, total = 295
+2026-12-22T08:03:56.800729628Z 2.41.426.115 I slot create_check: id  0 | task 2334 | superseding context checkpoint at n_tokens = 291
+2026-12-22T08:03:56.825359945Z 2.41.450.459 I slot create_check: id  0 | task 2334 | created context checkpoint 1 of 32 (pos_min = 50, pos_max = 50, n_tokens = 291, size = 112.571 MiB)
+2026-12-22T08:03:59.891992781Z 2.44.516.878 I slot print_timing: id  0 | task 2334 | n_gen =    100, tg =  32.84 t/s, tg_3s =  33.17 t/s
+2026-12-22T08:04:02.907878805Z 2.47.532.811 I slot print_timing: id  0 | task 2334 | n_gen =    199, tg =  32.83 t/s, tg_3s =  32.83 t/s
+2026-12-22T08:04:04.257791926Z 2.48.882.959 I slot print_timing: id  0 | task 2334 | prompt eval time =      83.30 ms /     4 tokens (   20.82 ms per token,    48.02 tokens per second)
+2026-12-22T08:04:04.257808358Z 2.48.882.962 I slot print_timing: id  0 | task 2334 |        eval time =    7380.62 ms /   243 tokens (   30.50 ms per token,    32.79 tokens per second)
+2026-12-22T08:04:04.257809478Z 2.48.882.962 I slot print_timing: id  0 | task 2334 |       total time =    7463.92 ms /   247 tokens
+2026-12-22T08:04:04.257810454Z 2.48.882.964 I slot print_timing: id  0 | task 2334 |    graphs reused =       2518
+2026-12-22T08:04:04.257811302Z 2.48.882.964 I slot print_timing: id  0 | task 2334 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:04:04.257812246Z 2.48.882.978 I slot      release: id  0 | task 2334 | stop processing: n_tokens = 537, truncated = 0
+2026-12-22T08:04:04.257813158Z 2.48.883.000 I srv  update_slots: all slots are idle
+2026-12-22T08:04:04.259781325Z 2.48.885.180 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:04:04.260719801Z 2.48.886.064 I slot       select: id  0 | task -1 |  - checking sim = 0.002 (1/627) > 0.100
+2026-12-22T08:04:04.260722344Z 2.48.886.070 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 537, t_last = 711443718246
+2026-12-22T08:04:04.260730328Z 2.48.886.070 I srv  update_promp: updating prompt cache
+2026-12-22T08:04:04.260731176Z 2.48.886.116 I srv   prompt_save:  - saving prompt with length 537, total state size = 128.329 MiB (draft: 0.000 MiB)
+2026-12-22T08:04:04.283450339Z 2.48.908.599 I slot  prompt_save: id  0 | task -1 | prompt cache save took 22.53 ms
+2026-12-22T08:04:04.283465715Z 2.48.908.606 I srv   find_better:  - looking for better prompt, base f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:04.283466931Z 2.48.908.606 I srv   find_better:    - prompt with length      21, lcp =       1, f_keep = 0.048, f_sim = 0.002
+2026-12-22T08:04:04.283467859Z 2.48.908.607 I srv   find_better:    - prompt with length      28, lcp =       1, f_keep = 0.036, f_sim = 0.002
+2026-12-22T08:04:04.283468787Z 2.48.908.607 I srv   find_better:    - prompt with length     322, lcp =      32, f_keep = 0.099, f_sim = 0.051
+2026-12-22T08:04:04.283469571Z 2.48.908.608 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:04.283470467Z 2.48.908.608 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:04.283471251Z 2.48.908.609 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:04.283472259Z 2.48.908.609 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:04.283473139Z 2.48.908.610 I srv   find_better:    - prompt with length     537, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:04.283474163Z 2.48.908.613 I srv        update:  - cache state: 8 prompts, 2118.538 MiB (limits: 8192.000 MiB, 8192 tokens, 12157 est)
+2026-12-22T08:04:04.283475075Z 2.48.908.614 I srv        update:    - prompt 0xc48eab5a0c60:      21 tokens, checkpoints:  1,   225.759 MiB
+2026-12-22T08:04:04.283476067Z 2.48.908.614 I srv        update:    - prompt 0xc48eab966850:      28 tokens, checkpoints:  1,   225.964 MiB
+2026-12-22T08:04:04.283476963Z 2.48.908.615 I srv        update:    - prompt 0xc48ea1add0a0:     322 tokens, checkpoints:  3,   459.733 MiB
+2026-12-22T08:04:04.283477971Z 2.48.908.615 I srv        update:    - prompt 0xc48eab6f1fa0:     554 tokens, checkpoints:  1,   241.399 MiB
+2026-12-22T08:04:04.283478851Z 2.48.908.615 I srv        update:    - prompt 0xc48eab5a00c0:     554 tokens, checkpoints:  1,   241.399 MiB
+2026-12-22T08:04:04.283479715Z 2.48.908.616 I srv        update:    - prompt 0xc48e7f172660:     564 tokens, checkpoints:  1,   241.692 MiB
+2026-12-22T08:04:04.283480595Z 2.48.908.616 I srv        update:    - prompt 0xc48eab967920:     564 tokens, checkpoints:  1,   241.692 MiB
+2026-12-22T08:04:04.283482003Z 2.48.908.616 I srv        update:    - prompt 0xc48ea1979030:     537 tokens, checkpoints:  1,   240.900 MiB
+2026-12-22T08:04:04.283482915Z 2.48.908.617 I srv  update_promp: prompt cache update took 22.55 ms
+2026-12-22T08:04:04.283483715Z 2.48.908.802 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+2026-12-22T08:04:04.283496787Z 2.48.908.808 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:04:04.283497635Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:04:04.283498579Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:04:04.283499379Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+2026-12-22T08:04:04.283500339Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:04:04.283501155Z 2.48.908.812 I slot launch_slot_: id  0 | task 2578 | processing task, is_child = 0
+2026-12-22T08:04:04.283502019Z 2.48.908.824 I slot   operator(): id  0 | task 2578 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 627
+2026-12-22T08:04:04.283502819Z 2.48.908.830 I srv    operator(): checking checkpoint with [50, 50] against 1...
+2026-12-22T08:04:04.283503747Z 2.48.908.831 I slot   operator(): id  0 | task 2578 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+2026-12-22T08:04:04.283504627Z 2.48.908.833 I slot   operator(): id  0 | task 2578 | erased invalidated context checkpoint (pos_min = 50, pos_max = 50, n_tokens = 291, n_swa = 0, pos_next = 0, size = 112.571 MiB)
+2026-12-22T08:04:04.283505587Z 2.48.908.839 I slot   operator(): id  0 | task 2578 | cached n_tokens = 0, memory_seq_rm [0, end)
+2026-12-22T08:04:04.859703251Z 2.49.484.524 I slot   operator(): id  0 | task 2578 | cached n_tokens = 367, memory_seq_rm [367, end)
+2026-12-22T08:04:04.949289570Z 2.49.574.404 I slot create_check: id  0 | task 2578 | created context checkpoint 1 of 32 (pos_min = 366, pos_max = 366, n_tokens = 367, size = 112.571 MiB)
+2026-12-22T08:04:05.209795754Z 2.49.834.566 I slot   operator(): id  0 | task 2578 | cached n_tokens = 574, memory_seq_rm [574, end)
+2026-12-22T08:04:05.322052871Z 2.49.947.212 I slot create_check: id  0 | task 2578 | created context checkpoint 2 of 32 (pos_min = 573, pos_max = 573, n_tokens = 574, size = 112.571 MiB)
+2026-12-22T08:04:05.452096661Z 2.50.077.237 I slot   operator(): id  0 | task 2578 | cached n_tokens = 623, memory_seq_rm [623, end)
+2026-12-22T08:04:05.452124052Z 2.50.077.366 I slot init_sampler: id  0 | task 2578 | init sampler, took 0.08 ms, tokens: text = 627, total = 627
+2026-12-22T08:04:05.528819631Z 2.50.153.992 I slot create_check: id  0 | task 2578 | created context checkpoint 3 of 32 (pos_min = 622, pos_max = 622, n_tokens = 623, size = 112.571 MiB)
+2026-12-22T08:04:07.290089354Z 2.51.914.973 I slot print_timing: id  0 | task 2578 | prompt eval time =    1296.99 ms /   627 tokens (    2.07 ms per token,   483.43 tokens per second)
+2026-12-22T08:04:07.290113850Z 2.51.914.976 I slot print_timing: id  0 | task 2578 |        eval time =    1709.15 ms /    56 tokens (   31.08 ms per token,    32.18 tokens per second)
+2026-12-22T08:04:07.290116586Z 2.51.914.976 I slot print_timing: id  0 | task 2578 |       total time =    3006.14 ms /   683 tokens
+2026-12-22T08:04:07.290132954Z 2.51.914.978 I slot print_timing: id  0 | task 2578 |    graphs reused =       2572
+2026-12-22T08:04:07.290134842Z 2.51.914.978 I slot print_timing: id  0 | task 2578 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:04:07.290136586Z 2.51.915.010 I slot      release: id  0 | task 2578 | stop processing: n_tokens = 682, truncated = 0
+2026-12-22T08:04:07.290138234Z 2.51.915.031 I srv  update_slots: all slots are idle
+2026-12-22T08:04:07.293468171Z 2.51.918.590 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:04:07.294863221Z 2.51.919.990 I slot       select: id  0 | task -1 |  - checking sim = 0.893 (654/732) > 0.100
+2026-12-22T08:04:07.294883765Z 2.51.919.994 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.893 (> 0.100 thold), f_keep = 0.959
+2026-12-22T08:04:07.294886101Z 2.51.919.995 I srv   find_better:  - looking for better prompt, base f_keep = 0.959, f_sim = 0.893
+2026-12-22T08:04:07.294887877Z 2.51.919.996 I srv   find_better:    - prompt with length      21, lcp =       1, f_keep = 0.048, f_sim = 0.001
+2026-12-22T08:04:07.294889557Z 2.51.919.997 I srv   find_better:    - prompt with length      28, lcp =       1, f_keep = 0.036, f_sim = 0.001
+2026-12-22T08:04:07.294891141Z 2.51.919.998 I srv   find_better:    - prompt with length     322, lcp =      32, f_keep = 0.099, f_sim = 0.044
+2026-12-22T08:04:07.294892613Z 2.51.919.998 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:07.294894133Z 2.51.919.999 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:07.294895589Z 2.51.920.000 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:07.294897109Z 2.51.920.000 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:07.294898565Z 2.51.920.001 I srv   find_better:    - prompt with length     537, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:07.294906325Z 2.51.920.164 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+2026-12-22T08:04:07.294908549Z 2.51.920.169 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:04:07.294910053Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:04:07.294911541Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:04:07.294913125Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+2026-12-22T08:04:07.294914645Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:04:07.294916149Z 2.51.920.171 I slot launch_slot_: id  0 | task 2638 | processing task, is_child = 0
+2026-12-22T08:04:07.294926597Z 2.51.920.178 I slot   operator(): id  0 | task 2638 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 732
+2026-12-22T08:04:07.294928405Z 2.51.920.183 I srv    operator(): checking checkpoint with [622, 622] against 654...
+2026-12-22T08:04:07.302624803Z 2.51.927.541 I slot   operator(): id  0 | task 2638 | restored context checkpoint (pos_min = 622, pos_max = 622, n_tokens = 623, n_past = 623, size = 112.571 MiB)
+2026-12-22T08:04:07.302648259Z 2.51.927.548 I slot   operator(): id  0 | task 2638 | cached n_tokens = 623, memory_seq_rm [623, end)
+2026-12-22T08:04:07.302650579Z 2.51.927.574 I slot create_check: id  0 | task 2638 | superseding context checkpoint at n_tokens = 623
+2026-12-22T08:04:07.325119040Z 2.51.950.208 I slot create_check: id  0 | task 2638 | created context checkpoint 3 of 32 (pos_min = 622, pos_max = 622, n_tokens = 623, size = 112.571 MiB)
+2026-12-22T08:04:07.480643332Z 2.52.105.578 I slot   operator(): id  0 | task 2638 | cached n_tokens = 699, memory_seq_rm [699, end)
+2026-12-22T08:04:07.564644082Z 2.52.189.730 I slot create_check: id  0 | task 2638 | created context checkpoint 4 of 32 (pos_min = 698, pos_max = 698, n_tokens = 699, size = 112.571 MiB)
+2026-12-22T08:04:07.672029610Z 2.52.297.075 I slot   operator(): id  0 | task 2638 | cached n_tokens = 728, memory_seq_rm [728, end)
+2026-12-22T08:04:07.672065050Z 2.52.297.186 I slot init_sampler: id  0 | task 2638 | init sampler, took 0.09 ms, tokens: text = 732, total = 732
+2026-12-22T08:04:07.737963256Z 2.52.363.010 I slot create_check: id  0 | task 2638 | created context checkpoint 5 of 32 (pos_min = 727, pos_max = 727, n_tokens = 728, size = 112.571 MiB)
+2026-12-22T08:04:10.307626552Z 2.54.932.799 I slot print_timing: id  0 | task 2638 | prompt eval time =     496.04 ms /   109 tokens (    4.55 ms per token,   219.74 tokens per second)
+2026-12-22T08:04:10.307646440Z 2.54.932.802 I slot print_timing: id  0 | task 2638 |        eval time =    2516.57 ms /    82 tokens (   31.07 ms per token,    32.19 tokens per second)
+2026-12-22T08:04:10.307648936Z 2.54.932.803 I slot print_timing: id  0 | task 2638 |       total time =    3012.61 ms /   191 tokens
+2026-12-22T08:04:10.307650856Z 2.54.932.804 I slot print_timing: id  0 | task 2638 |    graphs reused =       2650
+2026-12-22T08:04:10.307652616Z 2.54.932.804 I slot print_timing: id  0 | task 2638 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:04:10.307654328Z 2.54.932.841 I slot      release: id  0 | task 2638 | stop processing: n_tokens = 813, truncated = 0
+2026-12-22T08:04:10.307655976Z 2.54.932.850 I srv  update_slots: all slots are idle
+2026-12-22T08:04:10.309845774Z 2.54.935.071 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:04:10.310602315Z 2.54.935.814 I slot       select: id  0 | task -1 |  - checking sim = 0.947 (577/609) > 0.100
+2026-12-22T08:04:10.310627611Z 2.54.935.816 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.947 (> 0.100 thold), f_keep = 0.710
+2026-12-22T08:04:10.310630091Z 2.54.935.817 I srv   find_better:  - looking for better prompt, base f_keep = 0.710, f_sim = 0.947
+2026-12-22T08:04:10.310645243Z 2.54.935.818 I srv   find_better:    - prompt with length      21, lcp =       1, f_keep = 0.048, f_sim = 0.002
+2026-12-22T08:04:10.310647211Z 2.54.935.819 I srv   find_better:    - prompt with length      28, lcp =       1, f_keep = 0.036, f_sim = 0.002
+2026-12-22T08:04:10.310648827Z 2.54.935.820 I srv   find_better:    - prompt with length     322, lcp =      32, f_keep = 0.099, f_sim = 0.053
+2026-12-22T08:04:10.310650379Z 2.54.935.821 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:10.310651931Z 2.54.935.821 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:10.310653451Z 2.54.935.822 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:10.310654859Z 2.54.935.822 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:10.310656299Z 2.54.935.823 I srv   find_better:    - prompt with length     537, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:10.310657739Z 2.54.935.946 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+2026-12-22T08:04:10.310659675Z 2.54.935.950 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:04:10.310661051Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:04:10.310662587Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:04:10.310667243Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+2026-12-22T08:04:10.310668891Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:04:10.310670523Z 2.54.935.954 I slot launch_slot_: id  0 | task 2723 | processing task, is_child = 0
+2026-12-22T08:04:10.310672731Z 2.54.935.957 I slot   operator(): id  0 | task 2723 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 609
+2026-12-22T08:04:10.310674299Z 2.54.935.967 I srv    operator(): checking checkpoint with [727, 727] against 577...
+2026-12-22T08:04:10.310675723Z 2.54.935.967 I srv    operator(): checking checkpoint with [698, 698] against 577...
+2026-12-22T08:04:10.310677099Z 2.54.935.968 I srv    operator(): checking checkpoint with [622, 622] against 577...
+2026-12-22T08:04:10.310678539Z 2.54.935.968 I srv    operator(): checking checkpoint with [573, 573] against 577...
+2026-12-22T08:04:10.317651005Z 2.54.942.885 I slot   operator(): id  0 | task 2723 | restored context checkpoint (pos_min = 573, pos_max = 573, n_tokens = 574, n_past = 574, size = 112.571 MiB)
+2026-12-22T08:04:10.317674237Z 2.54.942.888 I slot   operator(): id  0 | task 2723 | erased invalidated context checkpoint (pos_min = 622, pos_max = 622, n_tokens = 623, n_swa = 0, pos_next = 574, size = 112.571 MiB)
+2026-12-22T08:04:10.321767339Z 2.54.946.933 I slot   operator(): id  0 | task 2723 | erased invalidated context checkpoint (pos_min = 698, pos_max = 698, n_tokens = 699, n_swa = 0, pos_next = 574, size = 112.571 MiB)
+2026-12-22T08:04:10.326141000Z 2.54.951.239 I slot   operator(): id  0 | task 2723 | erased invalidated context checkpoint (pos_min = 727, pos_max = 727, n_tokens = 728, n_swa = 0, pos_next = 574, size = 112.571 MiB)
+2026-12-22T08:04:10.330378870Z 2.54.955.563 I slot   operator(): id  0 | task 2723 | cached n_tokens = 574, memory_seq_rm [574, end)
+2026-12-22T08:04:10.330401141Z 2.54.955.632 I slot create_check: id  0 | task 2723 | superseding context checkpoint at n_tokens = 574
+2026-12-22T08:04:10.352957684Z 2.54.978.135 I slot create_check: id  0 | task 2723 | created context checkpoint 2 of 32 (pos_min = 573, pos_max = 573, n_tokens = 574, size = 112.571 MiB)
+2026-12-22T08:04:10.465265885Z 2.55.090.432 I slot   operator(): id  0 | task 2723 | cached n_tokens = 605, memory_seq_rm [605, end)
+2026-12-22T08:04:10.465287981Z 2.55.090.554 I slot init_sampler: id  0 | task 2723 | init sampler, took 0.08 ms, tokens: text = 609, total = 609
+2026-12-22T08:04:10.531665870Z 2.55.157.036 I slot create_check: id  0 | task 2723 | created context checkpoint 3 of 32 (pos_min = 604, pos_max = 604, n_tokens = 605, size = 112.571 MiB)
+2026-12-22T08:04:12.237669333Z 2.56.862.721 I slot print_timing: id  0 | task 2723 | prompt eval time =     272.40 ms /    35 tokens (    7.78 ms per token,   128.49 tokens per second)
+2026-12-22T08:04:12.237693349Z 2.56.862.724 I slot print_timing: id  0 | task 2723 |        eval time =    1654.36 ms /    55 tokens (   30.64 ms per token,    32.64 tokens per second)
+2026-12-22T08:04:12.237696517Z 2.56.862.724 I slot print_timing: id  0 | task 2723 |       total time =    1926.75 ms /    90 tokens
+2026-12-22T08:04:12.237699013Z 2.56.862.725 I slot print_timing: id  0 | task 2723 |    graphs reused =       2703
+2026-12-22T08:04:12.237701301Z 2.56.862.726 I slot print_timing: id  0 | task 2723 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:04:12.237706533Z 2.56.862.760 I slot      release: id  0 | task 2723 | stop processing: n_tokens = 663, truncated = 0
+2026-12-22T08:04:12.237708773Z 2.56.862.770 I srv  update_slots: all slots are idle
+2026-12-22T08:04:12.241111270Z 2.56.866.168 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:04:12.242488496Z 2.56.867.548 I slot       select: id  0 | task -1 |  - checking sim = 0.887 (637/718) > 0.100
+2026-12-22T08:04:12.242511168Z 2.56.867.552 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.887 (> 0.100 thold), f_keep = 0.961
+2026-12-22T08:04:12.242514848Z 2.56.867.553 I srv   find_better:  - looking for better prompt, base f_keep = 0.961, f_sim = 0.887
+2026-12-22T08:04:12.242517088Z 2.56.867.554 I srv   find_better:    - prompt with length      21, lcp =       1, f_keep = 0.048, f_sim = 0.001
+2026-12-22T08:04:12.242519216Z 2.56.867.555 I srv   find_better:    - prompt with length      28, lcp =       1, f_keep = 0.036, f_sim = 0.001
+2026-12-22T08:04:12.242521216Z 2.56.867.556 I srv   find_better:    - prompt with length     322, lcp =      32, f_keep = 0.099, f_sim = 0.045
+2026-12-22T08:04:12.242537600Z 2.56.867.557 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:12.242539504Z 2.56.867.558 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:12.242541056Z 2.56.867.558 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:12.242542608Z 2.56.867.559 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:12.242544384Z 2.56.867.559 I srv   find_better:    - prompt with length     537, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:12.242545888Z 2.56.867.716 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+2026-12-22T08:04:12.242547904Z 2.56.867.723 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:04:12.242549360Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:04:12.242550848Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:04:12.242552352Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+2026-12-22T08:04:12.242553936Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:04:12.242555408Z 2.56.867.724 I slot launch_slot_: id  0 | task 2780 | processing task, is_child = 0
+2026-12-22T08:04:12.242557472Z 2.56.867.732 I slot   operator(): id  0 | task 2780 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 718
+2026-12-22T08:04:12.242559008Z 2.56.867.742 I srv    operator(): checking checkpoint with [604, 604] against 637...
+2026-12-22T08:04:12.251004188Z 2.56.876.086 I slot   operator(): id  0 | task 2780 | restored context checkpoint (pos_min = 604, pos_max = 604, n_tokens = 605, n_past = 605, size = 112.571 MiB)
+2026-12-22T08:04:12.251028780Z 2.56.876.092 I slot   operator(): id  0 | task 2780 | cached n_tokens = 605, memory_seq_rm [605, end)
+2026-12-22T08:04:12.251031116Z 2.56.876.118 I slot create_check: id  0 | task 2780 | superseding context checkpoint at n_tokens = 605
+2026-12-22T08:04:12.274749110Z 2.56.899.903 I slot create_check: id  0 | task 2780 | created context checkpoint 3 of 32 (pos_min = 604, pos_max = 604, n_tokens = 605, size = 112.571 MiB)
+2026-12-22T08:04:12.425783151Z 2.57.050.910 I slot   operator(): id  0 | task 2780 | cached n_tokens = 678, memory_seq_rm [678, end)
+2026-12-22T08:04:12.507769456Z 2.57.132.534 I slot create_check: id  0 | task 2780 | created context checkpoint 4 of 32 (pos_min = 677, pos_max = 677, n_tokens = 678, size = 112.571 MiB)
+2026-12-22T08:04:12.624932490Z 2.57.249.741 I slot   operator(): id  0 | task 2780 | cached n_tokens = 714, memory_seq_rm [714, end)
+2026-12-22T08:04:12.624967642Z 2.57.249.867 I slot init_sampler: id  0 | task 2780 | init sampler, took 0.09 ms, tokens: text = 718, total = 718
+2026-12-22T08:04:12.693840835Z 2.57.318.890 I slot create_check: id  0 | task 2780 | created context checkpoint 5 of 32 (pos_min = 713, pos_max = 713, n_tokens = 714, size = 112.571 MiB)
+2026-12-22T08:04:14.613927397Z 2.59.238.986 I slot print_timing: id  0 | task 2780 | prompt eval time =     503.99 ms /   113 tokens (    4.46 ms per token,   224.21 tokens per second)
+2026-12-22T08:04:14.613951573Z 2.59.238.989 I slot print_timing: id  0 | task 2780 |        eval time =    1867.25 ms /    61 tokens (   31.12 ms per token,    32.13 tokens per second)
+2026-12-22T08:04:14.613952693Z 2.59.238.989 I slot print_timing: id  0 | task 2780 |       total time =    2371.24 ms /   174 tokens
+2026-12-22T08:04:14.613953669Z 2.59.238.991 I slot print_timing: id  0 | task 2780 |    graphs reused =       2760
+2026-12-22T08:04:14.613954597Z 2.59.238.991 I slot print_timing: id  0 | task 2780 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:04:14.613955413Z 2.59.239.027 I slot      release: id  0 | task 2780 | stop processing: n_tokens = 778, truncated = 0
+2026-12-22T08:04:14.613956325Z 2.59.239.036 I srv  update_slots: all slots are idle
+2026-12-22T08:04:14.617076184Z 2.59.242.184 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:04:14.618309347Z 2.59.243.431 I slot       select: id  0 | task -1 |  - checking sim = 0.934 (577/618) > 0.100
+2026-12-22T08:04:14.618327171Z 2.59.243.435 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.934 (> 0.100 thold), f_keep = 0.742
+2026-12-22T08:04:14.618328307Z 2.59.243.437 I srv   find_better:  - looking for better prompt, base f_keep = 0.742, f_sim = 0.934
+2026-12-22T08:04:14.618329315Z 2.59.243.438 I srv   find_better:    - prompt with length      21, lcp =       1, f_keep = 0.048, f_sim = 0.002
+2026-12-22T08:04:14.618330163Z 2.59.243.439 I srv   find_better:    - prompt with length      28, lcp =       1, f_keep = 0.036, f_sim = 0.002
+2026-12-22T08:04:14.618331123Z 2.59.243.439 I srv   find_better:    - prompt with length     322, lcp =      32, f_keep = 0.099, f_sim = 0.052
+2026-12-22T08:04:14.618331939Z 2.59.243.440 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:14.618332835Z 2.59.243.441 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:14.618333635Z 2.59.243.441 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:14.618334515Z 2.59.243.442 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:14.618335427Z 2.59.243.443 I srv   find_better:    - prompt with length     537, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:14.618340067Z 2.59.243.591 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+2026-12-22T08:04:14.618341411Z 2.59.243.596 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:04:14.618354931Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:04:14.618355843Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:04:14.618356739Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+2026-12-22T08:04:14.618357603Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:04:14.618358515Z 2.59.243.599 I slot launch_slot_: id  0 | task 2844 | processing task, is_child = 0
+2026-12-22T08:04:14.618359346Z 2.59.243.604 I slot   operator(): id  0 | task 2844 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 618
+2026-12-22T08:04:14.618360338Z 2.59.243.608 I srv    operator(): checking checkpoint with [713, 713] against 577...
+2026-12-22T08:04:14.618361298Z 2.59.243.608 I srv    operator(): checking checkpoint with [677, 677] against 577...
+2026-12-22T08:04:14.618362162Z 2.59.243.608 I srv    operator(): checking checkpoint with [604, 604] against 577...
+2026-12-22T08:04:14.618362962Z 2.59.243.609 I srv    operator(): checking checkpoint with [573, 573] against 577...
+2026-12-22T08:04:14.625410405Z 2.59.250.483 I slot   operator(): id  0 | task 2844 | restored context checkpoint (pos_min = 573, pos_max = 573, n_tokens = 574, n_past = 574, size = 112.571 MiB)
+2026-12-22T08:04:14.625425429Z 2.59.250.485 I slot   operator(): id  0 | task 2844 | erased invalidated context checkpoint (pos_min = 604, pos_max = 604, n_tokens = 605, n_swa = 0, pos_next = 574, size = 112.571 MiB)
+2026-12-22T08:04:14.629596643Z 2.59.254.610 I slot   operator(): id  0 | task 2844 | erased invalidated context checkpoint (pos_min = 677, pos_max = 677, n_tokens = 678, n_swa = 0, pos_next = 574, size = 112.571 MiB)
+2026-12-22T08:04:14.633766081Z 2.59.258.532 I slot   operator(): id  0 | task 2844 | erased invalidated context checkpoint (pos_min = 713, pos_max = 713, n_tokens = 714, n_swa = 0, pos_next = 574, size = 112.571 MiB)
+2026-12-22T08:04:14.637783616Z 2.59.263.201 I slot   operator(): id  0 | task 2844 | cached n_tokens = 574, memory_seq_rm [574, end)
+2026-12-22T08:04:14.637799424Z 2.59.263.261 I slot create_check: id  0 | task 2844 | superseding context checkpoint at n_tokens = 574
+2026-12-22T08:04:14.661260285Z 2.59.286.418 I slot create_check: id  0 | task 2844 | created context checkpoint 2 of 32 (pos_min = 573, pos_max = 573, n_tokens = 574, size = 112.571 MiB)
+2026-12-22T08:04:14.781413408Z 2.59.406.491 I slot   operator(): id  0 | task 2844 | cached n_tokens = 614, memory_seq_rm [614, end)
+2026-12-22T08:04:14.781443279Z 2.59.406.620 I slot init_sampler: id  0 | task 2844 | init sampler, took 0.08 ms, tokens: text = 618, total = 618
+2026-12-22T08:04:14.851649638Z 2.59.476.551 I slot create_check: id  0 | task 2844 | created context checkpoint 3 of 32 (pos_min = 613, pos_max = 613, n_tokens = 614, size = 112.571 MiB)
+2026-12-22T08:04:16.311721056Z 3.00.936.779 I slot print_timing: id  0 | task 2844 | prompt eval time =     284.93 ms /    44 tokens (    6.48 ms per token,   154.42 tokens per second)
+2026-12-22T08:04:16.311744512Z 3.00.936.782 I slot print_timing: id  0 | task 2844 |        eval time =    1408.23 ms /    47 tokens (   30.61 ms per token,    32.67 tokens per second)
+2026-12-22T08:04:16.311745792Z 3.00.936.783 I slot print_timing: id  0 | task 2844 |       total time =    1693.16 ms /    91 tokens
+2026-12-22T08:04:16.311746752Z 3.00.936.784 I slot print_timing: id  0 | task 2844 |    graphs reused =       2805
+2026-12-22T08:04:16.311747584Z 3.00.936.784 I slot print_timing: id  0 | task 2844 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:04:16.311748528Z 3.00.936.817 I slot      release: id  0 | task 2844 | stop processing: n_tokens = 664, truncated = 0
+2026-12-22T08:04:16.311749472Z 3.00.936.827 I srv  update_slots: all slots are idle
+2026-12-22T08:04:16.314363445Z 3.00.939.449 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:04:16.315380097Z 3.00.940.486 I slot       select: id  0 | task -1 |  - checking sim = 0.884 (664/751) > 0.100
+2026-12-22T08:04:16.315400257Z 3.00.940.491 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.884 (> 0.100 thold), f_keep = 1.000
+2026-12-22T08:04:16.315401521Z 3.00.940.492 I srv   find_better:  - looking for better prompt, base f_keep = 1.000, f_sim = 0.884
+2026-12-22T08:04:16.315402513Z 3.00.940.493 I srv   find_better:    - prompt with length      21, lcp =       1, f_keep = 0.048, f_sim = 0.001
+2026-12-22T08:04:16.315403473Z 3.00.940.494 I srv   find_better:    - prompt with length      28, lcp =       1, f_keep = 0.036, f_sim = 0.001
+2026-12-22T08:04:16.315404225Z 3.00.940.495 I srv   find_better:    - prompt with length     322, lcp =      32, f_keep = 0.099, f_sim = 0.043
+2026-12-22T08:04:16.315405185Z 3.00.940.496 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:16.315406145Z 3.00.940.496 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:16.315407105Z 3.00.940.497 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:16.315408353Z 3.00.940.498 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:16.315409329Z 3.00.940.498 I srv   find_better:    - prompt with length     537, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:16.315410289Z 3.00.940.671 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+2026-12-22T08:04:16.315411537Z 3.00.940.679 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:04:16.315412433Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:04:16.315413361Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:04:16.315414305Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+2026-12-22T08:04:16.315427105Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:04:16.315428161Z 3.00.940.682 I slot launch_slot_: id  0 | task 2893 | processing task, is_child = 0
+2026-12-22T08:04:16.315429793Z 3.00.940.688 I slot   operator(): id  0 | task 2893 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 751
+2026-12-22T08:04:16.315430753Z 3.00.940.698 I slot   operator(): id  0 | task 2893 | cached n_tokens = 664, memory_seq_rm [664, end)
+2026-12-22T08:04:16.334644432Z 3.00.959.714 I slot create_check: id  0 | task 2893 | created context checkpoint 4 of 32 (pos_min = 663, pos_max = 663, n_tokens = 664, size = 112.571 MiB)
+2026-12-22T08:04:16.463919074Z 3.01.089.187 I slot   operator(): id  0 | task 2893 | cached n_tokens = 710, memory_seq_rm [710, end)
+2026-12-22T08:04:16.545248925Z 3.01.170.638 I slot create_check: id  0 | task 2893 | created context checkpoint 5 of 32 (pos_min = 709, pos_max = 709, n_tokens = 710, size = 112.571 MiB)
+2026-12-22T08:04:16.658601474Z 3.01.283.139 I slot   operator(): id  0 | task 2893 | cached n_tokens = 747, memory_seq_rm [747, end)
+2026-12-22T08:04:16.658665458Z 3.01.283.283 I slot init_sampler: id  0 | task 2893 | init sampler, took 0.09 ms, tokens: text = 751, total = 751
+2026-12-22T08:04:16.723569394Z 3.01.348.616 I slot create_check: id  0 | task 2893 | created context checkpoint 6 of 32 (pos_min = 746, pos_max = 746, n_tokens = 747, size = 112.571 MiB)
+2026-12-22T08:04:19.819694703Z 3.04.444.503 I slot print_timing: id  0 | task 2893 | n_gen =    100, tg =  32.55 t/s, tg_3s =  32.88 t/s
+2026-12-22T08:04:22.826393104Z 3.07.451.353 I slot print_timing: id  0 | task 2893 | n_gen =    198, tg =  32.57 t/s, tg_3s =  32.59 t/s
+2026-12-22T08:04:23.194494848Z 3.07.819.542 I slot print_timing: id  0 | task 2893 | prompt eval time =     462.29 ms /    87 tokens (    5.31 ms per token,   188.19 tokens per second)
+2026-12-22T08:04:23.194519088Z 3.07.819.545 I slot print_timing: id  0 | task 2893 |        eval time =    6416.55 ms /   210 tokens (   30.70 ms per token,    32.57 tokens per second)
+2026-12-22T08:04:23.194521456Z 3.07.819.546 I slot print_timing: id  0 | task 2893 |       total time =    6878.85 ms /   297 tokens
+2026-12-22T08:04:23.194523328Z 3.07.819.547 I slot print_timing: id  0 | task 2893 |    graphs reused =       3011
+2026-12-22T08:04:23.194525168Z 3.07.819.547 I slot print_timing: id  0 | task 2893 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:04:23.194526944Z 3.07.819.583 I slot      release: id  0 | task 2893 | stop processing: n_tokens = 960, truncated = 0
+2026-12-22T08:04:23.194528624Z 3.07.819.593 I srv  update_slots: all slots are idle
+2026-12-22T08:04:23.197810067Z 3.07.822.874 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:04:23.198930574Z 3.07.824.160 I slot       select: id  0 | task -1 |  - checking sim = 0.935 (577/617) > 0.100
+2026-12-22T08:04:23.198935854Z 3.07.824.164 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.935 (> 0.100 thold), f_keep = 0.601
+2026-12-22T08:04:23.198953774Z 3.07.824.165 I srv   find_better:  - looking for better prompt, base f_keep = 0.601, f_sim = 0.935
+2026-12-22T08:04:23.198955774Z 3.07.824.167 I srv   find_better:    - prompt with length      21, lcp =       1, f_keep = 0.048, f_sim = 0.002
+2026-12-22T08:04:23.198957326Z 3.07.824.167 I srv   find_better:    - prompt with length      28, lcp =       1, f_keep = 0.036, f_sim = 0.002
+2026-12-22T08:04:23.198958894Z 3.07.824.168 I srv   find_better:    - prompt with length     322, lcp =      32, f_keep = 0.099, f_sim = 0.052
+2026-12-22T08:04:23.198960350Z 3.07.824.169 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:23.198961822Z 3.07.824.169 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:23.198963326Z 3.07.824.170 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:23.198964766Z 3.07.824.171 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:23.198966286Z 3.07.824.171 I srv   find_better:    - prompt with length     537, lcp =       1, f_keep = 0.002, f_sim = 0.002
+2026-12-22T08:04:23.199093454Z 3.07.824.313 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+2026-12-22T08:04:23.199096318Z 3.07.824.318 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:04:23.199097950Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:04:23.199099662Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:04:23.199101134Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+2026-12-22T08:04:23.199102814Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:04:23.199104302Z 3.07.824.321 I slot launch_slot_: id  0 | task 3106 | processing task, is_child = 0
+2026-12-22T08:04:23.199105710Z 3.07.824.327 I slot   operator(): id  0 | task 3106 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 617
+2026-12-22T08:04:23.199107182Z 3.07.824.331 I srv    operator(): checking checkpoint with [746, 746] against 577...
+2026-12-22T08:04:23.199108670Z 3.07.824.332 I srv    operator(): checking checkpoint with [709, 709] against 577...
+2026-12-22T08:04:23.199110190Z 3.07.824.332 I srv    operator(): checking checkpoint with [663, 663] against 577...
+2026-12-22T08:04:23.199111694Z 3.07.824.333 I srv    operator(): checking checkpoint with [613, 613] against 577...
+2026-12-22T08:04:23.199113086Z 3.07.824.333 I srv    operator(): checking checkpoint with [573, 573] against 577...
+2026-12-22T08:04:23.206697295Z 3.07.831.797 I slot   operator(): id  0 | task 3106 | restored context checkpoint (pos_min = 573, pos_max = 573, n_tokens = 574, n_past = 574, size = 112.571 MiB)
+2026-12-22T08:04:23.206729279Z 3.07.831.799 I slot   operator(): id  0 | task 3106 | erased invalidated context checkpoint (pos_min = 613, pos_max = 613, n_tokens = 614, n_swa = 0, pos_next = 574, size = 112.571 MiB)
+2026-12-22T08:04:23.210824735Z 3.07.835.912 I slot   operator(): id  0 | task 3106 | erased invalidated context checkpoint (pos_min = 663, pos_max = 663, n_tokens = 664, n_swa = 0, pos_next = 574, size = 112.571 MiB)
+2026-12-22T08:04:23.214690831Z 3.07.839.771 I slot   operator(): id  0 | task 3106 | erased invalidated context checkpoint (pos_min = 709, pos_max = 709, n_tokens = 710, n_swa = 0, pos_next = 574, size = 112.571 MiB)
+2026-12-22T08:04:23.219594555Z 3.07.844.682 I slot   operator(): id  0 | task 3106 | erased invalidated context checkpoint (pos_min = 746, pos_max = 746, n_tokens = 747, n_swa = 0, pos_next = 574, size = 112.571 MiB)
+2026-12-22T08:04:23.224106521Z 3.07.849.201 I slot   operator(): id  0 | task 3106 | cached n_tokens = 574, memory_seq_rm [574, end)
+2026-12-22T08:04:23.224128937Z 3.07.849.295 I slot create_check: id  0 | task 3106 | superseding context checkpoint at n_tokens = 574
+2026-12-22T08:04:23.247339675Z 3.07.872.510 I slot create_check: id  0 | task 3106 | created context checkpoint 2 of 32 (pos_min = 573, pos_max = 573, n_tokens = 574, size = 112.571 MiB)
+2026-12-22T08:04:23.371564487Z 3.07.996.540 I slot   operator(): id  0 | task 3106 | cached n_tokens = 613, memory_seq_rm [613, end)
+2026-12-22T08:04:23.371612582Z 3.07.996.673 I slot init_sampler: id  0 | task 3106 | init sampler, took 0.08 ms, tokens: text = 617, total = 617
+2026-12-22T08:04:23.443590228Z 3.08.068.484 I slot create_check: id  0 | task 3106 | created context checkpoint 3 of 32 (pos_min = 612, pos_max = 612, n_tokens = 613, size = 112.571 MiB)
+2026-12-22T08:04:24.694683680Z 3.09.319.698 I slot print_timing: id  0 | task 3106 | prompt eval time =     295.82 ms /    43 tokens (    6.88 ms per token,   145.36 tokens per second)
+2026-12-22T08:04:24.694699632Z 3.09.319.701 I slot print_timing: id  0 | task 3106 |        eval time =    1199.54 ms /    40 tokens (   30.76 ms per token,    32.51 tokens per second)
+2026-12-22T08:04:24.694700960Z 3.09.319.702 I slot print_timing: id  0 | task 3106 |       total time =    1495.36 ms /    83 tokens
+2026-12-22T08:04:24.694701984Z 3.09.319.703 I slot print_timing: id  0 | task 3106 |    graphs reused =       3049
+2026-12-22T08:04:24.694703216Z 3.09.319.703 I slot print_timing: id  0 | task 3106 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:04:24.694704192Z 3.09.319.740 I slot      release: id  0 | task 3106 | stop processing: n_tokens = 656, truncated = 0
+2026-12-22T08:04:24.694705088Z 3.09.319.748 I srv  update_slots: all slots are idle
+2026-12-22T08:04:24.697321558Z 3.09.322.434 I srv  server_strea: conv_id= (empty=1)
+2026-12-22T08:04:24.698286898Z 3.09.323.412 I slot       select: id  0 | task -1 |  - checking sim = 0.869 (656/755) > 0.100
+2026-12-22T08:04:24.698301314Z 3.09.323.416 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.869 (> 0.100 thold), f_keep = 1.000
+2026-12-22T08:04:24.698311474Z 3.09.323.417 I srv   find_better:  - looking for better prompt, base f_keep = 1.000, f_sim = 0.869
+2026-12-22T08:04:24.698312562Z 3.09.323.418 I srv   find_better:    - prompt with length      21, lcp =       1, f_keep = 0.048, f_sim = 0.001
+2026-12-22T08:04:24.698313570Z 3.09.323.419 I srv   find_better:    - prompt with length      28, lcp =       1, f_keep = 0.036, f_sim = 0.001
+2026-12-22T08:04:24.698314418Z 3.09.323.420 I srv   find_better:    - prompt with length     322, lcp =      32, f_keep = 0.099, f_sim = 0.042
+2026-12-22T08:04:24.698315346Z 3.09.323.421 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:24.698316242Z 3.09.323.421 I srv   find_better:    - prompt with length     554, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:24.698317170Z 3.09.323.422 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:24.698318098Z 3.09.323.422 I srv   find_better:    - prompt with length     564, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:24.698318994Z 3.09.323.423 I srv   find_better:    - prompt with length     537, lcp =       1, f_keep = 0.002, f_sim = 0.001
+2026-12-22T08:04:24.698323762Z 3.09.323.583 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+2026-12-22T08:04:24.698325138Z 3.09.323.588 I slot launch_slot_: id  0 | task -1 | sampler params: 
+2026-12-22T08:04:24.698325938Z 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-22T08:04:24.698326978Z 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-22T08:04:24.698327906Z 	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+2026-12-22T08:04:24.698328914Z 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-22T08:04:24.698332498Z 3.09.323.591 I slot launch_slot_: id  0 | task 3148 | processing task, is_child = 0
+2026-12-22T08:04:24.698333458Z 3.09.323.597 I slot   operator(): id  0 | task 3148 | new prompt, n_ctx_slot = 8192, n_keep = 0, task.n_tokens = 755
+2026-12-22T08:04:24.698334370Z 3.09.323.603 I slot   operator(): id  0 | task 3148 | cached n_tokens = 656, memory_seq_rm [656, end)
+2026-12-22T08:04:24.717947331Z 3.09.343.014 I slot create_check: id  0 | task 3148 | created context checkpoint 4 of 32 (pos_min = 655, pos_max = 655, n_tokens = 656, size = 112.571 MiB)
+2026-12-22T08:04:24.847881354Z 3.09.472.660 I slot   operator(): id  0 | task 3148 | cached n_tokens = 701, memory_seq_rm [701, end)
+2026-12-22T08:04:24.925507971Z 3.09.550.208 I slot create_check: id  0 | task 3148 | created context checkpoint 5 of 32 (pos_min = 700, pos_max = 700, n_tokens = 701, size = 112.571 MiB)
+2026-12-22T08:04:25.060818054Z 3.09.685.987 I slot   operator(): id  0 | task 3148 | cached n_tokens = 751, memory_seq_rm [751, end)
+2026-12-22T08:04:25.060879414Z 3.09.686.131 I slot init_sampler: id  0 | task 3148 | init sampler, took 0.09 ms, tokens: text = 755, total = 755
+2026-12-22T08:04:25.136307305Z 3.09.761.353 I slot create_check: id  0 | task 3148 | created context checkpoint 6 of 32 (pos_min = 750, pos_max = 750, n_tokens = 751, size = 112.571 MiB)
+2026-12-22T08:04:27.324583867Z 3.11.949.496 I slot print_timing: id  0 | task 3148 | prompt eval time =     490.37 ms /    99 tokens (    4.95 ms per token,   201.89 tokens per second)
+2026-12-22T08:04:27.324636555Z 3.11.949.499 I slot print_timing: id  0 | task 3148 |        eval time =    2135.52 ms /    70 tokens (   30.95 ms per token,    32.31 tokens per second)
+2026-12-22T08:04:27.324640443Z 3.11.949.499 I slot print_timing: id  0 | task 3148 |       total time =    2625.89 ms /   169 tokens
+2026-12-22T08:04:27.324642475Z 3.11.949.500 I slot print_timing: id  0 | task 3148 |    graphs reused =       3115
+2026-12-22T08:04:27.324644187Z 3.11.949.501 I slot print_timing: id  0 | task 3148 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2026-12-22T08:04:27.324646011Z 3.11.949.538 I slot      release: id  0 | task 3148 | stop processing: n_tokens = 824, truncated = 0
+2026-12-22T08:04:27.324665915Z 3.11.949.547 I srv  update_slots: all slots are idle

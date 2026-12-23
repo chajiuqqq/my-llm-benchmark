@@ -1,0 +1,42 @@
+[
+  {
+    "length": 1,
+    "run": "20261222-161718-vision-full-mtp1-scan",
+    "overall": 43.514,
+    "prose": 40.757,
+    "code": 46.67,
+    "accepted": 218,
+    "drafted": 288,
+    "acceptance": 75.69
+  },
+  {
+    "length": 2,
+    "run": "20261222-162047-vision-full-mtp2-scan",
+    "overall": 46.068,
+    "prose": 40.074,
+    "code": 54.17,
+    "accepted": 276,
+    "drafted": 456,
+    "acceptance": 60.53
+  },
+  {
+    "length": 3,
+    "run": "20261222-161646-vision-full-mtp3-scan",
+    "overall": 41.864,
+    "prose": 34.847,
+    "code": 52.419,
+    "accepted": 306,
+    "drafted": 598,
+    "acceptance": 51.17
+  },
+  {
+    "length": 4,
+    "run": "20261222-161902-vision-full-mtp4-scan",
+    "overall": 37.405,
+    "prose": 30.319,
+    "code": 48.813,
+    "accepted": 321,
+    "drafted": 740,
+    "acceptance": 43.38
+  }
+]

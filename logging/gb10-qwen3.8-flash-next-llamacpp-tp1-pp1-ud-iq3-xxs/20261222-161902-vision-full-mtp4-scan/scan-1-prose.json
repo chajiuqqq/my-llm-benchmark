@@ -1,0 +1,38 @@
+{
+  "choices": [
+    {
+      "finish_reason": "length",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "The autumn storm had not merely passed; it had raged with the fury of a wounded god, tearing the sky open and spilling its grief onto the jagged teeth of the coastline. For three days, Elias had watched the sea from the lantern room of the Blackwood Point Lighthouse, his eyes burning from the salt spray and the relentless strobe of the beam cutting through the mist. Now, silence hung heavy over the rocks, broken only by the rhythmic, exhausted sigh of the waves retreating.\n\nElias descended the spiral iron stairs, his boots clanging against the metal grating, a sound that usually echoed with"
+      }
+    }
+  ],
+  "created": 1797927635,
+  "model": "qwen38-flash-next-iq3",
+  "system_fingerprint": "b13597-cbaade73f",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 43,
+    "total_tokens": 171,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-PJlZcxLiUleqrPphY4vKuHa42zA9mI5b",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 43,
+    "prompt_ms": 251.924,
+    "prompt_per_token_ms": 5.858697674418605,
+    "prompt_per_second": 170.6863974849558,
+    "predicted_n": 128,
+    "predicted_ms": 4230.429,
+    "predicted_per_token_ms": 33.310464566929134,
+    "predicted_per_second": 30.020596019930835,
+    "draft_n": 229,
+    "draft_n_accepted": 69
+  }
+}

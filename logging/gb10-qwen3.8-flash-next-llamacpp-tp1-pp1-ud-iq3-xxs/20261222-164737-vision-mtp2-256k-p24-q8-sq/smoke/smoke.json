@@ -1,0 +1,95 @@
+{
+  "mode": "smoke",
+  "model": "qwen38-flash-next-iq3",
+  "rounds": 1,
+  "max_tokens": 512,
+  "cases": [
+    {
+      "name": "text",
+      "status": "ok",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_ok": true
+      },
+      "sample": {
+        "prompt_tokens": 20,
+        "completion_tokens": 2,
+        "cached_tokens": 0,
+        "ttft_s": 0.23368601594120264,
+        "uncached_prompt_tokens": 20,
+        "prefill_tok_s": 85.58492436719948,
+        "decode_tok_s": 0,
+        "decode_s": 0,
+        "wall_s": 0.2994420879986137,
+        "finish_reason": "stop",
+        "tool_calls": [],
+        "content": "OK",
+        "reasoning": "",
+        "degenerated": false
+      }
+    },
+    {
+      "name": "arithmetic",
+      "status": "ok",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_391": true
+      },
+      "sample": {
+        "prompt_tokens": 25,
+        "completion_tokens": 4,
+        "cached_tokens": 0,
+        "ttft_s": 0.255877509014681,
+        "uncached_prompt_tokens": 25,
+        "prefill_tok_s": 97.70299897114296,
+        "decode_tok_s": 52.357729644198436,
+        "decode_s": 0.05729813000652939,
+        "wall_s": 0.31335512397345155,
+        "finish_reason": "stop",
+        "tool_calls": [],
+        "content": "391",
+        "reasoning": "",
+        "degenerated": false
+      }
+    },
+    {
+      "name": "tool",
+      "status": "ok",
+      "checks": {
+        "nonempty": true,
+        "usage": true,
+        "no_loop": true,
+        "expected_tool": true
+      },
+      "sample": {
+        "prompt_tokens": 284,
+        "completion_tokens": 39,
+        "cached_tokens": 0,
+        "ttft_s": 0.9800362760433927,
+        "uncached_prompt_tokens": 284,
+        "prefill_tok_s": 289.78519157124083,
+        "decode_tok_s": 75.89945159933663,
+        "decode_s": 0.5006623789668083,
+        "wall_s": 1.5471617120783776,
+        "finish_reason": "tool_calls",
+        "tool_calls": [
+          {
+            "id": "LC1ch9gxJsii51vsRqlvm1qsbYYkE9LW",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"city\":\"Atlanta\",\"unit\":\"fahrenheit\"}"
+            }
+          }
+        ],
+        "content": "",
+        "reasoning": "",
+        "degenerated": false
+      }
+    }
+  ],
+  "status": "ok"
+}

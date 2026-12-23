@@ -1,0 +1,136 @@
+2026-12-22T17:13:20+08:00 4ad464498863c1628197d8d7ae339242df70cb8f6c8eb536e00b57f173d2c670 spark-189a 10.10.10.13 192.168.3.18 10.100.32.2 10.100.33.2 10.10.20.79 100.109.232.86 172.17.0.1 10.42.1.0 10.42.1.1 fd7a:115c:a1e0::fd38:e858 
+ghcr.io/ggml-org/llama.cpp@sha256:6d5152a83933fc808dc5e89f34839ad3fb3da41372d764382dafd2cb2e23565f ["--mmproj","/mmproj.gguf","-lv","4","-m","/models/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf","-a","qwen38-flash-next-iq3","--host","0.0.0.0","--port","8080","-ngl","999","--split-mode","none","--fit","off","--load-mode","none","--lazy-mode","off","-c","1048576","-np","24","--kv-unified","--kv-unified-per-slot","262144","--cache-ram","0","--ctx-checkpoints","0","--metrics","-b","512","-ub","256","-ctk","q8_0","-ctv","q8_0","-ctkd","q8_0","-ctvd","q8_0","--spec-type","draft-mtp","--spec-draft-model","/mtp.gguf","--spec-draft-ngl","999","--spec-draft-n-max","2","--reasoning","off"] healthy [{"Type":"bind","Source":"/home/devv/models/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-Q4_K_M.gguf","Destination":"/mtp.gguf","Mode":"ro","RW":false,"Propagation":"rprivate"},{"Type":"bind","Source":"/home/devv/qwen38-nomtp/cuda-cache","Destination":"/root/.nv/ComputeCache","Mode":"","RW":true,"Propagation":"rprivate"},{"Type":"bind","Source":"/home/devv/models/Qwen3.8-Flash-Next-GGUF/UD-IQ3_XXS","Destination":"/models","Mode":"ro","RW":false,"Propagation":"rprivate"},{"Type":"bind","Source":"/home/devv/models/Qwen3.8-Flash-Next-GGUF/mmproj-F16.gguf","Destination":"/mmproj.gguf","Mode":"ro","RW":false,"Propagation":"rprivate"}] {"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"18080"}]}
+name, driver_version
+NVIDIA GB10, 580.196.07
+429043bd439eb1ae955e585a3bdcea8710647bb3c337bb35d37d2f115d69f5a2  ../../bench-256k-p24/benchmark/llm_decode_bench.py
+21983f336a446965b2c7685ea38a455aefee04876e8a39d3a27cfff6b67f5275  ../../bench-256k-p24/benchmark/run.py
+3f6999cbfa55e9ddcae0025145c1299b691ff6d547fd15b34ac382a9e6d2bf85  ../../bench-256k-p24/benchmark/summarize.py
+2026-12-22T17:13:21+08:00 probe completed
+4714f8ef238ad8e8f79b754061bcf619206b2af78b99466fe5f9db8b8535a3a2  adapter.py
+c156b447413c45fd170d37d104b4bbc5f6c3da3a0e32ebdbbfa93b3b622730b5  matrix.py
+2026-12-22T17:13:21+08:00 ['/home/devv/qwen38-nomtp/bench-env/bin/python3', '/home/devv/qwen38-nomtp/bench-256k-p24/benchmark/run.py', 'round1-32k', '--bench', 'adapter.py', '--host', 'http://127.0.0.1:18080', '--model', 'qwen38-flash-next-iq3', '--mode', 'baseline', '--kv-budget', '1048576', '--model-context-limit', '262144', '--rounds', '1', '--contexts', '0,4k,32k', '--concurrency', '1,2,4,8,16,24', '--max-tokens', '512', '--duration', '30', '--warmup', '15', '--cell-warmup-timeout', '3600', '--request-timeout', '3600', '--phase-file', 'phase']
+{
+  "modes": [
+    "baseline"
+  ],
+  "contexts": {
+    "baseline": {
+      "0": 0,
+      "4k": 4096,
+      "32k": 32768
+    }
+  },
+  "local_dir": "/home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171320-vision-mtp2-1m-p24-q8-baseline/round1-32k",
+  "rounds": 1
+}
+/home/devv/qwen38-nomtp/bench-env/bin/python3 /home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171320-vision-mtp2-1m-p24-q8-baseline/adapter.py --host http://127.0.0.1:18080 --model qwen38-flash-next-iq3 --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15.0 --kv-budget 1048576 --cell-warmup-timeout-seconds 3600.0 --stream-read-timeout-seconds 3600.0 --unique-request-prefix --skip-prefill --concurrency 1,2,4,8,16,24 --contexts 0 --duration 30.0 --output /home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171320-vision-mtp2-1m-p24-q8-baseline/round1-32k/baseline.json
+/home/devv/qwen38-nomtp/bench-env/bin/python3 /home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171320-vision-mtp2-1m-p24-q8-baseline/adapter.py --host http://127.0.0.1:18080 --model qwen38-flash-next-iq3 --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15.0 --kv-budget 1048576 --cell-warmup-timeout-seconds 3600.0 --stream-read-timeout-seconds 3600.0 --unique-request-prefix --skip-prefill --concurrency 1,2,4,8,16,24 --contexts 4096 --duration 30.0 --output /home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171320-vision-mtp2-1m-p24-q8-baseline/round1-32k/baseline-4k.json
+/home/devv/qwen38-nomtp/bench-env/bin/python3 /home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171320-vision-mtp2-1m-p24-q8-baseline/adapter.py --host http://127.0.0.1:18080 --model qwen38-flash-next-iq3 --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15.0 --kv-budget 1048576 --cell-warmup-timeout-seconds 3600.0 --stream-read-timeout-seconds 3600.0 --unique-request-prefix --skip-prefill --concurrency 1,2,4,8,16,24 --contexts 32768 --duration 30.0 --output /home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171320-vision-mtp2-1m-p24-q8-baseline/round1-32k/baseline-32k.json
+Running baseline.json
+Running baseline-4k.json
+Running baseline-32k.json
+# Decode 上下文基准
+
+每格为各轮统计值的中位数；任一轮无效则整格标记 INVALID，原始值保留在 samples.csv。
+TPOT 来自 inter_token_latency（排除 TTFT），单请求 TPS 来自 output_tps_per_user；合计 TPS 使用稳态窗口。
+Prefill tok/s 为请求未缓存输入 tokens / TTFT 的中位数，包含排队与网络开销，不是纯服务端 prefill 内核速率。
+TPOT p50/p90 是请求平均 TPOT 的分位数，再跨轮取中位数；不是所有 token 间隔的分位数。
+
+| 场景 | 目标输入 | 并发 | 样本数 | 实际输入 | 缓存 tokens | Prefill tok/s | 合计 TPS | 单请求 TPS | TPOT avg ms | TPOT p50 ms | TPOT p90 ms | TPS vs 0 | TPOT vs 0 | 状态 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 0 | 0 | 1 | 1 | 113.00 | 0.00 | 402.78 | 43.23 | 44.14 | 22.67 | 22.47 | 23.21 | — | — | ok |
+| 0 | 0 | 2 | 1 | 112.50 | 0.00 | 238.43 | 55.40 | 28.04 | 35.71 | 35.60 | 37.01 | — | — | ok |
+| 0 | 0 | 4 | 1 | 112.25 | 0.00 | 76.91 | 74.20 | 19.05 | 52.90 | 52.28 | 57.84 | — | — | ok |
+| 0 | 0 | 8 | 1 | 112.12 | 0.00 | 77.53 | 90.80 | 11.36 | 88.08 | 87.75 | 90.71 | — | — | ok |
+| 0 | 0 | 16 | 1 | 111.38 | 0.00 | 39.45 | 136.59 | 8.31 | 120.76 | 121.86 | 129.11 | — | — | ok |
+| 0 | 0 | 24 | 1 | 111.75 | 0.00 | 23.60 | 174.86 | 6.77 | 148.07 | 148.69 | 156.58 | — | — | ok |
+| 4k | 4096 | 1 | 1 | 4127.00 | 0.00 | 611.28 | 29.00 | 42.37 | 23.61 | 23.61 | 23.92 | -32.9% | +4.2% | ok |
+| 4k | 4096 | 2 | 1 | 4129.00 | 0.00 | 510.42 | 29.33 | 18.12 | 90.68 | 52.14 | 174.61 | -47.1% | +153.9% | ok |
+| 4k | 4096 | 4 | 1 | 4129.00 | 0.00 | 260.97 | 54.13 | 14.06 | 75.65 | 80.00 | 91.03 | -27.0% | +43.0% | ok |
+| 4k | 4096 | 8 | 1 | 4131.00 | 0.00 | 121.20 | 89.53 | 7.46 | 140.94 | 151.89 | 173.77 | -1.4% | +60.0% | ok |
+| 4k | 4096 | 16 | 1 | 4129.50 | 0.00 | 58.03 | 120.26 | 4.24 | 251.96 | 269.24 | 310.81 | -12.0% | +108.6% | ok |
+| 4k | 4096 | 24 | 1 | 4129.00 | 0.00 | 39.66 | 88.89 | 2.47 | 415.98 | 427.26 | 462.16 | -49.2% | +180.9% | ok |
+| 32k | 32768 | 1 | 1 | 32802.00 | 0.00 | 561.64 | 12.60 | 40.86 | 24.47 | 24.47 | 24.47 | -70.9% | +8.0% | ok |
+| 32k | 32768 | 2 | 1 | 32799.00 | 0.00 | 407.61 | 19.40 | 9.07 | 119.26 | 119.26 | 145.53 | -65.0% | +234.0% | ok |
+| 32k | 32768 | 4 | 1 | 32799.00 | 0.00 | 211.26 | 14.17 | 3.53 | 316.62 | 337.31 | 400.79 | -80.9% | +498.6% | ok |
+| 32k | 32768 | 8 | 1 | — | — | — | — | — | — | — | — | — | — | INVALID |
+| 32k | 32768 | 16 | 1 | — | — | — | — | — | — | — | — | — | — | INVALID |
+| 32k | 32768 | 24 | 1 | — | — | — | — | — | — | — | — | — | — | INVALID |
+
+无效／缺失样本：
+
+- baseline-32k.json / ctx=32768 / C8: capacity_limited=True; warmup_timed_out=True
+- baseline-32k.json / ctx=32768 / C16: num_errors=4; failure_reason=ReadTimeout; missing/nonpositive aggregate_tps; missing/nonpositive per_user_tps; missing/nonpositive tpot_avg_ms; missing/nonpositive tpot_p50_ms; missing/nonpositive tpot_p90_ms; missing/nonpositive input_tokens; missing/nonpositive effective_concurrency; effective concurrency <95% of target; observed input outside exact-target tolerance
+- baseline-32k.json / ctx=32768 / C24: num_errors=17; failure_reason=ReadTimeout; missing/nonpositive aggregate_tps; missing/nonpositive per_user_tps; missing/nonpositive tpot_avg_ms; missing/nonpositive tpot_p50_ms; missing/nonpositive tpot_p90_ms; missing/nonpositive input_tokens; missing/nonpositive effective_concurrency; effective concurrency <95% of target; observed input outside exact-target tolerance
+
+Artifacts: /home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171320-vision-mtp2-1m-p24-q8-baseline/round1-32k
+2026-12-22T20:45:24+08:00 round1-32k 1
+# Decode 上下文基准
+
+每格为各轮统计值的中位数；任一轮无效则整格标记 INVALID，原始值保留在 samples.csv。
+TPOT 来自 inter_token_latency（排除 TTFT），单请求 TPS 来自 output_tps_per_user；合计 TPS 使用稳态窗口。
+Prefill tok/s 为请求未缓存输入 tokens / TTFT 的中位数，包含排队与网络开销，不是纯服务端 prefill 内核速率。
+TPOT p50/p90 是请求平均 TPOT 的分位数，再跨轮取中位数；不是所有 token 间隔的分位数。
+
+| 场景 | 目标输入 | 并发 | 样本数 | 实际输入 | 缓存 tokens | Prefill tok/s | 合计 TPS | 单请求 TPS | TPOT avg ms | TPOT p50 ms | TPOT p90 ms | TPS vs 0 | TPOT vs 0 | 状态 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 0 | 0 | 1 | 1 | 113.00 | 0.00 | 402.78 | 43.23 | 44.14 | 22.67 | 22.47 | 23.21 | — | — | ok |
+| 0 | 0 | 2 | 1 | 112.50 | 0.00 | 238.43 | 55.40 | 28.04 | 35.71 | 35.60 | 37.01 | — | — | ok |
+| 0 | 0 | 4 | 1 | 112.25 | 0.00 | 76.91 | 74.20 | 19.05 | 52.90 | 52.28 | 57.84 | — | — | ok |
+| 0 | 0 | 8 | 1 | 112.12 | 0.00 | 77.53 | 90.80 | 11.36 | 88.08 | 87.75 | 90.71 | — | — | ok |
+| 0 | 0 | 16 | 1 | 111.38 | 0.00 | 39.45 | 136.59 | 8.31 | 120.76 | 121.86 | 129.11 | — | — | ok |
+| 0 | 0 | 24 | 1 | 111.75 | 0.00 | 23.60 | 174.86 | 6.77 | 148.07 | 148.69 | 156.58 | — | — | ok |
+| 4k | 4096 | 1 | 1 | 4127.00 | 0.00 | 611.28 | 29.00 | 42.37 | 23.61 | 23.61 | 23.92 | -32.9% | +4.2% | ok |
+| 4k | 4096 | 2 | 1 | 4129.00 | 0.00 | 510.42 | 29.33 | 18.12 | 90.68 | 52.14 | 174.61 | -47.1% | +153.9% | ok |
+| 4k | 4096 | 4 | 1 | 4129.00 | 0.00 | 260.97 | 54.13 | 14.06 | 75.65 | 80.00 | 91.03 | -27.0% | +43.0% | ok |
+| 4k | 4096 | 8 | 1 | 4131.00 | 0.00 | 121.20 | 89.53 | 7.46 | 140.94 | 151.89 | 173.77 | -1.4% | +60.0% | ok |
+| 4k | 4096 | 16 | 1 | 4129.50 | 0.00 | 58.03 | 120.26 | 4.24 | 251.96 | 269.24 | 310.81 | -12.0% | +108.6% | ok |
+| 4k | 4096 | 24 | 1 | 4129.00 | 0.00 | 39.66 | 88.89 | 2.47 | 415.98 | 427.26 | 462.16 | -49.2% | +180.9% | ok |
+| 32k | 32768 | 1 | 1 | 32802.00 | 0.00 | 561.64 | 12.60 | 40.86 | 24.47 | 24.47 | 24.47 | -70.9% | +8.0% | ok |
+| 32k | 32768 | 2 | 1 | 32799.00 | 0.00 | 407.61 | 19.40 | 9.07 | 119.26 | 119.26 | 145.53 | -65.0% | +234.0% | ok |
+| 32k | 32768 | 4 | 1 | 32799.00 | 0.00 | 211.26 | 14.17 | 3.53 | 316.62 | 337.31 | 400.79 | -80.9% | +498.6% | ok |
+| 32k | 32768 | 8 | 1 | — | — | — | — | — | — | — | — | — | — | INVALID |
+| 32k | 32768 | 16 | 1 | — | — | — | — | — | — | — | — | — | — | INVALID |
+| 32k | 32768 | 24 | 1 | — | — | — | — | — | — | — | — | — | — | INVALID |
+
+无效／缺失样本：
+
+- baseline-32k-1.json / ctx=32768 / C8: capacity_limited=True; warmup_timed_out=True
+- baseline-32k-1.json / ctx=32768 / C16: num_errors=4; failure_reason=ReadTimeout; missing/nonpositive aggregate_tps; missing/nonpositive per_user_tps; missing/nonpositive tpot_avg_ms; missing/nonpositive tpot_p50_ms; missing/nonpositive tpot_p90_ms; missing/nonpositive input_tokens; missing/nonpositive effective_concurrency; effective concurrency <95% of target; observed input outside exact-target tolerance
+- baseline-32k-1.json / ctx=32768 / C24: num_errors=17; failure_reason=ReadTimeout; missing/nonpositive aggregate_tps; missing/nonpositive per_user_tps; missing/nonpositive tpot_avg_ms; missing/nonpositive tpot_p50_ms; missing/nonpositive tpot_p90_ms; missing/nonpositive input_tokens; missing/nonpositive effective_concurrency; effective concurrency <95% of target; observed input outside exact-target tolerance
+
+2026-12-22T20:45:24+08:00 ['/home/devv/qwen38-nomtp/bench-env/bin/python3', '/home/devv/qwen38-nomtp/bench-256k-p24/benchmark/run.py', 'round1-128k', '--bench', 'adapter.py', '--host', 'http://127.0.0.1:18080', '--model', 'qwen38-flash-next-iq3', '--mode', 'baseline', '--kv-budget', '1048576', '--model-context-limit', '262144', '--rounds', '1', '--contexts', '128k', '--concurrency', '1,2,4', '--max-tokens', '512', '--duration', '30', '--warmup', '15', '--cell-warmup-timeout', '3600', '--request-timeout', '3600', '--phase-file', 'phase']
+{
+  "modes": [
+    "baseline"
+  ],
+  "contexts": {
+    "baseline": {
+      "128k": 131072
+    }
+  },
+  "local_dir": "/home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171320-vision-mtp2-1m-p24-q8-baseline/round1-128k",
+  "rounds": 1
+}
+/home/devv/qwen38-nomtp/bench-env/bin/python3 /home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171320-vision-mtp2-1m-p24-q8-baseline/adapter.py --host http://127.0.0.1:18080 --model qwen38-flash-next-iq3 --display-mode plain --no-hw-monitor --no-resume --respect-eos --temperature 1 --token-targeting exact --max-tokens 512 --decode-warmup-seconds 15.0 --kv-budget 1048576 --cell-warmup-timeout-seconds 3600.0 --stream-read-timeout-seconds 3600.0 --unique-request-prefix --skip-prefill --concurrency 1,2,4 --contexts 131072 --duration 30.0 --output /home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171320-vision-mtp2-1m-p24-q8-baseline/round1-128k/baseline-128k.json
+Running baseline-128k.json
+# Decode 上下文基准
+
+每格为各轮统计值的中位数；任一轮无效则整格标记 INVALID，原始值保留在 samples.csv。
+TPOT 来自 inter_token_latency（排除 TTFT），单请求 TPS 来自 output_tps_per_user；合计 TPS 使用稳态窗口。
+Prefill tok/s 为请求未缓存输入 tokens / TTFT 的中位数，包含排队与网络开销，不是纯服务端 prefill 内核速率。
+TPOT p50/p90 是请求平均 TPOT 的分位数，再跨轮取中位数；不是所有 token 间隔的分位数。
+
+| 场景 | 目标输入 | 并发 | 样本数 | 实际输入 | 缓存 tokens | Prefill tok/s | 合计 TPS | 单请求 TPS | TPOT avg ms | TPOT p50 ms | TPOT p90 ms | TPS vs 0 | TPOT vs 0 | 状态 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 128k | 131072 | 1 | 1 | 131104.00 | 0.00 | 424.99 | 12.93 | 38.93 | 25.69 | 25.69 | 25.69 | — | — | ok |
+| 128k | 131072 | 2 | 1 | 131103.00 | 0.00 | 306.75 | 1.43 | 1.55 | 648.77 | 648.77 | 681.14 | — | — | ok |
+| 128k | 131072 | 4 | 1 | — | — | — | — | — | — | — | — | — | — | INVALID |
+
+无效／缺失样本：
+
+- baseline-128k.json / ctx=131072 / C4: capacity_limited=True; warmup_timed_out=True
+
+Artifacts: /home/devv/qwen38-nomtp/bench-baseline-1797930665784/20261222-171320-vision-mtp2-1m-p24-q8-baseline/round1-128k
+Terminated
+2026-12-22T22:10:27+08:00 exit=143 service retained, no eviction or restoration

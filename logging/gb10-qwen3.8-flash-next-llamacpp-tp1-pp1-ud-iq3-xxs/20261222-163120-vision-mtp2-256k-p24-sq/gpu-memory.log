@@ -1,0 +1,126 @@
+### 2026-12-22T16:31:20+08:00 pre_test
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 45, 44.41 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67023 MiB
+MemTotal:       127598704 kB
+MemAvailable:   21307560 kB
+### 2026-12-22T16:31:20+08:00 ready
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 45, 44.41 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67023 MiB
+MemTotal:       127598704 kB
+MemAvailable:   21299324 kB
+### 2026-12-22T16:31:22+08:00 after_smoke
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 76 %, 50, 50.40 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67023 MiB
+MemTotal:       127598704 kB
+MemAvailable:   20354052 kB
+### 2026-12-22T16:31:27+08:00 quick
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 95 %, 52, 49.40 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   20099172 kB
+### 2026-12-22T16:31:33+08:00 quick
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 93 %, 54, 49.41 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   20022664 kB
+### 2026-12-22T16:31:38+08:00 quick
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 93 %, 54, 49.57 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   19709048 kB
+### 2026-12-22T16:31:43+08:00 quick
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 93 %, 56, 50.13 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   19705708 kB
+### 2026-12-22T16:31:48+08:00 quick
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 93 %, 57, 47.22 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   19519764 kB
+### 2026-12-22T16:31:53+08:00 quick
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 93 %, 58, 50.72 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   19502732 kB
+### 2026-12-22T16:31:58+08:00 quick
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 93 %, 59, 50.47 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   19252548 kB
+### 2026-12-22T16:32:03+08:00 quick
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 94 %, 59, 51.21 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   19231332 kB
+### 2026-12-22T16:32:08+08:00 quick
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 93 %, 60, 50.68 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   19201672 kB
+### 2026-12-22T16:32:13+08:00 quick
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 94 %, 61, 51.34 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   19215584 kB
+### 2026-12-22T16:32:18+08:00 quick
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 96 %, 62, 58.52 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   18971092 kB
+### 2026-12-22T16:32:23+08:00 quick
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 95 %, 62, 47.76 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   18334424 kB
+### 2026-12-22T16:32:28+08:00 quick
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 93 %, 62, 49.69 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   18453248 kB
+### 2026-12-22T16:32:33+08:00 quick
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 56, 12.75 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   18231396 kB
+### 2026-12-22T16:32:33+08:00 end_service_retained
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 56, 12.75 W
+pid, process_name, used_gpu_memory [MiB]
+3808765, /app/llama-server, 67025 MiB
+MemTotal:       127598704 kB
+MemAvailable:   18220572 kB

@@ -1,0 +1,392 @@
+{
+  "theme": "technical",
+  "title": "Qwen3.8 Flash Next",
+  "hardware": "NVIDIA DGX Spark",
+  "model": "UD-IQ3_XXS",
+  "gpu": "GB10",
+  "date": "2026.12.22",
+  "engine": "llama.cpp",
+  "build": "b13597",
+  "source": "logging/gb10-qwen3.8-flash-next-llamacpp-tp1-pp1-ud-iq3-xxs",
+  "workloads": [
+    "写作",
+    "代码",
+    "图像"
+  ],
+  "sections": [
+    {
+      "title": "MTP 对单请求解码的影响",
+      "off": {
+        "run": "20261222-160243-vision-sq",
+        "mtp": false,
+        "slots": 1,
+        "kv": {
+          "pool": 8192,
+          "type": "f16",
+          "mainMiB": 240.0,
+          "draftMiB": 0
+        },
+        "rawStatus": "failed",
+        "speeds": {
+          "prose": [
+            32.977109421678364,
+            32.973461960981346
+          ],
+          "code": [
+            32.922216283542255,
+            32.95000390669267
+          ],
+          "image": [
+            33.05094133050656,
+            32.92283364897619
+          ]
+        },
+        "means": [
+          32.97528569132986,
+          32.93611009511746,
+          32.98688748974138
+        ]
+      },
+      "on": {
+        "run": "20261222-162227-vision-mtp2-sq",
+        "mtp": true,
+        "slots": 1,
+        "kv": {
+          "pool": 8192,
+          "type": "f16",
+          "mainMiB": 240.0,
+          "draftMiB": 20.0
+        },
+        "rawStatus": "ok",
+        "speeds": {
+          "prose": [
+            44.844974792996496,
+            41.553550103345714
+          ],
+          "code": [
+            57.2251950568164,
+            54.31049454173819
+          ],
+          "image": [
+            43.23387595928714,
+            40.579949566579586
+          ]
+        },
+        "means": [
+          43.199262448171105,
+          55.7678447992773,
+          41.90691276293336
+        ]
+      },
+      "scan": [
+        {
+          "length": 1,
+          "run": "20261222-161718-vision-full-mtp1-scan",
+          "overall": 43.51381602204403,
+          "prose": 40.757,
+          "code": 46.67,
+          "accepted": 218,
+          "drafted": 288,
+          "acceptance": 75.69
+        },
+        {
+          "length": 2,
+          "run": "20261222-162047-vision-full-mtp2-scan",
+          "overall": 46.067950771497614,
+          "prose": 40.074,
+          "code": 54.17,
+          "accepted": 276,
+          "drafted": 456,
+          "acceptance": 60.53
+        },
+        {
+          "length": 3,
+          "run": "20261222-161646-vision-full-mtp3-scan",
+          "overall": 41.86355102956728,
+          "prose": 34.847,
+          "code": 52.419,
+          "accepted": 306,
+          "drafted": 598,
+          "acceptance": 51.17
+        },
+        {
+          "length": 4,
+          "run": "20261222-161902-vision-full-mtp4-scan",
+          "overall": 37.40464760109563,
+          "prose": 30.319,
+          "code": 48.813,
+          "accepted": 321,
+          "drafted": 740,
+          "acceptance": 43.38
+        }
+      ]
+    },
+    {
+      "title": "相同容量下的 KV 占用与解码速度",
+      "fp": {
+        "run": "20261222-163120-vision-mtp2-256k-p24-sq",
+        "mtp": true,
+        "slots": 24,
+        "kv": {
+          "pool": 262144,
+          "type": "f16",
+          "mainMiB": 7680.0,
+          "draftMiB": 640.0
+        },
+        "rawStatus": "ok",
+        "speeds": {
+          "prose": [
+            45.221547769096176,
+            41.15196755971297
+          ],
+          "code": [
+            57.801971409889006,
+            55.56754110150326
+          ],
+          "image": [
+            43.58655931027238,
+            40.87865002118015
+          ]
+        },
+        "means": [
+          43.186757664404574,
+          56.68475625569613,
+          42.232604665726264
+        ]
+      },
+      "q8": {
+        "run": "20261222-164737-vision-mtp2-256k-p24-q8-sq",
+        "mtp": true,
+        "slots": 24,
+        "kv": {
+          "pool": 262144,
+          "type": "q8_0",
+          "mainMiB": 4080.0,
+          "draftMiB": 340.0
+        },
+        "rawStatus": "ok",
+        "speeds": {
+          "prose": [
+            42.67533404187889,
+            42.33183711980981
+          ],
+          "code": [
+            58.47002875156871,
+            54.86350120180281
+          ],
+          "image": [
+            43.56305596886322,
+            42.57843705723425
+          ]
+        },
+        "means": [
+          42.50358558084435,
+          56.66676497668576,
+          43.07074651304873
+        ]
+      }
+    },
+    {
+      "title": "给系统留 8 GiB，KV 池能装多少？",
+      "budgetGiB": 16.692134857177734,
+      "reserveGiB": 8,
+      "estimates": [
+        {
+          "type": "BF16",
+          "mtp": false,
+          "KiB": 30.0,
+          "tokens": 583432
+        },
+        {
+          "type": "BF16",
+          "mtp": true,
+          "KiB": 32.5,
+          "tokens": 538552
+        },
+        {
+          "type": "Q8_0",
+          "mtp": false,
+          "KiB": 15.9375,
+          "tokens": 1098225
+        },
+        {
+          "type": "Q8_0",
+          "mtp": true,
+          "KiB": 17.265625,
+          "tokens": 1013746
+        }
+      ],
+      "method": "按 1M Q8_0 的 KV 分配量加压测最低 MemAvailable 再减系统预留。固定同一 KV 预算，关闭 MTP 时仅扣除草稿 KV，未把草稿模型权重等释放的空间计入。BF16 按 FP16 同字节数折算。"
+    },
+    {
+      "title": "长输入下的并发吞吐",
+      "run": "20261222-171320-vision-mtp2-1m-p24-q8-baseline",
+      "perSlot": 262144,
+      "slots": 24,
+      "kv": {
+        "pool": 1048576,
+        "type": "q8_0",
+        "mainMiB": 16320.0,
+        "draftMiB": 1360.0
+      },
+      "kvGiB": 17.265625,
+      "minimumGiB": 7.426509857177734,
+      "preemptions": 0,
+      "cells": [
+        {
+          "context": 0,
+          "c": 1,
+          "speed": 43.2326318133644,
+          "ttftSeconds": 0.2713652909733355,
+          "status": "ok"
+        },
+        {
+          "context": 0,
+          "c": 2,
+          "speed": 55.39615091284844,
+          "ttftSeconds": 0.48120001651113853,
+          "status": "ok"
+        },
+        {
+          "context": 0,
+          "c": 4,
+          "speed": 74.19608983139757,
+          "ttftSeconds": 1.5185048585408367,
+          "status": "ok"
+        },
+        {
+          "context": 0,
+          "c": 8,
+          "speed": 90.79892031580538,
+          "ttftSeconds": 1.605543982994277,
+          "status": "ok"
+        },
+        {
+          "context": 0,
+          "c": 16,
+          "speed": 136.59462399962456,
+          "ttftSeconds": 2.851544152479619,
+          "status": "ok"
+        },
+        {
+          "context": 0,
+          "c": 24,
+          "speed": 174.86025759519148,
+          "ttftSeconds": 4.775390963011887,
+          "status": "ok"
+        },
+        {
+          "context": 4096,
+          "c": 1,
+          "speed": 28.99864498607842,
+          "ttftSeconds": 6.75141285994323,
+          "status": "ok"
+        },
+        {
+          "context": 4096,
+          "c": 2,
+          "speed": 29.33143989900769,
+          "ttftSeconds": 8.105404444911983,
+          "status": "ok"
+        },
+        {
+          "context": 4096,
+          "c": 4,
+          "speed": 54.13098566532163,
+          "ttftSeconds": 15.825289127998985,
+          "status": "ok"
+        },
+        {
+          "context": 4096,
+          "c": 8,
+          "speed": 89.53070120239525,
+          "ttftSeconds": 34.529845327022485,
+          "status": "ok"
+        },
+        {
+          "context": 4096,
+          "c": 16,
+          "speed": 120.25844992800974,
+          "ttftSeconds": 71.47836644749623,
+          "status": "ok"
+        },
+        {
+          "context": 4096,
+          "c": 24,
+          "speed": 88.89259404081906,
+          "ttftSeconds": 104.12305663607549,
+          "status": "ok"
+        },
+        {
+          "context": 32768,
+          "c": 1,
+          "speed": 12.59939150650712,
+          "ttftSeconds": 58.404004856944084,
+          "status": "ok"
+        },
+        {
+          "context": 32768,
+          "c": 2,
+          "speed": 19.399442654661808,
+          "ttftSeconds": 91.62514186650515,
+          "status": "ok"
+        },
+        {
+          "context": 32768,
+          "c": 4,
+          "speed": 14.165877613579537,
+          "ttftSeconds": 162.77269958751276,
+          "status": "ok"
+        },
+        {
+          "context": 32768,
+          "c": 8,
+          "speed": null,
+          "ttftSeconds": null,
+          "status": "预热超时"
+        },
+        {
+          "context": 32768,
+          "c": 16,
+          "speed": null,
+          "ttftSeconds": null,
+          "status": "读取超时"
+        },
+        {
+          "context": 32768,
+          "c": 24,
+          "speed": null,
+          "ttftSeconds": null,
+          "status": "读取超时"
+        },
+        {
+          "context": 131072,
+          "c": 1,
+          "speed": 12.932762276016458,
+          "ttftSeconds": 308.484412641963,
+          "status": "ok"
+        },
+        {
+          "context": 131072,
+          "c": 2,
+          "speed": 1.4332588456810276,
+          "ttftSeconds": 488.51817832002416,
+          "status": "ok"
+        },
+        {
+          "context": 131072,
+          "c": 4,
+          "speed": null,
+          "ttftSeconds": null,
+          "status": "预热超时"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Quick 为 C1 单轮，温度 0 与 1 的解码速度取算术平均，输出上限 512 tokens。仅使用 quick.json 中两侧均通过的三类任务，关闭 MTP 的整轮因旧版 Agent 工具调用判定失败。",
+    "MTP 扫描使用 128 token 输出，写作和代码各两次。",
+    "Baseline 为单轮 30 秒稳态窗口的总吞吐，输入使用独立前缀。超时格不计入有效结果。",
+    "BF16 无实测速度，Q8_0 的单请求速度为 MTP 开启时的 256K 池结果。"
+  ]
+}

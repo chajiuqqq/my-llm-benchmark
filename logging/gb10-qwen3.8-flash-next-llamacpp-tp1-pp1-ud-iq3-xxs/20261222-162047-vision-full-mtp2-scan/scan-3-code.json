@@ -1,0 +1,38 @@
+{
+  "choices": [
+    {
+      "finish_reason": "length",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```python\nimport threading\nimport time\nfrom collections import OrderedDict\nfrom typing import Optional, TypeVar, Generic, Hashable\n\nK = TypeVar('K', bound=Hashable)\nV = TypeVar('V')\n\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"\n    A thread-safe LRU (Least Recently Used) cache with TTL (Time-To-Live) expiration.\n    \n    Supports get, put, and delete operations in O(1) average time complexity.\n    Thread safety is ensured using a reentrant lock.\n    \n    Attributes:\n        capacity: Maximum number of"
+      }
+    }
+  ],
+  "created": 1797927743,
+  "model": "qwen38-flash-next-iq3",
+  "system_fingerprint": "b13597-cbaade73f",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 53,
+    "total_tokens": 181,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-AmPYWrffTJcI4IRyr3O7JcsSp1bvjjKi",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 53,
+    "prompt_ms": 256.574,
+    "prompt_per_token_ms": 4.841018867924529,
+    "prompt_per_second": 206.56808562052274,
+    "predicted_n": 128,
+    "predicted_ms": 2317.042,
+    "predicted_per_token_ms": 18.244425196850393,
+    "predicted_per_second": 54.81126367152603,
+    "draft_n": 97,
+    "draft_n_accepted": 78
+  }
+}

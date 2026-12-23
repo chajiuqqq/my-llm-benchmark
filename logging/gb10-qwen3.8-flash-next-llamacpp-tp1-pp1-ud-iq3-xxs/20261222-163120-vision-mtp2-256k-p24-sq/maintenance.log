@@ -1,0 +1,68 @@
+2026-12-22T16:31:20+08:00 0bdbf0940c2b87116354c216bf7a72291315d822f48d566bc749de6718af07d3
+ghcr.io/ggml-org/llama.cpp@sha256:6d5152a83933fc808dc5e89f34839ad3fb3da41372d764382dafd2cb2e23565f ["--mmproj","/mmproj.gguf","-lv","4","-m","/models/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf","-a","qwen38-flash-next-iq3","--host","0.0.0.0","--port","8080","-ngl","999","--split-mode","none","--fit","off","--load-mode","none","--lazy-mode","off","-c","262144","-np","24","--kv-unified","--metrics","-b","512","-ub","256","-ctk","f16","-ctv","f16","--spec-type","draft-mtp","--spec-draft-model","/mtp.gguf","--spec-draft-ngl","999","--spec-draft-n-max","2","--reasoning","off"] starting
+429043bd439eb1ae955e585a3bdcea8710647bb3c337bb35d37d2f115d69f5a2  ../benchmark/llm_decode_bench.py
+21983f336a446965b2c7685ea38a455aefee04876e8a39d3a27cfff6b67f5275  ../benchmark/run.py
+3f6999cbfa55e9ddcae0025145c1299b691ff6d547fd15b34ac382a9e6d2bf85  ../benchmark/summarize.py
+{
+  "modes": [
+    "smoke"
+  ],
+  "contexts": {},
+  "local_dir": "/home/devv/qwen38-nomtp/bench-256k-p24/20261222-163120-vision-mtp2-256k-p24-sq/smoke",
+  "rounds": 1
+}
+[smoke] smoke.json
+Running smoke.json
+smoke text: ok
+smoke arithmetic: ok
+smoke tool: ok
+## Smoke
+
+- text: ok
+- arithmetic: ok
+- tool: ok
+
+
+Artifacts: /home/devv/qwen38-nomtp/bench-256k-p24/20261222-163120-vision-mtp2-256k-p24-sq/smoke
+2026-12-22T16:31:22+08:00 smoke rc=0
+{
+  "modes": [
+    "quick"
+  ],
+  "contexts": {},
+  "local_dir": "/home/devv/qwen38-nomtp/bench-256k-p24/20261222-163120-vision-mtp2-256k-p24-sq/quick",
+  "rounds": 1
+}
+[quick] quick.json
+Running quick.json
+quick prose_t0 r1: ok 45.22 tok/s
+quick prose_t1 r1: ok 41.15 tok/s
+quick code_t0 r1: ok 57.80 tok/s
+quick code_t1 r1: ok 55.57 tok/s
+quick image_t0 r1: ok 43.59 tok/s
+quick image_t1 r1: ok 40.88 tok/s
+quick agent_retry_bug r1: ok 69.42 tok/s
+quick agent_kv_allocator r1: ok 69.36 tok/s
+quick agent_sql_migration r1: ok 53.91 tok/s
+quick agent_cuda_align r1: ok 58.31 tok/s
+
+## Quick（C1，有限请求）
+
+每格为各轮中位数；Agent 为两轮合计有效输出 token / 两轮 decode 秒。不是 30 秒稳态窗口，不能与 baseline 合计 TPS 直接横比。
+
+| Workload | 轮数 | Decode tok/s | TTFT ms | 输入 tokens | 输出 tokens | 缓存 tokens | Prefill tok/s | 工具调用 | 状态 |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| prose_t0 | 1 | 45.22 | 291.48 | 43.00 | 512.00 | 0.00 | 147.52 | — | ok |
+| prose_t1 | 1 | 41.15 | 111.07 | 43.00 | 512.00 | 39.00 | 36.01 | — | ok |
+| code_t0 | 1 | 57.80 | 312.47 | 53.00 | 512.00 | 0.00 | 169.61 | — | ok |
+| code_t1 | 1 | 55.57 | 109.11 | 53.00 | 512.00 | 49.00 | 36.66 | — | ok |
+| image_t0 | 1 | 43.59 | 824.26 | 295.00 | 213.00 | 0.00 | 357.90 | — | ok |
+| image_t1 | 1 | 40.88 | 94.83 | 295.00 | 265.00 | 291.00 | 42.18 | — | ok |
+| agent_retry_bug | 1 | 69.42 | 2120.57 | 1359.00 | 112.00 | 623.00 | 296.82 | True | ok |
+| agent_kv_allocator | 1 | 69.36 | 1048.04 | 1327.00 | 114.00 | 1179.00 | 131.00 | True | ok |
+| agent_sql_migration | 1 | 53.91 | 799.54 | 1375.00 | 180.00 | 1245.00 | 159.03 | True | ok |
+| agent_cuda_align | 1 | 58.31 | 831.04 | 1372.00 | 108.00 | 1231.00 | 163.03 | True | ok |
+
+Artifacts: /home/devv/qwen38-nomtp/bench-256k-p24/20261222-163120-vision-mtp2-256k-p24-sq/quick
+2026-12-22T16:32:33+08:00 quick rc=0
+2026-12-22T16:32:33+08:00 exit=0

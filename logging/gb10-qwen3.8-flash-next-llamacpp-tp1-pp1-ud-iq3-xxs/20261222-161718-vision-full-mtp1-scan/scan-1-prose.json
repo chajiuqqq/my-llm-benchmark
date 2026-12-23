@@ -1,0 +1,38 @@
+{
+  "choices": [
+    {
+      "finish_reason": "length",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "The autumn storm had not merely passed; it had raged with a personal vendetta against the jagged teeth of Blackwood Point. For three days, the wind had screamed through the gallery of the lighthouse, a banshee wail that rattled the iron bones of the tower and shook the dust from the rafters. Now, silence hung heavy and wet over the coast, broken only by the rhythmic, exhausted sigh of the retreating tide.\n\nElias, a man whose skin had weathered into the texture of driftwood and whose eyes held the gray of a perpetual overcast, stepped out onto the slick, black"
+      }
+    }
+  ],
+  "created": 1797927531,
+  "model": "qwen38-flash-next-iq3",
+  "system_fingerprint": "b13597-cbaade73f",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 43,
+    "total_tokens": 171,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-NL0bV2leQCq9D52fZAfVzhDzshRc1KCr",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 43,
+    "prompt_ms": 251.193,
+    "prompt_per_token_ms": 5.841697674418605,
+    "prompt_per_second": 171.18311417913716,
+    "predicted_n": 128,
+    "predicted_ms": 3170.126,
+    "predicted_per_token_ms": 24.961622047244095,
+    "predicted_per_second": 40.06149913284203,
+    "draft_n": 76,
+    "draft_n_accepted": 50
+  }
+}

@@ -1,0 +1,139 @@
++ export HF_HUB_OFFLINE=1
++ HF_HUB_OFFLINE=1
++ base=http://127.0.0.1:18080
++ args=(docker run -d --name "$name" --gpus all -p 127.0.0.1:18080:8080 --health-start-period=5m --health-interval=10s -v "$root/cuda-cache:/root/.nv/ComputeCache" -e HF_HUB_OFFLINE=1 -v "${model%/*}:/models:ro" -v "$mm:/mmproj.gguf:ro" -v "$draft:/mtp.gguf:ro" "$image" --mmproj /mmproj.gguf -lv 4 -m "/models/${model##*/}" -a qwen38-flash-next-iq3 --host 0.0.0.0 --port 8080 -ngl 999 --split-mode none --fit off --load-mode none --lazy-mode off -c 8192 -np 1 -b 512 -ub 256 -ctk f16 -ctv f16 --spec-type draft-mtp --spec-draft-model /mtp.gguf --spec-draft-ngl 999 --spec-draft-n-max "$length" --reasoning off)
+++ date -Is
+++ hostname
+++ hostname -I
+++ awk '{print $1}'
+++ nvidia-smi --query-gpu=driver_version --format=csv,noheader
+++ docker run --rm --gpus all ghcr.io/ggml-org/llama.cpp@sha256:6d5152a83933fc808dc5e89f34839ad3fb3da41372d764382dafd2cb2e23565f --version
+++ head -c 500
++ export start=2026-12-22T16:16:46+08:00 host=spark-189a ip=10.10.10.13 driver=580.196.07 'commit=version: 1.2.0-dev (build 13597, commit cbaade73f)
+built with GNU 14.2.0 for Linux aarch64'
++ start=2026-12-22T16:16:46+08:00
++ host=spark-189a
++ ip=10.10.10.13
++ driver=580.196.07
++ commit='version: 1.2.0-dev (build 13597, commit cbaade73f)
+built with GNU 14.2.0 for Linux aarch64'
++ trap finish EXIT
++ trap 'exit 130' INT TERM
++ echo '2026-12-22T16:16:46+08:00 spark-189a 10.10.10.13 580.196.07 version: 1.2.0-dev (build 13597, commit cbaade73f)
+built with GNU 14.2.0 for Linux aarch64 HF_HUB_OFFLINE=1'
+2026-12-22T16:16:46+08:00 spark-189a 10.10.10.13 580.196.07 version: 1.2.0-dev (build 13597, commit cbaade73f)
+built with GNU 14.2.0 for Linux aarch64 HF_HUB_OFFLINE=1
++ printf '%q ' docker run -d --name qwen38-iq3-mtp3-scan --gpus all -p 127.0.0.1:18080:8080 --health-start-period=5m --health-interval=10s -v /home/devv/qwen38-nomtp/cuda-cache:/root/.nv/ComputeCache -e HF_HUB_OFFLINE=1 -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/UD-IQ3_XXS:/models:ro -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/mmproj-F16.gguf:/mmproj.gguf:ro -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-Q4_K_M.gguf:/mtp.gguf:ro ghcr.io/ggml-org/llama.cpp@sha256:6d5152a83933fc808dc5e89f34839ad3fb3da41372d764382dafd2cb2e23565f --mmproj /mmproj.gguf -lv 4 -m /models/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf -a qwen38-flash-next-iq3 --host 0.0.0.0 --port 8080 -ngl 999 --split-mode none --fit off --load-mode none --lazy-mode off -c 8192 -np 1 -b 512 -ub 256 -ctk f16 -ctv f16 --spec-type draft-mtp --spec-draft-model /mtp.gguf --spec-draft-ngl 999 --spec-draft-n-max 3 --reasoning off
+docker run -d --name qwen38-iq3-mtp3-scan --gpus all -p 127.0.0.1:18080:8080 --health-start-period=5m --health-interval=10s -v /home/devv/qwen38-nomtp/cuda-cache:/root/.nv/ComputeCache -e HF_HUB_OFFLINE=1 -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/UD-IQ3_XXS:/models:ro -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/mmproj-F16.gguf:/mmproj.gguf:ro -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-Q4_K_M.gguf:/mtp.gguf:ro ghcr.io/ggml-org/llama.cpp@sha256:6d5152a83933fc808dc5e89f34839ad3fb3da41372d764382dafd2cb2e23565f --mmproj /mmproj.gguf -lv 4 -m /models/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf -a qwen38-flash-next-iq3 --host 0.0.0.0 --port 8080 -ngl 999 --split-mode none --fit off --load-mode none --lazy-mode off -c 8192 -np 1 -b 512 -ub 256 -ctk f16 -ctv f16 --spec-type draft-mtp --spec-draft-model /mtp.gguf --spec-draft-ngl 999 --spec-draft-n-max 3 --reasoning off + echo
+
++ sha256sum /home/devv/models/Qwen3.8-Flash-Next-GGUF/mmproj-F16.gguf
+1f7b7f0b984cf065c604360c29c8098362ed61b290db0ff12c6f360bb1a8a980  /home/devv/models/Qwen3.8-Flash-Next-GGUF/mmproj-F16.gguf
++ '[' reuse = reuse ']'
++ echo 'Reusing existing MTP container after props verification, see original startup 20261222-161424-vision-full-mtp3-scan'
+Reusing existing MTP container after props verification, see original startup 20261222-161424-vision-full-mtp3-scan
++ t=2
++ '[' reuse = reuse ']'
++ sample pre_test
+++ date -Is
++ echo '### 2026-12-22T16:16:46+08:00 pre_test'
++ nvidia-smi --query-gpu=index,name,memory.total,memory.used,utilization.gpu,temperature.gpu,power.draw --format=csv
++ nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
++ grep -E '^(MemTotal|MemAvailable):' /proc/meminfo
++ docker inspect -f '{{.Id}}' qwen38-iq3-mtp3-scan
+++ cat cid
+++ cat /home/devv/qwen38-nomtp/20261222-161424-vision-full-mtp3-scan/cid
++ test 2d4a6c6ac41ea1e039125b550589b0aab0accb55c7e32f53611511038f5fcccc = 2d4a6c6ac41ea1e039125b550589b0aab0accb55c7e32f53611511038f5fcccc
+++ cat cid
++ cid=2d4a6c6ac41ea1e039125b550589b0aab0accb55c7e32f53611511038f5fcccc
+++ docker inspect -f '{{.State.Pid}}' 2d4a6c6ac41ea1e039125b550589b0aab0accb55c7e32f53611511038f5fcccc
++ export pid=3775385
++ pid=3775385
++ echo 'container=2d4a6c6ac41ea1e039125b550589b0aab0accb55c7e32f53611511038f5fcccc pid=3775385'
+container=2d4a6c6ac41ea1e039125b550589b0aab0accb55c7e32f53611511038f5fcccc pid=3775385
++ docker wait 2d4a6c6ac41ea1e039125b550589b0aab0accb55c7e32f53611511038f5fcccc
++ for i in {1..600}
+++ docker inspect -f '{{.State.Running}}' 2d4a6c6ac41ea1e039125b550589b0aab0accb55c7e32f53611511038f5fcccc
++ test true = true
++ curl -fs --max-time 2 http://127.0.0.1:18080/health
++ break
++ grep -q '"ok"' health.json
++ export ready_seconds=0
++ ready_seconds=0
++ '[' reuse = reuse ']'
+++ python3 -c 'import json;print(json.load(open("../20261222-161424-vision-full-mtp3-scan/deployment.json"))["ready_seconds"])'
++ export ready_seconds=82
++ ready_seconds=82
+++ date -Is
++ echo '2026-12-22T16:16:47+08:00 ready 82'
+2026-12-22T16:16:47+08:00 ready 82
++ sample ready
+++ date -Is
++ echo '### 2026-12-22T16:16:47+08:00 ready'
++ nvidia-smi --query-gpu=index,name,memory.total,memory.used,utilization.gpu,temperature.gpu,power.draw --format=csv
++ nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
++ grep -E '^(MemTotal|MemAvailable):' /proc/meminfo
++ curl -fsS http://127.0.0.1:18080/props
++ curl -fsS http://127.0.0.1:18080/slots
++ python3 -c 'import json; p=json.load(open("props.json")); print(p["build_info"]); print(p["modalities"]); assert p["modalities"]["vision"] and json.load(open("slots.json"))[0]["speculative"]'
+b13597-cbaade73f
+{'vision': True, 'video': True, 'audio': False}
++ curl -fsS http://127.0.0.1:18080/v1/models
++ grep -q qwen38-flash-next-iq3 models.json
++ export models_ok=yes
++ models_ok=yes
++ PYTHONPATH=/home/devv/qwen38-nomtp/bench-mtp/benchmark
++ python3 -
++ req=3782075
++ curl --fail-with-body -sS --max-time 300 -H 'Content-Type: application/json' -d @request.json http://127.0.0.1:18080/v1/chat/completions
++ sleep 1
++ sample inference
+++ date -Is
++ echo '### 2026-12-22T16:16:48+08:00 inference'
++ nvidia-smi --query-gpu=index,name,memory.total,memory.used,utilization.gpu,temperature.gpu,power.draw --format=csv
++ nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
++ grep -E '^(MemTotal|MemAvailable):' /proc/meminfo
++ wait 3782075
++ python3 -c 'import json; c=json.load(open("response.json"))["choices"][0]; print(c); a=c["message"]["content"]; assert "红" in a and "蓝" in a and a.index("红")<a.index("蓝") and c["finish_reason"]=="stop"'
+{'finish_reason': 'stop', 'index': 0, 'message': {'role': 'assistant', 'content': '左边是红色，右边是蓝色。'}}
++ '[' scan = scan ']'
++ job=3782568
++ sleep 3
++ python3 /home/devv/qwen38-nomtp/scan-mtp.py 3
+0 warmup {'cache_n': 0, 'prompt_n': 22, 'prompt_ms': 216.508, 'prompt_per_token_ms': 9.841272727272727, 'prompt_per_second': 101.61287342730984, 'predicted_n': 48, 'predicted_ms': 1281.385, 'predicted_per_token_ms': 27.263510638297873, 'predicted_per_second': 36.679062108577824, 'draft_n': 35, 'draft_n_accepted': 35}
++ sample during_scan
+++ date -Is
++ echo '### 2026-12-22T16:17:04+08:00 during_scan'
++ nvidia-smi --query-gpu=index,name,memory.total,memory.used,utilization.gpu,temperature.gpu,power.draw --format=csv
++ nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
++ grep -E '^(MemTotal|MemAvailable):' /proc/meminfo
++ wait 3782568
+1 prose {'cache_n': 0, 'prompt_n': 43, 'prompt_ms': 258.954, 'prompt_per_token_ms': 6.022186046511628, 'prompt_per_second': 166.05265800103493, 'predicted_n': 128, 'predicted_ms': 3652.273, 'predicted_per_token_ms': 28.75805511811024, 'predicted_per_second': 34.77286610283514, 'draft_n': 181, 'draft_n_accepted': 66}
+2 code {'cache_n': 0, 'prompt_n': 53, 'prompt_ms': 270.907, 'prompt_per_token_ms': 5.111452830188679, 'prompt_per_second': 195.6390938587781, 'predicted_n': 128, 'predicted_ms': 2413.51, 'predicted_per_token_ms': 19.0040157480315, 'predicted_per_second': 52.62045734221113, 'draft_n': 119, 'draft_n_accepted': 87}
+3 code {'cache_n': 0, 'prompt_n': 53, 'prompt_ms': 354.75, 'prompt_per_token_ms': 6.693396226415095, 'prompt_per_second': 149.40098661028892, 'predicted_n': 128, 'predicted_ms': 2432.086, 'predicted_per_token_ms': 19.15028346456693, 'predicted_per_second': 52.21854819278595, 'draft_n': 117, 'draft_n_accepted': 87}
+4 prose {'cache_n': 0, 'prompt_n': 43, 'prompt_ms': 261.137, 'prompt_per_token_ms': 6.072953488372093, 'prompt_per_second': 164.6645247513757, 'predicted_n': 128, 'predicted_ms': 3636.792, 'predicted_per_token_ms': 28.63615748031496, 'predicted_per_second': 34.92088631959155, 'draft_n': 181, 'draft_n_accepted': 66}
+score 41.86355102956728
++ finish
++ rc=0
++ set +e
+++ date -Is
++ export rc end=2026-12-22T16:17:16+08:00
++ end=2026-12-22T16:17:16+08:00
++ echo '2026-12-22T16:17:16+08:00 smoke exit=0'
+2026-12-22T16:17:16+08:00 smoke exit=0
++ sample smoke_end
+++ date -Is
++ echo '### 2026-12-22T16:17:16+08:00 smoke_end'
++ nvidia-smi --query-gpu=index,name,memory.total,memory.used,utilization.gpu,temperature.gpu,power.draw --format=csv
++ nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
++ grep -E '^(MemTotal|MemAvailable):' /proc/meminfo
++ '[' -f cid ']'
+++ cat cid
++ docker logs 2d4a6c6ac41ea1e039125b550589b0aab0accb55c7e32f53611511038f5fcccc
++ python3 - docker run -d --name qwen38-iq3-mtp3-scan --gpus all -p 127.0.0.1:18080:8080 --health-start-period=5m --health-interval=10s -v /home/devv/qwen38-nomtp/cuda-cache:/root/.nv/ComputeCache -e HF_HUB_OFFLINE=1 -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/UD-IQ3_XXS:/models:ro -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/mmproj-F16.gguf:/mmproj.gguf:ro -v /home/devv/models/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-Q4_K_M.gguf:/mtp.gguf:ro ghcr.io/ggml-org/llama.cpp@sha256:6d5152a83933fc808dc5e89f34839ad3fb3da41372d764382dafd2cb2e23565f --mmproj /mmproj.gguf -lv 4 -m /models/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf -a qwen38-flash-next-iq3 --host 0.0.0.0 --port 8080 -ngl 999 --split-mode none --fit off --load-mode none --lazy-mode off -c 8192 -np 1 -b 512 -ub 256 -ctk f16 -ctv f16 --spec-type draft-mtp --spec-draft-model /mtp.gguf --spec-draft-ngl 999 --spec-draft-n-max 3 --reasoning off
+0
++ sample after_container_exit
+++ date -Is
++ echo '### 2026-12-22T16:17:22+08:00 after_container_exit'
++ nvidia-smi --query-gpu=index,name,memory.total,memory.used,utilization.gpu,temperature.gpu,power.draw --format=csv
++ nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
++ grep -E '^(MemTotal|MemAvailable):' /proc/meminfo

@@ -1,0 +1,1 @@
+{"model": "qwen38-flash-next-iq3", "messages": [{"role": "user", "content": "Count from 1 to 100."}], "temperature": 0, "seed": 42, "max_tokens": 48, "cache_prompt": false}

@@ -1,0 +1,47 @@
+### 2026-12-22T16:52:17+08:00 pre_start
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 44, 11.09 W
+pid, process_name, used_gpu_memory [MiB]
+MemTotal:       127598704 kB
+MemAvailable:   121203908 kB
+### 2026-12-22T16:53:41+08:00 ready
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 44, 12.12 W
+pid, process_name, used_gpu_memory [MiB]
+3843835, /app/llama-server, 78271 MiB
+MemTotal:       127598704 kB
+MemAvailable:    9769168 kB
+### 2026-12-22T16:53:42+08:00 inference
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 23 %, 51, 39.13 W
+pid, process_name, used_gpu_memory [MiB]
+3843835, /app/llama-server, 78419 MiB
+MemTotal:       127598704 kB
+MemAvailable:    9472296 kB
+### 2026-12-22T16:53:43+08:00 post_vision
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 23 %, 51, 39.13 W
+pid, process_name, used_gpu_memory [MiB]
+3843835, /app/llama-server, 78427 MiB
+MemTotal:       127598704 kB
+MemAvailable:    9473096 kB
+### 2026-12-22T16:53:44+08:00 parallel
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 63 %, 45, 26.33 W
+pid, process_name, used_gpu_memory [MiB]
+3843835, /app/llama-server, 78427 MiB
+MemTotal:       127598704 kB
+MemAvailable:    9366924 kB
+### 2026-12-22T16:54:05+08:00 smoke_end
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 93 %, 54, 26.37 W
+pid, process_name, used_gpu_memory [MiB]
+3843835, /app/llama-server, 78433 MiB
+MemTotal:       127598704 kB
+MemAvailable:    9094928 kB
+### 2026-12-22T22:29:31+08:00 after_container_exit
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB10, [N/A], [N/A], 0 %, 39, 10.51 W
+pid, process_name, used_gpu_memory [MiB]
+MemTotal:       127598704 kB
+MemAvailable:   121172800 kB

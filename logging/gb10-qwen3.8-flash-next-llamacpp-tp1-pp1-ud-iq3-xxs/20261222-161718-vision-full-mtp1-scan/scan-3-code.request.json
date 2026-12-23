@@ -1,0 +1,1 @@
+{"model": "qwen38-flash-next-iq3", "messages": [{"role": "user", "content": "Write a thread-safe Python LRU cache class supporting get, put, delete, and TTL expiration in O(1) average time, with full type hints, docstrings, and five pytest unit tests."}], "temperature": 0, "seed": 42, "max_tokens": 128, "cache_prompt": false}

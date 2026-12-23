@@ -1,0 +1,51 @@
+{
+  "created_utc": "20261222T075506.820432Z",
+  "mode": "smoke",
+  "suite": null,
+  "modes": [
+    "smoke"
+  ],
+  "rounds": 1,
+  "settings": {
+    "result_dir": "smoke",
+    "model": "qwen38-flash-next-iq3",
+    "host": "http://127.0.0.1:18080",
+    "python": "/usr/bin/python3",
+    "bench": "/home/devv/qwen38-nomtp/bench-sq1/benchmark/llm_decode_bench.py",
+    "kv_budget": 8192,
+    "model_context_limit": 8192,
+    "max_tokens": 512,
+    "context_margin": 1024,
+    "concurrency": "1",
+    "contexts": null,
+    "prefill_contexts": "8k,32k",
+    "prefill_duration": null,
+    "rounds": 1,
+    "duration": 30,
+    "warmup": 15,
+    "cell_warmup_timeout": 600,
+    "request_timeout": 600,
+    "mode": "smoke",
+    "include_peak": false,
+    "suite": null,
+    "local_dir": "/home/devv/qwen38-nomtp/bench-sq1/20261222-155506-smoke-quick/smoke",
+    "phase_file": null,
+    "strict_contexts": false,
+    "dry_run": false
+  },
+  "contexts": {},
+  "jobs": [
+    {
+      "mode": "smoke",
+      "file": "smoke.json",
+      "round": 1,
+      "command": [],
+      "exit_code": 1,
+      "error": "Benchmark exited with code 1"
+    }
+  ],
+  "benchmark": {
+    "local_path": "/home/devv/qwen38-nomtp/bench-sq1/benchmark/llm_decode_bench.py",
+    "sha256": "429043bd439eb1ae955e585a3bdcea8710647bb3c337bb35d37d2f115d69f5a2"
+  }
+}
