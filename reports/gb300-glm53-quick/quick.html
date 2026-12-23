@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><style>
+*{box-sizing:border-box}body{margin:0;color:#202e2c;font:20px Arial,"Noto Sans CJK SC";font-variant-numeric:tabular-nums}
+main{width:1120px;height:840px;background:#faf9f5;padding:36px 44px}
+header,section,article{display:flex;justify-content:space-between;align-items:center}
+header{color:#ac4c30;font:bold 17px monospace;letter-spacing:2px}
+h1{font:700 49px "Noto Serif CJK SC";margin:7px 0 10px}
+section{background:white;border:1px solid #deded6;border-radius:15px;padding:16px 25px;margin:18px 0;align-items:stretch}
+aside{width:40%;border-right:1px solid #ddd;padding-right:24px}
+div{width:57%}strong{font-size:24px}small,footer{color:#566460;font-size:17px}
+i{display:flex;height:19px;overflow:hidden;border-radius:5px;margin:11px 0 8px}
+article{font-size:18px}table{width:100%;border-collapse:collapse;text-align:right;margin-top:12px}
+td{height:33px;border-top:1px solid #deded6}
+th{font-size:17px;color:#58625e;height:35px}
+td:first-child,th:first-child{text-align:left;width:28%}
+td:nth-child(2){width:40%;padding-right:14px}
+b{display:block;background:#277e74;height:10px;border-radius:2px}
+footer{margin-top:15px;background:#faeade;padding:12px 16px;color:#853e27;border-radius:8px}
+</style><main id="poster"></main><script>
+const d={"theme":"minimal","source":"../../logging/gb300-glm5.3-nvfp4-vllm-tp1-pp1/quick-20261221","model":"GLM-5.3-NVFP4","version":"0.34.0","disk":432.27,"budget":245,"total":256703,"used":216346,"weights":168.1,"kv":8,"rows":[["prose_t0",11.783643271106765,436.77349388599396],["prose_t1",11.768511922178623,407.1862157434225],["code_t0",11.787681434512617,488.33913123235106],["code_t1",11.773287958192615,488.054343033582],["agent_retry_bug",12.510675589324125,2094.2391282878816],["agent_kv_allocator",12.057606318743309,2182.303976267576],["agent_sql_migration",12.56514497762525,2097.8101561777294],["agent_cuda_align",12.13714832798848,1835.8756615780294]],"hostGB":496,"kvTokens":180032},used=d.used/1024,total=d.total/1024;
+const parts=[['模型',d.weights,'#277e74'],['KV 预留',d.kv,'#de7956'],['其他占用',used-d.weights-d.kv,'#9daea9'],['空闲',total-used,'#e5e7e3']]
+poster.innerHTML=`<header>GB300　/　INFERENCE BENCHMARK <span>2026.12.21</span></header>
+<h1>${d.model} 单卡推理实测</h1>
+docker run　·　原版 vLLM ${d.version}　·　TP 1 / PP 1　·　上下文 131,072 tokens　·　关闭推测解码
+<section><aside><strong>主机内存　${d.hostGB} GB</strong><i><span style="background:#277e74;width:${d.budget*2**30/1e9/d.hostGB*100}%"></span><span style="flex:1;background:#e5e7e3"></span></i>
+<article><span><em style="color:#277e74">■</em> 卸载预算 ${d.budget} GiB</span><span>占容量 ${(d.budget*2**30/1e9/d.hostGB*100).toFixed(1)}%</span></article>
+<small>灰色为预算外容量，实际内存占用未测。</small><br>
+<span style="font-size:18px">${d.disk} GiB 权重 · UVA 卸载 · NVLink-C2C</span></aside>
+<div><strong>测试中显存　${used.toFixed(1)} / ${total.toFixed(1)} GiB</strong>
+<i>${parts.map(([n,v,c])=>`<span style="width:${v/total*100}%;background:${c}"></span>`).join('')}</i>
+<article>${parts.map(([n,v,c])=>`<span><em style="color:${c}">■</em> ${n} ${v.toFixed(1)}</span>`).join('')}</article>
+<small>其他占用按差额估算，含系统已有占用。</small><br><span style="color:#ad4723;font-weight:bold">FP8 KV 缓存可用 ${d.kvTokens.toLocaleString("en-US")} tokens</span><small></small></div></section>
+<article><strong>Quick 测试表现</strong><small>单并发 · 每项 3 轮中位数 · 有限请求，非稳态吞吐</small></article>
+<table><tr><th>测试用例</th><th colspan=2>解码速度（tok/s）</th><th>首 token 延迟（ms）</th></tr>
+${d.rows.map(([n,v,t])=>`<tr><td>${n}</td><td><b style="width:${v/Math.max(...d.rows.map(r=>r[1]))*100}%"></b></td><td>${v.toFixed(2)}</td><td>${t.toFixed(1)}</td></tr>`).join('')}</table>
+<footer>Smoke 未通过。图像请求三轮均返回 HTTP 400，Quick 整轮失败。上表仅列有效样本。</footer>`
+</script>
