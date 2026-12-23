@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><title>总输入量 · 首字延迟</title>
+<style>body{margin:0;background:#faf9f5}svg{display:block;width:100%;font-family:Arial,"Noto Sans CJK SC";font-variant-numeric:tabular-nums}</style>
+<svg id="poster" viewBox="0 0 1120 840"></svg>
+<script>
+const data={"theme":"minimal","model":"双机 DGX Spark   /   Qwen3.6-35B-A3B NVFP4   /   vLLM 0.34.0","p":"PP2  ·  批次上限 8192","t":"TP2  ·  批次上限 32768","notes":["每档取三轮 TTFT P50 的中位数。空心点表示该部署的 Decode 稳态未达标，TTFT 仅供观察。","两组 max_num_batched_tokens 不同，图中差异不能单独归因于并行方式。"],"rows":[{"ctx":32,"c":1,"x":32,"t":3.510079500512802,"tOk":true,"p":3.0540207480080426,"pOk":true},{"ctx":32,"c":2,"x":64,"t":5.2158687060000375,"tOk":false,"p":3.403355410002405,"pOk":false},{"ctx":32,"c":4,"x":128,"t":10.25341771649255,"tOk":false,"p":6.916737537496374,"pOk":false},{"ctx":32,"c":8,"x":256,"t":13.639362543995958,"tOk":false,"p":10.10123239798122,"pOk":false},{"ctx":32,"c":16,"x":512,"t":30.502586115006125,"tOk":false,"p":23.60482378299639,"pOk":true},{"ctx":32,"c":32,"x":1024,"t":59.707995966498856,"tOk":true,"p":46.06415804650169,"pOk":true}],"multi":false,"title":"32K 上下文下的总输入量与首字延迟"},r=data.rows,m=data.multi,ink='#202d3a',muted='#526170',orange='#c65520',blue='#1765b2';
+const x=v=>m?122+Math.log2(v/4)*90:112+v*.88,y=v=>m?595-40*Math.log2(v/.4):595-v*6;
+let s='';
+function label(a,b,t,size=20,color=ink,anchor='start',weight=500,font=''){s+='<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'" font-weight="'+weight+'" '+font+'>'+t+'</text>'}
+function line(a,b,c,d,color='#e1e4e6',w=1){s+='<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+color+'" stroke-width="'+w+'"/>'}
+label(48,48,data.model,19,muted,'start',600);
+label(48,114,data.title,43,ink,'start',700,'font-family="Noto Serif CJK SC"');
+s+='<rect x="35" y="146" width="1050" height="578" rx="18" fill="white" stroke="#dfdfdc"/>';
+label(60,188,'TTFT P50（秒）  ↓ 越低越好',20,muted);
+for(const v of m?[.5,1,2,4,8,16,32,64,128,256]:[0,10,20,30,40,50,60]){
+ line(107,y(v),1040,y(v));label(93,y(v)+6,v,18,muted,'end')
+}
+for(const v of [...new Set(r.map(d=>d.x))].sort((a,b)=>a-b)){
+ line(x(v),220,x(v),600,'#eaecef');
+ const dx=m?0:v===32?-10:v===64?8:0;
+ label(x(v)+dx,631,v,18,ink,'middle',600);
+ if(!m)label(x(v)+dx,658,'C'+v/32,16,muted,'middle');
+}
+label(560,698,'总输入量（K tokens） = ctx × concurrency'+(m?'    ·    双对数坐标':'    ·    线性坐标'),21,ink,'middle',600);
+for(const [key,col,a] of [['t',orange,480],['p',blue,790]]){
+ const marker=(u,v,solid)=>{s+='<circle cx="'+u+'" cy="'+v+'" r="5.5" fill="'+(solid?col:'white')+'" stroke="'+col+'" stroke-width="3"/>'};
+ line(a,181,a+42,181,col,4);marker(a+21,181,true);label(a+55,188,data[key],20,col,'start',700);
+ for(const ctx of new Set(r.map(d=>d.ctx))){
+ const rows=r.filter(d=>d.ctx===ctx&&d[key]);
+ rows.forEach((d,i)=>{if(i)line(x(rows[i-1].x),y(rows[i-1][key]),x(d.x),y(d[key]),col,3.5)});
+ rows.forEach((d,i)=>{marker(x(d.x),y(d[key]),d[key+'Ok']);
+ if(!m){
+ let u=x(d.x),v=y(d[key]),t=key==='t';
+ if(i>=3)label(u+(t?-9:12),v+(t?-19:33),d[key].toFixed(2),21,col,'middle',700);
+ }
+ });
+ }
+}
+if(!m){
+ s+='<rect x="115" y="216" width="390" height="167" rx="12" fill="#faf9f5" stroke="#e1ded7"/>';
+ label(135,246,'低并发明细（秒）',18,muted);
+ ['总输入','TP2','PP2'].forEach((h,i)=>label(145+i*125,277,h,17,[ink,orange,blue][i]));
+ r.slice(0,3).forEach((d,i)=>[d.x+'K',d.t.toFixed(2),d.p.toFixed(2)].forEach((v,j)=>label(145+j*125,306+i*29,v,19,[ink,orange,blue][j],'start',600)));
+}else{
+ for(const [ctx,u,v] of [[4,646,481],[32,908,323],[128,807,227]])label(u,v,'ctx = '+ctx+'K',20,ink,'middle',700);
+ label(1040,420,'128K × C32 的 PP2 超时',17,muted,'end');
+ label(1040,447,'该点仅展示 TP2',17,muted,'end');
+}
+data.notes.forEach((t,i)=>label(48,769+34*i,t,19,muted));
+document.querySelector('svg').innerHTML=s;
+</script>

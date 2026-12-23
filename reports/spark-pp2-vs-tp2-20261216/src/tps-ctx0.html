@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>短提示 · 总吞吐量</title>
+<style>body{margin:0;background:#faf9f5}svg{display:block;width:100%;font-family:Arial,"Noto Sans CJK SC";font-variant-numeric:tabular-nums}</style>
+<svg id="poster" viewBox="0 0 1120 840"></svg>
+<script>
+const data={"theme":"minimal","metric":"aggregate_tps","model":"双机 DGX Spark    /    Qwen3.6-35B-A3B NVFP4    /    vLLM 0.34.0","title":"短提示下，TP2 与 PP2 的总吞吐量对比","rows":[{"c":1,"t":27.521562215594287,"tRounds":[28.625174005690376,27.521562215594287,27.512866525927983],"tValid":3,"bRounds":[46.01782442751546,46.27241914122004,47.485745864791305],"b":46.27241914122004,"bValid":3},{"c":2,"t":54.29846937138368,"tRounds":[56.29148246475356,54.29846937138368,54.248261038928945],"tValid":3,"bRounds":[55.39778309913924,56.44144657681758,53.26572722801887],"b":55.39778309913924,"bValid":3},{"c":4,"t":107.02798563367627,"tRounds":[110.5940115377557,107.02798563367627,106.72448535031695],"tValid":3,"bRounds":[96.02184278959658,107.37377450279004,94.45618139690407],"b":96.02184278959658,"bValid":3},{"c":8,"t":209.86768760317028,"tRounds":[213.21244833979893,209.86768760317028,208.9063502954551],"tValid":3,"bRounds":[187.48639287248744,186.613600940368,179.53116978512972],"b":186.613600940368,"bValid":2},{"c":16,"t":412.92687723371955,"tRounds":[412.92687723371955,407.0557611081664,418.25142041792196],"tValid":2,"bRounds":[352.2060944581436,346.29271158724583,358.75817425098876],"b":352.2060944581436,"bValid":3},{"c":32,"t":729.310883692253,"tRounds":[743.2028280746812,729.310883692253,712.25955801315],"tValid":3,"bRounds":[557.0142599450227,554.4638427338446,556.2558741418471],"b":556.2558741418471,"bValid":2}],"sources":{"t":"logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp2-pp1/smoke-quick-baseline-20261216/resummary-20261222/samples.csv","b":"logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/smoke-baseline-20261215/resummary-20261222/samples.csv"},"labels":{"t":"TP2 · 32768","b":"PP2 · 8192"}},r=data.rows,m=data.multi,ink='#202d3a',muted='#526170',orange='#c65520',blue='#1765b2';
+const x=i=>218+i*159,y=v=>492-v*.35;
+let s='';
+function label(a,b,t,size=20,color=ink,anchor='start',weight=500,font=''){s+='<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'" font-weight="'+weight+'" '+font+'>'+t+'</text>'}
+function line(a,b,c,d,color='#e1e4e6',w=1){s+='<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+color+'" stroke-width="'+w+'"/>'}
+label(48,48,data.model,19,muted,'start',600);
+label(48,114,data.title,43,ink,'start',700,'font-family="Noto Serif CJK SC"');
+s+='<rect x="36" y="142" width="1048" height="563" rx="16" fill="white" stroke="#deddd9"/>';
+label(56,181,'ctx = 0   /   合计吞吐（tokens/s）',20,ink,'start',700);
+for(let i=0;i<=800;i+=200){line(140,y(i),1044,y(i));label(122,y(i)+6,i,17,muted,'end')}
+r.forEach((d,i)=>label(x(i),529,'C'+d.c,21,ink,'middle',700));
+line(55,546,1065,546);
+for(const [k,col,u,h] of [['t',orange,645,583],['b',blue,873,624]]){
+ const marker=(a,b,solid)=>s+='<circle cx="'+a+'" cy="'+b+'" r="5.5" fill="'+(solid?col:'white')+'" stroke="'+col+'" stroke-width="3.5"/>';
+ line(u,174,u+36,174,col,4);
+ marker(u+18,174,true);label(u+46,181,data.labels[k],19,col,'start',700);
+ label(54,h,data.labels[k],17,col,'start',700);
+ r.forEach((d,i)=>{if(i&&d[k]!=null)line(x(i-1),y(r[i-1][k]),x(i),y(d[k]),col,4)});
+ r.forEach((d,i)=>{
+ const valid=d[k+'Valid']===d[k+'Rounds'].length;
+ if(d[k]!=null)marker(x(i),y(d[k]),valid);
+ label(x(i),h,d[k]==null?'—':d[k].toFixed(2)+(valid?'':'*'),21,d[k]==null?muted:col,'middle',700);
+ });
+}
+s+='<rect x="50" y="640" width="1020" height="52" rx="9" fill="#f4f4f1"/>';
+label(56,674,'TP2 相对 PP2',17,ink,'start',700);
+r.forEach((d,i)=>{
+ const delta=100*(d.t/d.b-1);
+ const flag=d.tValid<3||d.bValid<3?'*':'';
+ label(x(i),675,(delta>0?'+':'')+delta.toFixed(1)+'%'+flag,22,delta>0?orange:blue,'middle',700);
+});
+label(48,748,'图例数字为 max_num_batched_tokens。两组上限不同，曲线展示各配置的三轮中位数。',19,muted);
+label(48,788,'* 空心圆表示至少一轮未达到 Decode 稳态，仅供观察。差幅 = (TP2 − PP2) / PP2 × 100%。',19,muted);
+document.querySelector('svg').innerHTML=s;
+</script>

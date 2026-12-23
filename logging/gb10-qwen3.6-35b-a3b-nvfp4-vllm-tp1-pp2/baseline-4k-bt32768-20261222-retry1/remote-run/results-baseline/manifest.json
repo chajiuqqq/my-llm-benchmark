@@ -1,0 +1,100 @@
+{
+  "created_utc": "20261222T163214.932195Z",
+  "mode": "baseline",
+  "suite": null,
+  "modes": [
+    "baseline"
+  ],
+  "rounds": 1,
+  "settings": {
+    "result_dir": "/run-bench/results-baseline",
+    "model": "Qwen3.6-35B-A3B",
+    "host": "http://127.0.0.1:18022",
+    "python": "/usr/bin/python3",
+    "bench": "/run-bench/benchmark/llm_decode_bench.py",
+    "kv_budget": 4659072,
+    "model_context_limit": 135168,
+    "max_tokens": 512,
+    "context_margin": 1024,
+    "concurrency": "1,2,4,8,16,32",
+    "contexts": "4k",
+    "prefill_contexts": "8k,32k",
+    "prefill_duration": null,
+    "rounds": 1,
+    "duration": 30,
+    "warmup": 15,
+    "cell_warmup_timeout": 1800.0,
+    "request_timeout": 800.0,
+    "mode": "baseline",
+    "include_peak": false,
+    "suite": null,
+    "local_dir": "/run-bench/results-baseline",
+    "phase_file": "/run-bench/phase-baseline",
+    "strict_contexts": false,
+    "dry_run": false
+  },
+  "contexts": {
+    "baseline": {
+      "4k": 4096
+    }
+  },
+  "jobs": [
+    {
+      "mode": "baseline",
+      "file": "baseline-4k.json",
+      "round": 1,
+      "label": "4k",
+      "context_tokens": 4096,
+      "concurrency": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "/run-bench/benchmark/llm_decode_bench.py",
+        "--host",
+        "http://127.0.0.1:18022",
+        "--model",
+        "Qwen3.6-35B-A3B",
+        "--display-mode",
+        "plain",
+        "--no-hw-monitor",
+        "--no-resume",
+        "--respect-eos",
+        "--temperature",
+        "1",
+        "--token-targeting",
+        "exact",
+        "--max-tokens",
+        "512",
+        "--decode-warmup-seconds",
+        "15",
+        "--kv-budget",
+        "4659072",
+        "--cell-warmup-timeout-seconds",
+        "1800.0",
+        "--stream-read-timeout-seconds",
+        "800.0",
+        "--unique-request-prefix",
+        "--skip-prefill",
+        "--concurrency",
+        "1,2,4,8,16,32",
+        "--contexts",
+        "4096",
+        "--duration",
+        "30",
+        "--output",
+        "/run-bench/results-baseline/baseline-4k.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "benchmark": {
+    "local_path": "/run-bench/benchmark/llm_decode_bench.py",
+    "sha256": "429043bd439eb1ae955e585a3bdcea8710647bb3c337bb35d37d2f115d69f5a2"
+  }
+}

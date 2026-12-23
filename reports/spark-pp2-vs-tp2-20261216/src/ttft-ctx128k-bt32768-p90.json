@@ -1,0 +1,64 @@
+{
+  "metric": "ttft_p90",
+  "unit": "seconds",
+  "theme": "minimal",
+  "model": "双机 DGX Spark    /    Qwen3.6-35B-A3B NVFP4    /    max_num_batched_tokens = 32768",
+  "title": "128K 上下文下的首字延迟对比",
+  "rows": [
+    {
+      "ctx": 128,
+      "c": 1,
+      "x": 128,
+      "t": 21.305869592993986,
+      "tRounds": [
+        21.2261269200244,
+        21.305869592993986,
+        21.345880042004865
+      ],
+      "tCounts": [
+        1,
+        1,
+        1
+      ],
+      "tOk": true,
+      "p": 22.5281334760366,
+      "pRounds": [
+        22.5281334760366
+      ],
+      "pCounts": [
+        1
+      ],
+      "pOk": true
+    },
+    {
+      "ctx": 128,
+      "c": 32,
+      "x": 4096,
+      "t": 672.5396477205068,
+      "tRounds": [
+        668.6968198296877,
+        672.5396477205068,
+        679.2697659536091
+      ],
+      "tCounts": [
+        32,
+        32,
+        32
+      ],
+      "tOk": true,
+      "p": 612.5358617418883,
+      "pRounds": [
+        612.5358617418883
+      ],
+      "pCounts": [
+        32
+      ],
+      "pOk": true
+    }
+  ],
+  "sources": [
+    "tp2-pp1/smoke-quick-baseline-20261216",
+    "tp1-pp2/baseline-c1-multi-context-bt32768-20261222",
+    "tp1-pp2/batched-tokens-32768-20261216"
+  ]
+}

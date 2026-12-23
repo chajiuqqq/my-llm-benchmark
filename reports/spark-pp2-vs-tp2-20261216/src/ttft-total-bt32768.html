@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>总输入量 · 首字延迟</title>
+<style>body{margin:0;background:#faf9f5}svg{display:block;width:100%;font-family:Arial,"Noto Sans CJK SC";font-variant-numeric:tabular-nums}</style>
+<svg id="poster" viewBox="0 0 1120 840"></svg>
+<script>
+const data={"theme":"minimal","model":"双机 DGX Spark    /    Qwen3.6-35B-A3B NVFP4    /    max_num_batched_tokens = 32768","title":"相同批次上限下，TP2 与 PP2 的首字延迟","rows":[{"ctx":0,"c":1,"x":0,"t":0.06399374800093938,"tOk":true,"p":0.07277984853135422,"pOk":true},{"ctx":4,"c":1,"x":4,"t":0.40145772049436346,"tOk":true,"p":0.5169237561058253,"pOk":true},{"ctx":4,"c":2,"x":8,"t":0.6126468285074225,"tOk":true,"p":0.7713566110469401,"pOk":true},{"ctx":4,"c":4,"x":16,"t":1.4546185950021027,"tOk":false,"p":1.8414238329860382,"pOk":true},{"ctx":4,"c":8,"x":32,"t":2.921013415005291,"tOk":false,"p":3.5386187969706953,"pOk":true},{"ctx":4,"c":16,"x":64,"t":4.343929305992788,"tOk":false,"p":11.532395130954683,"pOk":false},{"ctx":4,"c":32,"x":128,"t":6.142166336008813,"tOk":false,"p":13.46983930945862,"pOk":false},{"ctx":32,"c":1,"x":32,"t":3.510079500512802,"tOk":true,"p":4.706136177992448,"pOk":true},{"ctx":128,"c":1,"x":128,"t":21.305869592993986,"tOk":true,"p":22.5281334760366,"pOk":true},{"ctx":128,"c":32,"x":4096,"t":365.65404241099895,"tOk":true,"p":345.34658234250674,"pOk":true}],"sources":["tp2-pp1/smoke-quick-baseline-20261216","tp1-pp2/baseline-4k-bt32768-20261222-retry1","tp1-pp2/baseline-c1-multi-context-bt32768-20261222","tp1-pp2/batched-tokens-32768-20261216"]},r=data.rows,m=data.multi,ink='#202d3a',muted='#526170',orange='#c65520',blue='#1765b2';
+const x=v=>128+Math.log2(v/4)*175,y=v=>458-v*16;
+let s='';
+function label(a,b,t,size=20,color=ink,anchor='start',weight=500,font=''){s+='<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'" font-weight="'+weight+'" '+font+'>'+t+'</text>'}
+function line(a,b,c,d,color='#e1e4e6',w=1){s+='<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+color+'" stroke-width="'+w+'"/>'}
+label(48,48,data.model,19,muted,'start',600);
+label(48,114,data.title,43,ink,'start',700,'font-family="Noto Serif CJK SC"');
+s+='<rect x="36" y="142" width="1048" height="397" rx="16" fill="white" stroke="#deddd9"/>';
+label(60,179,'固定 4K 上下文   /   TTFT P50（秒）',21,ink,'start',700);
+label(603,179,'总输入量 = ctx × 并发',18,muted);
+for(let i=0;i<=14;i+=2){line(104,y(i),1045,y(i));label(87,y(i)+6,i,17,muted,'end')}
+const pts=r.filter(d=>d.ctx===4);
+pts.forEach(d=>{label(x(d.x),492,d.x+'K',20,ink,'middle',700);label(x(d.x),519,'C'+d.c,17,muted,'middle')});
+for(const [k,col,u] of [['t',orange,836],['p',blue,952]]){
+ line(u,172,u+32,172,col,4);label(u+42,179,k==='t'?'TP2':'PP2',20,col,'start',700);
+ pts.forEach((d,i)=>{if(i)line(x(pts[i-1].x),y(pts[i-1][k]),x(d.x),y(d[k]),col,4)});
+ pts.forEach((d,i)=>{
+ const a=x(d.x),b=y(d[k]);
+ s+='<circle cx="'+a+'" cy="'+b+'" r="5.5" fill="'+(d[k+'Ok']?col:'white')+'" stroke="'+col+'" stroke-width="3"/>';
+ label(a+(i<3?(k==='p'?-12:44):0),b+(k==='p'?-15: i<3?21:30),d[k].toFixed(2),20,col,'middle',700);
+ });
+}
+label(52,582,'其他共同实测点',22,ink,'start',700);
+label(52,620,'TTFT P50（秒）',18,muted);
+label(52,662,'TP2',20,orange,'start',700);label(52,699,'PP2',20,blue,'start',700);
+r.filter(d=>d.ctx!==4).forEach((d,i)=>{
+ const u=350+194*i;
+ label(u,581,(d.ctx?d.ctx+'K':'短提示')+' × C'+d.c,20,ink,'middle',700);
+ label(u,618,d.x?'总输入 '+d.x+'K':'短提示模板',17,muted,'middle');
+ label(u,662,d.t.toFixed(3),22,orange,'middle',700);
+ label(u,699,d.p.toFixed(3),22,blue,'middle',700);
+});
+line(47,722,1070,722);
+label(49,761,'TP2 取三轮中位数，PP2 取单轮。空心点表示该侧 Decode 稳态未达标，TTFT 仅供观察。',19,muted);
+label(49,798,'横轴按总输入量翻倍排列。32K 仅 C1 重合，128K 仅 C1 和 C32 重合，未补齐缺测档位。',19,muted);
+document.querySelector('svg').innerHTML=s;
+</script>

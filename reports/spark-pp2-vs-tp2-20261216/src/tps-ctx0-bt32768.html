@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>短提示 · 总吞吐量</title>
+<style>body{margin:0;background:#faf9f5}svg{display:block;width:100%;font-family:Arial,"Noto Sans CJK SC";font-variant-numeric:tabular-nums}</style>
+<svg id="poster" viewBox="0 0 1120 840"></svg>
+<script>
+const data={"theme":"minimal","metric":"aggregate_tps","model":"双机 DGX Spark    /    Qwen3.6-35B-A3B NVFP4    /    max_num_batched_tokens = 32768","title":"短提示下的总吞吐量随并发变化","rows":[{"c":1,"t":27.521562215594287,"tRounds":[28.625174005690376,27.521562215594287,27.512866525927983],"tValid":3,"p":47.09806670120528,"pRounds":[47.09806670120528],"pValid":1},{"c":2,"t":54.29846937138368,"tRounds":[56.29148246475356,54.29846937138368,54.248261038928945],"tValid":3,"p":null,"pRounds":[],"pValid":0},{"c":4,"t":107.02798563367627,"tRounds":[110.5940115377557,107.02798563367627,106.72448535031695],"tValid":3,"p":null,"pRounds":[],"pValid":0},{"c":8,"t":209.86768760317028,"tRounds":[213.21244833979893,209.86768760317028,208.9063502954551],"tValid":3,"p":null,"pRounds":[],"pValid":0},{"c":16,"t":412.92687723371955,"tRounds":[412.92687723371955,407.0557611081664,418.25142041792196],"tValid":2,"p":null,"pRounds":[],"pValid":0},{"c":32,"t":729.310883692253,"tRounds":[743.2028280746812,729.310883692253,712.25955801315],"tValid":3,"p":null,"pRounds":[],"pValid":0}],"sources":{"t":"logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp2-pp1/smoke-quick-baseline-20261216/resummary-20261222/samples.csv","p":"logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/baseline-c1-multi-context-bt32768-20261222/resummary-20261222/samples.csv"}},r=data.rows,m=data.multi,ink='#202d3a',muted='#526170',orange='#c65520',blue='#1765b2';
+const x=i=>140+i*174,y=v=>526-v*.395;
+let s='';
+function label(a,b,t,size=20,color=ink,anchor='start',weight=500,font=''){s+='<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'" font-weight="'+weight+'" '+font+'>'+t+'</text>'}
+function line(a,b,c,d,color='#e1e4e6',w=1){s+='<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+color+'" stroke-width="'+w+'"/>'}
+label(48,48,data.model,19,muted,'start',600);
+label(48,114,data.title,43,ink,'start',700,'font-family="Noto Serif CJK SC"');
+s+='<rect x="36" y="142" width="1048" height="551" rx="16" fill="white" stroke="#deddd9"/>';
+label(61,183,'ctx = 0   /   合计 Decode TPS（tokens/s）',21,ink,'start',700);
+for(let i=0;i<=800;i+=200){line(116,y(i),1048,y(i));label(97,y(i)+6,i,17,muted,'end')}
+for(const [k,col,u] of [['t',orange,737],['p',blue,895]]){
+ const marker=(a,b,solid)=>s+='<circle cx="'+a+'" cy="'+b+'" r="6" fill="'+(solid?col:'white')+'" stroke="'+col+'" stroke-width="3.5"/>';
+ if(k==='t')line(u,176,u+38,176,col,4);
+ marker(u+19,176,true);label(u+49,183,k==='t'?'TP2':'PP2',21,col,'start',700);
+ r.forEach((d,i)=>{if(i&&d[k]!=null&&r[i-1][k]!=null)line(x(i-1),y(r[i-1][k]),x(i),y(d[k]),col,4)});
+ r.forEach((d,i)=>{if(d[k]!=null)marker(x(i),y(d[k]),d[k+'Valid']===d[k+'Rounds'].length)});
+}
+r.forEach((d,i)=>{
+ label(x(i),565,'C'+d.c,21,ink,'middle',700);
+ label(x(i),619,d.t.toFixed(2)+(d.tValid<3?'*':''),21,orange,'middle',700);
+ label(x(i),664,d.p===null?'未测':d.p.toFixed(2),d.p===null?17:21,d.p===null?muted:blue,'middle',600);
+});
+line(55,582,1060,582);
+label(54,619,'TP2',18,orange,'start',700);label(54,664,'PP2',18,blue,'start',700);
+label(159,488,r[0].p.toFixed(2),19,blue,'start',700);
+label(150,270,'C1  单并发',20,muted);
+label(150,319,'PP2 总吞吐高 '+((r[0].p/r[0].t-1)*100).toFixed(1)+'%',32,blue,'start',700);
+label(150,360,'PP2 在相同批次上限下仅测了 C1',19,muted);
+label(48,743,'TP2 取三轮中位数，PP2 取单轮。ctx = 0 使用短提示模板。横轴为目标并发数。',19,muted);
+label(48,787,'* TP2 的 C16 有一轮未达到稳态，空心点展示三轮原始中位数，仅供观察。',19,muted);
+document.querySelector('svg').innerHTML=s;
+</script>

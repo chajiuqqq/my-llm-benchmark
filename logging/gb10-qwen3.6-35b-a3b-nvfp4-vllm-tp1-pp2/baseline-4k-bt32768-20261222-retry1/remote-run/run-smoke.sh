@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+cd /home/devv/spark-bench/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/baseline-4k-bt32768-20261222-retry1 || exit 97
+docker run --rm --name spark-vllm-pp2-4k-bench-client   --network host --user "$(id -u):$(id -g)"   -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 -e LLM_BENCH_NO_UPDATE_CHECK=1   -v /home/devv/spark-bench/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/baseline-4k-bt32768-20261222-retry1:/run-bench -w /run-bench --entrypoint /bin/sh vllm/vllm-openai:latest -c   "python3 benchmark/run.py /run-bench/results-smoke     --mode smoke --rounds 1 --max-tokens 512 --concurrency 1,2,4,8,16,32     --cell-warmup-timeout 1800 --request-timeout 800     --contexts 4k --kv-budget 4659072 --model-context-limit 135168     --host http://127.0.0.1:18022 --model Qwen3.6-35B-A3B --phase-file /run-bench/phase-smoke"
+echo $? >/home/devv/spark-bench/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/baseline-4k-bt32768-20261222-retry1/smoke.exit

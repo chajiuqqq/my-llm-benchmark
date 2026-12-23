@@ -1,0 +1,24 @@
+{
+  "id": "spark-pp2-vs-tp2-20261216-ttft",
+  "report": {
+    "family": "gb10",
+    "model": "Qwen3.6-35B-A3B",
+    "precision": "NVFP4",
+    "date": "2026-12-22",
+    "tp": 2,
+    "source": "spark-pp2-vs-tp2-20261216/README.md",
+    "note": "双机 GB10 · PP2 与 TP2 同为 32768 batched tokens，比较 C1 多上下文和 4K 多并发首字延迟",
+    "values": {}
+  },
+  "files": {
+    "spark-pp2-vs-tp2-20261216/README.md": "reports/spark-pp2-vs-tp2-20261216/README.md",
+    "spark-pp2-vs-tp2-20261216/ttft.png": "reports/spark-pp2-vs-tp2-20261216/ttft.png",
+    "spark-pp2-vs-tp2-20261216/ttft.csv": "reports/spark-pp2-vs-tp2-20261216/ttft.csv",
+    "spark-pp2-vs-tp2-20261216/short.png": "reports/spark-pp2-vs-tp2-20261216/short.png",
+    "spark-pp2-vs-tp2-20261216/long.png": "reports/spark-pp2-vs-tp2-20261216/long.png",
+    "spark-pp2-vs-tp2-20261216/ttft-c1.png": "reports/spark-pp2-vs-tp2-20261216/ttft-c1.png",
+    "spark-pp2-vs-tp2-20261216/ttft-ctx4k.png": "reports/spark-pp2-vs-tp2-20261216/ttft-ctx4k.png",
+    "spark-pp2-vs-tp2-20261216/ttft-32768-c1.png": "reports/spark-pp2-vs-tp2-20261216/ttft-32768-c1.png",
+    "spark-pp2-vs-tp2-20261216/ttft-32768-ctx4k.png": "reports/spark-pp2-vs-tp2-20261216/ttft-32768-ctx4k.png"
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>128K · TTFT P90</title>
+<style>body{margin:0;background:#faf9f5}svg{display:block;width:100%;font-family:Arial,"Noto Sans CJK SC";font-variant-numeric:tabular-nums}</style>
+<svg id="poster" viewBox="0 0 1120 840"></svg>
+<script>
+const data={"metric":"ttft_p90","unit":"seconds","theme":"minimal","model":"双机 DGX Spark    /    Qwen3.6-35B-A3B NVFP4    /    max_num_batched_tokens = 32768","title":"128K 上下文下的首字延迟对比","rows":[{"ctx":128,"c":1,"x":128,"t":21.305869592993986,"tRounds":[21.2261269200244,21.305869592993986,21.345880042004865],"tCounts":[1,1,1],"tOk":true,"p":22.5281334760366,"pRounds":[22.5281334760366],"pCounts":[1],"pOk":true},{"ctx":128,"c":32,"x":4096,"t":672.5396477205068,"tRounds":[668.6968198296877,672.5396477205068,679.2697659536091],"tCounts":[32,32,32],"tOk":true,"p":612.5358617418883,"pRounds":[612.5358617418883],"pCounts":[32],"pOk":true}],"sources":["tp2-pp1/smoke-quick-baseline-20261216","tp1-pp2/baseline-c1-multi-context-bt32768-20261222","tp1-pp2/batched-tokens-32768-20261216"]},r=data.rows,m=data.multi,ink='#202d3a',muted='#526170',orange='#c65520',blue='#1765b2';
+const x=i=>275+i*589,y=v=>535-v*.44;
+let s='';
+function label(a,b,t,size=20,color=ink,anchor='start',weight=500,font=''){s+='<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'" font-weight="'+weight+'" '+font+'>'+t+'</text>'}
+function line(a,b,c,d,color='#e1e4e6',w=1){s+='<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+color+'" stroke-width="'+w+'"/>'}
+label(48,48,data.model,19,muted,'start',600);
+label(48,114,data.title,43,ink,'start',700,'font-family="Noto Serif CJK SC"');
+s+='<rect x="36" y="142" width="1048" height="563" rx="16" fill="white" stroke="#deddd9"/>';
+label(64,186,'TTFT P90（秒）  ↓ 越低越好',21,ink,'start',700);
+for(let n=0;n<=700;n+=100){line(123,y(n),1048,y(n));label(106,y(n)+6,n,17,muted,'end')}
+for(const [k,col,u] of [['t',orange,790],['p',blue,933]]){
+ line(u,179,u+36,179,col,4);label(u+48,186,k==='t'?'TP2':'PP2',20,col,'start',700);
+ s+='<path d="M'+x(0)+' '+y(r[0][k])+' L'+x(1)+' '+y(r[1][k])+'" stroke="'+col+'" stroke-width="4" stroke-dasharray="12 7"/>';
+ r.forEach((d,i)=>{
+ const a=x(i),b=y(d[k]),v=b+(i?(k==='t'?-9:15):(k==='t'?21:-22)),dir=i?1:-1;
+ s+='<circle cx="'+a+'" cy="'+b+'" r="'+(i?7:k==='t'?10:5)+'" fill="'+(!i&&k==='t'?'white':col)+'" stroke="'+col+'" stroke-width="3"/>';
+ line(a+dir*10,b,a+dir*36,v,col,1.8);
+ label(a+dir*45,v+7,d[k].toFixed(2),23,col,i?'start':'end',700);
+ });
+}
+r.forEach((d,i)=>{
+ label(x(i),593,'C'+d.c+'   ·   总输入 '+d.x+'K',21,ink,'middle',700);
+ const diff=d.t-d.p;
+ label(x(i),644,(diff>0?'PP2':'TP2')+' 快 '+Math.abs(diff).toFixed(2)+' 秒',28,diff>0?blue:orange,'middle',700);
+ label(x(i),681,'TP2 相对 PP2  '+(diff>0?'+':'')+(100*diff/d.p).toFixed(1)+'%',18,muted,'middle');
+});
+line(570,576,570,680);
+label(49,750,'TP2 取三轮 P90 的中位数，PP2 取单轮 P90。C1 每轮仅 1 个请求，无法可靠估计尾延迟。',19,muted);
+label(49,790,'虚线仅连接两个共同实测点。PP2 缺少 C2、C4、C8、C16 数据，无法确定交叉位置。',19,muted);
+document.querySelector('svg').innerHTML=s;
+</script>

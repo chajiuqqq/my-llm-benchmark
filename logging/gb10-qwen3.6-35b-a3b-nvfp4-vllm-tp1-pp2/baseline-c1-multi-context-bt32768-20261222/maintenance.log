@@ -1,0 +1,5 @@
+# 2026-12-22T11:39:12-05:00 预检：原 spark-vllm replicas=0；本轮 LWS 不存在；ComfyUI scope=user active=true
+# 2026-12-22T11:39:14-05:00 已按显式授权停止 ComfyUI；trap 将恢复
+# 2026-12-22T11:39:16-05:00 原 spark-vllm 保持不变；本轮 LWS 尚未部署
+# 2026-12-22T11:44:09-05:00 模式 smoke 退出码 1
+# 2026-12-22T11:54:03-05:00 模式 baseline 退出码 1

@@ -1,0 +1,5 @@
+time="2026-12-22T16:27:04Z" level=warning msg="open /etc/rancher/k3s/config.yaml: permission denied"
+time="2026-12-22T16:27:04Z" level=warning msg="open /etc/rancher/k3s/config.yaml: permission denied"
+time="2026-12-22T16:27:04Z" level=warning msg="open /etc/rancher/k3s/config.yaml: permission denied"
+leaderworkerset.leaderworkerset.x-k8s.io/spark-vllm-pp2-4k-20261222 created
+leaderworkerset.leaderworkerset.x-k8s.io "spark-vllm-pp2-4k-20261222" deleted from spark-inference namespace

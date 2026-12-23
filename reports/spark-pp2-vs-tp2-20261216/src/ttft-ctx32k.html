@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>32K · 首字延迟</title>
+<style>body{margin:0;background:#faf9f5}svg{display:block;width:100%;font-family:Arial,"Noto Sans CJK SC";font-variant-numeric:tabular-nums}</style>
+<svg id="poster" viewBox="0 0 1120 840"></svg>
+<script>
+const data={"rows":[{"c":"C1","t":3.510079500512802,"p":3.0540207480080426,"delta":-0.46,"pct":-13.0,"tOk":true,"pOk":true},{"c":"C2","t":5.2158687060000375,"p":3.403355410002405,"delta":-1.81,"pct":-34.7,"tOk":false,"pOk":false},{"c":"C4","t":10.25341771649255,"p":6.916737537496374,"delta":-3.34,"pct":-32.5,"tOk":false,"pOk":false},{"c":"C8","t":13.639362543995958,"p":10.10123239798122,"delta":-3.54,"pct":-25.9,"tOk":false,"pOk":false},{"c":"C16","t":30.502586115006125,"p":23.60482378299639,"delta":-6.9,"pct":-22.6,"tOk":false,"pOk":true},{"c":"C32","t":59.707995966498856,"p":46.06415804650169,"delta":-13.64,"pct":-22.9,"tOk":true,"pOk":true}],"same":4.706,"theme":"minimal","model":"双机 DGX Spark   /   Qwen3.6-35B-A3B NVFP4   /   vLLM 0.34.0","title":"32K 输入下，首字延迟随并发的变化","t":"TP2  ·  批次上限 32768","p":"PP2  ·  批次上限 8192","notes":["每档取三轮 TTFT P50 的中位数。空心点表示该部署的 Decode 稳态未达标，TTFT 仅供观察。","两组 max_num_batched_tokens 不同，图中差异不能单独归因于并行方式。"]},r=data.rows,ink='#202d3a',muted='#526170',orange='#c65520',blue='#1765b2';
+const x=i=>140+i*174,y=v=>571-5.65*v;
+let s='';
+function label(a,b,t,size=20,color=ink,anchor='start',weight=500,font=''){s+='<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'" font-weight="'+weight+'" '+font+'>'+t+'</text>'}
+function line(a,b,c,d,color='#e1e4e6',w=1){s+='<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+color+'" stroke-width="'+w+'"/>'}
+label(48,48,data.model,19,muted,'start',600);
+label(48,114,data.title,46,ink,'start',700,'font-family="Noto Serif CJK SC"');
+s+='<rect x="35" y="146" width="1050" height="578" rx="18" fill="white" stroke="#dfdfdc"/>';
+label(60,188,'TTFT P50（秒）  ↓ 越低越好',20,muted);
+for(let n=0;n<=60;n+=10){line(108,y(n),1046,y(n));label(90,y(n)+6,n,18,muted,'end')}
+for(const [key,col,a] of [['t',orange,480],['p',blue,790]]){
+ const marker=(u,v,solid)=>{s+='<circle cx="'+u+'" cy="'+v+'" r="6.5" fill="'+(solid?col:'white')+'" stroke="'+col+'" stroke-width="3.5"/>'};
+ line(a,181,a+42,181,col,4);marker(a+21,181,true);label(a+55,188,data[key],20,col,'start',700);
+ r.forEach((d,i)=>{if(i)line(x(i-1),y(r[i-1][key]),x(i),y(d[key]),col,4)});
+ r.forEach((d,i)=>{marker(x(i),y(d[key]),d[key+'Ok']);label(x(i)+(i===4&&key==='t'?-19:0),y(d[key])+(key==='t'?-19:36),d[key].toFixed(2),22,col,'middle',700)});
+}
+line(57,635,1063,635);
+r.forEach((d,i)=>{label(x(i),620,d.c,21,ink,'middle',700);label(x(i),697,(-d.pct).toFixed(1)+'%',23,blue,'middle',700)});
+label(60,661,'PP2 相对 TP2 的首字延迟降幅',17,muted);
+data.notes.forEach((t,i)=>label(48,769+34*i,t,19,muted));
+document.querySelector('svg').innerHTML=s;
+</script>

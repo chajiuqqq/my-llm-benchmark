@@ -1,0 +1,108 @@
+{
+  "record": "gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2",
+  "round_dir": "baseline-4k-bt32768-20261222",
+  "status": "incomplete",
+  "test_window": {
+    "script_start": "2026-12-22T11:25:15-05:00",
+    "test_end": "2026-12-22T11:25:17-05:00",
+    "work_exit": 21
+  },
+  "deployment": {
+    "launch_method": "k8s LeaderWorkerSet",
+    "namespace": "spark-inference",
+    "lws": "spark-vllm-pp2-4k-20261222",
+    "manifest": "/home/dev/my/my-llm-benchmark/deployment/spark-lws/vllm-lws-matrix-bt32768.yaml",
+    "rendered_manifest": "/home/dev/my/my-llm-benchmark/logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/baseline-4k-bt32768-20261222/evidence/rendered-lws.yaml",
+    "manifest_sha256": "70a28f666fb1897d4c31e0a4114bd6821ace9eb17f8752a4d108a96fc5804048",
+    "image": null,
+    "image_id_leader": null,
+    "image_id_worker": null,
+    "api_endpoint": "http://127.0.0.1:18022"
+  },
+  "hosts": {},
+  "weights": {
+    "checkpoint": "nv-community/Qwen3.6-35B-A3B-NVFP4",
+    "leader_host_path": "/opt/models/Qwen3.6-35B-A3B-NVFP4",
+    "worker_host_path": "/home/devv/models/Qwen3.6-35B-A3B-NVFP4",
+    "mount": "hostPath read-only at /model",
+    "hf_hub_offline": false
+  },
+  "startup_args": {
+    "tensor_parallel_size": null,
+    "pipeline_parallel_size": null,
+    "nnodes": null,
+    "max_model_len": null,
+    "max_num_seqs": null,
+    "max_num_batched_tokens": null,
+    "gpu_memory_utilization": null,
+    "parallel_mode_env": null,
+    "vllm_version": null
+  },
+  "nccl_env": {},
+  "readiness": {
+    "startup_to_ready_seconds": null,
+    "models_check": false,
+    "max_model_len_reported": null,
+    "smoke_check": false,
+    "kv_cache_tokens": null
+  },
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "after_ready",
+      "during_test",
+      "after_cleanup"
+    ],
+    "nodes_sampled": [
+      "spark-b4fd",
+      "spark-189a"
+    ],
+    "note": "GB10 unified memory: every sample includes nvidia-smi and free -g."
+  },
+  "benchmark": {
+    "modes": [
+      "smoke",
+      "baseline"
+    ],
+    "rounds": 1,
+    "max_tokens": 512,
+    "concurrency": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "contexts": [
+      "4k"
+    ],
+    "model_context_limit": 135168,
+    "request_timeout_seconds": 800,
+    "cell_warmup_timeout_seconds": 1800,
+    "mode_exit_codes": {},
+    "client_path": "/home/devv/spark-bench/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/baseline-4k-bt32768-20261222"
+  },
+  "teardown_restore": {
+    "original_lws": "spark-vllm",
+    "original_lws_modified": false,
+    "round_lws_deleted": true,
+    "comfyui_scope": null,
+    "comfyui_was_active": false,
+    "comfyui_stopped_by_round": false,
+    "teardown_exit": 0,
+    "restore_exit": 0,
+    "note": "The round uses a dedicated LWS and never modifies the original LWS. ComfyUI is restarted only if this round explicitly stopped it."
+  },
+  "sources": [
+    "server.log",
+    "server-worker.log",
+    "gpu-memory.log",
+    "models.json",
+    "maintenance.log",
+    "k8s-apply.log",
+    "manifest.sha256",
+    "evidence/"
+  ]
+}

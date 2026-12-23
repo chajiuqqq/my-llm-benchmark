@@ -1,0 +1,688 @@
+{
+  "theme": "minimal",
+  "eyebrow": "双机 DGX Spark · Qwen3.6-35B-A3B-NVFP4 · vLLM 0.34.0",
+  "meta": "首字延迟 · 2026-12-16",
+  "title": "TP2 首字更快吗？取决于输入长度和并发",
+  "subtitle": "8 格可比，TP2 在短提示和 4K 的 C1、C2 更快，长输入的 3 个可比格均更慢。",
+  "header_note": "TTFT p50 越低越好。0 代表短提示。0 和 4K 行用毫秒，32K 和 128K 行用秒。",
+  "sections": [
+    {
+      "type": "table",
+      "title": "PP2 · 首字延迟",
+      "note": "A 组 13 格有效，B 组补测 128K × C32（*）。† 表示无效格。",
+      "columns": [
+        {
+          "title": "输入",
+          "width": "17%"
+        },
+        {
+          "title": "C1"
+        },
+        {
+          "title": "C2"
+        },
+        {
+          "title": "C4"
+        },
+        {
+          "title": "C8"
+        },
+        {
+          "title": "C16"
+        },
+        {
+          "title": "C32"
+        }
+      ],
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "0 · ms",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "73.6"
+            },
+            {
+              "text": "106.7"
+            },
+            {
+              "text": "150.9"
+            },
+            {
+              "text": "196.5†"
+            },
+            {
+              "text": "307.7"
+            },
+            {
+              "text": "559.6†"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "4K · ms",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "525.6"
+            },
+            {
+              "text": "762.6"
+            },
+            {
+              "text": "1440.8"
+            },
+            {
+              "text": "2089.6†"
+            },
+            {
+              "text": "2769.6†"
+            },
+            {
+              "text": "3315.9†"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "32K · s",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "3.05†"
+            },
+            {
+              "text": "3.40†"
+            },
+            {
+              "text": "6.92†"
+            },
+            {
+              "text": "10.10†"
+            },
+            {
+              "text": "23.60"
+            },
+            {
+              "text": "46.06"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "128K · s",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "17.87"
+            },
+            {
+              "text": "27.36†"
+            },
+            {
+              "text": "46.45"
+            },
+            {
+              "text": "84.64"
+            },
+            {
+              "text": "165.99"
+            },
+            {
+              "text": "345.35*"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "TP2 · 首字延迟",
+      "note": "C 组 10 格有效。† 表示无效格，即使请求无报错也可能未达到目标并发。",
+      "columns": [
+        {
+          "title": "输入",
+          "width": "17%"
+        },
+        {
+          "title": "C1"
+        },
+        {
+          "title": "C2"
+        },
+        {
+          "title": "C4"
+        },
+        {
+          "title": "C8"
+        },
+        {
+          "title": "C16"
+        },
+        {
+          "title": "C32"
+        }
+      ],
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "0 · ms",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "64.0"
+            },
+            {
+              "text": "91.3"
+            },
+            {
+              "text": "171.3"
+            },
+            {
+              "text": "192.3"
+            },
+            {
+              "text": "263.0†"
+            },
+            {
+              "text": "456.6"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "4K · ms",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "401.5"
+            },
+            {
+              "text": "612.6"
+            },
+            {
+              "text": "1454.6†"
+            },
+            {
+              "text": "2921.0†"
+            },
+            {
+              "text": "4343.9†"
+            },
+            {
+              "text": "6142.2†"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "32K · s",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "3.51†"
+            },
+            {
+              "text": "5.22†"
+            },
+            {
+              "text": "10.25†"
+            },
+            {
+              "text": "13.64†"
+            },
+            {
+              "text": "30.50†"
+            },
+            {
+              "text": "59.71"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "128K · s",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "21.31†"
+            },
+            {
+              "text": "33.41†"
+            },
+            {
+              "text": "56.18†"
+            },
+            {
+              "text": "100.40†"
+            },
+            {
+              "text": "188.50"
+            },
+            {
+              "text": "365.65"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "TP2 相对 PP2 的 TTFT 变化",
+      "note": "负值表示 TP2 更快，正值表示 TP2 更慢。任一侧无效时留空（—）。",
+      "columns": [
+        {
+          "title": "输入",
+          "width": "17%"
+        },
+        {
+          "title": "C1"
+        },
+        {
+          "title": "C2"
+        },
+        {
+          "title": "C4"
+        },
+        {
+          "title": "C8"
+        },
+        {
+          "title": "C16"
+        },
+        {
+          "title": "C32"
+        }
+      ],
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "0",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "-13.1%",
+              "type": "badge",
+              "color": "#287565"
+            },
+            {
+              "text": "-14.4%",
+              "type": "badge",
+              "color": "#287565"
+            },
+            {
+              "text": "+13.5%",
+              "type": "badge",
+              "color": "#B44929"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "—"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "4K",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "-23.6%",
+              "type": "badge",
+              "color": "#287565"
+            },
+            {
+              "text": "-19.7%",
+              "type": "badge",
+              "color": "#287565"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "—"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "32K",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "+29.6%",
+              "type": "badge",
+              "color": "#B44929"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "128K",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "—"
+            },
+            {
+              "text": "+13.6%",
+              "type": "badge",
+              "color": "#B44929"
+            },
+            {
+              "text": "+5.9%",
+              "type": "badge",
+              "color": "#B44929"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "首字延迟与合计吞吐的变化",
+      "note": "前五行用 ms，后三行用 s。128K × C32 的首字晚到 20.31 秒，合计吞吐提高 96.4%。",
+      "columns": [
+        {
+          "title": "场景",
+          "width": "17%"
+        },
+        {
+          "title": "PP2"
+        },
+        {
+          "title": "TP2"
+        },
+        {
+          "title": "Δ TTFT"
+        },
+        {
+          "title": "TTFT 变化"
+        },
+        {
+          "title": "TPS 变化"
+        }
+      ],
+      "rows": [
+        {
+          "cells": [
+            {
+              "text": "0 × C1",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "73.6"
+            },
+            {
+              "text": "64.0"
+            },
+            {
+              "text": "-9.6"
+            },
+            {
+              "text": "-13.1%",
+              "type": "badge",
+              "color": "#287565"
+            },
+            {
+              "text": "-40.5%"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "0 × C2",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "106.7"
+            },
+            {
+              "text": "91.3"
+            },
+            {
+              "text": "-15.4"
+            },
+            {
+              "text": "-14.4%",
+              "type": "badge",
+              "color": "#287565"
+            },
+            {
+              "text": "-2.0%"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "0 × C4",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "150.9"
+            },
+            {
+              "text": "171.3"
+            },
+            {
+              "text": "+20.4"
+            },
+            {
+              "text": "+13.5%",
+              "type": "badge",
+              "color": "#B44929"
+            },
+            {
+              "text": "+11.5%"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "4K × C1",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "525.6"
+            },
+            {
+              "text": "401.5"
+            },
+            {
+              "text": "-124.2"
+            },
+            {
+              "text": "-23.6%",
+              "type": "badge",
+              "color": "#287565"
+            },
+            {
+              "text": "-39.1%"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "4K × C2",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "762.6"
+            },
+            {
+              "text": "612.6"
+            },
+            {
+              "text": "-150.0"
+            },
+            {
+              "text": "-19.7%",
+              "type": "badge",
+              "color": "#287565"
+            },
+            {
+              "text": "+16.7%"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "32K × C32",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "46.06"
+            },
+            {
+              "text": "59.71"
+            },
+            {
+              "text": "+13.64"
+            },
+            {
+              "text": "+29.6%",
+              "type": "badge",
+              "color": "#B44929"
+            },
+            {
+              "text": "+85.7%"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "128K × C16",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "165.99"
+            },
+            {
+              "text": "188.50"
+            },
+            {
+              "text": "+22.50"
+            },
+            {
+              "text": "+13.6%",
+              "type": "badge",
+              "color": "#B44929"
+            },
+            {
+              "text": "+95.8%"
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "text": "128K × C32",
+              "type": "rowhead",
+              "color": "#6A8EA4"
+            },
+            {
+              "text": "345.35"
+            },
+            {
+              "text": "365.65"
+            },
+            {
+              "text": "+20.31"
+            },
+            {
+              "text": "+5.9%",
+              "type": "badge",
+              "color": "#B44929"
+            },
+            {
+              "text": "+96.4%"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "label": "口径说明",
+    "items": [
+      "每轮取请求 TTFT p50，再跨轮取中位数。任一轮无效则整格不参与比较。差值按未舍入值计算。",
+      "PP2 全量 A 组使用 8192 batched tokens、600 秒读超时。TP2 全量 C 组为 32768、800 秒，均测三轮。",
+      "仅 128K × C32 的 PP2 使用 B 组单轮复测，与 TP2 的批处理预算和超时一致。其他格受配置差异影响。",
+      "来源：双机 GB10 · 2026-12-15 至 16 日 baseline 的 samples.csv 与逐轮 JSON。"
+    ]
+  }
+}

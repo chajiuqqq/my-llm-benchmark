@@ -1,0 +1,92 @@
+{
+  "theme": "minimal",
+  "metric": "aggregate_tps",
+  "model": "双机 DGX Spark    /    Qwen3.6-35B-A3B NVFP4    /    max_num_batched_tokens = 32768",
+  "title": "短提示下的总吞吐量随并发变化",
+  "rows": [
+    {
+      "c": 1,
+      "t": 27.521562215594287,
+      "tRounds": [
+        28.625174005690376,
+        27.521562215594287,
+        27.512866525927983
+      ],
+      "tValid": 3,
+      "p": 47.09806670120528,
+      "pRounds": [
+        47.09806670120528
+      ],
+      "pValid": 1
+    },
+    {
+      "c": 2,
+      "t": 54.29846937138368,
+      "tRounds": [
+        56.29148246475356,
+        54.29846937138368,
+        54.248261038928945
+      ],
+      "tValid": 3,
+      "p": null,
+      "pRounds": [],
+      "pValid": 0
+    },
+    {
+      "c": 4,
+      "t": 107.02798563367627,
+      "tRounds": [
+        110.5940115377557,
+        107.02798563367627,
+        106.72448535031695
+      ],
+      "tValid": 3,
+      "p": null,
+      "pRounds": [],
+      "pValid": 0
+    },
+    {
+      "c": 8,
+      "t": 209.86768760317028,
+      "tRounds": [
+        213.21244833979893,
+        209.86768760317028,
+        208.9063502954551
+      ],
+      "tValid": 3,
+      "p": null,
+      "pRounds": [],
+      "pValid": 0
+    },
+    {
+      "c": 16,
+      "t": 412.92687723371955,
+      "tRounds": [
+        412.92687723371955,
+        407.0557611081664,
+        418.25142041792196
+      ],
+      "tValid": 2,
+      "p": null,
+      "pRounds": [],
+      "pValid": 0
+    },
+    {
+      "c": 32,
+      "t": 729.310883692253,
+      "tRounds": [
+        743.2028280746812,
+        729.310883692253,
+        712.25955801315
+      ],
+      "tValid": 3,
+      "p": null,
+      "pRounds": [],
+      "pValid": 0
+    }
+  ],
+  "sources": {
+    "t": "logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp2-pp1/smoke-quick-baseline-20261216/resummary-20261222/samples.csv",
+    "p": "logging/gb10-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp2/baseline-c1-multi-context-bt32768-20261222/resummary-20261222/samples.csv"
+  }
+}
