@@ -1,0 +1,98 @@
+{
+  "record": "gb300-deepseek-v4-flash-0731-nvfp4-vllm-tp1-pp1",
+  "round_dir": "dspark-scan-20261215",
+  "sub_run": "c1",
+  "status": "incomplete",
+  "test_start_time": "2026-12-15T11:49:05+08:00",
+  "test_end_time": "2026-12-15T11:50:39+08:00",
+  "exit_code": 1,
+  "deployment": {
+    "method": "docker run",
+    "container": "ds4-0731-nvfp4-gb300-tp1-dspark",
+    "image": "docker.1ms.run/vllm/vllm-openai:latest",
+    "image_id": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "image_patch": "无（上游未修改镜像）",
+    "network": "host",
+    "port": 8000,
+    "api": "http://127.0.0.1:8000",
+    "start_script": "deployment/ds4-0731-nvfp4-gb300-tp1-start.sh"
+  },
+  "host": {
+    "hostname": "gb3admin",
+    "ip": "172.200.9.163",
+    "arch": "aarch64",
+    "gpus": "1 x NVIDIA GB300 (256703 MiB)",
+    "driver": "595.58.03",
+    "nvlink": false
+  },
+  "weights": {
+    "path": "/data/DeepSeek-V4-Flash-0731-NVFP4",
+    "repo": "nvidia/DeepSeek-V4-Flash-0731-NVFP4",
+    "mount": "bind, read-only",
+    "hf_hub_offline": true,
+    "size_gib": 163.49,
+    "note": "routed experts 为 NVFP4（149.64 GiB），attention/shared experts 为 FP8，mtp.*（DSpark 头）未量化；无 Engram 表"
+  },
+  "startup_args": {
+    "tensor_parallel_size": "1",
+    "pipeline_parallel_size": "1",
+    "max_model_len": "1048576",
+    "max_num_seqs": "24",
+    "max_num_batched_tokens": "8192",
+    "gpu_memory_utilization": "0.9",
+    "kv_cache_dtype": "fp8_ds_mla",
+    "enable_prefix_caching": "False",
+    "speculative_config": "{'method': 'dspark', 'num_speculative_tokens': 3}",
+    "kv_cache_block_size": "256",
+    "attention_backend": "FLASHMLA_SPARSE_DSV4"
+  },
+  "speculative_decoding": {
+    "method": "dspark",
+    "num_speculative_tokens": 3,
+    "draft_weights": "内置于目标 checkpoint（mtp.*，10.12 GiB，未量化），无需独立草稿模型",
+    "note": "num_speculative_tokens 覆盖 checkpoint 默认草稿宽度 dspark_block_size=5",
+    "verified_via_metrics": true
+  },
+  "readiness": {
+    "startup_to_ready_seconds": 484,
+    "models_check": true,
+    "smoke_check": true,
+    "kv_cache_tokens": 5336179,
+    "max_model_len_reported": 1048576,
+    "note": "服务 11:39:26 启动 → 11:47:30 就绪（484 秒）；本档为 C1 扫描的 MTP=3 档"
+  },
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "after_ready",
+      "during_test",
+      "after_cleanup"
+    ]
+  },
+  "benchmark": {
+    "suite": "peak",
+    "rounds": 1,
+    "contexts": "0",
+    "prefill_contexts": "8k",
+    "concurrency": "1",
+    "max_tokens": 512,
+    "model_context_limit": 1048576,
+    "result_dir": "results-mtp3",
+    "client_exit_code": 1,
+    "note": "本档 1 轮 effective_concurrency=0.9（<95% 目标），被 summarize 判为 INVALID；原始 aggregate_tps=309.92 保留在 results-mtp3/samples.csv。"
+  },
+  "maintenance": {
+    "evicted": [],
+    "note": "本轮开始时无容器运行；gdm 已由用户手动停止，GPU 仍残留约 9.7 GiB 驱动泄漏（无进程持有），未做 gpu-reset",
+    "log": "maintenance.log"
+  },
+  "sources": [
+    "results-mtp3/manifest.json",
+    "bench-mtp3.out",
+    "boot-mtp3.log",
+    "gpu-memory.log"
+  ],
+  "draft_width": 3,
+  "reconstruction_note": "peak 子轮的 trap 收尾覆盖了同名 deployment-mtp3.*；本文件按 bench-mtp3.out（KV budget 5336179、spec/prefix 校验）、results-mtp3/manifest.json （created_utc=20261215T034905Z）与 boot-mtp3.log 重建。"
+}

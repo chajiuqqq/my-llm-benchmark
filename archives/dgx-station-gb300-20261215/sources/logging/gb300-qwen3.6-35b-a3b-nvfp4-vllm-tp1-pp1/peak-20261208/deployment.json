@@ -1,0 +1,83 @@
+{
+  "record": "gb300-qwen3.6-35b-a3b-nvfp4-vllm-tp1-pp1",
+  "round_dir": "peak-20261208",
+  "status": "incomplete",
+  "test_window": {
+    "script_start": "2026-12-08T14:23:15+08:00",
+    "test_end": "2026-12-08T15:19:32+08:00",
+    "work_exit": 1
+  },
+  "deployment": {
+    "runtime": "Docker + vLLM 0.34.0",
+    "launch_method": "docker run",
+    "server_container": "qwen36-35b-a3b-nvfp4-tp1-gb300",
+    "image": "",
+    "image_id": "",
+    "host_port": "127.0.0.1:48170",
+    "container_port": 8000
+  },
+  "host": {
+    "name": "gb3admin",
+    "ip": "172.200.9.163",
+    "gpus": "1 × NVIDIA GB300 (256703 MiB)",
+    "tested_gpu_index": 0,
+    "driver": "595.58.03",
+    "inter_gpu_nvlink": false
+  },
+  "weights": {
+    "checkpoint": "Qwen3.6-35B-A3B-NVFP4 (modelopt MIXED_PRECISION, kv_cache_quant_algo=FP8)",
+    "host_path": "/data/Qwen3.6-35B-A3B-NVFP4",
+    "mount": "bind read-only at /model",
+    "hf_hub_offline": true
+  },
+  "startup_args": {
+    "tensor_parallel_size": "1",
+    "pipeline_parallel_size": "1",
+    "max_model_len": "262144",
+    "max_num_seqs": "128",
+    "max_num_batched_tokens": "8192",
+    "gpu_memory_utilization": "0.9",
+    "kv_cache_dtype": "fp8",
+    "enable_prefix_caching": "False",
+    "speculative_config": "SpeculativeConfig(method='mtp', model='/model', num_spec_tokens=3)",
+    "engram": null
+  },
+  "readiness": {
+    "startup_to_ready_seconds": 191,
+    "models_check": true,
+    "smoke_check": true,
+    "kv_cache_tokens": 17068925,
+    "max_model_len_reported": "262144"
+  },
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "after_ready",
+      "during_test",
+      "after_cleanup"
+    ]
+  },
+  "benchmark": {
+    "suite": "peak",
+    "rounds": 3,
+    "contexts": "0,32k",
+    "prefill_contexts": "8k",
+    "concurrency": "1,2,4,8,16,32,48,64,96,128",
+    "model_context_limit": 262144,
+    "client_exit_code": 1
+  },
+  "teardown_restore": {
+    "server_container_removed": true,
+    "no_cluster_workloads_touched": true,
+    "note": "Single-card GB300 host with no other inference workload; no deployment or version was disabled or scaled. The service container for this round was started by this script and removed in the trap.",
+    "restore_exit": 0
+  },
+  "sources": [
+    "manifest.json",
+    "server.log",
+    "gpu-memory.log",
+    "models.json",
+    "smoke.json"
+  ]
+}

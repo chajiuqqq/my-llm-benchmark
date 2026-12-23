@@ -1,0 +1,312 @@
+{
+  "created_utc": "2026-10-13T06:54:42.878898+00:00",
+  "host": "http://127.0.0.1:8000",
+  "model": "DeepSeek-V4.1-Flash-NVFP4",
+  "passed": true,
+  "tests": [
+    {
+      "name": "health_and_models",
+      "passed": true,
+      "result": {
+        "object": "list",
+        "data": [
+          {
+            "id": "DeepSeek-V4.1-Flash-NVFP4",
+            "object": "model",
+            "created": 1791874475,
+            "owned_by": "vllm",
+            "root": "/models/DeepSeek-V4.1-Flash-NVFP4",
+            "parent": null,
+            "max_model_len": 131072,
+            "permission": [
+              {
+                "id": "modelperm-add6d027bce4d967",
+                "object": "model_permission",
+                "created": 1791874475,
+                "allow_create_engine": false,
+                "allow_sampling": true,
+                "allow_logprobs": true,
+                "allow_search_indices": false,
+                "allow_view": true,
+                "allow_fine_tuning": false,
+                "organization": "*",
+                "group": null,
+                "is_blocking": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "nonstream_arithmetic",
+      "passed": true,
+      "result": {
+        "message": {
+          "role": "assistant",
+          "content": "391",
+          "refusal": null,
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "reasoning": null
+        },
+        "usage": {
+          "prompt_tokens": 17,
+          "total_tokens": 19,
+          "completion_tokens": 2,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "elapsed_s": 1.3201385871507227
+      }
+    },
+    {
+      "name": "stream_no_thinking",
+      "passed": true,
+      "result": {
+        "message": {
+          "content": "Sunlight is scattered by air molecules, and shorter blue wavelengths scatter far more than longer red ones. This scattered blue light reaches our eyes from all directions, making the sky appear blue.",
+          "reasoning": ""
+        },
+        "usage": {
+          "prompt_tokens": 15,
+          "total_tokens": 53,
+          "completion_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "ttft_s": 0.3322133142501116,
+        "elapsed_s": 1.1239536004140973
+      }
+    },
+    {
+      "name": "stream_thinking_arithmetic",
+      "passed": true,
+      "result": {
+        "message": {
+          "content": "17 × 23 = 391.\n\nCalculation: 17 × 20 = 340, and 17 × 3 = 51. Then 340 + 51 = 391.",
+          "reasoning": "We need answer simple. Need compute 17*23 = 391. Explain briefly. Need maybe 17*20=340, 17*3=51, sum 391. Final concise."
+        },
+        "usage": {
+          "prompt_tokens": 42,
+          "total_tokens": 124,
+          "completion_tokens": 82,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 41
+          }
+        },
+        "finish_reason": "stop",
+        "ttft_s": 0.29987693205475807,
+        "elapsed_s": 1.8660593018867075
+      }
+    },
+    {
+      "name": "tool_call",
+      "passed": true,
+      "result": {
+        "message": {
+          "role": "assistant",
+          "content": "I'll call the multiply tool with those values.\n\n",
+          "refusal": null,
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-8feb195247eeddda",
+              "type": "function",
+              "function": {
+                "name": "multiply",
+                "arguments": "{\"a\": 17, \"b\": 23}"
+              }
+            }
+          ],
+          "reasoning": null
+        },
+        "usage": {
+          "prompt_tokens": 291,
+          "total_tokens": 354,
+          "completion_tokens": 63,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish_reason": "tool_calls",
+        "elapsed_s": 1.4610773650929332
+      }
+    },
+    {
+      "name": "image_red",
+      "passed": true,
+      "result": {
+        "message": {
+          "role": "assistant",
+          "content": "Red",
+          "refusal": null,
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "reasoning": null
+        },
+        "usage": {
+          "prompt_tokens": 203,
+          "total_tokens": 205,
+          "completion_tokens": 2,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": {
+              "image": 184
+            }
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish_reason": "stop",
+        "elapsed_s": 0.49683200009167194
+      }
+    },
+    {
+      "name": "four_concurrent_requests",
+      "passed": true,
+      "result": [
+        {
+          "message": {
+            "role": "assistant",
+            "content": "302",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 19,
+            "completion_tokens": 2,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "elapsed_s": 0.7599146170541644
+        },
+        {
+          "message": {
+            "role": "assistant",
+            "content": "303",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 19,
+            "completion_tokens": 2,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "elapsed_s": 1.1428013178519905
+        },
+        {
+          "message": {
+            "role": "assistant",
+            "content": "304",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 19,
+            "completion_tokens": 2,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "elapsed_s": 1.1427848068997264
+        },
+        {
+          "message": {
+            "role": "assistant",
+            "content": "305",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "reasoning": null
+          },
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 19,
+            "completion_tokens": 2,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "finish_reason": "stop",
+          "elapsed_s": 1.1416353830136359
+        }
+      ]
+    },
+    {
+      "name": "health_after",
+      "passed": true,
+      "result": [
+        200,
+        ""
+      ]
+    }
+  ]
+}

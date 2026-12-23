@@ -1,0 +1,24 @@
+### 2026-12-14T18:59:52+08:00 测试前（服务启动前，MTP=1）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 9727 MiB, 0 %, 33, 148.63 W
+### 2026-12-14T19:14:46+08:00 服务就绪后（after_ready，c1 子轮开始前）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 237579 MiB, 0 %, 35, 206.53 W
+### 2026-12-14T19:19:30+08:00 测试进行中（during_test，补采）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 238959 MiB, 0 %, 42, 212.86 W
+### 2026-12-14T19:23:16+08:00 MTP=1 容器清理后
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 9728 MiB, 0 %, 34, 149.20 W
+### 2026-12-14T19:33:10+08:00 服务就绪后（after_ready，c1 子轮开始前）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 237519 MiB, 0 %, 35, 205.65 W
+### 2026-12-14T19:41:58+08:00 MTP=2 容器清理后
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 9728 MiB, 0 %, 33, 149.01 W
+### 2026-12-14T19:53:03+08:00 服务就绪后（after_ready，c1 子轮开始前）
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 237539 MiB, 0 %, 34, 205.16 W
+### 2026-12-14T20:07:46+08:00 MTP=3 容器清理后
+index, name, memory.total [MiB], memory.used [MiB], utilization.gpu [%], temperature.gpu, power.draw [W]
+0, NVIDIA GB300, 256703 MiB, 9728 MiB, 0 %, 33, 148.67 W

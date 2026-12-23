@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>NVIDIA DGX Station — System Overview</title><style>body{font:17px/1.6 system-ui;max-width:960px;margin:4% auto;padding:0 3%}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:5px 12px}th{background:#eff6e5}a{color:#25634b}</style><body><a href="https://docs.nvidia.com/dgx/dgx-station-development-guide/latest/overview.html">NVIDIA DGX Station Development Guide</a><article class="bd-article">
+<section id="system-overview">
+<span id="id1"></span><h1>System Overview</h1>
+<p>The NVIDIA DGX Station is an ARM-based workstation built around the NVIDIA GB300 Grace Blackwell Ultra Desktop Superchip.
+NVIDIA NVLink-C2C connects the NVIDIA Grace CPU and Blackwell Ultra GPU.</p>
+<p>Its purpose is to provide AI developers, data scientists and researches with a desktop-sized device that features the same architecture found in cloud-scale NVIDIA solutions.
+Applications can be developed and debugged locally with DGX Station and then brought to massive scale on the cloud.
+Both desktop and server use cases are supported.</p>
+<section id="hardware">
+<span id="overview-hardware"></span><h2>Hardware</h2>
+<p>DGX Station is based on the Grace Blackwell architecture capable of up to 20 PFLOPs of AI compute.
+The system contains up to 748 GB of coherent memory and enables work with huge AI models of up to 1T parameters.
+This section details the architectural specifics of this platform.</p>
+<section id="cpu-architecture">
+<h3>CPU Architecture</h3>
+<p>DGX Station features one NVIDIA Grace CPU with 72 ARM cores based on the Neoverse V2 architecure.
+The CPU cores support the ARM v9.0 instruction set with crypto extensions and contain four 128b SVE2 units.
+The CPU has a 6-way instruction decoder, is able to dispatch 8 instructions per clock and has 6 scalar ALUs.
+Each core includes 64 KB of L1 instruction cache and 64 KB of L1 data cache, as well as 1 MB of L2 cache (8-way set associative).
+The CPU provides a total of 114 MB of L3 cache and connects to up to 496 GB of LPDDR5X memory.</p>
+<p>For more information, refer to <a class="reference internal" href="https://docs.nvidia.com/dgx/dgx-station-development-guide/latest/porting/cpu.html#arm-cpu-architecture"><span class="std std-ref">ARM CPU Architecture</span></a>, <a class="reference internal" href="https://docs.nvidia.com/dgx/dgx-station-development-guide/latest/porting/memorder.html#memmodel"><span class="std std-ref">ARM Memory Ordering</span></a>
+and the <a class="reference external" href="https://developer.nvidia.com/blog/nvidia-grace-cpu-superchip-architecture-in-depth/">Grace CPU architecture description</a>.</p>
+</section>
+<section id="gpu">
+<h3>GPU</h3>
+<p>The GB300 Desktop Superchip contains one Blackwell Ultra GPU with fifth-generation Tensor Cores and support for NVFP4 computation.
+The GPU has up to 252 GB of HBM3e memory, delivering up to 7.1 TB/s of GPU memory bandwidth.
+It supplies the system’s primary acceleration for AI and other CUDA workloads.
+The CPU and GPU are connected with a high speed NVLink C2C interconnect that facilitates coherent access to CPU and GPU memory.</p>
+</section>
+<section id="system-architecture-memory-and-interconnects">
+<h3>System Architecture: Memory and Interconnects</h3>
+<p>DGX Station combines two physically distinct memory resources in the GB300 coherent memory domain.
+These are LPDDR5X attached to the Grace CPU and HBM3e attached to the Blackwell Ultra GPU.
+NVLink-C2C connects the processors and supports coherent access between them.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id2">
+<caption><span class="caption-text">Memory and Interconnect Specifications</span></caption>
+<colgroup>
+<col style="width: 45.0%"/>
+<col style="width: 25.0%"/>
+<col style="width: 30.0%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Capacity</p></th>
+<th class="head"><p>Peak Bandwidth</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU memory: LPDDR5X</p></td>
+<td><p>496 GB</p></td>
+<td><p>396 GB/s</p></td>
+</tr>
+<tr class="row-odd"><td><p>GB300 GPU memory: HBM3e</p></td>
+<td><p>252 GB</p></td>
+<td><p>7.1 TB/s</p></td>
+</tr>
+<tr class="row-even"><td><p>CPU-GPU interconnect: NVLink-C2C</p></td>
+<td><p>Not applicable</p></td>
+<td><p>900 GB/s (bidirectional)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The combined CPU and GB300 GPU memory capacity is up to 748 GB.
+The NVLink-C2C figure describes aggregate bidirectional link bandwidth.</p>
+<p>Memory locality affects application performance.
+GPU access to CPU-attached memory traverses NVLink-C2C and has different performance characteristics from access to local HBM3e.
+Coherent access therefore does not mean that the two memory resources are interchangeable in terms of performance.</p>
+</section>
+<section id="networking">
+<h3>Networking</h3>
+<p>DGX Station includes an NVIDIA ConnectX-8 SuperNIC with two 400 Gb/s QSFP112 ports, providing up to 800 Gb/s of aggregate Ethernet connectivity.</p>
+</section>
+</section>
+<section id="software">
+<span id="overview-software"></span><h2>Software</h2>
+<p>DGX Station is preinstalled with Ubuntu with NVIDIA AI Developer Tools which is based on Ubuntu version 24.04.
+NVIDIA drivers, libraries, frameworks and tools are included.</p>
+</section>
+</section>
+</article></body></html>

@@ -1,0 +1,154 @@
+[
+  {
+    "name": "/ds4-0731-r27",
+    "id": "df22e23d1dec58e49f24c8fe6e133c1cb37bd1d378bdd11f47006f262711c4c5",
+    "image": "voipmonitor/vllm:gilded-gnosis-v20-vllm966d57c-sibbbdccc-fi801d57a-cu132-20260803-r27",
+    "image_id": "sha256:2605fda01797f33239af4c95ec7449505fe57d9b9de9687792f5b8273d3201a7",
+    "entrypoint": [
+      "/usr/local/bin/serve-ds4-flash.sh"
+    ],
+    "cmd": null,
+    "selected_env": [
+      "TP_SIZE=3",
+      "DSPARK_TOKENS=5",
+      "MODE=dspark",
+      "GPU_MEMORY_UTILIZATION=0.88",
+      "PORT=48000",
+      "MODEL_PATH=/root/models/DeepSeek-V4-Flash-0731",
+      "MAX_MODEL_LEN=1000000",
+      "MAX_NUM_BATCHED_TOKENS=8192",
+      "MAX_NUM_SEQS=16",
+      "DCP_SIZE=1",
+      "CUDA_VISIBLE_DEVICES=0,1,2"
+    ],
+    "mounts": [
+      {
+        "Type": "bind",
+        "Source": "/root/.cache/huggingface",
+        "Destination": "/root/.cache/huggingface",
+        "Mode": "rw",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/data2",
+        "Destination": "/root/models",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/home/pindev/Work/blackwell-llm-docker/examples/cache/ds4-v20-r27",
+        "Destination": "/cache",
+        "Mode": "rw",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/home/pindev/Work/blackwell-llm-docker/examples/cache/ds4-v20-r27/tmp",
+        "Destination": "/container-tmp",
+        "Mode": "rw",
+        "RW": true,
+        "Propagation": "rprivate"
+      }
+    ],
+    "devices": [
+      {
+        "Driver": "",
+        "Count": -1,
+        "DeviceIDs": null,
+        "Capabilities": [
+          [
+            "gpu"
+          ]
+        ],
+        "Options": null
+      }
+    ],
+    "state": "exited",
+    "started_at": "2026-10-10T08:58:31.510884116Z",
+    "restart_count": 0
+  },
+  {
+    "name": "/ds4-0731-kk-tp2-20261010",
+    "id": "3bcdbc503fa85b903a85e2f5b33e428f57a37751ab204ab361b875dc9725863e",
+    "image": "ghcr.io/local-inference-lab/vllm:karmic-kraken-beta-20260922-3221ccacf71002ea",
+    "image_id": "sha256:bf2c8f5da6f1de82b345367102b528692231a23eadc1b49c180c82c397c77522",
+    "entrypoint": [
+      "/usr/local/bin/lil-entrypoint"
+    ],
+    "cmd": [
+      "--model",
+      "/model",
+      "--served-model-name",
+      "DeepSeek-V4-Flash-0731",
+      "--mode",
+      "dspark",
+      "--draft-tokens",
+      "5",
+      "--override-generation-config",
+      "{\"temperature\":1.0,\"top_p\":1.0}"
+    ],
+    "selected_env": [
+      "TP=2",
+      "DCP=1",
+      "PORT=48000",
+      "MAX_NUM_SEQS=8",
+      "MAX_NUM_BATCHED_TOKENS=4096",
+      "MAX_MODEL_LEN=1048576",
+      "PROFILE=ds4-flash",
+      "HARDWARE_PROFILE=rtx-pro-6000-pcie",
+      "GPU_MEMORY_UTILIZATION=0.975"
+    ],
+    "mounts": [
+      {
+        "Type": "bind",
+        "Source": "/root/.cache/huggingface",
+        "Destination": "/root/.cache/huggingface",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "volume",
+        "Name": "ds4-0731-kk-tp2-20261010-runtime",
+        "Source": "/var/lib/docker/volumes/ds4-0731-kk-tp2-20261010-runtime/_data",
+        "Destination": "/cache",
+        "Driver": "local",
+        "Mode": "z",
+        "RW": true,
+        "Propagation": ""
+      },
+      {
+        "Type": "bind",
+        "Source": "/data2/DeepSeek-V4-Flash-0731",
+        "Destination": "/model",
+        "Mode": "",
+        "RW": false,
+        "Propagation": "rprivate"
+      }
+    ],
+    "devices": [
+      {
+        "Driver": "",
+        "Count": 0,
+        "DeviceIDs": [
+          "0",
+          "1"
+        ],
+        "Capabilities": [
+          [
+            "gpu"
+          ]
+        ],
+        "Options": {}
+      }
+    ],
+    "state": "running",
+    "started_at": "2026-10-11T03:51:45.228227674Z",
+    "restart_count": 0
+  }
+]

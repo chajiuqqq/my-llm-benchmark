@@ -1,0 +1,103 @@
+{
+  "record": "gb300-deepseek-v4-flash-0731-nvfp4-vllm-tp1-pp1",
+  "round_dir": "dspark-20261214",
+  "sub_run": "c1",
+  "draft_width": 2,
+  "status": "complete",
+  "test_start_time": "2026-12-14T19:32:05+08:00",
+  "test_end_time": "2026-12-14T19:37:53+08:00",
+  "exit_code": 0,
+  "deployment": {
+    "method": "docker run",
+    "container": "ds4-0731-nvfp4-gb300-tp1-dspark",
+    "image": "docker.1ms.run/vllm/vllm-openai:latest",
+    "image_id": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "image_patch": "无（上游未修改镜像）",
+    "network": "host",
+    "port": 8000,
+    "api": "http://127.0.0.1:8000",
+    "start_script": "deployment/ds4-0731-nvfp4-gb300-tp1-start.sh（SPEC_TOKENS=2）"
+  },
+  "host": {
+    "hostname": "gb3admin",
+    "ip": "172.200.9.163",
+    "arch": "aarch64",
+    "gpus": "1 x NVIDIA GB300 (256703 MiB)",
+    "driver": "595.58.03",
+    "nvlink": false
+  },
+  "weights": {
+    "path": "/data/DeepSeek-V4-Flash-0731-NVFP4",
+    "repo": "nvidia/DeepSeek-V4-Flash-0731-NVFP4",
+    "mount": "bind, read-only",
+    "hf_hub_offline": true,
+    "size_gib": 163.49,
+    "note": "routed experts 为 NVFP4（149.64 GiB），attention/shared experts 为 FP8，mtp.*（DSpark 头）未量化；无 Engram 表"
+  },
+  "startup_args": {
+    "tensor_parallel_size": "1",
+    "pipeline_parallel_size": "1",
+    "max_model_len": "1048576",
+    "max_num_seqs": "24",
+    "max_num_batched_tokens": "8192",
+    "gpu_memory_utilization": "0.9",
+    "kv_cache_dtype": "fp8_ds_mla",
+    "enable_prefix_caching": "False",
+    "speculative_config": "{'method': 'dspark', 'num_speculative_tokens': 2}",
+    "num_spec_tokens": "2",
+    "kv_cache_block_size": "256",
+    "attention_backend": "FLASHMLA_SPARSE_DSV4",
+    "model_loading_gib": "164.06",
+    "available_kv_cache_gib": "56.58",
+    "cuda_graph_gib": "4.25",
+    "indexer_next_n": "3"
+  },
+  "speculative_decoding": {
+    "method": "dspark",
+    "num_speculative_tokens": 2,
+    "draft_weights": "内置于目标 checkpoint（mtp.*，10.12 GiB，未量化），无需独立草稿模型",
+    "note": "num_speculative_tokens 覆盖 checkpoint 默认草稿宽度 dspark_block_size=5",
+    "verified_via_metrics": true,
+    "caveat": "官方 README 声明该 NVFP4 checkpoint 的推测解码未经验证（speculative decoding was not exercised during this release's validation）"
+  },
+  "readiness": {
+    "startup_to_ready_seconds": 486,
+    "models_check": true,
+    "smoke_check": true,
+    "kv_cache_tokens": 5334136,
+    "max_model_len_reported": 1048576
+  },
+  "gpu_memory": {
+    "four_phase_snapshots": "gpu-memory.log",
+    "phases": [
+      "before_test",
+      "after_ready",
+      "during_test",
+      "after_cleanup"
+    ]
+  },
+  "benchmark": {
+    "suite": "c1",
+    "rounds": 3,
+    "contexts": "0",
+    "prefill_contexts": "8k",
+    "concurrency": "1",
+    "max_tokens": 512,
+    "model_context_limit": 1048576,
+    "result_dir": "results-mtp2",
+    "client_exit_code": 0,
+    "note": "客户端 3 轮中有 2 轮 effective_concurrency=0.9（<95% 目标），被 summarize 判为 INVALID 并使整格标记 INVALID；三轮原始 aggregate_tps 为 295.56 / 292.28 / 294.85，波动 <1.2%，属客户端采样边界问题而非性能异常。本记录保留原始值，不据此出 INVALID 结论。"
+  },
+  "maintenance": {
+    "evicted": [],
+    "note": "每档草稿宽度需独立重启服务；gdm 已由用户手动停止，GPU 残留约 9.7 GiB 驱动泄漏，未做 gpu-reset",
+    "log": "maintenance.log"
+  },
+  "sources": [
+    "results-mtp2/manifest.json",
+    "evidence/server.log",
+    "gpu-memory.log",
+    "evidence/models.json",
+    "evidence/smoke-text.json"
+  ]
+}

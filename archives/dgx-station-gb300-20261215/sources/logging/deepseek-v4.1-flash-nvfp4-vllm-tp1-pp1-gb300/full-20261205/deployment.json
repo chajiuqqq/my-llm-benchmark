@@ -1,0 +1,139 @@
+{
+  "record": "deepseek-v4.1-flash-nvfp4-vllm-tp1-pp1-gb300",
+  "run_dir": "/home/gb3admin/my-llm-benchmark/logging/deepseek-v4.1-flash-nvfp4-vllm-tp1-pp1-gb300/full-20261205",
+  "test_start_time": "2026-12-05T14:19:00+08:00",
+  "test_end_time": "2026-12-05T16:17:28+08:00",
+  "status": "completed",
+  "exit_code": 0,
+  "deployment": {
+    "method": "docker run",
+    "container": "ds41-flash-nvfp4-gb300-tp1",
+    "image": "ds41-flash-nvfp4-gb300-tp1:vllm034-mxfp4engram",
+    "port": 8000,
+    "base_image": "docker.1ms.run/vllm/vllm-openai:latest",
+    "base_image_digest": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "image_patch": "vllm-project/vllm#61530 (MXFP4 Engram tables)",
+    "network": "host"
+  },
+  "weights": {
+    "path": "/data/DeepSeek-V4.1-Flash-NVFP4",
+    "mount": "bind, read-only",
+    "hf_hub_offline": true,
+    "repo": "nvidia/DeepSeek-V4.1-Flash-NVFP4",
+    "engram_embed_quant": "mxfp4"
+  },
+  "benchmark": {
+    "model": "DeepSeek-V4.1-Flash-NVFP4",
+    "kv_budget": 34064260,
+    "model_context_limit": 1048576,
+    "suite": "full",
+    "rounds": 5,
+    "contexts": [
+      "0",
+      "4k",
+      "32k",
+      "128k",
+      "256k"
+    ],
+    "prefill_contexts": [
+      "8k",
+      "32k"
+    ],
+    "concurrency": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      24
+    ],
+    "jobs": 30,
+    "samples": 150,
+    "all_cells_ok": true
+  },
+  "host": {
+    "hostname": "gb3admin",
+    "arch": "aarch64",
+    "gpu": "1 x NVIDIA GB300 256703 MiB",
+    "driver": "595.58.03",
+    "nvlink": false
+  },
+  "serve_params": {
+    "tensor_parallel_size": 1,
+    "pipeline_parallel_size": 1,
+    "data_parallel_size": 1,
+    "max_model_len": 1048576,
+    "max_num_seqs": 24,
+    "max_num_batched_tokens": 8192,
+    "long_prefill_token_threshold": 6144,
+    "gpu_memory_utilization": 0.97,
+    "kv_cache_dtype": "fp8_ds_mla",
+    "attention_backend": "FLASHMLA_MEGA_ATTN_DSV41",
+    "offload_backend": "uva",
+    "cpu_offload_gb": 140,
+    "cpu_offload_params": [
+      "routed_experts.w13_weight",
+      "routed_experts.w2_weight"
+    ],
+    "engram_config": {
+      "cpu_offload": true
+    },
+    "speculative_decoding": null,
+    "mm_encoder_tp_mode": "data",
+    "disable_flashinfer_autotune": true,
+    "vllm_version": "0.34.0"
+  },
+  "readiness": {
+    "ready_time": "2026-12-05T14:17:02+08:00",
+    "start_to_ready": "容器起 14:01 -> 就绪 14:17，约 16 分钟（399.52 GiB 权重走 UVA 加载）",
+    "models_check": "PASS, id=DeepSeek-V4.1-Flash-NVFP4, max_model_len=1048576",
+    "smoke_text": "PASS, 17*19 -> 323",
+    "smoke_image": "PASS, 64x64 PNG 描述正确",
+    "tokenize_endpoint": "PASS, /tokenize 200",
+    "metrics_endpoint": "PASS, num_requests_running/waiting 可用",
+    "kv_cache_tokens": 34064260,
+    "kv_cache_memory": "75.15 GiB",
+    "init_engine": "157.15 s",
+    "engram_tables": [
+      {
+        "rows": 384006168,
+        "host_memory": "48.64 GiB"
+      },
+      {
+        "rows": 384016682,
+        "host_memory": "48.64 GiB"
+      }
+    ]
+  },
+  "gpu_memory_samples": [
+    {
+      "point": "测试前（腾退后/服务启动前）",
+      "time": "2026-12-05T11:38:13+08:00",
+      "used_mib": 2205
+    },
+    {
+      "point": "服务就绪后",
+      "time": "2026-12-05T14:17:07+08:00",
+      "used_mib": 250219
+    },
+    {
+      "point": "测试进行中（基准结束后）",
+      "time": "2026-12-05T16:17:28+08:00",
+      "used_mib": 252719
+    },
+    {
+      "point": "测试结束且容器清理后",
+      "time": "2026-12-05T16:23:09+08:00",
+      "used_mib": 17009
+    }
+  ],
+  "maintenance": {
+    "evicted": [
+      "nim-qwen38 (docker stop, exit=0)"
+    ],
+    "restored": [
+      "nim-qwen38 (docker start, exit=0, healthy)"
+    ],
+    "log": "maintenance.log"
+  }
+}

@@ -1,0 +1,458 @@
+Process 706: VLLM::Worker_TP0
+Python v3.12.3 (/usr/bin/python3.12)
+
+Thread 706 (active+gil): "MainThread"
+    layout (torch/_subclasses/fake_tensor.py:850)
+        Arguments:
+            self: <FakeTensor at 0x7afc67544eb0>
+    is_sparse_compressed (torch/_subclasses/meta_utils.py:216)
+        Arguments:
+            t: <FakeTensor at 0x7afc67544eb0>
+    is_sparse_any (torch/_subclasses/meta_utils.py:221)
+        Arguments:
+            t: <FakeTensor at 0x7afc67544eb0>
+    extract_tensor_metadata (torch/_subclasses/fake_tensor.py:1368)
+        Arguments:
+            t: <FakeTensor at 0x7afc67544eb0>
+        Locals:
+            memory_format: <torch.memory_format at 0x7b011f3c1830>
+            storage_offset: 0
+    _prep_args_for_hash (torch/_subclasses/fake_tensor.py:2005)
+        Arguments:
+            self: <FakeTensorMode at 0x7afc81b69400>
+            result: [<OpOverload at 0x7b00b3810710>, <torch.dtype at 0x7b011f3c1d70>, "cpu", False, None, False, 0, "length_1"]
+            args: (<FakeTensor at 0x7afc67544eb0>)
+            state: <_CacheKeyState at 0x7afc494cf9c0>
+            id_hashed_objects: []
+        Locals:
+            FunctionalCallableWithEpilogue: 0
+            SubgraphCallableWrapper: 0
+            arg: <FakeTensor at 0x7afc67544eb0>
+    _cache_key (torch/_subclasses/fake_tensor.py:1879)
+        Arguments:
+            self: <FakeTensorMode at 0x7afc81b69400>
+            state: <_CacheKeyState at 0x7afc494cf9c0>
+            func: <OpOverload at 0x7b00b3810710>
+            args: (<FakeTensor at 0x7afc67544eb0>)
+            kwargs: {}
+        Locals:
+            is_tracing: False
+            key_values: [<OpOverload at 0x7b00b3810710>, <torch.dtype at 0x7b011f3c1d70>, "cpu", False, None, False, 0, "length_1"]
+            id_hashed_objects: []
+    _cached_dispatch_impl (torch/_subclasses/fake_tensor.py:1756)
+        Arguments:
+            self: <FakeTensorMode at 0x7afc81b69400>
+            func: <OpOverload at 0x7b00b3810710>
+            types: (0)
+            args: (<FakeTensor at 0x7afc67544eb0>)
+            kwargs: {}
+        Locals:
+            state: <_CacheKeyState at 0x7afc494cf9c0>
+            key: None
+    dispatch (torch/_subclasses/fake_tensor.py:2452)
+        Arguments:
+            self: <FakeTensorMode at 0x7afc81b69400>
+            func: <OpOverload at 0x7b00b3810710>
+            types: (0)
+            args: (<FakeTensor at 0x7afc67544eb0>)
+            kwargs: {}
+    __torch_dispatch__ (torch/_subclasses/fake_tensor.py:1664)
+        Arguments:
+            self: <FakeTensorMode at 0x7afc81b69400>
+            func: <OpOverload at 0x7b00b3810710>
+            types: (0)
+            args: (<FakeTensor at 0x7afc67544eb0>)
+            kwargs: {}
+    wrapper (torch/utils/_stats.py:29)
+        Locals:
+            args: (<FakeTensorMode at 0x7afc81b69400>, <OpOverload at 0x7b00b3810710>, (0), (<FakeTensor at 0x7afc67544eb0>), {})
+            kwargs: {}
+    _fn (torch/_dynamo/eval_frame.py:1468)
+        Locals:
+            args: (<FakeTensorMode at 0x7afc81b69400>, <OpOverload at 0x7b00b3810710>, (0), (<FakeTensor at 0x7afc67544eb0>), {})
+            kwargs: {}
+            prior: None
+            fn_name: "__torch_dispatch__"
+    inner (torch/_compile.py:54)
+        Locals:
+            args: (<FakeTensorMode at 0x7afc81b69400>, <OpOverload at 0x7b00b3810710>, (0), (<FakeTensor at 0x7afc67544eb0>), {})
+            kwargs: {}
+            disable_fn: <function at 0x7afc9f67a7a0>
+    _shape_only_scratch_tensor (b12x/attention/compressed_sparse_mla/_scratch.py:331)
+        Arguments:
+            scratch: <FakeTensor at 0x7afc67545450>
+            shape: (34, 32, 128)
+        Locals:
+            dtype: <torch.dtype at 0x7b011f3c25b0>
+    _install_compressed_sparse_mla_contract_phantoms (b12x/attention/compressed_sparse_mla/_scratch.py:339)
+        Arguments:
+            scratch: <B12XCompressedSparseMLAScratch at 0x7afc9fc979b0>
+        Locals:
+            storage: <FakeTensor at 0x7afc67545450>
+    _materialize_compressed_sparse_mla_scratch (b12x/attention/compressed_sparse_mla/_scratch.py:480)
+        Arguments:
+            caps: <B12XCompressedSparseMLAScratchCaps at 0x7afc4a1c8fe0>
+            scratch_storage: <FakeTensor at 0x7afc67545450>
+            layout: <_B12XCompressedSparseMLAScratchLayout at 0x7afc4a1ca300>
+            execution_config: <SparseMlaConfig at 0x7afc81b6bc50>
+        Locals:
+            max_total_q: 34
+            tmp_output: <FakeTensor at 0x7afc675453b0>
+            _: 60404740
+            tmp_lse: <FakeTensor at 0x7afc67544af0>
+            final_lse: <FakeTensor at 0x7afc675449b0>
+            kv_chunk_size_ptr: <FakeTensor at 0x7afc67544a50>
+            num_chunks_ptr: <FakeTensor at 0x7afc67544b40>
+            mapped_indices: <FakeTensor at 0x7afc67544ff0>
+            sm_scale_tensor: <FakeTensor at 0x7afc67544730>
+            scratch: <B12XCompressedSparseMLAScratch at 0x7afc9fc979b0>
+    bind (b12x/attention/compressed_sparse_mla/_scratch.py:717)
+        Arguments:
+            self: <B12XCompressedSparseMLAScratchPlan at 0x7afc4a1ca390>
+        Locals:
+            scratch: <FakeTensor at 0x7afc67544820>
+            q: <FakeTensor at 0x7afc67544190>
+            swa_indices: <FakeTensor at 0x7afc675440a0>
+            swa_lengths: <FakeTensor at 0x7afc67545090>
+            indexed_indices: <FakeTensor at 0x7afc675451d0>
+            indexed_lengths: <FakeTensor at 0x7afc675455e0>
+            indexed_page_table: None
+            scratch_storage: <FakeTensor at 0x7afc67545450>
+    _fake_binding (b12x/attention/compressed_sparse_mla/_preparation.py:252)
+        Arguments:
+            query: <SparseMlaQuery at 0x7afc81b69730>
+            config: <SparseMlaConfig at 0x7afc81b6bc50>
+            ordinal: 0
+        Locals:
+            caps: <B12XCompressedSparseMLAScratchCaps at 0x7afc4a1c8fe0>
+            device: <torch.device at 0x7afbf11e1510>
+            scratch_plan: <B12XCompressedSparseMLAScratchPlan at 0x7afc4a1ca390>
+            spec: <ScratchBufferSpec at 0x7afc4a1c9580>
+            scratch: <FakeTensor at 0x7afc67544820>
+            q: <FakeTensor at 0x7afc67544190>
+            indices: <FakeTensor at 0x7afc675440a0>
+            lengths: <FakeTensor at 0x7afc67545090>
+            indexed_indices: <FakeTensor at 0x7afc675451d0>
+            indexed_lengths: <FakeTensor at 0x7afc675455e0>
+    _lower_launch (b12x/attention/compressed_sparse_mla/_preparation.py:301)
+        Arguments:
+            query: <SparseMlaQuery at 0x7afc81b69730>
+            config: <SparseMlaConfig at 0x7afc81b6bc50>
+            ordinal: 0
+        Locals:
+            sm_count: None
+            compile_unified_decode_launch: <function at 0x7afc9ffc4680>
+            prepare_unified_decode_launch: <function at 0x7afc820c3ec0>
+            ComputeMode: 0
+            ModelType: 0
+            ScaleFormat: 0
+            make_unified_traits: <function at 0x7afdd9b87600>
+            traits: None
+    compile_compressed_sparse_mla (b12x/attention/compressed_sparse_mla/_preparation.py:490)
+        Arguments:
+            query_payload: {"cache_format": "deepseek_v4", "layout": "compressed_dsv4", "mode": "decode", "q_dtype": "bfloat16", ...}
+            config_payload: {"max_chunks_per_row": 54, "split_chunk_size": 12, "single_pass": False, "v41_compute_mode": "fp8", ...}
+            ordinal: 0
+        Locals:
+            query: <SparseMlaQuery at 0x7afc81b69730>
+            config: <SparseMlaConfig at 0x7afc81b6bc50>
+    materialize (b12x/attention/compressed_sparse_mla/_preparation.py:583)
+        Arguments:
+            selection: <Selection at 0x7afc4a32a990>
+            device: <DetectedDevice at 0x7afd5c14b560>
+    _instantiate (b12x/preparation/session.py:1061)
+        Arguments:
+            self: <PreparationJob at 0x7afc2c70a780>
+            request: <PreparationRequest at 0x7afc1d4a0950>
+            selection: <Selection at 0x7afc4a32a990>
+            factory: <function at 0x7afc9f4a4a40>
+            expected: <set at 0x7afc9dd9f840>
+        Locals:
+            synchronize: True
+            compile_directly: True
+            torch: <module at 0x7b016f939940>
+            no_compilation: <function at 0x7afe28acfc40>
+            compilation: <nullcontext at 0x7afc9fc94560>
+            retained: <_RetainedPrograms at 0x7afc81b41370>
+            used: <set at 0x7afc9dd9cd60>
+    _install_obligation (b12x/preparation/session.py:1387)
+        Arguments:
+            self: <cell at 0x7afc2c7008e0>
+            obligation: <_Obligation at 0x7afc2c702c30>
+            selections: {"model.layers.0.attn.mla.decode.m1.s128.i0": (<Selection at 0x7afca8235e80>, <TuningContract at 0x7afdd9b6fb90>), ...}
+        Locals:
+            request: <PreparationRequest at 0x7afc2c56b290>
+            plan: <Plan at 0x7afca85e71a0>
+            selection: <Selection at 0x7afc4a32a990>
+            programs: <frozenset at 0x7afc9dd9d460>
+            configuration: <TuningConfiguration at 0x7afc2c702030>
+            source: "default"
+            item: <PreparationRequest at 0x7afc1d4a0950>
+            item_plan: <Plan at 0x7afc9cf6aa50>
+            prepared: None
+            dependencies: <frozenset at 0x7afc9dd9c200>
+            alias: <_Obligation at 0x7afc81b59d30>
+            expected: <set at 0x7afc9dd9f840>
+            state: <_PreparedCompressedSparseMla at 0x7afc9fc97620>
+            retained: <_RetainedPrograms at 0x7afc81b69520>
+    _run (b12x/preparation/session.py:1546)
+        Arguments:
+            self: <cell at 0x7afc2c70bb50>
+        Locals:
+            requests: [<PreparationRequest at 0x7afc2c745250>, <PreparationRequest at 0x7afc2c776780>, <PreparationRequest at 0x7afc2c775670>, ...]
+            composites: {}
+            groups: ((<PreparationRequest at 0x7afc2c745250>, <PreparationRequest at 0x7afc2ca3d8b0>, ...), (...), (...), (...), (...), ...)
+            request: <PreparationRequest at 0x7afc2c56b290>
+            source: "default"
+            obligations: [<_Obligation at 0x7afd485938f0>, <_Obligation at 0x7afc1c2f96d0>, <_Obligation at 0x7afc1c2f8dd0>, ...]
+            obligation: <_Obligation at 0x7afc2c702c30>
+            terminal_collectives: []
+            terminal_ids: <set at 0x7afbf1655b60>
+            selections: {"model.layers.0.attn.mla.decode.m1.s128.i0": (<Selection at 0x7afca8235e80>, <TuningContract at 0x7afdd9b6fb90>), ...}
+            pending: []
+            pending_names: <set at 0x7afbf1657a00>
+            configuration: <TuningConfiguration at 0x7afc2c702030>
+            dialect: <cell at 0x7afc2c70bcd0>
+    _advance (b12x/preparation/session.py:728)
+        Arguments:
+            self: <cell at 0x7afc83442f80>
+        Locals:
+            collective_key: None
+            tuning: None
+            cache: None
+            send_value: None
+            deadline: 69379.46227341001
+            started: 69379.453596597
+            signal: "gpu"
+    advance (b12x/preparation/session.py:646)
+        Arguments:
+            self: <PreparationJob at 0x7afc2c70a780>
+        Locals:
+            collective_key: None
+            tuning: None
+            cache: None
+            started: 69379.362268042
+    _advance_local (vllm/v1/worker/b12x_startup.py:292)
+        Arguments:
+            self: <B12xPreparationCoordinator at 0x7afc2cb337d0>
+        Locals:
+            job: <PreparationJob at 0x7afc2c70a780>
+            kwargs: {"collective_key": None, "tuning": None}
+    _advance (vllm/v1/worker/b12x_startup.py:143)
+        Arguments:
+            self: <cell at 0x7afc81bc0880>
+        Locals:
+            cancel_tuning: False
+    advance (vllm/v1/worker/b12x_startup.py:116)
+        Arguments:
+            self: <B12xPreparationCoordinator at 0x7afc2cb337d0>
+        Locals:
+            cancel_tuning: False
+    prepare_b12x_profile (vllm/model_executor/warmup/b12x_prepare.py:683)
+        Arguments:
+            worker: <Worker at 0x7afe28593da0>
+        Locals:
+            stage: "state"
+            get_world_group: <function at 0x7b009b20aac0>
+            B12xPreparationCoordinator: 0
+            current_workspace_manager: <function at 0x7afe56e779c0>
+            requests: (<PreparationRequest at 0x7afdac62be90>, <PreparationRequest at 0x7afdac62b410>, <PreparationRequest at 0x7afdac62abd0>, ...)
+            units: [<B12xPreparationUnit at 0x7afcb8232ba0>, <B12xPreparationUnit at 0x7afdac157a10>, ...]
+            workload: <B12xWorkload at 0x7afc67737710>
+            session: <PreparationSession at 0x7afdb8212450>
+            fresh: (<Plan at 0x7afdac62bd40>, <Plan at 0x7afdac62b4a0>, <Plan at 0x7afdac62b0b0>, <Plan at 0x7afdac62ab40>, ...)
+            batch: <B12xPreparedBatch at 0x7afc677340b0>
+            coordinator: <B12xPreparationCoordinator at 0x7afc2cb337d0>
+            outcome: {"native": True, "round": 0, "global_rank": 0, "done": False, "progress": <PreparationProgress at 0x7afc9fc96450>, ...}
+    _prepare_b12x_profile_state (vllm/v1/worker/gpu_worker.py:571)
+        Arguments:
+            self: <Worker at 0x7afe28593da0>
+        Locals:
+            prepare_b12x_profile: <function at 0x7afc9fef0ea0>
+    profile_cudagraph_memory (vllm/v1/worker/gpu/cudagraph_utils.py:1214)
+        Arguments:
+            runner: <GPUModelRunner at 0x7afdf4728e90>
+            prepare_profile_state: <method at 0x7afdf6732440>
+        Locals:
+            platform_cls: 0
+            saved_global_pool: (0, 1)
+            throwaway_pool: (0, 2)
+    decorate_context (torch/utils/_contextlib.py:124)
+        Locals:
+            args: (<GPUModelRunner at 0x7afdf4728e90>, <method at 0x7afdf6732440>)
+            kwargs: {}
+    profile_cudagraph_memory (vllm/v1/worker/gpu/model_runner.py:1166)
+        Arguments:
+            self: <GPUModelRunner at 0x7afdf4728e90>
+            prepare_profile_state: <method at 0x7afdf6732440>
+    decorate_context (torch/utils/_contextlib.py:124)
+        Locals:
+            args: (<GPUModelRunner at 0x7afdf4728e90>, <method at 0x7afdf6732440>)
+            kwargs: {}
+    determine_available_memory (vllm/v1/worker/gpu_worker.py:675)
+        Arguments:
+            self: <Worker at 0x7afe28593da0>
+        Locals:
+            kv_cache_memory_bytes: None
+            profile_result: <MemoryProfilingResult at 0x7afc678e81a0>
+            cudagraph_memory_estimate: 0
+    decorate_context (torch/utils/_contextlib.py:124)
+        Locals:
+            args: (<Worker at 0x7afe28593da0>)
+            kwargs: {}
+    _execute_worker_rpc (vllm/v1/executor/multiproc_executor.py:1049)
+        Arguments:
+            self: <WorkerProc at 0x7afe28e4fcb0>
+            rpc_request: ("determine_available_memory", (), {}, None)
+        Locals:
+            method: "determine_available_memory"
+            args: ()
+            kwargs: {}
+            output_rank: None
+            func: <method at 0x7afdf473f8c0>
+    worker_busy_loop (vllm/v1/executor/multiproc_executor.py:1035)
+        Arguments:
+            self: <WorkerProc at 0x7afe28e4fcb0>
+    worker_main (vllm/v1/executor/multiproc_executor.py:937)
+        Locals:
+            args: ()
+            kwargs: {"vllm_config": <VllmConfig at 0x7afe56e089e0>, "local_rank": 0, "rank": 0, ...}
+            signal_handler: <function at 0x7b016f935e40>
+            assigned_physical_gpu_ids: None
+            worker: <WorkerProc at 0x7afe28e4fcb0>
+            ready_writer: None
+            death_pipe: <Connection at 0x7afe28bf4200>
+            rank: 0
+    run (multiprocessing/process.py:108)
+        Arguments:
+            self: <SpawnProcess at 0x7b016fce3c80>
+    _bootstrap (multiprocessing/process.py:314)
+        Arguments:
+            self: <SpawnProcess at 0x7b016fce3c80>
+            parent_sentinel: 3
+        Locals:
+            util: <module at 0x7b016fa98360>
+            context: <module at 0x7b016fb12d40>
+    _main (multiprocessing/spawn.py:135)
+        Arguments:
+            fd: 56
+            parent_sentinel: 3
+        Locals:
+            from_parent: <_io.BufferedReader at 0x7b016fa58b40>
+            preparation_data: {"log_to_stderr": False, "authkey": <AuthenticationString at 0x7b016fa07e70>, "name": "VllmWorker-0", ...}
+            self: <SpawnProcess at 0x7b016fce3c80>
+    spawn_main (multiprocessing/spawn.py:122)
+        Arguments:
+            pipe_handle: 56
+            parent_pid: None
+            tracker_fd: 59
+        Locals:
+            fd: 56
+            parent_sentinel: 3
+            resource_tracker: <module at 0x7b016fb77c90>
+    <module> (<string>:1)
+Thread 835 (idle): "Thread-1 (_report_usage_worker)"
+    _report_continuous_usage (vllm/usage/usage_lib.py:255)
+        Arguments:
+            self: <UsageMessage at 0x7afe5e5cf9b0>
+        Locals:
+            data: {"uuid": "97c17cef-f9a8-4aee-b8f3-b04bfda69f67", "log_time": +bigint}
+    _report_usage_worker (vllm/usage/usage_lib.py:173)
+        Arguments:
+            self: <UsageMessage at 0x7afe5e5cf9b0>
+            model_architecture: "DeepseekV4ForCausalLM"
+            usage_context: "ENGINE_CONTEXT"
+            extra_kvs: {"dtype": "torch.bfloat16", "block_size": 256, "gpu_memory_utilization": 0.975, "kv_cache_memory_bytes": None, ...}
+    run (threading.py:1010)
+        Arguments:
+            self: <Thread at 0x7afdf47e09b0>
+    _bootstrap_inner (threading.py:1073)
+        Arguments:
+            self: <Thread at 0x7afdf47e09b0>
+    _bootstrap (threading.py:1030)
+        Arguments:
+            self: <Thread at 0x7afdf47e09b0>
+Thread 959 (idle): "tqdm_monitor"
+    wait (threading.py:359)
+        Arguments:
+            self: <Condition at 0x7afc9f21cf80>
+            timeout: 10
+        Locals:
+            waiter: <_thread.lock at 0x7afc48bf7000>
+            saved_state: None
+            gotit: False
+    wait (threading.py:655)
+        Arguments:
+            self: <Event at 0x7afc9f21d010>
+            timeout: 10
+        Locals:
+            signaled: False
+    run (tqdm/_monitor.py:69)
+        Arguments:
+            self: <TMonitor at 0x7afdb8446900>
+        Locals:
+            cur_t: 1791691934.3904614
+    _bootstrap_inner (threading.py:1073)
+        Arguments:
+            self: <TMonitor at 0x7afdb8446900>
+    _bootstrap (threading.py:1030)
+        Arguments:
+            self: <TMonitor at 0x7afdb8446900>
+Thread 1070 (idle): "WorkerAsyncOutputCopy"
+    wait (threading.py:355)
+        Arguments:
+            self: <Condition at 0x7afc9fe095e0>
+            timeout: None
+        Locals:
+            waiter: <_thread.lock at 0x7afd400e2440>
+            saved_state: None
+            gotit: False
+    get (queue.py:171)
+        Arguments:
+            self: <Queue at 0x7afc9fe09010>
+            block: True
+            timeout: None
+    async_output_busy_loop (vllm/v1/executor/multiproc_executor.py:1028)
+        Arguments:
+            self: <WorkerProc at 0x7afe28e4fcb0>
+        Locals:
+            current_platform: <NvmlCudaPlatform at 0x7b00b2bb3dd0>
+            output: {"native": True, "round": 13, "global_rank": 0, "done": True, "progress": <PreparationProgress at 0x7afdb81e6a50>, ...}
+    run (threading.py:1010)
+        Arguments:
+            self: <Thread at 0x7afe284f5ee0>
+    _bootstrap_inner (threading.py:1073)
+        Arguments:
+            self: <Thread at 0x7afe284f5ee0>
+    _bootstrap (threading.py:1030)
+        Arguments:
+            self: <Thread at 0x7afe284f5ee0>
+Thread 1075 (idle): "DeathPipeMonitor"
+    _recv (multiprocessing/connection.py:395)
+        Arguments:
+            self: <Connection at 0x7afe28bf4200>
+            size: 4
+            read: <builtin_function_or_method at 0x7b016fd0b1a0>
+        Locals:
+            buf: <_io.BytesIO at 0x7afdac5cea20>
+            handle: 52
+            remaining: 4
+    _recv_bytes (multiprocessing/connection.py:430)
+        Arguments:
+            self: <Connection at 0x7afe28bf4200>
+            maxsize: None
+    recv (multiprocessing/connection.py:250)
+        Arguments:
+            self: <Connection at 0x7afe28bf4200>
+    death_pipe_monitor (vllm/v1/executor/multiproc_executor.py:836)
+        Arguments:
+            queues_to_shutdown: [<MessageQueue at 0x7afdb84234a0>, <MessageQueue at 0x7afdb82124e0>]
+    run (threading.py:1010)
+        Arguments:
+            self: <Thread at 0x7afe56fe2030>
+    _bootstrap_inner (threading.py:1073)
+        Arguments:
+            self: <Thread at 0x7afe56fe2030>
+    _bootstrap (threading.py:1030)
+        Arguments:
+            self: <Thread at 0x7afe56fe2030>

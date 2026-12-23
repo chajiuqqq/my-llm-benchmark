@@ -1,0 +1,77 @@
+name: ds41-flash-pro5000-tp8
+services:
+  model:
+    command:
+      - --checkpoint
+      - original
+      - --engram-table-memory
+      - ram
+      - --mode
+      - dspark
+      - --draft-tokens
+      - "7"
+      - --adaptive-verification=true
+      - --adaptive-verification-cost-scale
+      - "0.5"
+    container_name: ds41-flash-tp8
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities:
+                - gpu
+              driver: nvidia
+              device_ids:
+                - "0"
+                - "1"
+                - "2"
+                - "3"
+                - "4"
+                - "5"
+                - "6"
+                - "7"
+    environment:
+      B12X_AUTOTUNE: "1"
+      GPU_MEMORY_UTILIZATION: "0.95"
+      HARDWARE_PROFILE: rtx-pro-6000-pcie
+      HF_HUB_OFFLINE: "1"
+      MAX_MODEL_LEN: "131072"
+      MAX_NUM_BATCHED_TOKENS: "4096"
+      MAX_NUM_SEQS: "32"
+      MODEL: /models/DeepSeek-V4.1-Flash
+      PORT: "8000"
+      PROFILE: ds41-flash
+      SERVED_MODEL_NAME: DeepSeek-V4.1-Flash
+      TP: "8"
+      TRANSFORMERS_OFFLINE: "1"
+      VLLM_PCIE_ONESHOT_ALLREDUCE_MAX_SIZE: "0"
+      VLLM_PCIE_ONESHOT_FUSED_ADD_RMS_NORM_MAX_SIZE: "0"
+    image: ghcr.io/local-inference-lab/vllm:karmic-kraken-beta
+    init: true
+    ipc: host
+    network_mode: host
+    pull_policy: never
+    restart: unless-stopped
+    security_opt:
+      - seccomp=unconfined
+    shm_size: "34359738368"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      stack:
+        soft: 67108864
+        hard: 67108864
+    volumes:
+      - type: bind
+        source: /data/DeepSeek-V4.1-Flash
+        target: /models/DeepSeek-V4.1-Flash
+        read_only: true
+        bind: {}
+      - type: volume
+        source: runtime-cache
+        target: /cache
+        volume: {}
+volumes:
+  runtime-cache:
+    name: ds41-flash-tp8-runtime

@@ -1,0 +1,39 @@
+{
+  "version": "v1",
+  "title": "旧 r27 TP3 基线",
+  "status": "measured",
+  "comparison_base": null,
+  "record_dates": [
+    "2026-10-10"
+  ],
+  "settings": {
+    "model_path": "/data2/DeepSeek-V4-Flash-0731",
+    "served_model_name": "DeepSeek-V4-Flash-0731",
+    "dcp": 1,
+    "mode": "dspark",
+    "draft_tokens": 5,
+    "kv_cache_dtype": "fp8",
+    "enable_prefix_caching": true,
+    "image": "voipmonitor/vllm:gilded-gnosis-v20-vllm966d57c-sibbbdccc-fi801d57a-cu132-20260803-r27",
+    "docker_image_id": "sha256:2605fda01797f33239af4c95ec7449505fe57d9b9de9687792f5b8273d3201a7",
+    "tp": 3,
+    "gpus": [
+      0,
+      1,
+      2
+    ],
+    "port": 48000,
+    "gpu_memory_utilization": 0.88,
+    "max_model_len": 1000000,
+    "max_num_seqs": 16,
+    "max_num_batched_tokens": 8192,
+    "tp_allreduce_backend": "PYNCCL"
+  },
+  "reported_kv_cache_tokens": 1658649,
+  "evidence": [
+    "v2/experiments/document-five-rounds/deployment-state.json",
+    "v1/logs/original-runtime.log",
+    "v1/experiments/baseline/decode.json"
+  ],
+  "path_base": "deployment root"
+}

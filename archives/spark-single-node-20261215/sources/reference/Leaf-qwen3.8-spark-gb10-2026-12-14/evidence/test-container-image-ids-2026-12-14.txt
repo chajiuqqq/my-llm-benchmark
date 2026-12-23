@@ -1,0 +1,11 @@
+用户于 2026-12-14 提供的 spark-b4fd 命令输出（采集时间未精确记录）
+
+CONTAINER ID   IMAGE                     STATUS                  PORTS                       NAMES
+0f8b3ac77a11   vllm/vllm-openai:latest   Up 4 hours              127.0.0.1:48170->8000/tcp   leaf-qwen3.6
+fac6f412c9de   vllm/vllm-openai:latest   Exited (0) 5 days ago                               leaf-qwen3.8
+
+leaf@spark-b4fd:~$ docker inspect -f '{{.Name}} {{.Image}}' leaf-qwen3.6 leaf-qwen3.8
+/leaf-qwen3.6 sha256:32e2f3115d88f8ffb6500dfa5f0cf3d1e6b8ee1d8495edd3f7137c32b680042e
+/leaf-qwen3.8 sha256:32e2f3115d88f8ffb6500dfa5f0cf3d1e6b8ee1d8495edd3f7137c32b680042e
+
+注：更早的 Qwen3.8 同名容器 ID 533de47be9e5 已被删除；当前输出未给出其 .Image 值。

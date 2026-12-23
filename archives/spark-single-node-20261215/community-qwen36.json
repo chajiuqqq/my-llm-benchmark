@@ -1,0 +1,152 @@
+{
+  "source": "https://docs.google.com/document/d/1VSb5NtEpdVgOmhIfU_an9BsbJSuiBUE9Viy13zaXG28",
+  "modified": "2026-12-07T01:29:08.297Z",
+  "model": "Qwen3.6-35B-A3B NVFP4 / GB10",
+  "cases": [
+    {
+      "case": "anubhavgupta (unsloth NVFP4)",
+      "engine": "SGLang nightly-cu134 (W4A4 + FlashInfer)",
+      "speculation": "DFlash2 (block=8)",
+      "single_tps": "120.1 均值（code 峰值 162.7）",
+      "multi_reported": "c=2: 149.8；c=10: 301.0；262K×13: 351"
+    },
+    {
+      "case": "anubhavgupta (unsloth NVFP4)",
+      "engine": "SGLang nightly-cu134",
+      "speculation": "MTP=3（内置头）",
+      "single_tps": "86.3 均值（code 104.0 / chat 74.2）",
+      "multi_reported": "c=10: 288.6；262K×28: 489；32K×126: 766"
+    },
+    {
+      "case": "anubhavgupta (unsloth NVFP4)",
+      "engine": "SGLang nightly-cu134",
+      "speculation": "无推测（No Spec）",
+      "single_tps": "66.7 均值",
+      "multi_reported": "262K×31: 394；32K×189: 1,059；4K×457: 1,434"
+    },
+    {
+      "case": "r0b0tlab (RedHatAI NVFP4)",
+      "engine": "SGLang dev-cu13 (flashinfer_cutlass)",
+      "speculation": "MTP=2（原生，接收率 93%）",
+      "single_tps": "61.5（长输出 512 tok 为 57.5）",
+      "multi_reported": "c=2: 97.9；c=4: 174.7"
+    },
+    {
+      "case": "liviuyuki #371810 (nvidia NVFP4)",
+      "engine": "vLLM 0.26.1rc1 (Marlin MoE + FlashInfer)",
+      "speculation": "MTP=3（draft triton，接收率 ~71%）",
+      "single_tps": "100.8 ± 1.1",
+      "multi_reported": "c=4: 252.2；c=8: 381.1；c=16: 547.1；c=32: 732.5"
+    },
+    {
+      "case": "liviuyuki #371810 (nvidia NVFP4)",
+      "engine": "vLLM 0.26.1rc1 (Marlin MoE + FlashInfer)",
+      "speculation": "无 MTP（同机交替基线）",
+      "single_tps": "69.3 ± 0.4",
+      "multi_reported": "c=4: 179.0；c=8: 280.1；c=16: 408.8；c=32: 569.0"
+    },
+    {
+      "case": "wantez #371810 (nvidia NVFP4)",
+      "engine": "vLLM 0.22.1rc1 (Marlin MoE + FlashInfer)",
+      "speculation": "MTP=3（draft triton）",
+      "single_tps": "114.8~126.1（benchy）；code 峰值 131.3",
+      "multi_reported": "c=2: 170.7~189.9；c=4: 198.4（d0）"
+    },
+    {
+      "case": "shahizat #371810 (nvidia NVFP4)",
+      "engine": "vLLM nightly (Marlin MoE + FlashInfer)",
+      "speculation": "MTP=3（接收率 68.8%~80.4%）",
+      "single_tps": "峰值单流 ~92.0",
+      "multi_reported": "16 请求（限 seqs=4）：Balanced 249.5；Decode-heavy 268.2"
+    },
+    {
+      "case": "MiaAI-Lab (unsloth NVFP4)",
+      "engine": "vLLM ~0.26 (linear=flashinfer_b12x, MoE auto)",
+      "speculation": "MTP=2（draft triton）",
+      "single_tps": "95.1（TTFT 103 ms）",
+      "multi_reported": "c=2: 132.0；c=4: 171.6；c=8: 317.0（单流 41.1）"
+    },
+    {
+      "case": "THe-Plague (abliterated NVFP4)",
+      "engine": "vLLM 0.23.1 (FlashInfer + CUTLASS MoE)",
+      "speculation": "No MTP / MTP=2 / 3 / 4",
+      "single_tps": "无 MTP ~70；MTP=3: 95.2 (4K)；MTP=4: 71.3~77.6",
+      "multi_reported": "MTP=2 (seqs=4): 74.4~87.2（1K~64K）"
+    },
+    {
+      "case": "shahizat #376703 (unsloth-Fast vs nvidia)",
+      "engine": "vLLM 0.25.0 (flashinfer_b12x vs Marlin)",
+      "speculation": "无 MTP",
+      "single_tps": "—",
+      "multi_reported": "100 请求 (1K/1K)：Unsloth Fast 435.8 vs NVIDIA 404.2"
+    }
+  ],
+  "additional": [
+    {
+      "case": "TechnigmaAI",
+      "single_tps": 22.12,
+      "output": 512,
+      "context": null
+    },
+    {
+      "case": "#376484",
+      "note": "汇总未提供可定位的单机单用户数据，jbourny 为双卡。"
+    }
+  ],
+  "supplements": {
+    "wantez": {
+      "source": "../qwen3.6-35b-a3b-hardware-comparison-20261206/rtx-pro-6000-nvidia-forum.md",
+      "pp": 2048,
+      "tg": 128,
+      "depth": [
+        0,
+        4096,
+        8192
+      ],
+      "c1_tg": [
+        114.8,
+        126.1,
+        123.2
+      ]
+    },
+    "plague": {
+      "source": "https://huggingface.co/THe-Plague/Qwen3.6-35B-A3B-abliterated-NVFP4-MTP#benchmark-results",
+      "output": 256,
+      "contexts_k": [
+        1,
+        4,
+        16,
+        32,
+        64
+      ],
+      "mtp3_seqs1": [
+        92.2,
+        95.2,
+        90.7,
+        89.7,
+        84.4
+      ],
+      "mtp4_seqs1": [
+        75.6,
+        71.3,
+        74,
+        77.6,
+        74.4
+      ],
+      "mtp2_seqs4": [
+        87.2,
+        75.5,
+        82.8,
+        81.6,
+        74.4
+      ],
+      "no_mtp_approx": [
+        71,
+        70,
+        74,
+        68,
+        70
+      ]
+    }
+  }
+}

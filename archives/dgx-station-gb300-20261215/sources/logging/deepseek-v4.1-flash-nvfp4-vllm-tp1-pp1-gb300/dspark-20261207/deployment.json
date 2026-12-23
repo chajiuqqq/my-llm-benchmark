@@ -1,0 +1,195 @@
+{
+  "record": "deepseek-v4.1-flash-nvfp4-vllm-tp1-pp1-gb300",
+  "run_dir": "logging/deepseek-v4.1-flash-nvfp4-vllm-tp1-pp1-gb300/dspark-20261207",
+  "test_start_time": "2026-12-07T15:26:29+08:00",
+  "test_end_time": "2026-12-07T17:40:11+08:00",
+  "status": "completed",
+  "exit_code": 0,
+  "purpose": "补充测试 DSpark 推测解码 num_speculative_tokens=2/4/6 在 ctx=0、C1/C8/C24 下的 decode 性能",
+  "deployment": {
+    "method": "docker run",
+    "container": "ds41-flash-nvfp4-gb300-tp1-dspark",
+    "image": "ds41-flash-nvfp4-gb300-tp1:vllm034-mxfp4engram",
+    "base_image": "docker.1ms.run/vllm/vllm-openai:latest",
+    "base_image_digest": "sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+    "image_patch": "vllm-project/vllm#61530 (MXFP4 Engram tables)",
+    "port": 8000,
+    "network": "host",
+    "start_script": "deployment/ds41-flash-nvfp4-gb300-tp1-dspark-start.sh"
+  },
+  "host": {
+    "hostname": "gb3admin",
+    "arch": "aarch64",
+    "gpu": "1 x NVIDIA GB300 256703 MiB",
+    "driver": "595.58.03",
+    "nvlink": false
+  },
+  "weights": {
+    "path": "/data/DeepSeek-V4.1-Flash-NVFP4",
+    "repo": "nvidia/DeepSeek-V4.1-Flash-NVFP4",
+    "mount": "bind, read-only",
+    "hf_hub_offline": true,
+    "engram_embed_quant": "mxfp4"
+  },
+  "serve_params_common": {
+    "tensor_parallel_size": 1,
+    "pipeline_parallel_size": 1,
+    "data_parallel_size": 1,
+    "max_model_len": 1048576,
+    "max_num_seqs": 24,
+    "max_num_batched_tokens": 8192,
+    "long_prefill_token_threshold": 6144,
+    "gpu_memory_utilization": 0.97,
+    "kv_cache_dtype": "fp8_ds_mla",
+    "attention_backend": "FLASHMLA_MEGA_ATTN_DSV41",
+    "offload_backend": "uva",
+    "cpu_offload_gb": 140,
+    "engram_config": {
+      "cpu_offload": true
+    },
+    "mm_encoder_tp_mode": "data",
+    "disable_flashinfer_autotune": true,
+    "vllm_version": "0.34.0"
+  },
+  "speculative_decoding": {
+    "method": "dspark",
+    "draft_weights": "内置于目标 checkpoint（mtp.0/1/2），无需独立草稿模型",
+    "checkpoint_default": "dspark_block_size=5",
+    "note": "num_speculative_tokens 覆盖 checkpoint 默认草稿宽度 5",
+    "configs": [
+      {
+        "num_speculative_tokens": 2,
+        "kv_cache_tokens": 31146007,
+        "available_kv_cache": "68.46 GiB",
+        "result_dir": "results-mtp2"
+      },
+      {
+        "num_speculative_tokens": 4,
+        "kv_cache_tokens": 31246461,
+        "available_kv_cache": "73.65 GiB",
+        "result_dir": "results-mtp4"
+      },
+      {
+        "num_speculative_tokens": 6,
+        "kv_cache_tokens": 29449238,
+        "available_kv_cache": "71.21 GiB",
+        "result_dir": "results-mtp6"
+      }
+    ]
+  },
+  "readiness": {
+    "models_check": "PASS, id=DeepSeek-V4.1-Flash-NVFP4, max_model_len=1048576",
+    "smoke_text": "PASS, 17*19 -> 323（三组均通过）",
+    "spec_decode_verified": "PASS, /metrics spec_decode_num_draft_tokens_total 等于 2/4/6",
+    "tokenize_endpoint": "PASS",
+    "metrics_endpoint": "PASS",
+    "dspark_draft_loaded": "DSpark draft model loaded: 99 params（三组均通过）"
+  },
+  "benchmark": {
+    "suite": "custom (ctx=0 only)",
+    "rounds": 5,
+    "contexts": [
+      "0"
+    ],
+    "prefill_contexts": [
+      "8k"
+    ],
+    "concurrency": [
+      1,
+      8,
+      24
+    ],
+    "kv_budget_per_config": {
+      "mtp2": 31146007,
+      "mtp4": 31246461,
+      "mtp6": 29449238
+    },
+    "model_context_limit": 1048576,
+    "all_cells_ok": true,
+    "samples_per_config": 15
+  },
+  "results_aggregate_tps_median": {
+    "baseline_no_spec": {
+      "1": 82.82,
+      "8": 190.25,
+      "24": 286.25
+    },
+    "mtp2": {
+      "1": 93.43,
+      "8": 192.74,
+      "24": 307.38
+    },
+    "mtp4": {
+      "1": 81.71,
+      "8": 168.05,
+      "24": 267.71
+    },
+    "mtp6": {
+      "1": 69.98,
+      "8": 140.73,
+      "24": 224.96
+    }
+  },
+  "results_per_user_tps_median": {
+    "baseline_no_spec": {
+      "1": 83.06,
+      "8": 24.41,
+      "24": 12.66
+    },
+    "mtp2": {
+      "1": 93.55,
+      "8": 25.11,
+      "24": 13.84
+    },
+    "mtp4": {
+      "1": 82.27,
+      "8": 21.99,
+      "24": 12.19
+    },
+    "mtp6": {
+      "1": 70.21,
+      "8": 19.05,
+      "24": 10.39
+    }
+  },
+  "accepted_length_median": {
+    "mtp2": {
+      "1": 1.983,
+      "8": 1.934,
+      "24": 1.931
+    },
+    "mtp4": {
+      "1": 2.278,
+      "8": 2.211,
+      "24": 2.188
+    },
+    "mtp6": {
+      "1": 2.33,
+      "8": 2.263,
+      "24": 2.261
+    }
+  },
+  "steps_per_s_median": {
+    "mtp2": {
+      "1": 47.12,
+      "8": 100.0,
+      "24": 158.79
+    },
+    "mtp4": {
+      "1": 35.78,
+      "8": 75.37,
+      "24": 120.94
+    },
+    "mtp6": {
+      "1": 30.01,
+      "8": 62.14,
+      "24": 99.65
+    }
+  },
+  "maintenance": {
+    "evicted": [],
+    "note": "本轮开始时 nim-qwen38 已不在运行，GPU0 空闲，未做腾退",
+    "cleanup": "三组 DSpark 容器均 docker stop + docker rm，exit=0",
+    "log": "maintenance.log"
+  }
+}

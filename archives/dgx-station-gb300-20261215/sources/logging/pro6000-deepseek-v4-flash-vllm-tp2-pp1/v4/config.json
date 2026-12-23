@@ -1,0 +1,55 @@
+{
+  "version": "v4",
+  "title": "KK TP4 B12X 跨 NUMA",
+  "status": "measured",
+  "comparison_base": "v2",
+  "record_dates": [
+    "2026-10-11"
+  ],
+  "settings": {
+    "model_path": "/data2/DeepSeek-V4-Flash-0731",
+    "served_model_name": "DeepSeek-V4-Flash-0731",
+    "dcp": 1,
+    "mode": "dspark",
+    "draft_tokens": 5,
+    "kv_cache_dtype": "fp8",
+    "enable_prefix_caching": true,
+    "image": "ghcr.io/local-inference-lab/vllm@sha256:bf2c8f5da6f1de82b345367102b528692231a23eadc1b49c180c82c397c77522",
+    "profile": "ds4-flash",
+    "hardware_profile": "rtx-pro-6000-pcie",
+    "max_model_len": 1048576,
+    "max_num_seqs": 8,
+    "max_num_batched_tokens": 4096,
+    "gpu_memory_utilization": 0.975,
+    "block_size": 256,
+    "max_cudagraph_capture_size": 48,
+    "attention_backend": "B12X",
+    "moe_backend": "b12x",
+    "async_scheduling": true,
+    "enable_chunked_prefill": true,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "allreduce_mode": "default",
+    "port": 48000,
+    "tp": 4,
+    "gpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "tp_allreduce_backend": [
+      "B12X_PCIE",
+      "PYNCCL"
+    ]
+  },
+  "reported_kv_cache_tokens": 7381975,
+  "evidence": [
+    "v4/experiments/run1/decode.json",
+    "v4/experiments/run2/decode.json",
+    "reports/tp-sweep.md"
+  ],
+  "path_base": "deployment root",
+  "shared_resolved_profile": "v2/experiments/document-five-rounds/resolved-profile.json",
+  "profile_note": "v2 的完整解析为公共基准；本版本 settings 中的 TP/GPU/util/通信覆盖项优先。失败版本只记录计划配置。"
+}

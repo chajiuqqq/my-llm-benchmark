@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek V4.1 Flash 原版与 NVFP4 性能对比</title>
+<style>
+:root {
+  --bg:#101e2d; --panel:#192a3c; --ink:#f0f4f6; --muted:#adbece;
+  --line:#324658; --original:#ffb574; --nv:#79e2cb;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; }
+body {
+  background:#0b1520; color:var(--ink);
+  font-family:"Noto Sans Display","Noto Sans CJK SC",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+#frame { margin:0 auto; width:1152px; }
+#poster {
+  width:1152px; height:2048px; padding:48px;
+  display:grid; gap:18px;
+  grid-template-rows:256px 168px 564px 282px 210px 84px 280px;
+  transform-origin:top left;
+  background:
+    radial-gradient(ellipse at 98% 0%,#204344 0%,transparent 36%),
+    linear-gradient(145deg,#15283b 0%,#101e2d 62%);
+  overflow:hidden;
+}
+h1,h2,p { margin:0; }
+.eyebrow { color:var(--nv); font-size:20px; letter-spacing:3px; font-weight:600; }
+h1 { font-size:54px; letter-spacing:-1.5px; line-height:1.22; margin-top:12px; font-weight:750; }
+.subtitle { font-size:36px; font-weight:650; margin-top:7px; }
+.hardware { font-size:25px; color:var(--muted); margin-top:12px; }
+.tags { display:flex; gap:10px; margin-top:6px; }
+.tag { border:1px solid #48605f; border-radius:6px; color:#d1dfdf; font-size:17px; padding:5px 10px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:26px 28px; }
+.section-head { display:flex; align-items:center; justify-content:space-between; }
+h2 { font-size:29px; font-weight:700; letter-spacing:-.3px; }
+.index { color:var(--muted); font-size:16px; letter-spacing:2px; margin-right:12px; }
+.small { color:var(--muted); font-size:19px; line-height:1.6; }
+.stats { display:grid; grid-template-columns:1.12fr 1fr 1fr; gap:18px; }
+.stat { padding:18px 24px; background:#1c3344; border:1px solid var(--line); border-radius:14px; }
+.stat:first-child { background:#1c3d3c; border-color:#426c64; }
+.stat-label { color:#c1d1dc; font-size:20px; }
+.stat-number { font-size:52px; font-weight:750; line-height:1.14; letter-spacing:-1.5px; margin-top:8px; }
+.stat:first-child .stat-number { color:var(--nv); }
+.stat-note { color:var(--muted); font-size:17px; margin-top:5px; }
+.legend { display:flex; gap:23px; font-size:20px; align-items:center; }
+.legend span { display:flex; gap:8px; align-items:center; }
+.dot { width:10px; height:10px; border-radius:3px; display:inline-block; }
+.orange { color:var(--original); } .mint { color:var(--nv); }
+.decode .small { margin-top:10px; }
+#decode-chart { width:100%; height:404px; display:block; margin-top:12px; overflow:visible; }
+.chart-note { color:var(--muted); font-size:18px; margin-top:5px; }
+.capacity-gain { color:var(--nv); font-size:24px; font-weight:650; }
+.capacity-rows { display:grid; gap:17px; margin-top:21px; }
+.capacity-row { display:grid; grid-template-columns:85px 1fr 235px; gap:18px; align-items:center; }
+.capacity-label { font-size:21px; font-weight:600; }
+.track { width:100%; height:19px; border-radius:4px; background:#304356; overflow:hidden; }
+.fill { height:100%; border-radius:4px; }
+.capacity-value { text-align:right; font-size:26px; font-weight:650; }
+.memory { border-top:1px solid var(--line); margin-top:20px; padding-top:15px; display:flex; justify-content:space-between; color:var(--muted); font-size:19px; }
+.memory strong { color:var(--ink); font-weight:600; }
+.capacity .small { font-size:18px; margin-top:10px; }
+.prefill-head { display:grid; grid-template-columns:1fr 160px 160px 130px; align-items:center; }
+.prefill-head .col-label { text-align:right; font-size:19px; }
+.prefill-row { display:grid; grid-template-columns:1fr 160px 160px 130px; align-items:center; margin-top:10px; font-size:24px; }
+.prefill-row span:not(:first-child) { text-align:right; font-weight:650; }
+.prefill .small { font-size:17px; margin-top:10px; }
+.verdict { display:flex; align-items:center; justify-content:space-between; padding:20px 28px; border-left:4px solid var(--nv); border-radius:4px 12px 12px 4px; background:#223d43; }
+.verdict strong { font-size:27px; }
+.verdict span { font-size:19px; color:#c5d9dc; }
+.methods { padding:20px 26px; border-top:1px solid #456071; }
+.methods h2 { font-size:21px; margin-bottom:10px; }
+.methods p { font-size:19px; color:var(--muted); line-height:1.6; margin-top:4px; }
+.footer { display:flex; justify-content:space-between; color:#b0c2ce; font-size:16px; margin-top:13px; padding-top:10px; border-top:1px solid var(--line); }
+@media print { body { background:none; } }
+</style>
+</head>
+<body>
+<div id="frame">
+<main id="poster">
+  <header>
+    <div class="eyebrow">LOCAL INFERENCE / 实测对比</div>
+    <h1>DeepSeek V4.1 Flash</h1>
+    <div class="subtitle">原版 <span style="color:var(--muted);font-weight:400">vs</span> <span class="mint">NVIDIA NVFP4</span></div>
+    <p class="hardware" id="hardware"></p>
+    <div class="tags"><span class="tag">TP8 · B12X</span><span class="tag">DSpark K7 · adaptive 0.5</span><span class="tag">131,072 总上下文上限</span></div>
+  </header>
+  <section class="stats" aria-label="核心指标">
+    <div class="stat"><div class="stat-label">共享逻辑 KV 容量</div><div class="stat-number" id="kv-gain"></div><div class="stat-note" id="kv-note"></div></div>
+    <div class="stat"><div class="stat-label">C32 总解码吞吐</div><div class="stat-number" id="c32-gain"></div><div class="stat-note" id="c32-note"></div></div>
+    <div class="stat"><div class="stat-label">每卡模型加载分配</div><div class="stat-number" id="weight-gain"></div><div class="stat-note" id="weight-note"></div></div>
+  </section>
+  <section class="panel decode">
+    <div class="section-head">
+      <h2><span class="index">01</span>并发解码吞吐</h2>
+      <div class="legend"><span><i class="dot" style="background:var(--original)"></i>原版</span><span><i class="dot" style="background:var(--nv)"></i>NVFP4</span></div>
+    </div>
+    <p class="small">单位：总输出 tok/s · 每个并发 2 × 30 秒窗口的中位数</p>
+    <svg id="decode-chart" viewBox="0 0 1000 414" role="img" aria-label="原版与 NVFP4 各并发总解码吞吐"></svg>
+    <p class="chart-note">C1 / C2 略降；C4 小幅上升；C8–C32 差异在约 2% 内。</p>
+  </section>
+  <section class="panel capacity">
+    <div class="section-head"><h2><span class="index">02</span>共享 KV 与显存分配</h2><div class="capacity-gain" id="capacity-gain"></div></div>
+    <div class="capacity-rows" id="capacity-rows"></div>
+    <div class="memory" id="memory"></div>
+    <p class="small">KV 为所有请求共享的逻辑 token 容量；单请求总上下文上限未变。</p>
+  </section>
+  <section class="panel prefill">
+    <div class="prefill-head"><h2><span class="index">03</span>冷预填充</h2><span class="col-label orange">原版</span><span class="col-label mint">NVFP4</span><span class="col-label">变化</span></div>
+    <div id="prefill-rows"></div>
+    <p class="small">tok/s = 实际输入 / TTFT（含服务开销）；每版 1 轮，8K / 32K 各 29 / 9 样本。</p>
+  </section>
+  <section class="verdict"><strong>吞吐整体接近，KV 容量更充裕</strong><span>小幅差异不代表稳定速度优势</span></section>
+  <section class="methods">
+    <h2>测试口径与比较边界</h2>
+    <p id="dates"></p>
+    <p>相同：TP8 / DCP1、RAM Engram、B12X autotune、32 slots、4096 prefill budget。</p>
+    <p>解码输入约 91 tokens，预热 15 秒，输出上限 8192；吞吐包含推测解码影响。</p>
+    <p>NVFP4 使用原生 MoE 分派兼容补丁；DSpark 层保留 MXFP4。未做精度评测。</p>
+    <p>模型加载分配不是权重文件大小；KV 分配后，总显存占用不会按此比例下降。</p>
+    <div class="footer"><span>llm_decode_bench v0.7.9 · vLLM g19f2c20ed · driver 595.99.02</span><span>2026 / 10</span></div>
+  </section>
+</main>
+</div>
+<script id="card-data" type="application/json">{
+  "hardware": "8 × NVIDIA RTX PRO 5000 72GB Blackwell",
+  "concurrency": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "prefill_lengths": [
+    "8K",
+    "32K"
+  ],
+  "configurations": [
+    {
+      "label": "原版",
+      "color": "#ffb574",
+      "date": "2026-10-10",
+      "devices": 8,
+      "throughput": [
+        47.92384055539063,
+        61.25984486837212,
+        311.17657564462786,
+        414.1448708158756,
+        765.5964606533629,
+        1253.3398811225998
+      ],
+      "throughput_samples": [
+        [
+          48.328880796164825,
+          47.51880031461644
+        ],
+        [
+          60.76753132377168,
+          61.75215841297256
+        ],
+        [
+          287.7582164086603,
+          334.59493488059536
+        ],
+        [
+          409.6365908162841,
+          418.6531508154671
+        ],
+        [
+          759.2532083010392,
+          771.9397130056866
+        ],
+        [
+          1262.8255491200796,
+          1243.8542131251197
+        ]
+      ],
+      "capacity_tokens": 5263024,
+      "loading_gib": 50.14,
+      "kv_gib": 12.81,
+      "prefill": [
+        {
+          "ttft_seconds": 0.843,
+          "prefill_seconds": 0.843,
+          "tok_per_sec": 9719.0,
+          "client_ttft_seconds": 0.843,
+          "client_tok_per_sec": 9719.0,
+          "prompt_tokens": 8194,
+          "samples": 29,
+          "method": "client",
+          "server_validation": {
+            "method": "",
+            "tok_per_sec": 0.0,
+            "prefill_seconds": 0.0,
+            "prompt_tokens": 0,
+            "request_prompt_tokens": 0,
+            "cached_tokens": 0,
+            "token_source": "",
+            "samples": 0,
+            "invalid_reason": ""
+          },
+          "hardware_summary": {}
+        },
+        {
+          "ttft_seconds": 3.279,
+          "prefill_seconds": 3.279,
+          "tok_per_sec": 9992.0,
+          "client_ttft_seconds": 3.279,
+          "client_tok_per_sec": 9992.0,
+          "prompt_tokens": 32770,
+          "samples": 9,
+          "method": "client",
+          "server_validation": {
+            "method": "",
+            "tok_per_sec": 0.0,
+            "prefill_seconds": 0.0,
+            "prompt_tokens": 0,
+            "request_prompt_tokens": 0,
+            "cached_tokens": 0,
+            "token_source": "",
+            "samples": 0,
+            "invalid_reason": ""
+          },
+          "hardware_summary": {}
+        }
+      ]
+    },
+    {
+      "label": "NVFP4",
+      "color": "#79e2cb",
+      "date": "2026-10-13",
+      "devices": 8,
+      "throughput": [
+        45.482013378172496,
+        56.6762604959263,
+        325.7213317166951,
+        422.8810537805848,
+        773.6452148544836,
+        1250.1469260554968
+      ],
+      "throughput_samples": [
+        [
+          45.59609288006879,
+          45.3679338762762
+        ],
+        [
+          55.89246326513822,
+          57.46005772671439
+        ],
+        [
+          323.68265051742685,
+          327.7600129159633
+        ],
+        [
+          424.74701850932945,
+          421.01508905184016
+        ],
+        [
+          762.37920055387,
+          784.9112291550971
+        ],
+        [
+          1244.1263022519795,
+          1256.1675498590141
+        ]
+      ],
+      "capacity_tokens": 7442674,
+      "loading_gib": 44.87,
+      "kv_gib": 18.12,
+      "prefill": [
+        {
+          "ttft_seconds": 0.853,
+          "prefill_seconds": 0.853,
+          "tok_per_sec": 9611.0,
+          "client_ttft_seconds": 0.853,
+          "client_tok_per_sec": 9611.0,
+          "prompt_tokens": 8194,
+          "samples": 29,
+          "method": "client",
+          "server_validation": {
+            "method": "",
+            "tok_per_sec": 0.0,
+            "prefill_seconds": 0.0,
+            "prompt_tokens": 0,
+            "request_prompt_tokens": 0,
+            "cached_tokens": 0,
+            "token_source": "",
+            "samples": 0,
+            "invalid_reason": ""
+          },
+          "hardware_summary": {}
+        },
+        {
+          "ttft_seconds": 3.339,
+          "prefill_seconds": 3.339,
+          "tok_per_sec": 9813.0,
+          "client_ttft_seconds": 3.339,
+          "client_tok_per_sec": 9813.0,
+          "prompt_tokens": 32770,
+          "samples": 9,
+          "method": "client",
+          "server_validation": {
+            "method": "",
+            "tok_per_sec": 0.0,
+            "prefill_seconds": 0.0,
+            "prompt_tokens": 0,
+            "request_prompt_tokens": 0,
+            "cached_tokens": 0,
+            "token_source": "",
+            "samples": 0,
+            "invalid_reason": ""
+          },
+          "hardware_summary": {}
+        }
+      ]
+    }
+  ],
+  "methodology": {
+    "decode_statistic": "median",
+    "decode_windows_per_concurrency": 2,
+    "window_seconds": 30,
+    "warmup_seconds": 15,
+    "actual_decode_input_tokens": 91,
+    "prefill_windows_per_length": 1,
+    "timezone": "America/New_York",
+    "historical_comparison": true,
+    "nvfp4_overlay": "../../overlays/quant_config.py"
+  },
+  "sources": [
+    "deployments/ds41-flash-pro5000-tp8/bench-adaptive-cs05-20261011/decode-repeat-high.json",
+    "deployments/ds41-flash-pro5000-tp8/bench-adaptive-cs05-20261011/decode-repeat.json",
+    "deployments/ds41-flash-pro5000-tp8/bench-adaptive-cs05-20261011/decode.json",
+    "deployments/ds41-flash-pro5000-tp8/bench-adaptive-cs05-20261011/prefill.json",
+    "deployments/ds41-flash-nvfp4-pro5000-tp8/benchmarks/bench-tuned-20261013T065442Z/decode-repeat-high.json",
+    "deployments/ds41-flash-nvfp4-pro5000-tp8/benchmarks/bench-tuned-20261013T065442Z/decode-repeat.json",
+    "deployments/ds41-flash-nvfp4-pro5000-tp8/benchmarks/bench-tuned-20261013T065442Z/decode.json",
+    "deployments/ds41-flash-nvfp4-pro5000-tp8/benchmarks/bench-tuned-20261013T065442Z/prefill.json",
+    "deployments/ds41-flash-nvfp4-pro5000-tp8/reports/performance-20261013.md",
+    "deployments/ds41-flash-pro5000-tp8/performance-adaptive-cost-scale-20261010.md"
+  ]
+}</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("card-data").textContent);
+const [original,nv] = data.configurations;
+const nf = (n,d=0) => n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const delta = (a,b) => (b/a-1)*100;
+const pct = (n) => `${n >= 0 ? "+" : "−"}${nf(Math.abs(n),1)}%`;
+const text = (id,value) => { document.getElementById(id).textContent=value; };
+text("hardware",data.hardware);
+text("kv-gain",pct(delta(original.capacity_tokens,nv.capacity_tokens)));
+text("kv-note",`${nf(original.capacity_tokens/1e6,2)}M → ${nf(nv.capacity_tokens/1e6,2)}M tokens`);
+text("c32-gain",pct(delta(original.throughput[5],nv.throughput[5])));
+text("c32-note",`${nf(original.throughput[5],1)} → ${nf(nv.throughput[5],1)} tok/s`);
+text("weight-gain",pct(delta(original.loading_gib,nv.loading_gib)));
+text("weight-note",`${nf(original.loading_gib,2)} → ${nf(nv.loading_gib,2)} GiB / GPU`);
+text("capacity-gain",`${nf(nv.capacity_tokens/original.capacity_tokens,2)}× 实测容量`);
+text("dates",`原版 ${original.date} / NVFP4 ${nv.date}（纽约日期）；历史对照，非同时 A/B。`);
+const svg = document.getElementById("decode-chart");
+const ns = "http://www.w3.org/2000/svg";
+function node(type,attrs,label) {
+  const el=document.createElementNS(ns,type);
+  for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+  if(label!==undefined) el.textContent=label;
+  svg.appendChild(el);
+  return el;
+}
+const axisMax=1400, barLeft=90, barWidth=390;
+for(let tick=0;tick<=axisMax;tick+=350) {
+  const x=barLeft+tick/axisMax*barWidth;
+  node("line",{x1:x,y1:44,x2:x,y2:375,stroke:"#35495b","stroke-width":1});
+  node("text",{x,y:27,fill:"#adbece","font-size":16,"text-anchor":"middle"},nf(tick));
+}
+for(const [x,label,fill] of [[0,"并发","#adbece"],[668,"原版","#ffb574"],[827,"NVFP4","#79e2cb"],[1000,"变化","#adbece"]]) {
+  node("text",{x,y:27,fill,"font-size":19,"text-anchor":x===0?"start":"end"},label);
+}
+data.concurrency.forEach((c,i) => {
+  const y=73+i*56;
+  node("text",{x:0,y:y+8,fill:"#f0f4f6","font-size":25,"font-weight":650},`C${c}`);
+  [original,nv].forEach((config,j) => {
+    const value=config.throughput[i];
+    node("rect",{x:barLeft,y:y-14+j*18,width:value/axisMax*barWidth,height:12,rx:2,fill:config.color,
+      "data-value":value,"data-scale":barWidth/axisMax,"class":"throughput-bar"});
+    node("text",{x:j===0?668:827,y:y+8,fill:config.color,"font-size":27,"font-weight":650,"text-anchor":"end"},nf(value,2));
+  });
+  const change=delta(original.throughput[i],nv.throughput[i]);
+  node("text",{x:1000,y:y+8,fill:change>0?"#79e2cb":"#d5e0e7","font-size":25,"text-anchor":"end"},pct(change));
+});
+node("text",{x:barLeft,y:405,fill:"#adbece","font-size":17},"共同线性坐标轴 · 从 0 起");
+const maxCapacity=Math.max(...data.configurations.map(c=>c.capacity_tokens));
+for(const config of data.configurations) {
+  const row=document.createElement("div"); row.className="capacity-row";
+  const label=document.createElement("div"); label.className="capacity-label"; label.style.color=config.color; label.textContent=config.label;
+  const track=document.createElement("div"); track.className="track";
+  const fill=document.createElement("div"); fill.className="fill"; fill.style.background=config.color;
+  fill.style.width=`${config.capacity_tokens/maxCapacity*100}%`; fill.dataset.value=config.capacity_tokens; track.appendChild(fill);
+  const value=document.createElement("div"); value.className="capacity-value"; value.style.color=config.color; value.textContent=nf(config.capacity_tokens);
+  row.append(label,track,value); document.getElementById("capacity-rows").appendChild(row);
+}
+for(const [label,value] of [["每卡可用 KV 显存",`${nf(original.kv_gib,2)} → ${nf(nv.kv_gib,2)} GiB / GPU`]]) {
+  const left=document.createElement("span"); left.textContent=label;
+  const right=document.createElement("strong"); right.textContent=value;
+  document.getElementById("memory").append(left,right);
+}
+data.prefill_lengths.forEach((length,i) => {
+  const a=original.prefill[i],b=nv.prefill[i];
+  const row=document.createElement("div"); row.className="prefill-row";
+  for(const [value,color] of [[`${length} · ${nf(a.prompt_tokens)} tokens`,""],[nf(a.tok_per_sec),original.color],[nf(b.tok_per_sec),nv.color],[pct(delta(a.tok_per_sec,b.tok_per_sec)),""]]) {
+    const cell=document.createElement("span"); cell.textContent=value; if(color) cell.style.color=color; row.appendChild(cell);
+  }
+  document.getElementById("prefill-rows").appendChild(row);
+});
+function resize() {
+  const scale=Math.min(1,window.innerWidth/1152);
+  document.getElementById("poster").style.transform=`scale(${scale})`;
+  const frame=document.getElementById("frame"); frame.style.width=`${1152*scale}px`; frame.style.height=`${2048*scale}px`;
+}
+resize(); window.addEventListener("resize",resize);
+</script>
+</body>
+</html>

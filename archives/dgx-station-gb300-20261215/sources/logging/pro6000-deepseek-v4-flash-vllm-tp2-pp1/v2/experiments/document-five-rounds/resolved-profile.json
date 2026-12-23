@@ -1,0 +1,536 @@
+{
+  "schema_version": 1,
+  "status": "implemented",
+  "qualification": "CPU configuration tests only; no GPU performance claim",
+  "profile": "ds4-flash",
+  "hardware": "rtx-pro-6000-pcie",
+  "argv": [
+    "/opt/venv/bin/python",
+    "-m",
+    "vllm.entrypoints.cli.main",
+    "serve",
+    "/model",
+    "--async-scheduling",
+    "--attention-backend",
+    "B12X",
+    "--block-size",
+    "256",
+    "--compilation-config",
+    "{\"cudagraph_mode\":\"FULL_AND_PIECEWISE\",\"custom_ops\":[\"all\"]}",
+    "--decode-context-parallel-size",
+    "1",
+    "--default-chat-template-kwargs",
+    "{\"thinking\":true,\"reasoning_effort\":\"high\"}",
+    "--dtype",
+    "bfloat16",
+    "--enable-auto-tool-choice",
+    "--enable-chunked-prefill",
+    "--enable-flashinfer-autotune",
+    "--enable-force-include-usage",
+    "--enable-prefix-caching",
+    "--enable-prompt-tokens-details",
+    "--enable-request-id-headers",
+    "--gpu-memory-utilization",
+    "0.975",
+    "--host",
+    "0.0.0.0",
+    "--kv-cache-dtype",
+    "fp8",
+    "--load-format",
+    "instanttensor",
+    "--max-cudagraph-capture-size",
+    "48",
+    "--max-model-len",
+    "1048576",
+    "--max-num-batched-tokens",
+    "4096",
+    "--max-num-seqs",
+    "8",
+    "--moe-backend",
+    "b12x",
+    "--override-generation-config",
+    "{\"temperature\":1.0,\"top_p\":1.0}",
+    "--pipeline-parallel-size",
+    "1",
+    "--port",
+    "48000",
+    "--prefix-cache-retention-interval",
+    "4096",
+    "--reasoning-parser",
+    "deepseek_v4",
+    "--no-scheduler-reserve-full-isl",
+    "--served-model-name",
+    "DeepSeek-V4-Flash-0731",
+    "--speculative-config",
+    "{\"method\":\"dspark\",\"draft_sample_method\":\"probabilistic\",\"rejection_sample_method\":\"standard\",\"num_speculative_tokens\":5,\"model\":\"/model\"}",
+    "--tensor-parallel-size",
+    "2",
+    "--tokenizer-mode",
+    "deepseek_v4",
+    "--tool-call-parser",
+    "deepseek_v4",
+    "--trust-remote-code"
+  ],
+  "settings": {
+    "cache-transfer-mode": {
+      "value": "engine_driven",
+      "source": "common:single-node-vllm"
+    },
+    "cache-l1-gib": {
+      "value": 24.0,
+      "source": "model:ds4-flash"
+    },
+    "cache-l1-init-gib": {
+      "value": 24,
+      "source": "model:ds4-flash"
+    },
+    "cache-l2-gib": {
+      "value": 256.0,
+      "source": "model:ds4-flash"
+    },
+    "cache-l2-enabled": {
+      "value": false,
+      "source": "model:ds4-flash"
+    },
+    "cache-cpu-workers": {
+      "value": 4,
+      "source": "model:ds4-flash"
+    },
+    "cache-l2-workers": {
+      "value": 4,
+      "source": "model:ds4-flash"
+    },
+    "cache-directory": {
+      "value": "/cache/lmcache",
+      "source": "common:single-node-vllm"
+    },
+    "cache-object-tokens": {
+      "value": 4096,
+      "source": "common:single-node-vllm"
+    },
+    "cache-native-gib": {
+      "value": 64.0,
+      "source": "common:single-node-vllm"
+    },
+    "cache-host": {
+      "value": "127.0.0.1",
+      "source": "common:single-node-vllm"
+    },
+    "cache-http-host": {
+      "value": "127.0.0.1",
+      "source": "common:single-node-vllm"
+    },
+    "cache-start-timeout": {
+      "value": 120.0,
+      "source": "common:single-node-vllm"
+    },
+    "cache-prefetch-policy": {
+      "value": "retain",
+      "source": "common:single-node-vllm"
+    },
+    "cache-broker-directory": {
+      "value": "/cache/lmcache-cumem",
+      "source": "common:single-node-vllm"
+    },
+    "cache-load-failure-policy": {
+      "value": "recompute",
+      "source": "common:single-node-vllm"
+    },
+    "host": {
+      "value": "0.0.0.0",
+      "source": "common:single-node-vllm"
+    },
+    "port": {
+      "value": 48000,
+      "source": "environment:PORT"
+    },
+    "pipeline-parallel-size": {
+      "value": 1,
+      "source": "common:single-node-vllm"
+    },
+    "decode-context-parallel-size": {
+      "value": 1,
+      "source": "environment:DCP"
+    },
+    "dtype": {
+      "value": "bfloat16",
+      "source": "common:single-node-vllm"
+    },
+    "kv-cache-dtype": {
+      "value": "fp8",
+      "source": "common:single-node-vllm"
+    },
+    "load-format": {
+      "value": "instanttensor",
+      "source": "common:single-node-vllm"
+    },
+    "enable-prefix-caching": {
+      "value": true,
+      "source": "common:single-node-vllm"
+    },
+    "enable-prompt-tokens-details": {
+      "value": true,
+      "source": "common:single-node-vllm"
+    },
+    "enable-chunked-prefill": {
+      "value": true,
+      "source": "common:single-node-vllm"
+    },
+    "enable-auto-tool-choice": {
+      "value": true,
+      "source": "common:single-node-vllm"
+    },
+    "cache-mode": {
+      "value": "vram",
+      "source": "common:single-node-vllm"
+    },
+    "model": {
+      "value": "/model",
+      "source": "cli"
+    },
+    "served-model-name": {
+      "value": "DeepSeek-V4-Flash-0731",
+      "source": "cli"
+    },
+    "tensor-parallel-size": {
+      "value": 2,
+      "source": "environment:TP"
+    },
+    "mode": {
+      "value": "dspark",
+      "source": "cli"
+    },
+    "max-model-len": {
+      "value": 1048576,
+      "source": "environment:MAX_MODEL_LEN"
+    },
+    "max-num-seqs": {
+      "value": 8,
+      "source": "environment:MAX_NUM_SEQS"
+    },
+    "max-num-batched-tokens": {
+      "value": 4096,
+      "source": "environment:MAX_NUM_BATCHED_TOKENS"
+    },
+    "gpu-memory-utilization": {
+      "value": 0.975,
+      "source": "environment:GPU_MEMORY_UTILIZATION"
+    },
+    "block-size": {
+      "value": 256,
+      "source": "model:ds4-flash"
+    },
+    "max-cudagraph-capture-size": {
+      "value": 48,
+      "source": "derived:bounded verifier rows"
+    },
+    "compilation-config": {
+      "value": {
+        "cudagraph_mode": "FULL_AND_PIECEWISE",
+        "custom_ops": [
+          "all"
+        ]
+      },
+      "source": "model:ds4-flash"
+    },
+    "attention-backend": {
+      "value": "B12X",
+      "source": "model:ds4-flash"
+    },
+    "moe-backend": {
+      "value": "b12x",
+      "source": "model:ds4-flash"
+    },
+    "trust-remote-code": {
+      "value": true,
+      "source": "model:ds4-flash"
+    },
+    "prefix-cache-retention-interval": {
+      "value": 4096,
+      "source": "model:ds4-flash"
+    },
+    "async-scheduling": {
+      "value": true,
+      "source": "model:ds4-flash"
+    },
+    "scheduler-reserve-full-isl": {
+      "value": false,
+      "source": "model:ds4-flash"
+    },
+    "enable-flashinfer-autotune": {
+      "value": true,
+      "source": "model:ds4-flash"
+    },
+    "tokenizer-mode": {
+      "value": "deepseek_v4",
+      "source": "model:ds4-flash"
+    },
+    "reasoning-parser": {
+      "value": "deepseek_v4",
+      "source": "model:ds4-flash"
+    },
+    "tool-call-parser": {
+      "value": "deepseek_v4",
+      "source": "model:ds4-flash"
+    },
+    "enable-force-include-usage": {
+      "value": true,
+      "source": "model:ds4-flash"
+    },
+    "enable-request-id-headers": {
+      "value": true,
+      "source": "model:ds4-flash"
+    },
+    "default-chat-template-kwargs": {
+      "value": {
+        "thinking": true,
+        "reasoning_effort": "high"
+      },
+      "source": "model:ds4-flash"
+    },
+    "override-generation-config": {
+      "value": {
+        "temperature": 1.0,
+        "top_p": 1.0
+      },
+      "source": "cli"
+    },
+    "draft-tokens": {
+      "value": 5,
+      "source": "derived:effective proposal width"
+    },
+    "speculative-config": {
+      "value": {
+        "method": "dspark",
+        "draft_sample_method": "probabilistic",
+        "rejection_sample_method": "standard",
+        "num_speculative_tokens": 5,
+        "model": "/model"
+      },
+      "source": "derived:dspark policy and resolved draft settings"
+    }
+  },
+  "environment": {
+    "B12X_COMPILE_CACHE_DIR": {
+      "value": "/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/b12x/compile",
+      "source": "derived:runtime-lock and profile identity"
+    },
+    "B12X_CUTE_COMPILE_CACHE_DIR": {
+      "value": "/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/b12x/cute",
+      "source": "derived:runtime-lock and profile identity"
+    },
+    "CUDA_ARCH_LIST": {
+      "value": "7.5 8.0 8.6 9.0 10.0 12.0",
+      "source": "environment"
+    },
+    "CUDA_BINARY_LOADER_THREAD_COUNT": {
+      "value": "8",
+      "source": "environment"
+    },
+    "CUDA_CACHE_PATH": {
+      "value": "/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/cuda",
+      "source": "derived:runtime-lock and profile identity"
+    },
+    "CUDA_COMPONENT_LIST": {
+      "value": "crt nvrtc driver-dev culibos-dev cudart cudart-dev nvcc tileiras cupti",
+      "source": "environment"
+    },
+    "CUDA_DEVICE_ORDER": {
+      "value": "PCI_BUS_ID",
+      "source": "common:single-node-vllm"
+    },
+    "CUDA_DRIVER_VERSION": {
+      "value": "615.65.02",
+      "source": "environment"
+    },
+    "CUDA_HOME": {
+      "value": "/usr/local/cuda",
+      "source": "environment"
+    },
+    "CUDA_MODULE_LOADING": {
+      "value": "LAZY",
+      "source": "environment"
+    },
+    "CUDA_VERSION": {
+      "value": "13.4.1.012",
+      "source": "environment"
+    },
+    "CUTE_DSL_ARCH": {
+      "value": "sm_120a",
+      "source": "hardware:rtx-pro-6000-pcie"
+    },
+    "CUTE_DSL_CACHE_DIR": {
+      "value": "/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/cute-dsl",
+      "source": "derived:runtime-lock and profile identity"
+    },
+    "HF_HOME": {
+      "value": "/root/.cache/huggingface",
+      "source": "common:single-node-vllm"
+    },
+    "INSTANTTENSOR_BACKEND": {
+      "value": "URING,AIO",
+      "source": "model:ds4-flash"
+    },
+    "NCCL_BUFFSIZE": {
+      "value": "2097152",
+      "source": "hardware:rtx-pro-6000-pcie"
+    },
+    "NCCL_IB_DISABLE": {
+      "value": "1",
+      "source": "hardware:rtx-pro-6000-pcie"
+    },
+    "NCCL_MAX_NCHANNELS": {
+      "value": "16",
+      "source": "hardware:rtx-pro-6000-pcie"
+    },
+    "NCCL_MIN_NCHANNELS": {
+      "value": "16",
+      "source": "hardware:rtx-pro-6000-pcie"
+    },
+    "NCCL_NET_PLUGIN": {
+      "value": "spcx",
+      "source": "platform:foundation"
+    },
+    "NCCL_P2P_LEVEL": {
+      "value": "SYS",
+      "source": "hardware:rtx-pro-6000-pcie"
+    },
+    "NCCL_PROTO": {
+      "value": "LL,LL128,Simple",
+      "source": "hardware:rtx-pro-6000-pcie"
+    },
+    "NCCL_VERSION": {
+      "value": "2.30.7+cuda13.3",
+      "source": "environment"
+    },
+    "OMP_NUM_THREADS": {
+      "value": "2",
+      "source": "model:ds4-flash"
+    },
+    "PYTORCH_CUDA_ALLOC_CONF": {
+      "value": "expandable_segments:True",
+      "source": "common:single-node-vllm"
+    },
+    "SAFETENSORS_FAST_GPU": {
+      "value": "1",
+      "source": "common:single-node-vllm"
+    },
+    "SPARKINFER_COMPILE_CACHE_DIR": {
+      "value": "/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/b12x/compile",
+      "source": "derived:runtime-lock and profile identity"
+    },
+    "TORCHINDUCTOR_CACHE_DIR": {
+      "value": "/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/torchinductor",
+      "source": "derived:runtime-lock and profile identity"
+    },
+    "TORCHINDUCTOR_CUTLASS_DIR": {
+      "value": "/opt/pytorch/pytorch/third_party/cutlass",
+      "source": "environment"
+    },
+    "TORCHINDUCTOR_LOOP_ORDERING_AFTER_FUSION": {
+      "value": "0",
+      "source": "environment"
+    },
+    "TRITON_CACHE_DIR": {
+      "value": "/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/triton",
+      "source": "derived:runtime-lock and profile identity"
+    },
+    "TRITON_CUDACRT_PATH": {
+      "value": "/usr/local/cuda/include",
+      "source": "environment"
+    },
+    "TRITON_CUDART_PATH": {
+      "value": "/usr/local/cuda/include",
+      "source": "environment"
+    },
+    "TRITON_CUOBJDUMP_PATH": {
+      "value": "/usr/local/cuda/bin/cuobjdump",
+      "source": "environment"
+    },
+    "TRITON_CUPTI_INCLUDE_PATH": {
+      "value": "/usr/local/cuda/include",
+      "source": "environment"
+    },
+    "TRITON_CUPTI_LIB_PATH": {
+      "value": "/usr/local/cuda/lib64",
+      "source": "environment"
+    },
+    "TRITON_NVDISASM_PATH": {
+      "value": "/usr/local/cuda/bin/nvdisasm",
+      "source": "environment"
+    },
+    "TRITON_PTXAS_PATH": {
+      "value": "/usr/local/cuda/bin/ptxas",
+      "source": "environment"
+    },
+    "VLLM_B12X_MOE_FP4_FORCE_A16": {
+      "value": "0",
+      "source": "model:ds4-flash"
+    },
+    "VLLM_CACHE_DIR": {
+      "value": "/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/vllm",
+      "source": "derived:runtime-lock and profile identity"
+    },
+    "VLLM_CACHE_ROOT": {
+      "value": "/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f/vllm",
+      "source": "derived:runtime-lock and profile identity"
+    },
+    "VLLM_ENABLE_PCIE_ALLREDUCE": {
+      "value": "1",
+      "source": "hardware:rtx-pro-6000-pcie"
+    },
+    "VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS": {
+      "value": "1",
+      "source": "model:ds4-flash"
+    },
+    "VLLM_MULTI_STREAM_GEMM_TOKEN_THRESHOLD": {
+      "value": "1024",
+      "source": "model:ds4-flash"
+    },
+    "VLLM_PCIE_ALLREDUCE_BACKEND": {
+      "value": "b12x",
+      "source": "hardware:rtx-pro-6000-pcie"
+    },
+    "VLLM_PCIE_ONESHOT_ALLREDUCE_MAX_SIZE": {
+      "value": "64KB",
+      "source": "hardware:rtx-pro-6000-pcie/ds4-flash"
+    },
+    "VLLM_USE_AOT_COMPILE": {
+      "value": "1",
+      "source": "model:ds4-flash"
+    },
+    "VLLM_USE_BREAKABLE_CUDAGRAPH": {
+      "value": "0",
+      "source": "model:ds4-flash"
+    },
+    "VLLM_USE_FLASHINFER_SAMPLER": {
+      "value": "1",
+      "source": "model:ds4-flash"
+    },
+    "VLLM_USE_MEGA_AOT_ARTIFACT": {
+      "value": "1",
+      "source": "model:ds4-flash"
+    },
+    "VLLM_USE_V2_MODEL_RUNNER": {
+      "value": "1",
+      "source": "common:single-node-vllm"
+    },
+    "VLLM_WORKER_MULTIPROC_METHOD": {
+      "value": "spawn",
+      "source": "common:single-node-vllm"
+    },
+    "XDG_CACHE_HOME": {
+      "value": "/cache/jit/0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4/ds4-flash-9e54cc9c81edfc7f",
+      "source": "derived:runtime-lock and profile identity"
+    }
+  },
+  "warnings": [
+    "Model parameters preserve recipe intent; changing installed vLLM/B12X requires independent qualification.",
+    "DS4 b12x-a8-dglin policy leaves dense selection to native vLLM; confirm DeepGEMM dispatch in serving logs."
+  ],
+  "cache_service": null,
+  "bootstrap": [
+    "/opt/venv/bin/lil-runtime-bootstrap"
+  ],
+  "runtime_lock_sha256": "0b6b1c9671a2b4164a2425dda8930f4ae1c0145fb81f4254e06226b15e7584f4"
+}
