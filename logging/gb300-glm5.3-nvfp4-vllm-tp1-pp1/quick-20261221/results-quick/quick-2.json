@@ -1,0 +1,480 @@
+{
+  "mode": "quick",
+  "model": "GLM-5.3-NVFP4",
+  "round": 2,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "cells": [
+    {
+      "name": "prose_t0",
+      "workload": "prose",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 41,
+          "completion_tokens": 512,
+          "cached_tokens": 0,
+          "ttft_s": 0.47356312396004796,
+          "uncached_prompt_tokens": 41,
+          "prefill_tok_s": 86.57768716691496,
+          "decode_tok_s": 11.7832300793542,
+          "decode_s": 43.36671664379537,
+          "wall_s": 43.84038914507255,
+          "finish_reason": "length",
+          "tool_calls": [],
+          "content": "**The Keeper's Tide**\n\nThe storm had raged for three days, and Maren Halloway had not slept through a single hour of it. She'd kept the lamp at Gullpoint Lighthouse burning since she was twenty-two\u2014eleven years now\u2014and she knew the sea's moods the way she knew the creak of her own stairs. But this storm had been different. Angry. It had thrown waves clean over the ninety-foot tower and shaken the glass lantern room like a dog worrying a bone.\n\nOn the fourth morning, the world was rinsed clean. The sky hung pale and rinsed-out blue, and the wind had softened to something almost apologetic. Maren descended the spiral stairs, made her coffee, and took her usual walk along the shingle below the lighthouse to survey what the ocean had left behind.\n\nUsually it was mundane wreckage: fishing line, plastic bottles, the pale bones of seabirds. But today, half-bedded in a wrack of black kelp, something caught the low autumn light and threw it back gold.\n\nA brass cylinder, roughly the length of her forearm, encrusted with verdigris and barnacle scars. Heavy in her hands\u2014heavier than it should have been. She turned it over, and her thumb found the seam of a cap, fused shut by decades of salt. Stamped faintly into the metal, half-eaten by corrosion, were the words *R.M.S. CORMORANT \u2014 1893*.\n\nMaren sat down hard on the wet stones.\n\nEvery keeper on this coast knew the story of the *Cormorant*. A passenger steamer lost with all sixty-two souls aboard somewhere off Gullpoint in the great gale of October 1893. Her grandfather had sworn the wreck lay not two miles out, past the sandbar the lighthouse had been built to warn against\u2014built too late, the old-timers said, built out of shame.\n\nShe carried the cylinder back to the tower and worked at the cap through the afternoon, first with oil, then with heat, then with the patience of a woman accustomed to long, solitary tasks. As the light failed and the lamp above her spun its slow white eye across the water, the cap finally gave with a sound like a sigh.\n\nInside, rolled tight and",
+          "reasoning": "Write a ~700-word vivid short story. Lighthouse keeper, brass cylinder, autumn storm. Make it atmospheric, with a satisfying arc. Aim close to 700 words.",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 11.7832300793542,
+      "ttft_s": 0.47356312396004796,
+      "prompt_tokens": 41,
+      "completion_tokens": 512,
+      "uncached_prompt_tokens": 41,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "prose_t1",
+      "workload": "prose",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 41,
+          "completion_tokens": 512,
+          "cached_tokens": 0,
+          "ttft_s": 0.4073796928860247,
+          "uncached_prompt_tokens": 41,
+          "prefill_tok_s": 100.64321004697413,
+          "decode_tok_s": 11.768215764453378,
+          "decode_s": 43.422045467887074,
+          "wall_s": 43.82951632887125,
+          "finish_reason": "length",
+          "tool_calls": [],
+          "content": "**The Keeper of Point Mirren**\n\nThe storm had raged for three days, screaming off the Atlantic like something with a grudge, and Eliza Hartwell had spent every hour of it awake. By the fourth dawn, the sea lay exhausted, gray and glassy, strewn with kelp and splintered crab pots and the salt-bitten debris of somebody's bad luck.\n\nShe found the cylinder while walking the tideline, as she did every morning after a blow. It lay half-buried in a wrack of eelgrass, brass gone green as an old coin, barnacled at one end like it had spent decades deciding whether to come ashore at all. It was the length of her forearm and heavier than it looked. When she shook it, something inside slid with a soft, papery rasp.\n\nEliza had kept the light at Point Mirren for nineteen years, ever since her father's hands grew too unsteady for the ladder. She knew what the sea gave up: dead birds, message-less bottles, once a shipping container of rubber ducks that still turned up in coves as far as the county line. She knew, too, that the sea never gave anything up without wanting something back. Superstition, her father would have called it. But he'd also refused to whistle indoors, so she'd learned to trust his mistrust.\n\nShe carried the cylinder up the cliff path, wind worrying at her coat, and set it on the kitchen table beside her cold tea. The cap was seized fast. She tried oil, then patience, then a wrench and no patience at all, and finally, with a groan of dying salt, it surrendered. The smell that rose out of it was brine and something older\u2014candle wax, maybe, or the ghost of tobacco.\n\nInside, wrapped in oilcloth and astonishingly dry, was a notebook and a smaller brass locket on a chain. The notebook was filled with cramped, slanting handwriting, faded to the color of weak tea. Eliza tilted it toward the window light.\n\n*October 14th, 1912. If this reaches land, then the Sea Lark has taken my crew and me with her, and I send this ahead as a man sends his heart ahead of his body.*\n\nThe writer's name was Thomas Aldous",
+          "reasoning": "The request is benign \u2014 a lighthouse keeper story. The safety instructions in the system prompt don't conflict with anything here. Just write a vivid ~700-word story.",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 11.768215764453378,
+      "ttft_s": 0.4073796928860247,
+      "prompt_tokens": 41,
+      "completion_tokens": 512,
+      "uncached_prompt_tokens": 41,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "code_t0",
+      "workload": "code",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 53,
+          "completion_tokens": 512,
+          "cached_tokens": 0,
+          "ttft_s": 0.48848633794113994,
+          "uncached_prompt_tokens": 53,
+          "prefill_tok_s": 108.49842847884565,
+          "decode_tok_s": 11.787681434512617,
+          "decode_s": 43.35034016985446,
+          "wall_s": 43.83893729187548,
+          "finish_reason": "length",
+          "tool_calls": [],
+          "content": "# Thread-Safe LRU Cache with TTL\n\n## `lru_cache.py`\n\n```python\n\"\"\"A thread-safe LRU cache with per-entry TTL expiration.\n\nAll operations (get, put, delete) run in O(1) average time by combining\nan ``OrderedDict`` (doubly-linked list semantics) with a mutex lock.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport threading\nimport time\nfrom collections import OrderedDict\nfrom typing import Generic, Hashable, TypeVar\n\nK = TypeVar(\"K\", bound=Hashable)\nV = TypeVar(\"V\")\n\n_MISSING: object = object()  # Sentinel to distinguish \"missing\" from a stored None.\n\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"A thread-safe, fixed-capacity LRU cache with optional TTL support.\n\n    Attributes:\n        maxsize: Maximum number of entries the cache may hold.\n        default_ttl: Default time-to-live (seconds) applied to entries\n            when no explicit TTL is given to ``put``. ``None`` means\n            entries never expire.\n    \"\"\"\n\n    __slots__ = (\"maxsize\", \"default_ttl\", \"_lock\", \"_data\")\n\n    def __init__(self, maxsize: int = 128, default_ttl: float | None = None) -> None:\n        \"\"\"Initialize the cache.\n\n        Args:\n            maxsize: Maximum",
+          "reasoning": "The user wants a thread-safe LRU cache with TTL, O(1) ops, type hints, docstrings, and 5 pytest tests. Use OrderedDict + threading.Lock (RLock). TTL per-entry or global? Support per-put TTL optionally. Write clean code.\n\nDesign:\n- `LRUCache(maxsize: int, default_ttl: float | None = None)`\n- get: check expiry, move_to_end, return value or None (or sentinel to distinguish missing vs None value \u2014 use a sentinel `_MISSING`).\n- put: insert/update, move_to_end, evict LRU, store expiry timestamp.\n- delete: remove, return bool.\n- Use time.monotonic.\n- Thread safety: threading.Lock.\n- Also maybe `__len__`, `clear`.\n\nTests:\n1. Basic get/put and LRU eviction order.\n2. TTL expiration (use small ttl, time.sleep or monkeypatch time).\n3. Delete removes entry.\n4. Update existing key moves to front and updates TTL.\n5. Thread safety test with many threads.\n\nWrite code with docstrings. Keep reasonably concise but complete.",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 11.787681434512617,
+      "ttft_s": 0.48848633794113994,
+      "prompt_tokens": 53,
+      "completion_tokens": 512,
+      "uncached_prompt_tokens": 53,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "code_t1",
+      "workload": "code",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 53,
+          "completion_tokens": 512,
+          "cached_tokens": 0,
+          "ttft_s": 0.48805434303358197,
+          "uncached_prompt_tokens": 53,
+          "prefill_tok_s": 108.59446444133616,
+          "decode_tok_s": 11.77203239551881,
+          "decode_s": 43.40796753112227,
+          "wall_s": 43.89611829025671,
+          "finish_reason": "length",
+          "tool_calls": [],
+          "content": "# Thread-Safe LRU Cache with TTL Expiration\n\n## Implementation\n\n```python\n\"\"\"A thread-safe LRU cache with per-entry TTL expiration.\n\nAll operations (get, put, delete, purge_expired) run in O(1) average time,\nbacked by an ``OrderedDict`` and guarded by a re-entrant lock.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport threading\nimport time\nfrom collections import OrderedDict\nfrom typing import Callable, Generic, Hashable, Optional\n\nfrom typing_extensions import TypeVar  # or: from typing import TypeVar (3.12+)\n\nKT = TypeVar(\"KT\", bound=Hashable)\nVT = TypeVar(\"VT\")\n\n\nclass _Entry(Generic[VT]):\n    \"\"\"Internal record holding a cached value and its expiration time.\"\"\"\n\n    __slots__ = (\"value\", \"expires_at\")\n\n    def __init__(self, value: VT, expires_at: Optional[float]) -> None:\n        self.value = value\n        self.expires_at = expires_at\n\n    def is_expired(self, now: float) -> bool:\n        \"\"\"Return True if the entry's TTL has elapsed at time ``now``.\"\"\"\n        return self.expires_at is not None and now >= self.expires_at\n\n\nclass LRUCache(Generic[KT, VT]):\n    \"\"\"A thread-safe, fixed-capacity LRU cache with optional TTL.\n\n    Entries expire lazily: an expired entry is treated as missing when\n    read, and physically removed on access or during ``purge_expired``.\n\n    Type Parameters:\n        KT: Key type (must be hashable).\n        VT: Value type.\n\n    Attributes:\n        maxsize: Maximum number of entries the cache may hold.\n        ttl: Default time-to-live in seconds (``None`` = never expires).\n",
+          "reasoning": "The user wants a thread-safe LRU cache with TTL, O(1) ops, type hints, docstrings, and five pytest tests. Use OrderedDict + threading.Lock, time.monotonic. Handle TTL expiry lazily and a purge method. Write clean code with docstrings, then tests.\n\nKey design: OrderedDict for LRU; each entry stores value + expiry time. Lock as RLock or Lock (no reentrancy needed; use Lock). get moves to end if valid. put sets expiry. delete pops. purge_expired optional. __len__, __contains__ optional. Tests: basic LRU eviction, TTL expiry, delete, thread safety (concurrent puts/gets), put updates existing key.\n\nWrite code.",
+          "degenerated": false
+        }
+      ],
+      "aggregate_decode_tok_s": 11.77203239551881,
+      "ttft_s": 0.48805434303358197,
+      "prompt_tokens": 53,
+      "completion_tokens": 512,
+      "uncached_prompt_tokens": 53,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "image_t0",
+      "workload": "image",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [],
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    },
+    {
+      "name": "image_t1",
+      "workload": "image",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [],
+      "status": "failed",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    },
+    {
+      "name": "agent_retry_bug",
+      "workload": "agent",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 461,
+          "completion_tokens": 27,
+          "cached_tokens": 0,
+          "ttft_s": 1.1397209092974663,
+          "uncached_prompt_tokens": 461,
+          "prefill_tok_s": 404.4849894735759,
+          "decode_tok_s": 14.561580719868202,
+          "decode_s": 1.7855204390361905,
+          "wall_s": 3.0100893080234528,
+          "finish_reason": "tool_calls",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-9e10f1bcc961db43",
+              "function": {
+                "name": "read_file",
+                "arguments": "{\"path\": \"src/http_pool.py\"}"
+              }
+            },
+            {
+              "id": "chatcmpl-tool-81aab4aaab36dbce",
+              "function": {
+                "name": "search_code",
+                "arguments": "{\"pattern\": \"Retry-After\"}"
+              }
+            }
+          ],
+          "content": "",
+          "reasoning": "",
+          "degenerated": false
+        },
+        {
+          "prompt_tokens": 535,
+          "completion_tokens": 75,
+          "cached_tokens": 0,
+          "ttft_s": 0.9545182189904153,
+          "uncached_prompt_tokens": 535,
+          "prefill_tok_s": 560.4921827116766,
+          "decode_tok_s": 11.920769384699247,
+          "decode_s": 6.207653013989329,
+          "wall_s": 7.24710601195693,
+          "finish_reason": "tool_calls",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-b7b59e7a8d517247",
+              "function": {
+                "name": "list_files",
+                "arguments": "{\"directory\": \"src\"}"
+              }
+            },
+            {
+              "id": "chatcmpl-tool-8e437d591c3aacd0",
+              "function": {
+                "name": "search_code",
+                "arguments": "{\"pattern\": \"Retry-After\"}"
+              }
+            }
+          ],
+          "content": "",
+          "reasoning": "The file src/http_pool.py is nearly empty \u2014 just a one-line description. I need to write the complete fixed Pool class with retry handling, Retry-After support, timeouts, connection cleanup, and unit tests.\n\nLet me check the repo structure first.",
+          "degenerated": false
+        }
+      ],
+      "tool_called": true,
+      "aggregate_decode_tok_s": 12.510675589324125,
+      "ttft_s": 2.0942391282878816,
+      "prompt_tokens": 996,
+      "completion_tokens": 102,
+      "uncached_prompt_tokens": 996,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "agent_kv_allocator",
+      "workload": "agent",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 444,
+          "completion_tokens": 26,
+          "cached_tokens": 0,
+          "ttft_s": 1.2309052082709968,
+          "uncached_prompt_tokens": 444,
+          "prefill_tok_s": 360.7101481223473,
+          "decode_tok_s": 14.698587081928567,
+          "decode_s": 1.7008437518961728,
+          "wall_s": 3.0166239319369197,
+          "finish_reason": "tool_calls",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-bc930d9dc8cbf667",
+              "function": {
+                "name": "read_file",
+                "arguments": "{\"path\": \"tests/test_block_manager.py\"}"
+              }
+            },
+            {
+              "id": "chatcmpl-tool-97041e25852c0dfe",
+              "function": {
+                "name": "list_files",
+                "arguments": "{\"directory\": \".\"}"
+              }
+            }
+          ],
+          "content": "",
+          "reasoning": "",
+          "degenerated": false
+        },
+        {
+          "prompt_tokens": 523,
+          "completion_tokens": 81,
+          "cached_tokens": 0,
+          "ttft_s": 0.9529732358641922,
+          "uncached_prompt_tokens": 523,
+          "prefill_tok_s": 548.8086971568764,
+          "decode_tok_s": 11.910034732128892,
+          "decode_s": 6.717024912126362,
+          "wall_s": 7.754986594896764,
+          "finish_reason": "tool_calls",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-a9b9810c3116ba53",
+              "function": {
+                "name": "search_code",
+                "arguments": "{\"pattern\": \"evict_lru\"}"
+              }
+            },
+            {
+              "id": "chatcmpl-tool-be5665c9b54049d4",
+              "function": {
+                "name": "list_files",
+                "arguments": "{\"directory\": \".\"}"
+              }
+            }
+          ],
+          "content": "",
+          "reasoning": "The test file says: \"evict_lru removes p0 while s2 still holds a reference.\" So the bug: eviction removed blocks with refcount > 0, causing refcount underflow when the second sequence released. Let me search for an existing block_manager implementation.",
+          "degenerated": false
+        }
+      ],
+      "tool_called": true,
+      "aggregate_decode_tok_s": 12.473466169502464,
+      "ttft_s": 2.183878444135189,
+      "prompt_tokens": 967,
+      "completion_tokens": 107,
+      "uncached_prompt_tokens": 967,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "agent_sql_migration",
+      "workload": "agent",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 452,
+          "completion_tokens": 13,
+          "cached_tokens": 0,
+          "ttft_s": 1.2195164617151022,
+          "uncached_prompt_tokens": 452,
+          "prefill_tok_s": 370.6387032810666,
+          "decode_tok_s": 20.163151824236557,
+          "decode_s": 0.595145049970597,
+          "wall_s": 1.8994434946216643,
+          "finish_reason": "tool_calls",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-8439d0e10e58000f",
+              "function": {
+                "name": "list_files",
+                "arguments": "{\"directory\": \"migrations\"}"
+              }
+            }
+          ],
+          "content": "",
+          "reasoning": "",
+          "degenerated": false
+        },
+        {
+          "prompt_tokens": 529,
+          "completion_tokens": 82,
+          "cached_tokens": 0,
+          "ttft_s": 0.9553753533400595,
+          "uncached_prompt_tokens": 529,
+          "prefill_tok_s": 553.7090716759426,
+          "decode_tok_s": 11.900771040152067,
+          "decode_s": 6.806281687691808,
+          "wall_s": 7.846692371182144,
+          "finish_reason": "tool_calls",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-a17d62b62ba1cbd6",
+              "function": {
+                "name": "read_file",
+                "arguments": "{\"path\": \"migrations/002_events_partitioned.sql\"}"
+              }
+            },
+            {
+              "id": "chatcmpl-tool-921c1506e46703ff",
+              "function": {
+                "name": "read_file",
+                "arguments": "{\"path\": \"migrations/003_add_org_index.sql\"}"
+              }
+            },
+            {
+              "id": "chatcmpl-tool-ad1f9ec150897d27",
+              "function": {
+                "name": "read_file",
+                "arguments": "{\"path\": \"migrations/001_init.sql\"}"
+              }
+            }
+          ],
+          "content": "",
+          "reasoning": "The user wants a concrete plan. Let me read the migration files to understand schema (events table, org index, etc.) before writing the plan.",
+          "degenerated": false
+        }
+      ],
+      "tool_called": true,
+      "aggregate_decode_tok_s": 12.56514497762525,
+      "ttft_s": 2.1748918150551617,
+      "prompt_tokens": 981,
+      "completion_tokens": 95,
+      "uncached_prompt_tokens": 981,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    },
+    {
+      "name": "agent_cuda_align",
+      "workload": "agent",
+      "round": 2,
+      "concurrency": 1,
+      "samples": [
+        {
+          "prompt_tokens": 452,
+          "completion_tokens": 31,
+          "cached_tokens": 0,
+          "ttft_s": 0.877617172896862,
+          "uncached_prompt_tokens": 452,
+          "prefill_tok_s": 515.0309428290087,
+          "decode_tok_s": 12.16747265547826,
+          "decode_s": 2.4655900900252163,
+          "wall_s": 3.4280627220869064,
+          "finish_reason": "tool_calls",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-9ca3bb4536856e95",
+              "function": {
+                "name": "search_code",
+                "arguments": "{\"pattern\": \"indexer_compress_ratio\"}"
+              }
+            },
+            {
+              "id": "chatcmpl-tool-9a1407a667623010",
+              "function": {
+                "name": "search_code",
+                "arguments": "{\"pattern\": \"non-multiple\"}"
+              }
+            }
+          ],
+          "content": "",
+          "reasoning": "Let's search.",
+          "degenerated": false
+        },
+        {
+          "prompt_tokens": 540,
+          "completion_tokens": 35,
+          "cached_tokens": 0,
+          "ttft_s": 0.9576496337540448,
+          "uncached_prompt_tokens": 540,
+          "prefill_tok_s": 563.8805477146868,
+          "decode_tok_s": 12.110516816608836,
+          "decode_s": 2.8074772129766643,
+          "wall_s": 3.8500536987558007,
+          "finish_reason": "tool_calls",
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-a5f5526abe5aa395",
+              "function": {
+                "name": "read_file",
+                "arguments": "{\"path\": \"scheduler.py\"}"
+              }
+            },
+            {
+              "id": "chatcmpl-tool-869bf6ee868af935",
+              "function": {
+                "name": "read_file",
+                "arguments": "{\"path\": \"qsa.py\"}"
+              }
+            }
+          ],
+          "content": "",
+          "reasoning": "Let me look at the files to understand context.",
+          "degenerated": false
+        }
+      ],
+      "tool_called": true,
+      "aggregate_decode_tok_s": 12.13714832798848,
+      "ttft_s": 1.8352668066509068,
+      "prompt_tokens": 992,
+      "completion_tokens": 66,
+      "uncached_prompt_tokens": 992,
+      "cached_tokens": 0,
+      "degenerated": false,
+      "empty": false,
+      "status": "ok"
+    }
+  ],
+  "status": "failed"
+}
