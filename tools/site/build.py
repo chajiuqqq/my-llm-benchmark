@@ -16,6 +16,7 @@ from site_db import DATABASE, ROOT, TOOLS, load
 from publish import publish_html
 from hardware import best_decode, hardware_reports
 from model_matrix import matrix_rows
+from profile_page import profile_page
 
 PUBLIC: Path
 EVIDENCE: Path
@@ -37,7 +38,7 @@ def page(title, content, prefix='', script=''):
 <a class="skip" href="#main">跳到内容</a>
 <header class="site-header"><div class="wrap header-inner">
 <a href="{prefix}index.html" class="brand"><span class="brand-mark" aria-hidden="true">▦</span>AI 推理性能实测</a>
-<nav aria-label="主导航"><a href="{prefix}index.html#hardware-matrix">硬件矩阵</a><a href="{prefix}model-matrix.html">模型性能矩阵</a><a href="{prefix}index.html#reports">实测报告</a><a href="{prefix}gallery.html">性能图集</a></nav>
+<nav aria-label="主导航"><a href="{prefix}index.html#hardware-matrix">硬件矩阵</a><a href="{prefix}model-matrix.html">模型性能矩阵</a><a href="{prefix}profiles.html">Profile</a><a href="{prefix}index.html#reports">实测报告</a><a href="{prefix}gallery.html">性能图集</a></nav>
 </div></header>
 <main class="wrap" id="main">{content}</main>
 <footer><div class="wrap footer-inner"><span>AI 推理性能实测</span><a href="{GITHUB}">GitLab 源码 ↗</a></div></footer>
@@ -400,6 +401,7 @@ def render():
         render_source(path)
     render_home()
     render_model_matrix()
+    save("profiles.html", page("Profile", profile_page(ROOT / "profiles/profiles.json")))
     gallery = original_tiles(IMAGES) + ''.join(fallback_tile(report) for report in REPORTS if not report['images'])
     save('gallery.html', page('性能图集', f'<div class="section-heading gallery-heading"><div><h1>性能图集</h1><p>原始性能 PNG 与按实测数据生成的 HTML 图。图中配置和测试条件以各自标注为准。</p></div><a class="subtle-link" href="index.html#reports">实测报告 →</a></div><div class="gallery">{gallery}</div>'))
     print(f'Built {len(REPORTS)} reports and {len(sources)} source documents')

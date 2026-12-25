@@ -55,3 +55,7 @@ python3 -c "import shutil; shutil.copytree('public', 'dist', dirs_exist_ok=True)
 首页硬件矩阵按 GPU 型号与数量分组，详情页每组模型配置仅保留短提示下单用户 TPS 最高的有效并发。单请求读数与精度、引擎、32K 冷 Prefill 来源在库中维护。多轮取中位数，缺失精度和缺少实测的硬件组合在页面标明。
 
 导航栏的 `model-matrix.html` 按厂商分组，组内按模型名称排序。每个模型占一行，硬件列为 GB10、Pro5000、Pro6000 和 GB300。每项读数旁以气泡标明权重格式，并注明并发和 TP。不同精度在同一单元格内分别展示。同批多轮先取中位数，再按精度为 C1、C8 分别选择合计 TPS 最高的有效配置。点击数值可查看对应报告。横线表示缺少有效读数。
+
+## 部署 Profile
+
+构建时读取根目录的 `profiles/profiles.json` 生成 `profiles.html`。同名配置按数组顺序分别展示。字段说明见 [profiles.md](../../profiles/profiles.md)。发布前检查环境变量和命令中是否包含敏感信息，页面会替换 `VLLM_HOST_IP` 和 `--master-addr` 的值。
